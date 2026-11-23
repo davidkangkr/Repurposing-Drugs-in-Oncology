@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의사들은 우리의 검색을 어떻게 읽고 있을까? — 이버멕틴·펜벤다졸 논문으로 보는 의료계의 시선</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7F0; --card:#FFFFFF; --ink:#2B2622; --muted:#6B625A; --line:#E6DDD0;
+  --green:#3E7D4E; --green-bg:#EAF4EC;
+  --amber:#A86A12; --amber-bg:#FBF1DE;
+  --red:#B23A3A; --red-bg:#FBEAEA;
+  --teal:#2F6F73; --teal-bg:#E5F1F1;
+  --claude:#6B4FA0; --claude-bg:#F1ECF8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:18.5px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 60px}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.4;margin:0}
+h1{font-size:30px;font-weight:900}
+h2{font-size:25px;font-weight:700;margin:6px 0 14px}
+h3{font-size:20px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 14px}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--claude);outline-offset:3px;border-radius:6px}
+.en{font-size:.82em;color:var(--muted)}
+.small{font-size:15.5px;color:var(--muted);line-height:1.7}
+
+/* hero */
+header.hero{padding:44px 0 18px;text-align:center}
+.kicker{display:inline-block;font-size:14.5px;letter-spacing:.06em;color:var(--teal);background:var(--teal-bg);border-radius:99px;padding:4px 14px;margin-bottom:16px;font-weight:700}
+.hero .sub{color:var(--muted);margin-top:14px}
+.hero svg{width:100%;max-width:360px;height:auto;margin:22px auto 4px;display:block}
+.byline{font-size:15px;color:var(--muted);margin-top:8px}
+
+section{margin:44px 0}
+.sec-no{font-family:"Noto Serif KR",serif;color:var(--teal);font-weight:900;font-size:15px;letter-spacing:.08em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.quote{border-left:5px solid var(--teal);background:var(--card);padding:16px 18px;border-radius:0 14px 14px 0;font-family:"Noto Serif KR",serif;font-size:19.5px}
+
+/* badges */
+.badge{display:inline-block;font-size:13.5px;font-weight:700;border-radius:99px;padding:2px 11px;margin:0 6px 6px 0;vertical-align:middle;line-height:1.7}
+.b-paper{background:#EFE8DD;color:#5B5047}
+.b-claude{background:var(--claude-bg);color:var(--claude)}
+.b-green{background:var(--green-bg);color:var(--green)}
+.b-amber{background:var(--amber-bg);color:var(--amber)}
+.b-red{background:var(--red-bg);color:var(--red)}
+
+/* claude note */
+.claude{background:var(--claude-bg);border:1.5px dashed #B9A6DA;border-radius:14px;padding:16px 18px 6px;margin:16px 0}
+.claude::before{content:"🤖 AI 클로드 주석";display:block;font-weight:700;color:var(--claude);font-size:15px;margin-bottom:6px}
+
+/* facts grid */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fact .k{font-size:14px;color:var(--muted);font-weight:700}
+.fact .v{font-size:17px;line-height:1.55;margin-top:2px}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
+
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px 12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:15px;color:var(--muted);line-height:1.65;padding:8px 6px 0}
+
+/* flow */
+.flow{list-style:none;padding:0;margin:16px 0;counter-reset:f}
+.flow li{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px 6px 58px;margin:0 0 30px}
+.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.flow li:not(:last-child)::after{content:"▼";position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);color:#B9AE9F;font-size:16px}
+.flow li.solid{border-color:#9CC6A6}
+.flow li.leap{border-color:#E4B868;background:#FFFBF3}
+.flow .tag{font-size:14px;font-weight:700}
+.flow li.solid .tag{color:var(--green)}
+.flow li.leap .tag{color:var(--amber)}
+
+/* mirror lists */
+.mirror-item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 4px;margin:12px 0}
+.mirror-item .ic{flex:0 0 42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.ok .ic{background:var(--green-bg)}
+.bend .ic{background:var(--amber-bg)}
+
+/* ladder */
+.ladder{margin:16px 0}
+.rung{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:stretch;margin-bottom:8px}
+.rung .lv{border-radius:12px;padding:10px;font-weight:700;font-size:15.5px;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.rung .who{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16.5px;line-height:1.6}
+.chip{display:inline-block;border-radius:8px;padding:1px 9px;font-size:14.5px;font-weight:700;margin:2px 4px 2px 0}
+.c-iv{background:#E3ECF7;color:#2C5A8A}
+.c-fb{background:#F6E6DA;color:#8A4A22}
+.c-none{color:var(--muted);font-weight:400}
+
+/* rebuttal cards */
+.rb{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden}
+.rb .say{background:#F4EFE7;padding:14px 18px;font-size:17px}
+.rb .say b{color:#5B5047}
+.rb .ans{padding:14px 18px 4px}
+.rb .str{padding:0 18px 14px;font-size:15px;color:var(--muted)}
+.dots{letter-spacing:2px;font-size:16px}
+.dots .on{color:var(--teal)}
+.dots .off{color:#D6CCBE}
+
+/* ask boxes */
+.ask{position:relative;background:#FFFDF8;border:2px solid #D9C9A8;border-radius:14px;padding:16px 18px 14px;margin:12px 0;font-family:"Noto Serif KR",serif;font-size:19px;line-height:1.7}
+.ask::before{content:"“";position:absolute;left:10px;top:-6px;font-size:44px;color:#D9C9A8;font-family:serif}
+.ask .txt{display:block;padding-left:14px}
+.copy{margin-top:10px;margin-left:14px;font-family:"Noto Sans KR",sans-serif;font-size:14.5px;border:1px solid #CDBB96;background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;color:#6B5631}
+.copy.done{background:var(--green-bg);border-color:#9CC6A6;color:var(--green)}
+
+.steps3{display:grid;gap:10px;margin:14px 0}
+.s3{border-radius:14px;padding:14px 16px 4px}
+.s3.g{background:var(--green-bg)} .s3.r{background:var(--red-bg)} .s3.t{background:var(--teal-bg)}
+
+.safety{background:var(--red-bg);border:2px solid #E2A9A9;border-radius:16px;padding:18px 20px 6px;margin:20px 0}
+.safety h3{color:var(--red)}
+
+.refs{margin:14px 0 0;padding:12px 16px 4px;border-top:1px dashed var(--line);font-size:15px;line-height:1.65}
+.refs b{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+.refs ul{margin:0 0 8px;padding-left:18px}
+.refs li{margin-bottom:6px}
+
+.take{background:var(--ink);color:#FBF7F0;border-radius:18px;padding:22px 22px 10px}
+.take h2{color:#fff}
+.take ol{padding-left:22px;margin:0 0 12px}
+.take li{margin-bottom:10px}
+
+/* authors */
+.author{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 4px;margin:10px 0;border-left:6px solid #B9AE9F}
+.author.senior{border-left-color:var(--teal)}
+.author .role{font-size:14px;font-weight:700;color:var(--muted)}
+.author h3{font-size:18.5px;margin:2px 0 4px}
+.author p{font-size:16.5px;line-height:1.7}
+.contrib{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.contrib div{border-radius:12px;padding:10px 6px;text-align:center;font-size:14.5px;line-height:1.5;font-weight:700}
+.contrib .yes{background:var(--green-bg);color:var(--green)}
+.contrib .no{background:#F4EFE7;color:#9A8F82;border:2px dashed #D6CCBE}
+/* same-standard table */
+.same{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:16px;line-height:1.6}
+.same th{font-size:14px;color:var(--muted);text-align:left;padding:0 8px}
+.same td{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+.same td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px;font-weight:700;width:34%}
+.same td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.big-quote{font-family:"Noto Serif KR",serif;font-size:22px;font-weight:700;line-height:1.6;text-align:center;padding:26px 18px;margin:20px 0;background:var(--card);border-radius:18px;border:2px solid var(--teal)}
+.lib h3{font-size:17px;margin:16px 0 6px;color:var(--teal)}
+.lib ul{margin:0 0 6px;padding-left:20px;font-size:16px;line-height:1.7}
+.lib li{margin-bottom:6px}
+
+footer{font-size:14.5px;color:var(--muted);text-align:center;margin-top:40px;line-height:1.7}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  body{font-size:12pt;background:#fff}
+  .reveal{opacity:1!important;transform:none!important}
+  .copy{display:none}
+  section,figure,.card,.rb,.mirror-item{break-inside:avoid}
+  a{color:#1f4f52}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">해외 사례 분석집 · 의료계의 시선 읽기</span>
+  <h1>의사들은 우리의 검색을<br>어떻게 읽고 있을까?</h1>
+  <p class="sub">이버멕틴(ivermectin)·펜벤다졸(fenbendazole) 검색 논문 한 편을<br>‘거울’ 삼아 비춰 봅니다.</p>
+  <svg viewBox="0 0 360 230" role="img" aria-label="거울 비유 그림: 왼쪽 절반은 똑바로 비추고, 오른쪽 절반은 휘어서 비춥니다">
+    <rect x="70" y="14" width="220" height="190" rx="26" fill="#FFFFFF" stroke="#2B2622" stroke-width="4"/>
+    <line x1="180" y1="22" x2="180" y2="196" stroke="#E6DDD0" stroke-width="2" stroke-dasharray="5 5"/>
+    <!-- straight half -->
+    <rect x="82" y="26" width="94" height="166" rx="16" fill="#EAF4EC"/>
+    <circle cx="129" cy="86" r="22" fill="none" stroke="#3E7D4E" stroke-width="4"/>
+    <path d="M100 150 Q129 116 158 150" fill="none" stroke="#3E7D4E" stroke-width="4"/>
+    <text x="129" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#3E7D4E" font-family="Noto Sans KR">맞게 비춤</text>
+    <!-- bent half -->
+    <rect x="184" y="26" width="94" height="166" rx="16" fill="#FBF1DE"/>
+    <ellipse cx="231" cy="86" rx="30" ry="17" fill="none" stroke="#A86A12" stroke-width="4"/>
+    <path d="M200 150 Q214 112 231 140 Q248 168 262 128" fill="none" stroke="#A86A12" stroke-width="4"/>
+    <text x="231" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#A86A12" font-family="Noto Sans KR">휘어 비춤</text>
+    <rect x="160" y="204" width="40" height="16" rx="4" fill="#2B2622"/>
+  </svg>
+  <p class="small">맞게 비친 부분은 우리 얼굴로 받아들이고,<br>휘어 비친 부분은 거울의 굴곡이라고 차분히 짚어 봅니다.</p>
+  <p class="byline">정리: 꿈많은사람2 · 분석 보조: AI 클로드 · 2026년 11월 23일</p>
+</header>
+
+<!-- 0. 공감 도입 -->
+<section class="reveal">
+  <div class="sec-no">들어가며</div>
+  <h2>“펜벤다졸, 한 번쯤 검색해 보셨죠?”</h2>
+  <p>암 진단을 받고 나면 밤에 휴대폰으로 이것저것 찾아보게 됩니다. 그건 이상한 일이 아닙니다. 내 몸과 내 치료를 더 잘 알고 싶은 마음입니다.</p>
+  <p>그런데 그 <b>검색 기록 자체가 의사들의 연구 대상</b>이 되고 있습니다. 2026년 11월, 미국 부인암 전문의 연구진이 <i>Journal of Cancer Education</i>에 낸 논문이 그렇습니다. 이 논문은 미국 사람들의 구글 검색을 모아 “누가, 언제, 왜 이 약들을 찾는가”를 분석했습니다.</p>
+  <div class="quote">이 글의 목적은 의사를 이기는 것이 아닙니다.<br>의사가 우리를 <b>어떻게 보는지</b> 정확히 알고, 진료실에서 <b>더 좋은 대화</b>를 하기 위해서입니다.</div>
+</section>
+
+<!-- 1. 논문 한눈에 -->
+<section class="reveal">
+  <div class="sec-no">1 · 논문 한눈에</div>
+  <h2>이 논문은 무엇을 했나</h2>
+  <span class="badge b-paper">📄 원문 내용</span>
+  <div class="facts">
+    <div class="fact"><div class="k">누가</div><div class="v">미국 미시간주 Flint 지역 부인암(부인종양학) 연구진</div></div>
+    <div class="fact"><div class="k">무엇을</div><div class="v">“ivermectin and cancer”, “fenbendazole and cancer” 구글 검색량</div></div>
+    <div class="fact"><div class="k">언제</div><div class="v">2020년 11월 ~ 2025년 11월 (5년)</div></div>
+    <div class="fact"><div class="k">비교한 것</div><div class="v">미국 각 주의 대학 졸업자 비율, 빈곤율</div></div>
+  </div>
+  <p>검색량은 <b>실제 횟수가 아니라 0~100 사이의 상대 점수</b>입니다. 가장 많이 검색된 시점을 100으로 놓고 나머지를 비율로 나타냅니다.</p>
+
+  <figure>
+    <svg viewBox="0 0 360 290" role="img" aria-label="검색 관심도 추이 개념도. 2022년까지 거의 0, 2023년부터 서서히 증가, 2024년 말 급증, 2025년 1월 12일 주에 100으로 정점">
+      <g font-family="Noto Sans KR" font-size="11" fill="#6B625A">
+        <line x1="40" y1="230" x2="342" y2="230" stroke="#2B2622" stroke-width="1.5"/>
+        <line x1="40" y1="40" x2="40" y2="230" stroke="#2B2622" stroke-width="1.5"/>
+        <line x1="40" y1="40" x2="342" y2="40" stroke="#E6DDD0" stroke-dasharray="4 4"/>
+        <line x1="40" y1="135" x2="342" y2="135" stroke="#E6DDD0" stroke-dasharray="4 4"/>
+        <text x="32" y="44" text-anchor="end">100</text>
+        <text x="32" y="139" text-anchor="end">50</text>
+        <text x="32" y="234" text-anchor="end">0</text>
+        <text x="40" y="248" text-anchor="middle">2020.11</text>
+        <text x="100" y="248" text-anchor="middle">2021</text>
+        <text x="160" y="248" text-anchor="middle">2022</text>
+        <text x="220" y="248" text-anchor="middle">2023</text>
+        <text x="280" y="248" text-anchor="middle">2024</text>
+        <text x="340" y="248" text-anchor="middle">2025.11</text>
+      </g>
+      <!-- shaded phases -->
+      <rect x="220" y="40" width="50" height="190" fill="#FBF1DE" opacity=".55"/>
+      <rect x="270" y="40" width="22" height="190" fill="#FBEAEA" opacity=".8"/>
+      <!-- line (conceptual) -->
+      <polyline fill="none" stroke="#2F6F73" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"
+        points="40,228 100,226 160,224 190,216 220,207 250,200 266,183 276,154 284,135 290,40"/>
+      <circle cx="290" cy="40" r="6" fill="#B23A3A"/>
+      <line x1="290" y1="40" x2="342" y2="40" stroke="#B9AE9F" stroke-width="2" stroke-dasharray="3 5"/>
+      <g font-family="Noto Sans KR" font-weight="700">
+        <text x="120" y="212" font-size="12" fill="#6B625A">거의 0</text>
+        <text x="236" y="196" font-size="12" fill="#A86A12" text-anchor="middle">서서히↑</text>
+        <text x="262" y="118" font-size="12" fill="#B23A3A" text-anchor="end">급증</text>
+        <text x="298" y="30" font-size="12" fill="#B23A3A">정점 100</text>
+        <text x="298" y="60" font-size="10.5" fill="#6B625A" font-weight="400">이후는</text>
+        <text x="298" y="73" font-size="10.5" fill="#6B625A" font-weight="400">원문 그림1</text>
+        <text x="298" y="86" font-size="10.5" fill="#6B625A" font-weight="400">참고</text>
+      </g>
+      <!-- claude annotation -->
+      <g font-family="Noto Sans KR">
+        <rect x="60" y="62" width="180" height="48" rx="10" fill="#F1ECF8" stroke="#B9A6DA" stroke-dasharray="4 3"/>
+        <text x="72" y="82" font-size="11.5" font-weight="700" fill="#6B4FA0">🤖 2025.1.9 유명 배우의</text>
+        <text x="72" y="99" font-size="11.5" font-weight="700" fill="#6B4FA0">팟캐스트 발언 사흘 뒤가 정점</text>
+        <line x1="240" y1="86" x2="284" y2="44" stroke="#6B4FA0" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </g>
+      <text x="180" y="276" text-anchor="middle" font-family="Noto Sans KR" font-size="11" fill="#6B625A">※ 논문 본문 서술을 바탕으로 그린 개념도이며 실제 수치 그래프가 아닙니다</text>
+    </svg>
+    <figcaption>논문이 밝힌 흐름: 2022년 초까지는 거의 0 → 2023년부터 서서히 증가 → 2024년 말 급증 → <b>2025년 1월 12일 주에 두 약 모두, 미국과 전 세계 모두 동시에 100</b>. 전 세계에서 미국의 관심이 가장 높고 오래 지속됐습니다.</figcaption>
+  </figure>
+
+  <div class="claude">
+    <p>논문은 정점의 원인을 직접 짚지 않았습니다. 그런데 날짜를 맞춰 보면, <b>2025년 1월 9일</b> 배우 멜 깁슨(Mel Gibson)이 미국 최대 팟캐스트 「조 로건 익스피리언스(The Joe Rogan Experience)」에 나와 “4기 암 친구 셋이 이버멕틴과 펜벤다졸로 나았다”고 말했습니다. 정점은 바로 그 주말입니다.</p>
+    <p>즉 <b>가장 큰 관심의 파도는 새 연구 결과가 아니라 유명인의 한마디에서 왔습니다.</b> 이건 “과학적 발전이 아니라 같은 정보 흐름이 관심을 끌고 있다”는 논문 해석과도 맞습니다. 우리 스스로도 기억해 둘 만한 장면입니다.</p>
+  </div>
+
+  <h3 style="margin-top:22px">결과 숫자로 보기</h3>
+  <figure>
+    <svg viewBox="0 0 360 300" role="img" aria-label="상관관계 막대그래프. 학사 이상 비율과 이버멕틴 검색 -0.742, 펜벤다졸 검색 -0.474, 빈곤율과 이버멕틴 -0.403(보정 후 유의성 사라짐), 두 약 검색끼리 +0.567">
+      <g font-family="Noto Sans KR">
+        <text x="12" y="22" font-size="12.5" fill="#6B625A">막대가 길수록 두 숫자가 함께 움직이는 정도가 큼 (최대 1)</text>
+        <!-- row1 -->
+        <text x="12" y="56" font-size="13.5" font-weight="700" fill="#2B2622">대학 졸업자 비율 ↔ 이버멕틴 검색</text>
+        <rect x="12" y="64" width="300" height="20" rx="6" fill="#F1ECE4"/>
+        <rect x="12" y="64" width="222.6" height="20" rx="6" fill="#2F6F73"/>
+        <text x="242" y="79" font-size="13" font-weight="700" fill="#2F6F73">−0.742</text>
+        <text x="12" y="102" font-size="11.5" fill="#3E7D4E">강함 · 빈곤율 보정 후에도 유지</text>
+        <!-- row2 -->
+        <text x="12" y="132" font-size="13.5" font-weight="700" fill="#2B2622">대학 졸업자 비율 ↔ 펜벤다졸 검색</text>
+        <rect x="12" y="140" width="300" height="20" rx="6" fill="#F1ECE4"/>
+        <rect x="12" y="140" width="142.2" height="20" rx="6" fill="#2F6F73" opacity=".75"/>
+        <text x="162" y="155" font-size="13" font-weight="700" fill="#2F6F73">−0.474</text>
+        <text x="12" y="178" font-size="11.5" fill="#3E7D4E">중간 · 빈곤율 보정 후에도 유지</text>
+        <!-- row3 -->
+        <text x="12" y="208" font-size="13.5" font-weight="700" fill="#2B2622">빈곤율 ↔ 이버멕틴 검색</text>
+        <rect x="12" y="216" width="300" height="20" rx="6" fill="#F1ECE4"/>
+        <rect x="12" y="216" width="120.9" height="20" rx="6" fill="#B9AE9F"/>
+        <text x="140" y="231" font-size="13" font-weight="700" fill="#6B625A">−0.403</text>
+        <text x="12" y="254" font-size="11.5" fill="#A86A12">교육 수준을 보정하자 사라짐</text>
+        <!-- row4 -->
+        <text x="12" y="282" font-size="13.5" font-weight="700" fill="#2B2622">이버멕틴 ↔ 펜벤다졸 (주별): <tspan fill="#B23A3A">+0.567</tspan></text>
+      </g>
+    </svg>
+    <figcaption>“−”는 한쪽이 높을수록 다른 쪽이 낮다는 뜻입니다. 대학 졸업자가 많은 주일수록 검색이 적었습니다. 관심이 높은 곳은 <b>농촌·인구가 적은 주</b>, 낮은 곳은 <b>도시·해안 지역</b>이었습니다. 두 약의 검색은 같은 주에서 함께 오르내렸습니다.</figcaption>
+  </figure>
+
+  <div class="refs"><b>이 섹션의 출처</b><ul>
+    <li>Tuli S 외 (2026). Public Online Interest In Ivermectin And Fenbendazole For Cancer: Google Trends Analysis… <i>J Cancer Educ.</i> — <a href="https://doi.org/10.1007/s13187-026-03021-w">논문 원문</a></li>
+    <li>Science Feedback. Mel Gibson makes baseless claim on Joe Rogan's podcast… (2025) — <a href="https://science.feedback.org/review/mel-gibson-makes-baseless-claim-joe-rogan-podcast-dewormers-ivermectin-fenbendazole-effective-cancer-cures/">팩트체크 기사</a></li>
+  </ul></div>
+</section>
+
+<!-- 2. 저자 -->
+<section class="reveal">
+  <div class="sec-no">2 · 누가 썼나</div>
+  <h2>저자 6명은 어떤 사람들인가</h2>
+  <span class="badge b-paper">📄 공개 자료 확인</span>
+  <p>PubMed(미국 국립의학도서관 논문 데이터베이스)와 병원 공개 페이지에서 확인한 내용입니다. 모두 미국 미시간주 Flint 지역 소속입니다.</p>
+
+  <div class="author"><div class="role">제1저자 · 4저자</div><h3>Shagun Tuli · Panagiotis Cherouveim</h3>
+    <p>Hurley Medical Center <b>산부인과 전공의</b>. 2023년 수련 시작, Cherouveim은 2027년 수련 종료 예정. Hurley는 “저소득·고위험 환자군을 돌보는 안전망(safety-net) 병원”입니다. 2025–26년 공동 논문은 자궁외임신·피임 임플란트 증례, 체외수정 리뷰, 전공의 설문 등이며, <b>이번이 첫 ‘오정보’ 연구</b>입니다. 암 치료 연구 이력은 확인되지 않습니다.</p></div>
+  <div class="author"><div class="role">2저자</div><h3>Mahnoor Meisha Khan</h3><p>미시간주립대 의대 소속.</p></div>
+  <div class="author"><div class="role">3저자</div><h3>Jenny LaChance</h3><p>Hurley·미시간주립대 소속. 자궁내막암 수술 레지스트리 연구 공저 이력.</p></div>
+  <div class="author senior"><div class="role">5저자</div><h3>Benjamin Mize</h3><p>McLaren Flint 병원 Karmanos 암센터 <b>부인종양 외과의</b>. 자궁암 림프절 절제, 자궁경부암 희귀 아형 등 수술·임상 논문.</p></div>
+  <div class="author senior"><div class="role">교신(책임)저자</div><h3>John J. Wallbillich</h3><p>Karmanos 암센터·Wayne State 의대 <b>부인종양 전문의</b>. 난소암 유전체·엑소좀·바이오마커 연구. 그리고 <b>2017년 “메트포르민이 자궁내막암에서 STAT3 활성을 억제한다”는 용도변경 연구의 공저자</b>였습니다.</p></div>
+
+  <h3 style="margin-top:22px">논문 끝 ‘저자 기여’ 항목</h3>
+  <p>누가 무엇을 했는지 적는 칸입니다. 6명 중 3명만 적혀 있습니다.</p>
+  <div class="contrib" role="img" aria-label="저자 기여 표시: Tuli, Khan, LaChance는 기여 내용 있음. Cherouveim, Mize, Wallbillich는 비어 있음">
+    <div class="yes">Tuli<br>✔ 구상·분석·초안</div>
+    <div class="yes">Khan<br>✔ 데이터·분석</div>
+    <div class="yes">LaChance<br>✔ 데이터·시각화</div>
+    <div class="no">Cherouveim<br>— 비어 있음</div>
+    <div class="no">Mize<br>— 비어 있음</div>
+    <div class="no">Wallbillich<br>(책임저자)<br>— 비어 있음</div>
+  </div>
+
+  <div class="claude">
+    <p>양식상의 실수일 수도 있습니다. 하지만 적힌 그대로라면, 시니어 부인종양 전문의 두 사람이 원고를 실제로 검토했는지 묻게 됩니다. 암 효과 근거에 코로나 임상시험을 각주로 단 실수가 그대로 실린 것과도 맞아떨어집니다.</p>
+    <p>다만 이 글은 <b>“숨은 배후”를 주장하지 않습니다.</b> 연구비 없음·이해충돌 없음으로 신고되어 있고, 반대를 보여주는 자료는 없습니다. 문제 삼는 것은 의도가 아니라 <b>시선</b>입니다.</p>
+  </div>
+
+  <div class="refs"><b>이 섹션의 출처</b><ul>
+    <li>PubMed 저자 검색 — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Wallbillich+JJ%5BAuthor%5D">Wallbillich JJ</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Cherouveim+P%5BAuthor%5D">Cherouveim P</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Mize+B%5BAuthor%5D+AND+gynecolog*">Mize B</a></li>
+    <li>Hurley Medical Education — <a href="https://education.hurleymc.com/people/panagiotis-cherouveim/">전공의 소개 페이지</a></li>
+    <li>High Glucose-Mediated STAT3 Activation in Endometrial Cancer Is Inhibited by Metformin. <i>PLoS One</i> (2017) — <a href="https://pubmed.ncbi.nlm.nih.gov/?term=High+Glucose-Mediated+STAT3+Activation+Endometrial+Cancer+Metformin">PubMed</a></li>
+    <li>Hurley를 안전망 병원으로 소개한 저자들의 논문 (<i>BMJ Open</i> 2026) — <a href="https://doi.org/10.1136/bmjopen-2025-116039">논문</a></li>
+  </ul></div>
+</section>
+
+<!-- 3. 논리 흐름 -->
+<section class="reveal">
+  <div class="sec-no">3 · 논문의 생각 길</div>
+  <h2>단단한 발판과 건너뛴 발판</h2>
+  <span class="badge b-claude">🤖 AI 클로드 주석</span>
+  <p>논문의 생각을 다섯 걸음으로 펼쳐 보았습니다. <span class="badge b-green">초록 = 데이터로 단단함</span><span class="badge b-amber">노랑 = 한 칸 건너뜀</span></p>
+  <ol class="flow">
+    <li class="solid"><span class="tag">✔ 단단함</span><h3>구글 검색량을 모았다</h3><p>실제로 측정한 것은 여기까지입니다.</p></li>
+    <li class="leap"><span class="tag">⚠ 건너뜀</span><h3>이 검색을 “오정보 참여”라고 불렀다</h3><p>검색은 궁금증일 수도, 의사에게 묻기 전 확인일 수도 있습니다. 논문도 한계 부분에서 “검색이 곧 믿음이나 복용을 뜻하지는 않는다”고 인정합니다.</p></li>
+    <li class="solid"><span class="tag">✔ 단단함</span><h3>대학 졸업자가 많은 주일수록 검색이 적었다</h3><p>주(州) 단위 평균으로는 사실입니다.</p></li>
+    <li class="leap"><span class="tag">⚠ 건너뜀</span><h3>“교육이 오정보를 막는 보호막”이라고 결론</h3><p>주 전체의 평균을 한 사람 한 사람의 성향처럼 읽었습니다. 같은 주 안에도 다양한 사람이 삽니다. 논문 스스로도 “개인에게 적용할 수 없다”고 써 두었습니다.</p></li>
+    <li class="solid"><span class="tag">✔ 우리와 같은 생각</span><h3>“의사는 미리 상담을 준비하라”</h3><p>효과 근거, 부작용, 표준치료가 늦어질 위험을 미리 설명하라는 권고입니다. 낙인찍지 말고 함께 결정하라고도 했습니다.</p></li>
+  </ol>
+
+  <h3 style="margin-top:8px">원문으로 직접 보기: 같은 논문 안의 두 목소리</h3>
+  <span class="badge b-paper">📄 원문 그대로 (CC BY 4.0)</span>
+  <div class="card" style="border-left:6px solid var(--green)">
+    <p class="small" style="margin-bottom:4px"><b style="color:var(--green)">한계(Limitations) 부분에서는</b></p>
+    <p style="font-family:'Noto Serif KR',serif;font-size:16.5px;line-height:1.7"><i>“Consequently, searches for ivermectin or fenbendazole in relation to cancer do not necessarily indicate endorsement of misinformation, medication use, or abandonment of evidence-based treatment. … state-level associations cannot be extrapolated to individual patients.”</i></p>
+    <p>→ 따라서 암과 관련한 이버멕틴·펜벤다졸 검색이 <b>반드시 오정보 지지, 약물 복용, 근거 기반 치료의 포기를 뜻하지는 않는다.</b> … 주 단위 연관성은 <b>개별 환자에게 확대 적용할 수 없다.</b></p>
+  </div>
+  <div style="text-align:center;font-size:22px;color:#B9AE9F;margin:-4px 0">⇅ 그런데</div>
+  <div class="card" style="border-left:6px solid var(--amber)">
+    <p class="small" style="margin-bottom:4px"><b style="color:var(--amber)">초록 결론에서는</b></p>
+    <p style="font-family:'Noto Serif KR',serif;font-size:16.5px;line-height:1.7"><i>“Higher education was independently associated with lower engagement in misinformation.”</i></p>
+    <p>→ 높은 교육 수준은 <b>오정보 참여</b> 감소와 독립적으로 연관되었다.</p>
+    <p class="small" style="margin:10px 0 4px"><b style="color:var(--amber)">본문 결론에서는</b></p>
+    <p style="font-family:'Noto Serif KR',serif;font-size:16.5px;line-height:1.7"><i>“This inverse relationship suggests that education may serve as a protective factor against engagement with unproven and misinformation-driven cancer therapies. … lower educational attainment has been linked to increased vulnerability to health misinformation, particularly in high-stakes and emotionally charged contexts such as cancer diagnosis and treatment.”</i></p>
+    <p>→ 이 역상관은 교육이 입증되지 않은, 오정보에 기반한 암 치료에 관여하는 것을 막는 <b>보호 요인</b>일 수 있음을 시사한다. … 낮은 교육 수준은, 특히 암 진단과 치료처럼 위험이 크고 감정적인 상황에서, <b>건강 오정보에 대한 취약성</b> 증가와 연관되어 왔다.</p>
+  </div>
+  <div class="claude">
+    <p>한계 부분에서는 “검색은 오정보 지지가 아니고, 개인에게 적용할 수 없다”고 써 놓고, 결론에서는 같은 검색을 “오정보 참여”라 부르며 교육 수준 낮은 사람들의 “취약성”으로 설명합니다. 데이터에서 결론을 이끌어낸 것인지, 결론을 먼저 정해 놓고 데이터를 붙인 것인지, 원문을 보고 직접 판단해 보세요.</p>
+  </div>
+  <div class="refs"><b>원문 출처</b><ul><li>Tuli S 외 (2026). <i>J Cancer Educ.</i> Limitations 절, Abstract 결론, Conclusion 절 — <a href="https://doi.org/10.1007/s13187-026-03021-w">논문 원문</a> (CC BY 4.0)</li></ul></div>
+</section>
+
+<!-- 3. 거울: 맞게 비춘 부분 -->
+<section class="reveal">
+  <div class="sec-no">4 · 거울의 맞는 쪽</div>
+  <h2>먼저, 받아들일 것들</h2>
+  <span class="badge b-claude">🤖 AI 클로드 주석</span>
+  <p>불편해도 정직하게 봐야 할 부분부터입니다. 이 부분이 있어야 우리 반론도 힘을 가집니다.</p>
+
+  <div class="mirror-item ok"><div class="ic">⏳</div><div>
+    <h3>표준치료가 늦어지는 것이 가장 큰 위험</h3>
+    <p>논문의 핵심 걱정입니다. 우리 커뮤니티 원칙도 같습니다. <b>표준치료 + 보완적 시도</b>이지, 표준치료를 대신하는 것이 아닙니다.</p>
+  </div></div>
+
+  <div class="mirror-item ok"><div class="ic">💊</div><div>
+    <h3>검색만이 아니었다: 실제 처방도 늘었다</h3>
+    <p>2026년 5월 <i>JAMA Network Open</i>에 실린 연구는 미국 67개 의료기관 기록을 분석했습니다. 팟캐스트 이후 7개월간 이버멕틴+벤즈이미다졸 계열 동시 처방이 전년 같은 기간의 약 2배, <b>암 환자에서는 2.5배</b>로 늘었습니다. “그냥 검색했을 뿐”이라는 반론만으로는 부족하다는 뜻입니다.</p>
+  </div></div>
+
+  <div class="mirror-item ok"><div class="ic">🩺</div><div>
+    <h3>간 손상 사례가 실제로 보고되었다</h3>
+    <p>펜벤다졸을 스스로 복용한 뒤 간 수치가 크게 오른 사례들이 학술지에 보고되었습니다. 특히 <b>면역항암제를 맞는 중</b>이던 환자에서는 간 손상이 항암제 부작용인지 펜벤다졸 때문인지 구별이 어려웠습니다. 어떤 사례는 가족 면담을 하고서야 복용 사실이 드러났습니다. 복용을 끊은 뒤 간 수치는 회복되었습니다.</p>
+  </div></div>
+
+  <div class="mirror-item ok"><div class="ic">📑</div><div>
+    <h3>우리가 근거로 돌려보던 논문이 철회되었다</h3>
+    <p>2025년 <i>Case Reports in Oncology</i>에 실린 “펜벤다졸 자가 복용 3명 증례” 논문은 커뮤니티에서 널리 공유되었습니다. 이 논문은 이후 <b>제1저자가 관련 유료 서비스를 하고 있었다는 이해충돌 미신고</b>를 이유로 철회되었습니다. 출처를 끝까지 확인하는 습관이 필요합니다.</p>
+  </div></div>
+
+  <div class="mirror-item ok"><div class="ic">📣</div><div>
+    <h3>관심의 정점은 연구가 아니라 유명인이 만들었다</h3>
+    <p>1번 그래프에서 보았듯, 가장 큰 파도는 팟캐스트 한 편이었습니다. 우리의 관심도 사건에 휩쓸릴 수 있습니다. “이 정보가 <b>새 근거</b>인가, <b>새 화제</b>인가?”를 물어볼 일입니다.</p>
+  </div></div>
+
+  <div class="refs"><b>이 섹션의 출처</b><ul>
+    <li>Ivermectin-Benzimidazole Prescribing Following Celebrity Endorsement. <i>JAMA Netw Open</i> (2026) — <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2848862">논문</a> · <a href="https://www.uclahealth.org/news/release/ivermectin-prescriptions-more-doubled-after-celebrity">UCLA 보도자료</a></li>
+    <li>Yamaguchi T 외 (2021). Drug-Induced Liver Injury in a Patient with Nonsmall Cell Lung Cancer after the Self-Administration of Fenbendazole Based on Social Media Information. <i>Case Rep Oncol</i> — <a href="https://doi.org/10.1159/000516276">논문</a></li>
+    <li>Thakurdesai A 외 (2024). Severe Drug-Induced Liver Injury Due to Self-administration of the Veterinary Anthelmintic Medication, Fenbendazole. <i>ACG Case Rep J</i> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11068125/">논문</a></li>
+    <li>Krishnan A 외. Differentiating fenbendazole-induced liver injury from immunotherapy hepatitis: A case report — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12836008">논문</a></li>
+    <li>Retraction Statement: “Fenbendazole as an Anticancer Agent? A Case Series of Self-Administration in Three Patients”. <i>Case Rep Oncol</i> — <a href="https://karger.com/cro/article/19/1/169/941881/Retraction-StatementPaper-by-William-Makis-Ilyes">철회 공지</a></li>
+  </ul></div>
+</section>
+
+<!-- 4. 거울: 휘어 비춘 부분 -->
+<section class="reveal">
+  <div class="sec-no">5 · 거울의 휘어진 쪽</div>
+  <h2>그다음, 차분히 짚을 것들</h2>
+  <span class="badge b-claude">🤖 AI 클로드 주석</span>
+
+  <div class="mirror-item bend"><div class="ic">🏷️</div><div>
+    <h3>“검색 = 오정보”라는 이름표</h3>
+    <p>논문은 검색량을 재 놓고 “오정보 참여”라고 불렀습니다. 앞에서 본 처방 연구처럼 실제 복용이 늘어난 것은 사실이지만, 그것은 <b>이 논문이 잰 것이 아닙니다.</b></p>
+  </div></div>
+
+  <div class="mirror-item bend"><div class="ic">🗺️</div><div>
+    <h3>주 평균을 개인으로 읽기</h3>
+    <p>“교육받은 사람은 덜 속는다”는 메시지로 읽히기 쉽지만, 데이터는 주 단위 평균입니다. 농촌에는 의료 접근성, 연령, 전문 암센터와의 거리 같은 다른 요인도 겹쳐 있습니다.</p>
+  </div></div>
+
+  <div class="mirror-item bend"><div class="ic">🔗</div><div>
+    <h3>근거로 단 각주가 주제와 어긋난 곳</h3>
+    <p>“사람에서 효과 근거가 없다”는 문장에 <b>코로나19 이버멕틴 임상시험</b>을 각주로 달았습니다. “잘못된 정보는 치료를 늦추고 생존을 나쁘게 한다”는 문장에는 코로나 시기 건강 문해력 논평을 달았습니다. 주장 자체는 그럴 수 있지만, 암에 대한 직접 근거는 아닙니다.</p>
+  </div></div>
+
+  <div class="mirror-item bend"><div class="ic">🔬</div><div>
+    <h3>의료계 안의 연구는 언급하지 않음</h3>
+    <p>미국 시더스-시나이 병원(Cedars-Sinai)에서는 전이성 삼중음성 유방암에 <b>면역항암제와 이버멕틴을 함께 쓰는 1/2상 임상시험</b>이 진행 중입니다(아직 결과 없음). 논문 스스로도 한국 연구진의 펜벤다졸 난소암 동물 연구를 인용했습니다. “근거가 없다”는 말은 맞지만, <b>“알아보는 중”</b>이라는 사실도 함께 전해야 공정합니다.</p>
+  </div></div>
+
+  <div class="mirror-item bend"><div class="ic">🧍</div><div>
+    <h3>환자는 ‘보호할 대상’으로만 등장</h3>
+    <p>논문은 환자가 덜 독한 보조 치료를 찾고 재발을 두려워한다는 점을 인정합니다. 하지만 그 마음을 주로 ‘취약함’으로 설명합니다. 스스로 공부하고 질문하는 <b>주체</b>로서의 환자는 잘 보이지 않습니다.</p>
+  </div></div>
+
+  <div class="refs"><b>이 섹션의 출처</b><ul>
+    <li>Ivermectin in Combination With Balstilimab or Pembrolizumab in Patients With Metastatic Triple Negative Breast Cancer… — <a href="https://clinicaltrials.gov/study/NCT05318469">ClinicalTrials.gov NCT05318469</a></li>
+    <li>Chang CS 외 (2023). Anti-cancer effect of fenbendazole-incorporated PLGA nanoparticles in ovarian cancer. <i>J Gynecol Oncol</i> — <a href="https://doi.org/10.3802/jgo.2023.34.e58">논문</a></li>
+    <li>López-Medina E 외 (2021). Effect of ivermectin on time to resolution of symptoms among adults with mild COVID-19. <i>JAMA</i> — <a href="https://doi.org/10.1001/jama.2021.3071">논문</a> (논문이 각주로 인용한 코로나 연구)</li>
+  </ul></div>
+</section>
+
+<!-- 6. 같은 잣대 -->
+<section class="reveal">
+  <div class="sec-no">6 · 같은 잣대</div>
+  <h2>의심의 잣대를 병원 치료에도 똑같이 대 보면</h2>
+  <span class="badge b-claude">🤖 AI 클로드 주석</span>
+  <p>의사들은 환자들의 경험을 “일화”라며 세 가지 함정을 지적합니다. 맞는 지적입니다. 그런데 이 함정들은 <b>병원 치료에도 똑같이</b> 적용됩니다.</p>
+
+  <table class="same">
+    <thead><tr><th>관찰의 함정</th><th>병원 치료에서는?</th></tr></thead>
+    <tbody>
+      <tr><td>좋아진 사람 이야기만 남는다</td><td>허가 항암제도 시험에서 좋은 결과만 부각되고, 효과가 작거나 불확실한 경우는 잘 알려지지 않습니다.</td></tr>
+      <tr><td>어느 쪽 효과인지 구별이 안 된다</td><td>병원 치료도 여러 약을 함께 쓰고, 수술·방사선과 겹칩니다. 그래서 무작위 대조시험이 필요한 것입니다.</td></tr>
+      <tr><td>관해 후 재발할 수 있다</td><td>표준치료 후의 관해도 재발합니다. 무진행 생존이 늘어도 전체 생존이 늘지 않는 약이 많습니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:24px">① 의사들도 확신으로 틀린 적이 있다</h3>
+  <p>1980~90년대 유방암 <b>고용량 항암치료 + 자가 골수이식</b>. 의사도 환자도 확신했고, 2만~4만 명의 여성이 이 고된 치료를 받았습니다. 이후 무작위 대조시험에서 생존 이득이 거의 없는 것으로 밝혀졌습니다. 똑똑하고 진심이었던 전문가들이 자기 눈으로 본 효과를 믿었다가 틀린 것입니다.</p>
+
+  <h3 style="margin-top:20px">② 허가받은 항암제도 생각보다 근거가 약하다</h3>
+  <figure>
+    <svg viewBox="0 0 360 230" role="img" aria-label="유럽 허가 항암제 68개 적응증 중 허가 시 생존 연장 입증 35%, 삶의 질 개선 입증 10%, 5년 추적 후 생존 또는 삶의 질 개선 입증 51%">
+      <g font-family="Noto Sans KR">
+        <text x="12" y="22" font-size="12.5" fill="#6B625A">유럽 허가 항암제 68개 적응증 (2009–2013 허가)</text>
+        <text x="12" y="56" font-size="13.5" font-weight="700" fill="#2B2622">허가 당시 생존 연장 입증</text>
+        <rect x="12" y="64" width="300" height="22" rx="6" fill="#F1ECE4"/><rect x="12" y="64" width="105" height="22" rx="6" fill="#A86A12"/>
+        <text x="124" y="80" font-size="13.5" font-weight="700" fill="#A86A12">35%</text>
+        <text x="12" y="102" font-size="11.5" fill="#6B625A">생존 이득 중앙값 2.7개월</text>
+        <text x="12" y="134" font-size="13.5" font-weight="700" fill="#2B2622">허가 당시 삶의 질 개선 입증</text>
+        <rect x="12" y="142" width="300" height="22" rx="6" fill="#F1ECE4"/><rect x="12" y="142" width="30" height="22" rx="6" fill="#B23A3A"/>
+        <text x="50" y="158" font-size="13.5" font-weight="700" fill="#B23A3A">10%</text>
+        <text x="12" y="192" font-size="13.5" font-weight="700" fill="#2B2622">5년 넘게 지켜본 뒤 둘 중 하나라도 입증</text>
+        <rect x="12" y="200" width="300" height="22" rx="6" fill="#F1ECE4"/><rect x="12" y="200" width="153" height="22" rx="6" fill="#2F6F73"/>
+        <text x="172" y="216" font-size="13.5" font-weight="700" fill="#2F6F73">51% (나머지 49% 불확실)</text>
+      </g>
+    </svg>
+    <figcaption>“근거 없다”는 잣대를 똑같이 대면, 병원에서 쓰는 항암제의 절반가량도 그 잣대에 걸립니다. (출처: <i>BMJ</i> 2017)</figcaption>
+  </figure>
+
+  <h3 style="margin-top:20px">③ ‘근거 없음’은 저절로 생긴 것이 아니다</h3>
+  <p>특허가 끝난 오래된 약은 효과가 있어도 제약회사가 돈을 벌 수 없습니다. 학계 문헌도 인정합니다. 제약회사는 복제약 용도변경 연구에 자금을 대지 않고, 시험이 성공해도 허가 신청에 관심이 없으며, 공공 자금도 부족합니다. 세계보건기구(WHO) 유럽사무소도 2021년 이 구조적 장벽을 지적했습니다.</p>
+  <figure>
+    <svg viewBox="0 0 360 170" role="img" aria-label="신약은 1만 번 시험받고 오래된 약은 10번 시험받는 불평등을 나타낸 그림">
+      <g font-family="Noto Sans KR">
+        <text x="12" y="24" font-size="13.5" font-weight="700" fill="#2B2622">신약 (특허 보호 · 수익 기대)</text>
+        <g fill="#2F6F73">
+          <rect x="12" y="34" width="336" height="34" rx="8" opacity=".18"/>
+        </g>
+        <text x="180" y="57" font-size="13" text-anchor="middle" fill="#2F6F73" font-weight="700">시험 기회 많음 · 수많은 임상시험</text>
+        <text x="12" y="102" font-size="13.5" font-weight="700" fill="#2B2622">특허 만료 약 (수익 없음)</text>
+        <rect x="12" y="112" width="36" height="34" rx="8" fill="#A86A12" opacity=".35"/>
+        <text x="58" y="135" font-size="13" fill="#A86A12" font-weight="700">시험 기회 거의 없음</text>
+      </g>
+    </svg>
+    <figcaption>출발선이 다른 경주에서 결승선 기록만 비교하는 것은 공정하지 않습니다. 시험받지 못해서 생긴 “근거 없음”의 정확한 이름은 <b>“아직 모른다”</b>입니다. 다만 같은 이유로, “시험하면 잘될 것”이라고 단정할 수도 없습니다. 메트포르민처럼 공공 자금으로 시험했더니 효과가 없었던 사례도 있습니다.</figcaption>
+  </figure>
+
+  <h3 style="margin-top:24px">④ 저자들의 분야, 부인암의 성적표</h3>
+  <p>미국 전체 암 사망률은 1991년 정점 대비 34% 줄었고, 5년 생존율은 70%까지 올랐습니다. 병원 치료와 검진과 금연이 함께 이룬 성과입니다. 그런데 미국암학회는 이렇게 밝힙니다. <b>“모든 암의 생존율이 개선되었는데, 자궁경부암과 자궁체부암(자궁내막암)만은 예외였다.”</b></p>
+  <figure>
+    <svg viewBox="0 0 360 280" role="img" aria-label="자궁경부암 5년 생존율: 1975-77년 69%, 1995-97년 73%, 2015-21년 68%. 전체 암 5년 생존율은 약 50%에서 70%로 상승">
+      <g font-family="Noto Sans KR">
+        <text x="12" y="22" font-size="12.5" fill="#6B625A">5년 생존율 (%) · 미국암학회 암 통계 2026</text>
+        <line x1="50" y1="230" x2="340" y2="230" stroke="#2B2622" stroke-width="1.5"/>
+        <line x1="50" y1="40" x2="50" y2="230" stroke="#2B2622" stroke-width="1.5"/>
+        <text x="42" y="44" font-size="11" text-anchor="end" fill="#6B625A">80</text>
+        <text x="42" y="139" font-size="11" text-anchor="end" fill="#6B625A">60</text>
+        <text x="42" y="234" font-size="11" text-anchor="end" fill="#6B625A">40</text>
+        <line x1="50" y1="135" x2="340" y2="135" stroke="#E6DDD0" stroke-dasharray="4 4"/>
+        <text x="90" y="250" font-size="11" text-anchor="middle" fill="#6B625A">1975–77</text>
+        <text x="195" y="250" font-size="11" text-anchor="middle" fill="#6B625A">1995–97</text>
+        <text x="300" y="250" font-size="11" text-anchor="middle" fill="#6B625A">2015–21</text>
+        <!-- all cancers approx 50 -> 70 : y = 230 - (v-40)*4.75 -->
+        <polyline points="90,182.5 300,87.5" fill="none" stroke="#2F6F73" stroke-width="3" stroke-dasharray="6 5"/>
+        <circle cx="90" cy="182.5" r="5" fill="#2F6F73"/><circle cx="300" cy="87.5" r="5" fill="#2F6F73"/>
+        <text x="96" y="200" font-size="12" fill="#2F6F73" font-weight="700">전체 암 약 50%</text>
+        <text x="296" y="78" font-size="12" fill="#2F6F73" font-weight="700" text-anchor="end">전체 암 70%</text>
+        <!-- cervix 69,73,68 -->
+        <polyline points="90,92.25 195,73.25 300,97" fill="none" stroke="#B23A3A" stroke-width="4"/>
+        <circle cx="90" cy="92.25" r="6" fill="#B23A3A"/><circle cx="195" cy="73.25" r="6" fill="#B23A3A"/><circle cx="300" cy="97" r="6" fill="#B23A3A"/>
+        <text x="90" y="118" font-size="13" text-anchor="middle" fill="#B23A3A" font-weight="700">69%</text>
+        <text x="195" y="62" font-size="13" text-anchor="middle" fill="#B23A3A" font-weight="700">73%</text>
+        <text x="300" y="120" font-size="13" text-anchor="middle" fill="#B23A3A" font-weight="700">68%</text>
+        <text x="180" y="272" font-size="13" text-anchor="middle" fill="#B23A3A" font-weight="700">빨강 = 자궁경부암 · 50년 동안 제자리, 1990년대보다 낮아짐</text>
+      </g>
+    </svg>
+    <figcaption>전체 암은 점선(1975–77년 약 50% → 2015–21년 70%, 중간값 생략)으로 표시했습니다. 자궁경부암은 오히려 1990년대보다 낮아졌습니다.</figcaption>
+  </figure>
+  <div class="facts">
+    <div class="fact"><div class="k">자궁내막암 사망률</div><div class="v">사망률이 <b>늘고 있는</b> 몇 안 되는 암. 2014–2023년 매년 <b>+1.6%</b></div></div>
+    <div class="fact"><div class="k">2026년 전망</div><div class="v">자궁암이 난소암을 넘어 <b>부인암 사망 원인 1위</b> (AACR)</div></div>
+  </div>
+  <p class="small">공정하게 덧붙이면, 자궁내막암 증가에는 비만 증가와 자궁적출술 감소 같은 위험 요인 변화도 크게 작용합니다. 모든 책임을 치료법에 돌릴 수는 없습니다.</p>
+
+  <div class="claude">
+    <p>그래도 분명한 것은, 자궁경부암과 자궁내막암은 수십 년간 환자들이 체감할 만큼 나아지지 않은 분야라는 점입니다. 그 분야의 의사들이 먼저 물어야 할 질문은 <b>“환자들은 왜 교육 수준이 낮아서 오정보를 찾는가?”</b>가 아니라 <b>“우리 분야의 성적이 제자리인데, 환자들이 다른 길을 찾는 것이 이상한 일인가?”</b>일 것입니다.</p>
+  </div>
+
+  <div class="big-quote">우리는 바보가 아닙니다.<br>살고 싶다는 갈망은<br>과거의 교육 수준이 판단해 주지 않습니다.</div>
+  <p>암 앞에서는 박사도, 의사도, 고등학교를 갓 졸업한 사람도 똑같이 길을 찾습니다. 목숨이 걸린 일이라 누구보다 신중하게 읽고, 묻고, 비교합니다. 그 과정을 “오정보 참여”라 부르고 교육 수준 낮은 사람들의 “취약성”으로 설명하는 것은 환자를 위하는 말이 아니라 환자를 내려다보는 말입니다.</p>
+  <p>그리고 같은 잣대는 <b>우리 쪽에도</b> 댑니다. 4번 섹션의 처방 급증, 간 손상, 철회 논문이 그것입니다. 양쪽 모두에 같은 잣대를 대는 것, 그것이 환자 주도형 의료의 출발점입니다.</p>
+
+  <div class="refs"><b>이 섹션의 출처</b><ul>
+    <li>Davis C 외 (2017). Availability of evidence of benefits on overall survival and quality of life of cancer drugs approved by European Medicines Agency. <i>BMJ</i> — <a href="https://doi.org/10.1136/bmj.j4530">논문</a></li>
+    <li>High-Dose Chemotherapy With Autologous Hematopoietic Stem-Cell Transplantation in Metastatic Breast Cancer: Overview of Six Randomized Trials — <a href="https://pmc.ncbi.nlm.nih.gov/articles/4322116">논문</a> · False Hope 서평 — <a href="https://muse.jhu.edu/article/317253">Project MUSE</a></li>
+    <li>Giving Drugs a Second Chance: Overcoming Regulatory and Financial Hurdles in Repurposing Approved Drugs As Cancer Therapeutics. <i>Front Oncol</i> (2017) — <a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2017.00273/full">논문</a></li>
+    <li>Financial and regulatory barriers to generic drug repurposing (2023) — <a href="https://link.springer.com/article/10.1007/s40258-023-00816-6">논문</a></li>
+    <li>WHO Europe (2021). Repurposing of medicines in oncology – the underrated champion of sustainable innovation — <a href="https://gov.si/assets/ministrstva/MZ/DOKUMENTI/Novice/Policy-brief_Repurposing-of-medicines-in-oncology-the-underrated-champion-of-sustainable-innovation.pdf">정책 보고서 PDF</a></li>
+    <li>Effect of Metformin vs Placebo on Invasive Disease–Free Survival in Patients With Breast Cancer: The MA.32 Randomized Clinical Trial. <i>JAMA</i> (2022) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9131745">논문</a></li>
+    <li>American Cancer Society. Cancer Statistics 2026 요약 — <a href="https://www.cancer.org/research/acs-research-news/people-are-now-living-longer-after-a-cancer-diagnosis.html">ACS</a> · 자궁내막암 주요 통계 — <a href="https://www.cancer.org/cancer/types/endometrial-cancer/about/key-statistics.html">ACS</a></li>
+    <li>AACR (2026). Shining a Light on Uterine Cancer: Rising Incidence and Mortality, Persistent Inequities — <a href="https://www.aacr.org/blog/2026/09/18/shining-a-light-on-uterine-cancer-rising-incidence-and-mortality-persistent-inequities/">블로그</a> · CISNET 자궁암 모델 — <a href="https://cisnet.cancer.gov/uterine/highlights/recent/">NCI</a></li>
+  </ul></div>
+</section>
+
+<!-- 7. 근거 사다리 -->
+<section class="reveal">
+  <div class="sec-no">7 · 지금 근거는 어디쯤?</div>
+  <h2>근거 사다리로 보기</h2>
+  <span class="badge b-claude">🤖 AI 클로드 주석</span>
+  <p>아래에서 위로 올라갈수록 사람에게 믿고 적용할 수 있는 근거입니다. 두 약은 아직 <b>아래쪽 칸</b>에 있습니다.</p>
+  <div class="ladder" role="list">
+    <div class="rung" role="listitem"><div class="lv" style="background:#3E7D4E">🟩 효과가<br>확인된 임상시험</div><div class="who"><span class="chip c-none">두 약 모두 아직 없음</span></div></div>
+    <div class="rung" role="listitem"><div class="lv" style="background:#7FA35A">🟩 진행 중인<br>임상시험</div><div class="who"><span class="chip c-iv">이버멕틴</span> 면역항암제와 병용하는 1/2상 진행 중, 결과 미발표<br><span class="chip c-fb">펜벤다졸</span> <span class="c-none">확인한 범위에서는 없음</span></div></div>
+    <div class="rung" role="listitem"><div class="lv" style="background:#C9A227">🟨 관찰 연구</div><div class="who"><span class="chip c-none">암 치료 효과를 본 연구는 확인 못 함</span></div></div>
+    <div class="rung" role="listitem"><div class="lv" style="background:#D17A2E">🟧 증례 보고</div><div class="who"><span class="chip c-iv">이버멕틴</span><span class="chip c-fb">펜벤다졸</span> 개인 경험담·증례 다수. 학술지 증례 중 <b>철회된 것도 있음</b>. 부작용(간 손상) 증례도 보고됨</div></div>
+    <div class="rung" role="listitem"><div class="lv" style="background:#B23A3A">🟥 세포·동물<br>실험</div><div class="who"><span class="chip c-iv">이버멕틴</span><span class="chip c-fb">펜벤다졸</span> 여러 암세포·동물에서 항암 작용 보고. 사람에게 그대로 이어지는지는 모름</div></div>
+  </div>
+  <p class="small">※ 두 약은 <b>예시</b>로 다루는 것이며, 치료 권고가 아닙니다. 이 글에는 복용량을 일부러 싣지 않았습니다.</p>
+</section>
+
+<!-- 6. 반론 카드 -->
+<section class="reveal">
+  <div class="sec-no">8 · 우리의 대답</div>
+  <h2>논문은 이렇게 말하고, 우리는 이렇게 답할 수 있습니다</h2>
+  <span class="badge b-claude">🤖 AI 클로드 주석</span>
+  <p class="small">점 개수는 그 대답이 근거로 얼마나 단단한지를 뜻합니다. ●●● 강함 · ●●○ 중간 · ●○○ 추론</p>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 이 검색은 “오정보 관련 검색 행동”이고, 교육이 “오정보 참여”를 막는다.</div>
+    <div class="ans"><p><b>우리:</b> 검색은 궁금증이고, 의사에게 묻기 전의 공부일 수 있습니다. 논문도 한계 부분에서 그렇게 인정합니다. 다만 실제 처방이 늘어난 연구가 있으니, <b>“검색은 전부 괜찮다”고까지는 말할 수 없습니다.</b></p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●</span><span class="off">●</span></span> 중간</div>
+  </div>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 교육 수준이 낮을수록 오정보에 취약하다.</div>
+    <div class="ans"><p><b>우리:</b> 그건 주(州) 평균의 이야기입니다. 한 사람의 판단력을 말해 주지 않습니다. 논문도 “개인 환자에게 적용할 수 없다”고 밝혔습니다.</p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●●</span></span> 강함</div>
+  </div>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 사람에서 효과를 보여준 좋은 근거가 없다.</div>
+    <div class="ans"><p><b>우리:</b> 그 말은 맞습니다. 다만 “효과가 없다고 밝혀졌다”와는 다릅니다. 의료계 안에서도 임상시험이 진행 중입니다. 그 답이 나올 때까지는 <b>‘모른다’가 정확한 상태</b>입니다.</p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●●</span></span> 강함 (단, 효과를 입증하는 말은 아님)</div>
+  </div>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 근거가 없는데 사람들이 찾는다.</div>
+    <div class="ans"><p><b>우리:</b> 특허가 끝난 오래된 약은 회사가 큰 돈을 들여 임상시험을 할 이유가 없습니다. 학계 문헌과 WHO 유럽사무소도 이 구조적 장벽을 인정합니다(6번 섹션). 시험받지 못한 약의 “근거 없음”은 효과에 대해 아무것도 말해주지 않습니다.</p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●●</span></span> 강함 — 구조적 장벽은 문헌으로 확인됨 (단, 효과를 입증하는 말은 아님)</div>
+  </div>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 낙인찍지 말고, 믿음을 쌓고, 함께 결정하라.</div>
+    <div class="ans"><p><b>우리:</b> 이 부분은 <b>완전히 같은 생각</b>입니다. 진료실 대화를 시작할 공통의 발판으로 쓸 수 있습니다.</p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●●</span></span> 강함 — 논문과 합의</div>
+  </div>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 환자들의 경험은 근거 없는 일화다.</div>
+    <div class="ans"><p><b>우리:</b> 일화의 함정은 병원 치료에도 똑같이 적용됩니다. 의사들도 확신으로 틀린 적이 있고(고용량 항암치료), 허가 항암제의 절반가량도 생존·삶의 질 근거가 불확실합니다. <b>같은 잣대</b>를 양쪽에 대야 합니다.</p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●●</span></span> 강함 — <i>BMJ</i> 2017 등 (6번 섹션)</div>
+  </div>
+
+  <div class="rb">
+    <div class="say"><b>논문:</b> 부인암 의사는 오정보에 대비한 상담을 준비하라.</div>
+    <div class="ans"><p><b>우리:</b> 자궁경부암·자궁내막암은 수십 년간 생존율이 나아지지 않은 거의 유일한 암입니다. 환자들이 다른 길을 찾는 이유부터 물어야 합니다.</p></div>
+    <div class="str">근거 강도 <span class="dots"><span class="on">●●●</span></span> 강함 — 미국암학회 2026 (단, 위험 요인 변화도 함께 작용)</div>
+  </div>
+</section>
+
+<!-- 7. 진료실 -->
+<section class="reveal">
+  <div class="sec-no">9 · 진료실에서</div>
+  <h2>이런 시선을 가진 의사를 만났을 때</h2>
+  <p>목표는 의사를 설득하는 것이 아니라, <b>함께 판단할 수 있는 관계</b>를 만드는 것입니다.</p>
+
+  <div class="steps3">
+    <div class="s3 g"><h3>① 먼저 이렇게 말해 보세요</h3>
+      <div class="ask"><span class="txt">표준치료는 계속 받을 생각입니다. 다만 제가 찾아본 것이 있어서, 숨기지 않고 말씀드리고 싶어요.</span><button class="copy" type="button">문장 복사</button></div>
+    </div>
+    <div class="s3 t"><h3>② 이렇게 물어보세요</h3>
+      <div class="ask"><span class="txt">이 약이 지금 받는 치료와 부딪힐 위험이 있을까요?</span><button class="copy" type="button">문장 복사</button></div>
+      <div class="ask"><span class="txt">만약 제가 이미 먹고 있다면, 간 수치 같은 검사를 언제 확인하면 좋을까요?</span><button class="copy" type="button">문장 복사</button></div>
+      <div class="ask"><span class="txt">이상 증상이 생기면 치료 부작용인지 이 약 때문인지 어떻게 구별하나요?</span><button class="copy" type="button">문장 복사</button></div>
+      <div class="ask"><span class="txt">이 약을 시험하는 임상시험 중에 제가 해당되는 것이 있을까요?</span><button class="copy" type="button">문장 복사</button></div>
+      <div class="ask"><span class="txt">반대하신다면, 그 이유를 근거와 함께 알려주실 수 있을까요?</span><button class="copy" type="button">문장 복사</button></div>
+    </div>
+    <div class="s3 r"><h3>③ 이것만은 피하세요</h3>
+      <p>🚫 <b>복용 사실을 숨기기</b> — 가장 위험합니다. 간 손상 사례들에서 원인을 찾기 어려웠던 이유입니다.<br>
+      🚫 유명인 이야기나 출처 없는 성공담을 근거로 내밀기<br>
+      🚫 이기려고 논쟁하기</p>
+    </div>
+  </div>
+
+  <div class="claude">
+    <p><b>이것부터 해 보세요!</b> 위 질문 중 <b>하나만</b> 골라 다음 진료 때 메모지에 적어 가 보세요. 한 번의 정직한 질문이 열 번의 검색보다 내 치료에 더 많이 반영됩니다.</p>
+  </div>
+</section>
+
+<!-- 10. 자료실 -->
+<section class="reveal lib">
+  <div class="sec-no">10 · 자료실</div>
+  <h2>직접 읽고 각자 판단해 보세요</h2>
+  <p>이 글의 판단을 그대로 믿을 필요는 없습니다. 원자료를 모두 모았습니다.</p>
+  <h3>📄 논문 원문과 저자</h3>
+  <ul>
+    <li><a href="https://doi.org/10.1007/s13187-026-03021-w">Tuli 외 (2026) 논문 원문</a> — 오픈액세스, 누구나 읽을 수 있음</li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/43040202/">PubMed 등록 정보</a></li>
+    <li>저자 논문 목록: <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Wallbillich+JJ%5BAuthor%5D">Wallbillich</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Cherouveim+P%5BAuthor%5D">Cherouveim</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Tuli+Shagun%5BAuthor%5D">Tuli</a></li>
+  </ul>
+  <h3>⚖️ 같은 잣대</h3>
+  <ul>
+    <li><a href="https://doi.org/10.1136/bmj.j4530">유럽 허가 항암제의 근거 분석 (BMJ 2017)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/4322116">유방암 고용량 항암치료 무작위 시험 종합</a></li>
+    <li><a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2017.00273/full">용도변경 약의 재정·규제 장벽 (Front Oncol 2017)</a></li>
+    <li><a href="https://link.springer.com/article/10.1007/s40258-023-00816-6">복제약 용도변경의 재정 장벽 (2023)</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9131745">메트포르민 유방암 3상 MA.32 (공공 자금 시험, 결과 효과 없음)</a></li>
+  </ul>
+  <h3>📉 부인암 통계</h3>
+  <ul>
+    <li><a href="https://www.cancer.org/research/acs-research-news/people-are-now-living-longer-after-a-cancer-diagnosis.html">미국암학회 암 통계 2026 요약</a></li>
+    <li><a href="https://www.cancer.org/cancer/types/endometrial-cancer/about/key-statistics.html">자궁내막암 주요 통계</a></li>
+    <li><a href="https://www.aacr.org/blog/2026/09/18/shining-a-light-on-uterine-cancer-rising-incidence-and-mortality-persistent-inequities/">AACR: 자궁암 발생·사망 증가</a></li>
+  </ul>
+  <h3>🔍 우리가 인정할 것</h3>
+  <ul>
+    <li><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2848862">깁슨 발언 후 처방 증가 (JAMA Netw Open 2026)</a></li>
+    <li><a href="https://doi.org/10.1159/000516276">펜벤다졸 간 손상 증례 (2021)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11068125/">중증 간 손상 증례 (2024)</a></li>
+    <li><a href="https://karger.com/cro/article/19/1/169/941881/Retraction-StatementPaper-by-William-Makis-Ilyes">펜벤다졸 3명 증례 논문 철회 공지</a></li>
+    <li><a href="https://clinicaltrials.gov/study/NCT05318469">이버멕틴 + 면역항암제 임상시험 (진행 중)</a></li>
+  </ul>
+</section>
+
+<!-- 11. 마무리 -->
+<section class="reveal">
+  <div class="take">
+    <h2>거울에서 가져갈 네 가지</h2>
+    <ol>
+      <li><b>맞는 지적은 우리 얼굴입니다.</b> 표준치료 지연, 숨긴 복용, 확인 안 된 출처는 실제 위험입니다.</li>
+      <li><b>휘어진 부분은 근거로 짚습니다.</b> 검색은 곧 오정보가 아니고, 주 평균은 개인이 아니며, ‘근거 없음’은 ‘효과 없음’이 아닙니다.</li>
+      <li><b>잣대는 하나여야 합니다.</b> 일화의 함정은 병원 치료에도 있고, 부인암의 성적표는 수십 년째 제자리입니다. 환자를 탓하기 전에 같은 잣대로 양쪽을 봐야 합니다.</li>
+      <li><b>진료실은 싸움터가 아니라 공동 작업실입니다.</b> 이 논문도 결국 “함께 결정하라”고 말합니다.</li>
+    </ol>
+  </div>
+
+  <div class="safety">
+    <h3>⚠️ 꼭 기억해 주세요</h3>
+    <p>이 글은 의료계의 시선을 이해하기 위한 <b>교육 자료</b>입니다. 이버멕틴·펜벤다졸은 <b>예시</b>로 다룬 것이며, 복용을 권하거나 말리는 글이 아닙니다. <b>복용·병용·중단의 최종 결정은 반드시 담당 주치의와 함께</b> 하세요. AI는 결정을 대신하지 않고, 더 좋은 질문을 준비하도록 돕는 도구입니다.</p>
+  </div>
+</section>
+
+<footer>
+  해외 사례 분석집 · 히포크라테스의 친구들<br>
+  원문: Tuli S 외, <i>Journal of Cancer Education</i> (2026), CC BY 4.0 · <a href="https://doi.org/10.1007/s13187-026-03021-w">doi:10.1007/s13187-026-03021-w</a><br>
+  🤖 표시된 부분은 AI 클로드의 해석이며 원문 내용과 구분됩니다.
+</footer>
+
+</div>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  }
+  window.addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('in')})});
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode.querySelector('.txt').textContent;
+      function ok(){b.textContent='복사됨 ✓';b.classList.add('done');setTimeout(function(){b.textContent='문장 복사';b.classList.remove('done')},1800)}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fallback)}else{fallback()}
+      function fallback(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    });
+  });
+})();
+</script>
+</body>
+</html>
