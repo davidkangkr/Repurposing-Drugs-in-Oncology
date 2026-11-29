@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용도변경 약물·보충제 ↔ 항암제 상호작용: 분류 체계와 근거 판정 — 기초 설명 (전문가용)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1318; --panel:#161c23; --panel2:#1c242d; --line:#2a3440; --ink:#e6ebf0; --soft:#9aa7b4;
+    --k:#5ad1e6; --k-dim:rgba(90,209,230,.12);
+    --d:#f0b44c; --d-dim:rgba(240,180,76,.12);
+    --c:#b48cff; --c-dim:rgba(180,140,255,.12);
+    --ev:#7ddc9a; --ev-dim:rgba(125,220,154,.12);
+    --rose:#ff7a90; --rose-dim:rgba(255,122,144,.12);
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:16.5px;line-height:1.8;word-break:keep-all}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 20px 96px}
+  h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.35;margin:0}
+  h1{font-size:1.85rem}
+  h2{font-size:1.4rem;margin:8px 0 16px}
+  h3{font-size:1.1rem;margin:0 0 8px}
+  p{margin:0 0 14px}
+  a{color:var(--k)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--d);outline-offset:3px;border-radius:3px}
+  .idx{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--soft);text-transform:uppercase;display:block;margin-top:64px}
+  .meta{font-family:var(--mono);font-size:.78rem;color:var(--soft);margin-top:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-family:var(--mono);font-size:.75rem;border:1px solid;border-radius:999px;padding:2px 10px}
+  .chip.k{color:var(--k);border-color:var(--k)} .chip.d{color:var(--d);border-color:var(--d)}
+  .chip.c{color:var(--c);border-color:var(--c)} .chip.ev{color:var(--ev);border-color:var(--ev)} .chip.rose{color:var(--rose);border-color:var(--rose)}
+  .thesis{border:1px solid var(--line);border-left:4px solid var(--ev);background:var(--panel);padding:22px 22px;margin-top:28px;border-radius:6px}
+  .thesis .lbl{font-family:var(--mono);font-size:.75rem;color:var(--ev);letter-spacing:.1em}
+  .thesis p{font-family:"Noto Serif KR",serif;font-size:1.2rem;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);font-weight:600}
+  td{background:var(--panel)}
+  .tbl-wrap{overflow-x:auto}
+  .note{border:1px dashed var(--line);background:var(--panel);border-radius:6px;padding:12px 14px;font-size:.92rem;color:var(--soft);margin:12px 0}
+  .note b.ai{color:var(--ink);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+  .branch-h{display:flex;align-items:center;gap:10px;margin:40px 0 10px}
+  .code{font-family:var(--mono);font-weight:600;border-radius:4px;padding:2px 9px;color:var(--bg)}
+  .k .code,.code.k{background:var(--k)} .d .code,.code.d{background:var(--d)} .c .code,.code.c{background:var(--c)}
+  .sub{border:1px solid var(--line);border-left:4px solid;background:var(--panel);border-radius:6px;padding:16px 18px;margin:12px 0}
+  .k .sub{border-left-color:var(--k)} .d .sub{border-left-color:var(--d)} .c .sub{border-left-color:var(--c)}
+  .sub h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .sub h3 .code{font-size:.78rem}
+  .row{display:grid;grid-template-columns:7.2em 1fr;gap:4px 12px;font-size:.94rem;margin:6px 0}
+  .row dt{font-family:var(--mono);font-size:.74rem;color:var(--soft);padding-top:3px}
+  .row dd{margin:0;min-width:0;overflow-wrap:anywhere}
+  .ev{font-family:var(--mono);font-size:.78rem;color:var(--ev);background:var(--ev-dim);border-radius:4px;padding:1px 7px;white-space:nowrap}
+  .ev.two{color:var(--d);background:var(--d-dim)}
+  .caveat{color:var(--rose)}
+  .status{font-size:.9rem;color:var(--soft);border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+  .refs{font-size:.82rem;color:var(--soft);margin:8px 0 0;padding-left:1.2em}
+  .refs li{margin-bottom:4px}
+  .refs a{word-break:break-word}
+  .paradigm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .paradigm>div{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:16px}
+  .paradigm .old{border-top:3px solid var(--rose)} .paradigm .new{border-top:3px solid var(--ev)}
+  .paradigm h3{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em}
+  .paradigm ul{margin:6px 0 0;padding-left:1.1em;font-size:.94rem}
+  .pipe{position:relative;margin:16px 0 8px;padding-left:28px}
+  .pipe::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--k),var(--d),var(--c),var(--ev))}
+  .step{position:relative;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:12px 14px;margin:0 0 12px}
+  .step::before{content:attr(data-n);position:absolute;left:-28px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--soft);font-family:var(--mono);font-size:.7rem;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .step b{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em}
+  .step .gate{display:block;font-size:.85rem;color:var(--rose);margin-top:4px}
+  .step .gate::before{content:"게이트 · ";font-family:var(--mono);font-size:.72rem}
+  .step .res{display:block;font-size:.9rem;margin-top:6px;color:var(--ink)}
+  .step .res::before{content:"결과 · ";font-family:var(--mono);font-size:.72rem;color:var(--ev)}
+  .prompt{font-family:var(--mono);font-size:.85rem;background:#0b0e12;border:1px solid var(--line);border-left:3px solid var(--k);border-radius:6px;padding:14px 16px;white-space:pre-wrap;line-height:1.7;margin:10px 0}
+  .prompt .con{color:var(--rose)}
+  .limits{border:1px solid var(--rose);background:var(--rose-dim);border-radius:6px;padding:16px 18px}
+  .limits ul{margin:0;padding-left:1.1em}
+  .safety{border:2px solid var(--rose);border-radius:8px;padding:18px 20px;margin-top:40px;background:var(--panel)}
+  .safety h2{color:var(--rose);font-size:1.15rem}
+  .safety ul{margin:0;padding-left:1.1em}
+  .closing{font-family:"Noto Serif KR",serif;font-size:1.15rem;border-left:4px solid var(--ev);padding-left:16px;margin-top:48px}
+  footer{font-family:var(--mono);font-size:.75rem;color:var(--soft);margin-top:40px}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.show{opacity:1;transform:none}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .paradigm{grid-template-columns:1fr}
+    .row{grid-template-columns:minmax(0,1fr)}
+    .row dt{padding-top:6px}
+    h1{font-size:1.5rem}
+  }
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  @media print{
+    :root{--bg:#fff;--panel:#fff;--panel2:#f1f3f5;--line:#c9d0d6;--ink:#111;--soft:#555;
+      --k:#0d7891;--d:#a8650a;--c:#6b3fbf;--ev:#237a45;--rose:#b3263e;
+      --k-dim:#eaf6f9;--d-dim:#fbf1e2;--c-dim:#f1ebfb;--ev-dim:#e8f5ec;--rose-dim:#fbe9ec}
+    body{font-size:10.5pt}
+    .reveal{opacity:1;transform:none}
+    .prompt{background:#f6f7f8}
+    .sub,.step,.thesis,.safety,.limits,table{break-inside:avoid}
+    .code{color:#fff}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <span class="idx" style="margin-top:0">기초 설명 · 전문가용 · v1</span>
+  <h1>용도변경 약물·보충제 ↔ 항암제 상호작용<br>분류 체계와 근거 판정</h1>
+  <p class="meta">2026-11-29 · 꿈많은사람2 · 히포크라테스의 친구들</p>
+  <div class="legend" aria-label="색 구분">
+    <span class="chip k">K 약동학</span><span class="chip d">D 약력학</span><span class="chip c">C 화학적</span><span class="chip ev">근거</span><span class="chip rose">한계·경계</span>
+  </div>
+</header>
+
+<section class="thesis reveal">
+  <span class="lbl">THESIS</span>
+  <p>기전이 비슷하다는 것은 길항의 근거가 아니다. 상호작용은 약동학(K)·약력학(D)·화학적(C) 경로로 일어나며, 각 조합은 직접 근거가 있는지, 있다면 어느 수준인지로 판정해야 한다.</p>
+</section>
+
+<span class="idx">§01 · 패러다임 대비</span>
+<h2 class="reveal">무엇을 바꾸려는가</h2>
+<div class="paradigm reveal">
+  <div class="old"><h3>기존의 통념</h3><ul>
+    <li>항암제와 기전이 비슷하면 충돌한다</li>
+    <li>천연물·보충제는 항암제와 부딪히지 않는다</li>
+    <li>보고가 없으면 괜찮다</li>
+    <li>한 연구 결과가 그 물질 전체를 대표한다</li></ul></div>
+  <div class="new"><h3>이 문서의 관점</h3><ul>
+    <li>기전 유사성은 대개 <b>상가 독성(D1)</b>이나 중복 투여의 문제다</li>
+    <li>상호작용은 <b>경로(K/D/C)</b>로 분류한다</li>
+    <li>판정 단위는 물질이 아니라 <b>조합</b>이다</li>
+    <li>③(보고 없음)은 안전의 근거가 아니다</li></ul></div>
+</div>
+
+<span class="idx">§02 · 표준 분류</span>
+<h2 class="reveal">의학에서 쓰는 분류와 이 문서의 코드</h2>
+<div class="tbl-wrap reveal"><table>
+  <thead><tr><th>표준 분류</th><th>뜻</th><th>이 문서의 코드</th></tr></thead>
+  <tbody>
+    <tr><td>약동학적 (pharmacokinetic)</td><td>몸이 약에 하는 일: 흡수, 분포, 대사, 배출이 바뀌어 <b>농도</b>가 달라짐</td><td><span class="code k">K</span> pharmacoKinetic</td></tr>
+    <tr><td>약력학적 (pharmacodynamic)</td><td>약이 몸에 하는 일: 농도는 같아도 <b>작용</b>이 더해지거나(상가·상승) 상쇄됨(길항)</td><td><span class="code d">D</span> pharmacoDynamic</td></tr>
+    <tr><td>약제학적 (pharmaceutical)</td><td>두 물질이 화학적·물리적으로 반응해 약이 불활성화됨</td><td><span class="code c">C</span> Chemical</td></tr>
+  </tbody></table></div>
+<div class="note reveal"><b class="ai">AI 클로드 주석</b> — 교과서의 "약제학적 상호작용"은 주로 몸 밖에서 일어나는 반응(예: 수액에 섞었을 때의 침전)을 가리킵니다. 이 문서의 C는 몸 안에서 물질이 항암제 분자와 결합하는 경우라서, 혼동을 피하려고 "화학적 상호작용"이라고 부릅니다.</div>
+
+<span class="idx">§03 · 하위 유형</span>
+<h2 class="reveal">8개 하위 유형: 기전, 사례, 근거</h2>
+<p class="reveal">근거 표시는 하나만 씁니다. <span class="ev">① 사람/동물/세포</span> 확인된 보고 · <span class="ev two">②</span> 기전상 추론 · ③ 검색 범위 내 보고 없음. 각 유형이 얼마나 알려져 있는지는 마지막 줄에 문장으로 적었습니다.</p>
+
+<!-- K -->
+<section class="k">
+  <div class="branch-h reveal"><span class="code">K</span><h2 style="margin:0">약의 양 — 약동학</h2></div>
+
+  <article class="sub reveal">
+    <h3><span class="code">K1</span>흡수</h3>
+    <dl class="row"><dt>기전</dt><dd>위 pH 상승 등으로 경구 항암제의 용해·흡수가 떨어짐</dd>
+      <dt>사례</dt><dd>PPI(위산억제제) ↔ Capecitabine(카페시타빈). TRIO-013 3상 시험(545명, CapeOx ± 라파티닙)의 2차 분석에서 PPI 사용(42%)이 CapeOx군의 무진행 생존·전체 생존 악화와 연관됨</dd>
+      <dt>근거</dt><dd><span class="ev">① 사람 · RCT 2차 분석</span></dd>
+      <dt>단서</dt><dd class="caveat">연관성에 논란이 있으며, 이후 대장암 보조요법 후향 연구 등에서 결과가 엇갈림</dd></dl>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/27737436/">Association of Proton Pump Inhibitors and Capecitabine Efficacy in Advanced Gastroesophageal Cancer: Secondary Analysis of the TRIO-013/LOGiC Randomized Clinical Trial</a> (JAMA Oncol, 2017)</li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9023444/">Proton pump inhibitors affect capecitabine efficacy in patients with stage II–III colorectal cancer: a multicenter retrospective study</a> (Sci Rep, 2022)</li></ol>
+  </article>
+
+  <article class="sub reveal">
+    <h3><span class="code">K2</span>간 대사와 배출</h3>
+    <dl class="row"><dt>기전</dt><dd>CYP 효소(특히 CYP3A4)·P-gp 등의 억제나 유도. 억제되면 농도↑·독성↑, 유도되면 농도↓·효과↓</dd>
+      <dt>사례</dt><dd>Itraconazole(이트라코나졸) ↔ Vincristine(빈크리스틴). 아졸계 항진균제가 빈크리스틴 대사를 억제해 심한 신경독성을 일으킴. 분석 가능한 사례 47명(중앙 연령 8세, 70%가 급성 림프모구백혈병)이며, 이트라코나졸에서는 빈크리스틴 투여 중앙 2회 만에 발생함. EMA PRAC(2023)는 빈크리스틴 설명서 4.4항에 "대안이 없을 때만 아졸계를 쓸 것"이라는 경고를 추가함</dd>
+      <dt>근거</dt><dd><span class="ev">① 사람 · 사례 분석 + 규제기관 경고</span></dd>
+      <dt>방향</dt><dd>독성↑</dd></dl>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/22126626/">Adverse interactions between antifungal azoles and vincristine: review and analysis of cases</a> (2012)</li>
+      <li><a href="https://ema.europa.eu/en/documents/psusa/vincristine-cmdh-scientific-conclusions-grounds-variation-amendments-product-information-timetable-implementation-psusa-00003121-202308_en.pdf">EMA CMDH/PRAC: Vincristine — scientific conclusions and grounds for variation (PSUSA/00003121/202308)</a></li></ol>
+  </article>
+
+  <article class="sub reveal">
+    <h3><span class="code">K3</span>세포 진입 통로</h3>
+    <dl class="row"><dt>기전</dt><dd>뉴클레오시드 계열 항암제는 수송체(ENT1, OCTN1 등)를 통해서만 세포에 들어감. 수송체 억제 → 세포 내 활성형 감소 가능</dd>
+      <dt>사례</dt><dd>Dipyridamole(디피리다몰) ↔ Cytarabine(시타라빈)·Gemcitabine(젬시타빈) 등. 시타라빈은 수송체를 통해서만 세포에 들어가며, 디피리다몰은 고전적인 수송체 억제제임. AML 세포의 시타라빈 흡수가 나노몰 농도의 디피리다몰·NBMPR로 완전히 억제되었다는 선행 연구가 인용되어 있음</dd>
+      <dt>근거</dt><dd><span class="ev">① 세포 · 흡수 억제</span> / 치료 효과 감소는 <span class="ev two">②</span></dd>
+      <dt>단서</dt><dd class="caveat">디피리다몰은 세포 실험에서 메토트렉세이트의 세포독성을 오히려 높였음. 항암제 계열에 따라 방향이 반대가 될 수 있음</dd></dl>
+    <ol class="refs">
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5419029">OCTN1 Is a High-Affinity Carrier of Nucleoside Analogues</a> (Cancer Res, 2017)</li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2247054/">Potentiation of methotrexate lymphocytotoxicity in vitro by inhibitors of nucleoside transport</a> (Br J Cancer, 1989)</li></ol>
+  </article>
+  <p class="status reveal">이 갈래에 대해 — 세 갈래 중 가장 잘 알려져 있습니다. 의약품 설명서의 상호작용 항목 대부분이 K2입니다. K3은 흡수 억제까지는 확인되었지만, 치료 결과에 미치는 영향은 아직 이론입니다.</p>
+</section>
+
+<!-- D -->
+<section class="d">
+  <div class="branch-h reveal"><span class="code">D</span><h2 style="margin:0">약의 작용 — 약력학</h2></div>
+
+  <article class="sub reveal">
+    <h3><span class="code">D1</span>부작용 겹침 (상가 독성)</h3>
+    <dl class="row"><dt>기전</dt><dd>같은 정상 장기(골수, 신경, 간, 신장, 심장 QT)에 부담을 주는 약을 함께 씀. 위험은 두 가지: <b>(가) 손상이 더해짐</b>, <b>(나) 이상이 생겼을 때 원인을 가려낼 수 없어 항암 치료가 중단·지연되거나 잘못된 처치를 받음</b>. 기전이 비슷한 약끼리 가장 흔하게 생기는 문제</dd>
+      <dt>사례 (가)</dt><dd>Artesunate(아르테수네이트) ↔ 기존 표준 항암 치료(전이성 유방암). 경구 아르테수네이트 추가 1상(23명, 4주)에서 3명에게 용량제한 이상반응 6건(백혈구 감소, 호중구 감소, 무력증, 빈혈)이 나타났고 아르테수네이트와 "관련 가능"으로 판정됨 <span class="ev">① 사람 · 단일군 1상</span><br><span class="caveat">단서: 저자 결론은 하루 200mg까지 안전하고 잘 견딤. 비교군이 없음. 비노렐빈+시스플라틴에 정맥 아르테수네이트를 더한 무작위 시험(120명)에서는 독성 차이가 없었다고 보고됨(중국어 논문, 초록만 확인)</span></dd>
+      <dt>사례 (나)</dt><dd>Fenbendazole(펜벤다졸) ↔ 면역관문억제제(펨브롤리주맙 Pembrolizumab, 니볼루맙/렐라틀리맙 Nivolumab/Relatlimab 등). 면역항암제 치료 중 펜벤다졸을 자가 복용한 뒤 간손상이 생긴 사례 3건. 중단 후 회복되었고 면역항암제는 다시 투여할 수 있었음. 2026년 사례는 RUCAM 8점(가능성 높음)으로 펜벤다졸이 원인으로 판정됨. 두 약의 독성이 "더해졌다"는 증명보다는, 면역관련 간염과 감별하기 어려워진다는 점이 핵심 <span class="ev">① 사람 · 사례</span><br><span class="caveat">단서: 2026년 사례에 대해 종양 괴사(onconecrosis) 가능성을 제기하고, 면역항암제를 다시 맞아도 괜찮았다는 사실이 인과의 증명은 아니라는 편지가 실림. 원저자도 함께 복용한 물질 때문에 불확실성이 남아 있음을 인정함</span></dd></dl>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/28439738/">Prospective open uncontrolled phase I study to define a well-tolerated dose of oral artesunate as add-on therapy in patients with metastatic breast cancer (ARTIC M33/2)</a> (Breast Cancer Res Treat, 2017) — (가)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/18241646/">[Artesunate combined with vinorelbine plus cisplatin in treatment of advanced non-small cell lung cancer: a randomized controlled trial]</a> (Zhong Xi Yi Jie He Xue Bao, 2008) — (가) 반대 결과</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8255718">Drug-Induced Liver Injury in a Patient with Nonsmall Cell Lung Cancer after the Self-Administration of Fenbendazole Based on Social Media Information</a> (Case Rep Oncol, 2021)</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12836008">Differentiating fenbendazole-induced liver injury from immunotherapy hepatitis - the importance of structured causality assessment: A case report</a> (World J Clin Cases, 2026)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/41097960/">[Cholestasis following use of fenbendazole as alternative cancer treatment]</a> (Tidsskr Nor Laegeforen, 2025)</li>
+      <li><a href="https://www.wjgnet.com/2307-8960/full/v14/i25/124046.htm">편집자에게 보내는 편지: 종양 괴사 가능성 제기</a> (World J Clin Cases, 2026) — 반대 해석</li>
+      <li><a href="https://www.wjgnet.com/2307-8960/full/v14/i27/127697.htm">Letter to the Editor: Hepatocellular pattern is compatible with fenbendazole-associated drug-induced liver injury</a> (World J Clin Cases, 2026) — 원저자 답신</li></ol>
+  </article>
+
+  <article class="sub reveal">
+    <h3><span class="code">D2</span>반대 방향 작용</h3>
+    <dl class="row"><dt>기전</dt><dd>항암제의 작용 경로를 반대로 상쇄함. 예: ROS 생성 대 항산화, JNK 활성화 대 억제, ER 차단 대 ER 작용</dd>
+      <dt>사례 1</dt><dd>Curcumin(커큐민) ↔ 캄토테신·메클로레타민·독소루비신·사이클로포스파마이드. 세포에서 항암제 유도 세포사를 최대 70% 억제했고, 이종이식 모델에서 식이 커큐민이 사이클로포스파마이드의 종양 축소를 유의하게 억제함. ROS 생성 억제와 JNK 차단이 기전으로 제시됨 <span class="ev">① 세포·동물</span><br><span class="caveat">단서: 반대로 효과를 높인다는 실험 연구도 있으며, 용량과 시점 차이가 원인으로 거론됨</span></dd>
+      <dt>사례 2</dt><dd>Genistein(제니스테인) ↔ Tamoxifen(타목시펜)·Letrozole(레트로졸). 저용량 식이(250·500ppm)는 타목시펜의 억제 효과를 상쇄했지만 1000ppm은 그렇지 않았음. 레트로졸의 억제 효과도 상쇄함 <span class="ev">① 동물</span><br><span class="caveat">단서: 콩 성분과 타목시펜이 협력했다는 동물 연구도 있음. 용량 의존성이 비선형적임</span></dd>
+      <dt>사례 3</dt><dd>항산화 보충제 ↔ 세포독성 항암제(독소루비신·사이클로포스파마이드·파클리탁셀). SWOG S0221 부속 연구(설문 응답 1,134명)에서 항암 전과 항암 중 모두 항산화제(비타민 A·C·E, 카로티노이드, CoQ10)를 사용한 경우 재발 위험이 높았음(조정 위험비 1.41). 비타민 B12와 철분은 유의하게 나쁜 결과와 연관됨 <span class="ev">① 사람 · 전향 관찰</span><br><span class="caveat">단서: 개별 항산화제 대부분은 유의하지 않았음. 개별 물질에 적용하면 <span class="ev two">②</span></span></dd></dl>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/12097302/">Dietary curcumin inhibits chemotherapy-induced apoptosis in models of human breast cancer</a> (Cancer Res, 2002)</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3324438">Low-dose dietary genistein negates the therapeutic effect of tamoxifen in athymic nude mice</a> (Carcinogenesis, 2012)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/18632754/">Dietary genistein negates the inhibitory effect of letrozole on the growth of aromatase-expressing estrogen-dependent human breast cancer cells (MCF-7Ca) in vivo</a> (Carcinogenesis, 2008)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/17234721/">Soy phytochemicals synergistically enhance the preventive effect of tamoxifen on the growth of estrogen-dependent human breast carcinoma in mice</a> (Carcinogenesis, 2007) — 반대 결과</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/31855498/">Dietary Supplement Use During Chemotherapy and Survival Outcomes of Patients With Breast Cancer Enrolled in a Cooperative Group Clinical Trial (SWOG S0221)</a> (J Clin Oncol, 2020)</li></ol>
+  </article>
+
+  <article class="sub reveal">
+    <h3><span class="code">D3</span>세포주기 시점</h3>
+    <dl class="row"><dt>기전</dt><dd>G1 정지를 유도하는 약이 S기·M기 특이 항암제의 표적 세포 비율을 낮춤</dd>
+      <dt>사례</dt><dd>CDK4/6 억제제 ↔ 탁산·안트라사이클린(승인 항암제끼리). CDK4/6 억제로 세포주기가 멈추자, 탁산·안트라사이클린에 의한 DNA 손상과 세포사가 RB 의존적으로 차단됨 <span class="ev">① 세포·동물</span><br><span class="caveat">단서: 협력을 보인 전임상 연구도 다수 있어 투여 순서가 핵심 변수임</span></dd>
+      <dt>용도변경</dt><dd>직접 사례 없음 → 해당 약물은 <span class="ev two">②</span></dd></dl>
+    <ol class="refs">
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3436568">Modification of the DNA Damage Response by Therapeutic CDK4/6 Inhibition</a> (J Biol Chem, 2012)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/32546660/">Chemotherapy and CDK4/6 Inhibitors: Unexpected Bedfellows</a> (Mol Cancer Ther, 2020)</li></ol>
+  </article>
+
+  <article class="sub reveal">
+    <h3><span class="code">D4</span>장내 세균을 거친 작용</h3>
+    <dl class="row"><dt>기전</dt><dd>장내 미생물 불균형(dysbiosis)이 면역관문억제제(ICI) 반응을 떨어뜨림</dd>
+      <dt>사례 1</dt><dd>항생제 ↔ ICI. 전향 코호트(196명)에서 ICI 시작 전 30일 이내의 광범위 항생제 사용은 불량 반응(81% 대 44%) 및 생존 악화와 연관되었고, 동시 사용은 연관이 없었음 <span class="ev">① 사람 · 전향 관찰</span><br><span class="caveat">단서: 주로 베타락탐 계열임. Azithromycin(아지스로마이신)·Doxycycline(독시사이클린)에 적용하면 <span class="ev two">②</span></span></dd>
+      <dt>사례 2</dt><dd>프로바이오틱스 ↔ 항 PD-1. 흑색종 코호트에서 시판 프로바이오틱스 사용(31%)에 따른 무진행 생존(17 대 23개월)과 반응률(59% 대 68%)의 차이가 뚜렷하지 않았음. 쥐 모델에서는 프로바이오틱스가 항 PD-1 반응을 떨어뜨리고 종양 내 IFN-γ⁺ 세포독성 T세포를 줄임 <span class="ev">① 동물</span> / 사람에서는 약함</dd></dl>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/31513236/">Association of Prior Antibiotic Treatment With Survival and Response to Immune Checkpoint Inhibitor Therapy in Patients With Cancer</a> (JAMA Oncol, 2019)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/34941392/">Dietary fiber and probiotics influence the gut microbiome and melanoma immunotherapy response</a> (Science, 2021)</li></ol>
+  </article>
+  <p class="status reveal">이 갈래에 대해 — D1은 원리가 잘 알려져 있지만 조합마다 확인이 필요합니다. D2와 D4는 일부 확인되었고, 용량과 시점에 따라 방향이 바뀔 수 있습니다. D3은 용도변경 약물에서는 아직 이론입니다.</p>
+</section>
+
+<!-- C -->
+<section class="c">
+  <div class="branch-h reveal"><span class="code">C</span><h2 style="margin:0">약이 묶임 — 화학적</h2></div>
+  <article class="sub reveal">
+    <h3><span class="code">C1</span>직접 결합</h3>
+    <dl class="row"><dt>기전</dt><dd>1,2-벤젠다이올 구조를 가진 폴리페놀이 보론산 부분과 결합 → 프로테아좀 억제 기능 상실</dd>
+      <dt>사례</dt><dd>EGCG(녹차 추출물) ↔ Bortezomib(보르테조밉). EGCG가 보르테조밉과 직접 반응해 프로테아좀 억제를 막았고, 이 길항은 보론산 계열(보르테조밉, MG-262, PS-IX)에서만 나타나고 비보론산 계열(MG-132, PS-I, 넬피나비르)에서는 나타나지 않음. 2.5μM 이상의 EGCG 농도가 필요했음 <span class="ev">① 세포·동물</span><br><span class="caveat">단서: 식이 섭취 수준의 낮은 EGCG 농도에서는 종양 억제에 영향이 없었다는 후속 연구가 있으며(임상시험 계획서 요약 기준, 원 논문은 레퍼런스 표 단계에서 확인), 비타민 C도 유사한 작용이 보고됨</span></dd></dl>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/19190249/">Green tea polyphenols block the anticancer effects of bortezomib and other boronic acid-based proteasome inhibitors</a> (Blood, 2009)</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2700310">Bortezomib and EGCG: no green tea for you?</a> (Blood, 2009, 논평)</li>
+      <li><a href="https://cdn.clinicaltrials.gov/large-docs/50/NCT02518750/Prot_SAP_000.pdf">NCT02518750 임상시험 계획서</a> — 후속 연구 요약 출처</li></ol>
+  </article>
+  <p class="status reveal">이 갈래에 대해 — 사례는 적지만 원리가 분명하고, 해당 조합에 대해서는 잘 확인되어 있습니다. 다른 조합으로 일반화할 수는 없습니다.</p>
+</section>
+
+<span class="idx">§04 · 판단 파이프라인</span>
+<h2 class="reveal">조합 하나를 판단하는 순서</h2>
+<div class="pipe reveal">
+  <div class="step" data-n="1"><b>대사·수송 프로파일</b><br>두 물질 각각이 어떤 CYP 효소나 수송체(P-gp, ENT 등)의 기질·억제제·유도제인지<span class="gate">항암제의 주 대사 경로를 확인하기 전에는 K2를 판정하지 않음</span></div>
+  <div class="step" data-n="2"><b>규제 문서</b><br>FDA 설명서(DailyMed)와 EMA SmPC의 Interactions, Warnings, Adverse Reactions 항목<span class="gate">설명서에 있으면 ①(규제기관)으로 기록</span></div>
+  <div class="step" data-n="3"><b>문헌 검색</b><br>표준 검색식 3종(상호작용 / 길항·항암제 / CYP·P-gp)으로 PubMed와 Europe PMC 검색<span class="gate">검색일과 검색식을 기록하지 않으면 ③으로 판정할 수 없음</span></div>
+  <div class="step" data-n="4"><b>원문 검증</b><br>대상(사람/동물/세포), 농도·용량, 결과 방향<span class="gate">특허, 보도자료, 2차 요약은 ①의 근거로 쓰지 않음</span></div>
+  <div class="step" data-n="5"><b>K / D / C 분류</b><br>8개 하위 유형 중 하나로 분류하고, 방향(효과↓ / 독성↑)을 적음</div>
+  <div class="step" data-n="6"><b>근거 단계</b><br>①(수준) / ② / ③. 반대 결과가 있으면 함께 기록<span class="gate">계열 단위 결과를 개별 물질에 적용하면 ②</span></div>
+  <div class="step" data-n="7"><b>임상 환원</b><br>판정 결과를 주치의·약사에게 할 구체적인 질문으로 바꿈<span class="gate">복용·병용·중단 결정은 하지 않음</span></div>
+</div>
+
+<span class="idx">§05 · 끝까지 풀어 본 예시</span>
+<h2 class="reveal">예시: Itraconazole(이트라코나졸) ↔ Vincristine(빈크리스틴)</h2>
+<p class="reveal">이트라코나졸은 이 커뮤니티의 용도변경 약물 목록에 있는 약입니다(Hedgehog 경로 억제). 근거가 가장 단단한 조합이라 판단 파이프라인을 처음부터 끝까지 따라가 보기에 적합합니다. <b>예시일 뿐이며 치료 권고가 아닙니다.</b></p>
+<div class="pipe reveal">
+  <div class="step" data-n="1"><b>대사·수송 프로파일</b><span class="res">아졸계 항진균제가 빈크리스틴의 대사를 억제함. 초기 보고에서 CYP450 상호작용과 다약제 내성(P-gp) 역전이 기전으로 제시됨</span></div>
+  <div class="step" data-n="2"><b>규제 문서</b><span class="res">EMA PRAC(2023): 빈크리스틴 SmPC 4.4항에 아졸계 병용 시 신경독성, 경련, 말초신경병증, SIADH, 마비성 장폐색 경고를 넣고, 대안이 없을 때만 쓰라고 권고</span></div>
+  <div class="step" data-n="3"><b>문헌 검색</b><span class="res">1995년 첫 보고 이후 사례 보고가 계속됨. 리뷰에서 분석 가능한 사례 47명 확인. 성인(R-CHOP 요법) 사례도 있음</span></div>
+  <div class="step" data-n="4"><b>원문 검증</b><span class="res">대상: 사람(대부분 소아 급성 림프모구백혈병). 이트라코나졸 병용 시 빈크리스틴 중앙 2회 투여, 중앙 9.5일 만에 발생</span></div>
+  <div class="step" data-n="5"><b>분류</b><span class="res"><span class="code k" style="font-size:.75rem">K2</span> 간 대사와 배출 · 방향: 독성↑</span></div>
+  <div class="step" data-n="6"><b>근거 단계</b><span class="res"><span class="ev">① 사람 · 사례 분석 + 규제기관 경고</span> · 반대 결과 없음</span></div>
+  <div class="step" data-n="7"><b>임상 환원</b><span class="res">아래 질문으로 바꿈</span></div>
+</div>
+<div class="prompt reveal">주치의·약사에게:
+"빈크리스틴이 들어간 항암 요법을 받고 있습니다. 이트라코나졸을 (용도변경 목적으로 / 곰팡이 감염 치료로) 함께 쓰는 것을 생각하고 있습니다.
+<span class="con">EMA가 경고한 신경독성 상호작용</span>을 고려할 때, 대안이 있는지, 함께 쓴다면 어떤 증상을 지켜봐야 하는지 알려주세요."
+
+AI에게:
+"[물질]과 [항암제]의 상호작용을 K(약동학)·D(약력학)·C(화학적)로 분류해 주세요.
+<span class="con">제약: ① 사람/동물/세포 · ② 기전 추론 · ③ 보고 없음으로 근거 단계를 밝힐 것.
+논문 제목과 링크를 함께 줄 것. 특허·보도자료는 근거로 쓰지 말 것.
+보고가 없으면 '검색 범위 내 보고 없음'이라고만 하고 안전하다고 하지 말 것.</span>"</div>
+<div class="note reveal"><b class="ai">AI 클로드 주석</b> — 같은 이트라코나졸이라도 곰팡이 감염 치료를 위해 처방받는 경우와 용도변경 목적으로 스스로 복용하는 경우가 있습니다. 후자는 처방 기록에 남지 않아 주치의가 상호작용을 확인하지 못할 수 있습니다. 상호작용 자체는 복용 목적과 관계없이 같습니다.</div>
+
+<span class="idx">§06 · 근거 단계와 함정</span>
+<h2 class="reveal">근거 단계 표</h2>
+<div class="tbl-wrap reveal"><table>
+  <thead><tr><th>표시</th><th>기준</th><th>읽을 때</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ev">① 사람</span></td><td>임상시험(2차 분석 포함), 전향·후향 관찰, 사례 분석, 또는 규제기관 설명서</td><td>관찰 연구는 연관성이며 교란 요인이 있을 수 있음</td></tr>
+    <tr><td><span class="ev">① 동물</span></td><td>동물 모델에서 조합을 직접 실험</td><td>용량 환산과 종 차이</td></tr>
+    <tr><td><span class="ev">① 세포</span></td><td>세포 실험에서 조합을 직접 실험</td><td>실험 농도가 사람 혈중 농도에 도달하는지</td></tr>
+    <tr><td><span class="ev two">②</span></td><td>조합을 직접 연구한 자료는 없지만 기전으로 예상됨</td><td>가설로 다루고 확인이 필요함</td></tr>
+    <tr><td>③</td><td>정해진 검색 절차로 찾지 못함</td><td>안전의 근거가 아님. 연구가 없었을 가능성</td></tr>
+  </tbody></table></div>
+<h3 class="reveal" style="margin-top:20px">흔한 함정</h3>
+<div class="tbl-wrap reveal"><table>
+  <thead><tr><th>함정</th><th>이 문서의 사례</th></tr></thead>
+  <tbody>
+    <tr><td>실험 농도와 실제 농도의 차이</td><td>EGCG: 고농도에서만 길항, 식이 수준에서는 영향 없음</td></tr>
+    <tr><td>반대 결과의 공존</td><td>커큐민, 제니스테인: 길항 연구와 협력 연구가 모두 있음</td></tr>
+    <tr><td>용량 반응의 비선형성</td><td>제니스테인: 저용량에서 상쇄, 고용량에서 상쇄 없음</td></tr>
+    <tr><td>관찰 연구의 인과 추론</td><td>SWOG, 항생제 연구: 연관성일 뿐이며 복용자의 다른 특성이 개입했을 수 있음</td></tr>
+    <tr><td>계열 결과의 개별 적용</td><td>SWOG 항산화제 전체 → 비타민 C 단독은 ②</td></tr>
+    <tr><td>시점 의존성</td><td>항생제: 면역항암제 시작 전 사용만 연관됨 / CDK4/6: 투여 순서가 결과를 바꿈</td></tr>
+  </tbody></table></div>
+
+<span class="idx">§07 · 한계</span>
+<h2 class="reveal">이 분류 체계가 대신할 수 없는 것</h2>
+<div class="limits reveal"><ul>
+  <li><b>개인 차이</b>: 약물 대사 효소의 유전형, 간·신장 기능, 실제 복용량과 시점은 표에 담을 수 없습니다.</li>
+  <li><b>연구 편향</b>: 많이 연구된 물질일수록 보고가 많습니다. 보고 수는 위험의 크기가 아닙니다.</li>
+  <li><b>조합의 폭발</b>: 물질 × 항암제 × 용량 × 시점의 모든 조합을 미리 판정할 수는 없습니다.</li>
+  <li><b>시간</b>: 새 논문이 나오면 판정이 바뀔 수 있습니다. 모든 판정에는 검색일이 붙어야 합니다.</li>
+  <li><b>처방 판단</b>: 이 분류는 질문을 정확하게 만드는 도구이며, 처방이나 중단 결정을 대신하지 않습니다.</li>
+</ul></div>
+
+<section class="safety reveal">
+  <h2>안전 경계</h2>
+  <ul>
+    <li>복용, 병용, 중단의 최종 결정은 반드시 주치의의 몫입니다.</li>
+    <li>이 문서의 약물과 보충제는 모두 분류를 설명하기 위한 <b>예시(illustrative)</b>이며 치료 권고가 아닙니다.</li>
+    <li>AI는 결정을 내리는 도구가 아니라, 더 나은 질문을 준비하는 도구입니다.</li>
+  </ul>
+</section>
+
+<p class="closing reveal">기전이 닮았다는 인상이 아니라, 경로와 근거로 판단합니다.<br>물질별 레퍼런스 표는 이 분류 체계를 그대로 적용해 별도 문서로 제공합니다.</p>
+<footer>기초 설명 · 전문가용 · 2026-11-29 · 초보자용 문서와 같은 내용을 다룹니다</footer>
+</main>
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('show');});}
+  else{var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target);}});},{threshold:0.06});
+    els.forEach(function(e){io.observe(e);});}
+  window.addEventListener('beforeprint',function(){els.forEach(function(e){e.classList.add('show');});});
+})();
+</script>
+</body>
+</html>
