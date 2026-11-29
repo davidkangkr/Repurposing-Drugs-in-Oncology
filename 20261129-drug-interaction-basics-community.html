@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>항암제와 함께 먹는 약·보충제, 어떻게 부딪힐까? — 기초 설명 (초보자용)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf7ef; --card:#ffffff; --ink:#2b2620; --soft:#5d554b; --line:#e6dccb;
+    --k:#1f6f8b; --k-bg:#e6f2f6;
+    --d:#b5651d; --d-bg:#fbefe2;
+    --c:#8a3e7a; --c-bg:#f6e8f3;
+    --safe:#2e7d4f; --safe-bg:#e7f4ec;
+    --warn:#a4740a; --warn-bg:#fdf4dc;
+    --stop:#b23a3a; --stop-bg:#fbe9e9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:19px;line-height:1.85;word-break:keep-all}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+  h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.4;margin:0}
+  h1{font-size:1.75rem}
+  h2{font-size:1.4rem;margin:56px 0 18px}
+  h3{font-size:1.2rem;margin:0 0 8px}
+  p{margin:0 0 16px}
+  a{color:var(--k)}
+  a:focus-visible, button:focus-visible{outline:3px solid #f2a541;outline-offset:3px;border-radius:4px}
+  .meta{color:var(--soft);font-size:.9rem;margin-top:10px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;margin-top:8px}
+  .quote{font-family:"Noto Serif KR",serif;font-size:1.25rem;border-left:5px solid var(--d);padding:6px 0 6px 16px;margin:0 0 6px}
+  .tag{display:inline-block;font-size:.8rem;background:var(--line);color:var(--soft);border-radius:999px;padding:2px 12px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:18px 0}
+  .metaphor{display:grid;gap:12px;margin:18px 0}
+  .m-row{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .m-ico{font-size:2rem;width:48px;text-align:center;flex:none}
+  .m-row b{display:block}
+  .branch{border-radius:18px;padding:22px 20px;margin:22px 0;border:2px solid}
+  .branch.k{background:var(--k-bg);border-color:var(--k)}
+  .branch.d{background:var(--d-bg);border-color:var(--d)}
+  .branch.c{background:var(--c-bg);border-color:var(--c)}
+  .badge{display:inline-block;font-weight:700;color:#fff;border-radius:10px;padding:2px 12px;margin-right:8px;font-size:1rem}
+  .k .badge{background:var(--k)} .d .badge{background:var(--d)} .c .badge{background:var(--c)}
+  .branch h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:1.3rem;margin-bottom:12px}
+  .branch .lead{font-size:1.05rem}
+  .sub{background:rgba(255,255,255,.75);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .sub b{display:block;margin-bottom:2px}
+  .eg{font-size:.95rem;color:var(--soft);margin:6px 0 0}
+  .pending{font-size:.9rem;color:var(--soft);font-style:italic}
+  .evi{display:grid;gap:12px;margin:18px 0}
+  .evi div{border-radius:14px;padding:14px 16px;border-left:8px solid}
+  .e1{background:var(--safe-bg);border-color:var(--safe)}
+  .e2{background:var(--warn-bg);border-color:var(--warn)}
+  .e3{background:#f0ede8;border-color:#8c8478}
+  .big-warn{background:var(--stop-bg);border:2px solid var(--stop);border-radius:18px;padding:20px;margin:22px 0;font-size:1.1rem}
+  .big-warn b{color:var(--stop)}
+  .ask{background:#fffdf7;border:2px dashed #cdbb98;border-radius:16px;padding:18px 18px 14px;margin:16px 0;position:relative}
+  .ask .who{font-size:.85rem;font-weight:700;color:var(--soft);margin-bottom:6px}
+  .ask .txt{font-family:"Noto Serif KR",serif;font-size:1.08rem}
+  .ask .txt::before{content:"“";} .ask .txt::after{content:"”";}
+  .copy{margin-top:10px;font-family:inherit;font-size:.9rem;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;min-height:44px}
+  .try{background:var(--safe-bg);border:2px solid var(--safe);border-radius:18px;padding:22px 20px}
+  .try ol{padding-left:1.2em;margin:8px 0 0}
+  .safety{background:var(--card);border:3px solid var(--stop);border-radius:18px;padding:22px 20px;margin-top:56px}
+  .safety h2{margin:0 0 12px;color:var(--stop)}
+  .safety ul{padding-left:1.2em;margin:0}
+  .refs{font-size:.85rem;color:var(--soft);margin-top:10px;line-height:1.6}
+  .refs a{word-break:break-all}
+  .refs li{margin-bottom:6px}
+  .closing{text-align:center;font-family:"Noto Serif KR",serif;font-size:1.2rem;margin:48px 0 0}
+  footer{color:var(--soft);font-size:.85rem;text-align:center;margin-top:32px}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.show{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  @media print{
+    body{background:#fff;font-size:12pt}
+    .reveal{opacity:1;transform:none}
+    .copy{display:none}
+    .branch,.card,.ask,.try,.safety,.big-warn{break-inside:avoid}
+    a{color:var(--ink)}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <h1>항암제와 함께 먹는 약·보충제,<br>어떻게 부딪힐까?</h1>
+    <p class="meta">기초 설명 · 초보자용 · 2026.11.29 · 꿈많은사람2 · 히포크라테스의 친구들</p>
+  </header>
+
+  <section class="hero reveal">
+    <span class="tag">예시 질문</span>
+    <p class="quote">"좋다는 걸 여러 개 같이 먹고 있는데,<br>항암제랑 부딪히지는 않을까요?"</p>
+    <p style="margin-top:16px">이런 걱정이 드는 건 아주 자연스러운 일입니다. 오히려 꼭 해야 하는 질문이에요.</p>
+    <p>다행히 약과 보충제가 항암제와 부딪히는 방식은 <b>크게 세 가지</b>뿐입니다. 이 세 가지만 알아 두면, 주치의나 약사, AI에게 훨씬 정확하게 물어볼 수 있습니다.</p>
+    <p style="margin:0">먼저 하나만 기억해 주세요. <b>"항암제와 비슷하게 작용하는 약이면 부딪힌다"는 것은 사실이 아닙니다.</b> 비슷한 약을 함께 쓰면 대개 효과가 줄기보다 <b>부작용이 겹칩니다.</b></p>
+  </section>
+
+  <h2 class="reveal">하나의 비유: 열쇠와 자물쇠</h2>
+  <div class="metaphor reveal">
+    <div class="m-row"><span class="m-ico" aria-hidden="true">🔑</span><div><b>항암제 = 열쇠</b></div></div>
+    <div class="m-row"><span class="m-ico" aria-hidden="true">🔒</span><div><b>암세포 = 자물쇠</b></div></div>
+    <div class="m-row"><span class="m-ico" aria-hidden="true">🚪</span><div><b>문이 열림 = 암세포가 죽음</b></div></div>
+  </div>
+  <p class="reveal">함께 먹는 약이나 보충제는 이 과정을 세 가지 방식으로 바꿀 수 있습니다.</p>
+
+  <section class="branch k reveal">
+    <h3><span class="badge">K</span>약의 양 — 열쇠의 개수가 바뀝니다</h3>
+    <p class="lead">열쇠가 너무 적어지면 문이 안 열리고(<b>효과가 줄어듦</b>), 너무 많아지면 엉뚱한 문까지 망가집니다(<b>부작용이 커짐</b>).</p>
+    <div class="sub"><b>K1. 열쇠가 배달 도중 사라짐</b>먹는 항암제가 위장에서 잘 흡수되지 않는 경우
+      <p class="eg">예시: 위산을 줄이는 약(PPI)이 먹는 항암제 카페시타빈(Capecitabine)의 효과를 낮출 수 있다는 사람 연구가 있습니다. 다만 아직 논란이 있습니다.</p></div>
+    <div class="sub"><b>K2. 열쇠를 녹이는 용광로(간)의 속도가 바뀜</b>간이 항암제를 분해하는 속도가 느려지거나 빨라지는 경우
+      <p class="eg">예시: 무좀·곰팡이 약 이트라코나졸(Itraconazole)이 항암제 빈크리스틴(Vincristine)의 분해를 막아 신경 부작용이 심해진 사례가 많이 보고되었습니다. 유럽 의약품청(EMA)이 설명서에 경고를 넣었을 정도입니다.</p></div>
+    <div class="sub"><b>K3. 열쇠는 충분한데 현관이 막힘</b>항암제가 세포 안으로 들어가는 문을 막는 경우
+      <p class="eg">예시: 혈액순환제 디피리다몰(Dipyridamole)은 세포 실험에서 항암제 시타라빈(Cytarabine)이 백혈병 세포로 들어가는 것을 막았습니다. 다만 그 때문에 실제로 치료 효과가 줄었다는 연구는 아직 찾지 못했습니다.</p></div>
+  </section>
+
+  <section class="branch d reveal">
+    <h3><span class="badge">D</span>약의 작용 — 문 주변 상황이 바뀝니다</h3>
+    <p class="lead">열쇠도 멀쩡하고 개수도 그대로인데, 문 주변에서 무언가가 방해하는 경우입니다.</p>
+    <div class="sub"><b>D1. 두 열쇠가 모두 이웃집 문까지 엶</b>골수, 신경, 간처럼 같은 정상 장기에 부담을 주는 약이 겹치는 경우. 효과는 그대로인데 부작용만 커집니다.
+      <p class="pending">예시는 다음 조사 결과로 추가할 예정입니다.</p></div>
+    <div class="sub"><b>D2. 문을 열려는데 반대편에서 밂</b>항암제의 작용을 보충제가 반대 방향으로 지워 버리는 경우
+      <p class="eg">예시: 유방암 환자 연구에서 항암 치료 전후로 항산화 보충제(비타민 A·C·E, 코엔자임Q10 등)를 먹은 사람은 재발이 더 많았습니다. 다만 하나하나의 보충제로 따로 보면 뚜렷하지 않았습니다.</p></div>
+    <div class="sub"><b>D3. 자물쇠가 잠깐 셔터 뒤로 숨음</b>세포가 잠시 분열을 멈추면, 분열하는 세포를 노리는 항암제가 공격할 대상이 줄어드는 경우
+      <p class="eg">예시: 실험실 연구에서 확인되었지만, 용도변경 약물에서는 아직 이론입니다.</p></div>
+    <div class="sub"><b>D4. 경비원의 지원군이 바뀜</b>면역항암제는 몸의 경비원(면역세포)을 깨우는 약이고, 장 속 세균이 그 경비원의 지원군입니다. 장 속 세균을 바꾸는 것이 효과를 바꿀 수 있습니다.
+      <p class="eg">예시: 면역항암제를 시작하기 전 한 달 안에 항생제를 먹은 사람은 효과가 덜했다는 사람 연구가 있습니다.</p></div>
+  </section>
+
+  <section class="branch c reveal">
+    <h3><span class="badge">C</span>약이 묶임 — 열쇠에 껌이 붙습니다</h3>
+    <p class="lead">열쇠 개수는 그대로인데, 다른 물질이 열쇠에 달라붙어 자물쇠에 들어가지 못하는 경우입니다.</p>
+    <div class="sub"><b>C1. 직접 달라붙음</b>
+      <p class="eg">예시: 고농도 녹차 추출물(EGCG)이 혈액암 항암제 보르테조밉(Bortezomib)에 달라붙어 효과를 막았다는 실험 연구가 있습니다. 평소 마시는 정도의 녹차에서는 영향이 없었다는 연구도 있습니다.</p></div>
+  </section>
+
+  <h2 class="reveal">이 근거는 얼마나 믿을 만할까?</h2>
+  <p class="reveal">앞으로 나올 레퍼런스 표에는 조합마다 아래 세 가지 표시 중 하나가 붙습니다.</p>
+  <div class="evi reveal">
+    <div class="e1"><b>① 확인된 보고</b><br>실제로 연구한 논문이나 의약품 설명서가 있습니다. 사람 연구인지, 동물·세포 실험인지도 함께 적습니다.</div>
+    <div class="e2"><b>② 이론상 예상</b><br>직접 연구한 것은 없지만, 약의 성질로 보아 부딪힐 수 있습니다.</div>
+    <div class="e3"><b>③ 찾아봤지만 보고 없음</b><br>찾아봤는데 아무것도 나오지 않았습니다.</div>
+  </div>
+  <div class="big-warn reveal"><b>③ "보고 없음"은 "안전하다"는 뜻이 아닙니다.</b><br>아무도 연구하지 않았을 수 있습니다. 잘 알려지지 않은 약초일수록 보고가 없습니다.</div>
+  <div class="card reveal">
+    <p style="margin-bottom:8px"><b>읽을 때 기억할 것</b></p>
+    <ul style="margin:0;padding-left:1.2em">
+      <li>동물·세포 실험은 사람 몸에서 그대로 일어나지 않을 수 있습니다. 실험에서는 훨씬 진한 농도를 쓰는 경우가 많습니다.</li>
+      <li>같은 조합인데 "방해한다"는 연구와 "도와준다"는 연구가 모두 있을 수 있습니다. 양과 시간에 따라 달라지기 때문입니다.</li>
+      <li>"함께 먹은 사람이 결과가 나빴다"는 연구는 원인을 증명하지는 못합니다.</li>
+    </ul>
+  </div>
+
+  <h2 class="reveal">이렇게 물어보세요</h2>
+  <p class="reveal">그대로 복사해서 쓰셔도 됩니다.</p>
+
+  <div class="ask reveal"><div class="who">주치의·약사에게</div>
+    <div class="txt">제가 지금 먹고 있는 약과 보충제 목록입니다. 이 중에 제 항암제의 양을 바꾸거나, 작용을 방해하거나, 부작용이 겹치는 것이 있을까요?</div>
+    <button class="copy" type="button">복사하기</button></div>
+
+  <div class="ask reveal"><div class="who">주치의·약사에게</div>
+    <div class="txt">제 항암제는 간에서 분해되나요? 그렇다면 그 분해를 빠르게 하거나 느리게 하는 약이나 음식이 있나요?</div>
+    <button class="copy" type="button">복사하기</button></div>
+
+  <div class="ask reveal"><div class="who">면역항암제를 맞는 분이 주치의에게</div>
+    <div class="txt">면역항암제를 맞는 동안 항생제나 프로바이오틱스를 먹어도 되는지 확인하고 싶습니다.</div>
+    <button class="copy" type="button">복사하기</button></div>
+
+  <div class="ask reveal"><div class="who">AI에게</div>
+    <div class="txt">[보충제 이름]과 [항암제 이름]을 함께 먹을 때 보고된 상호작용이 있나요? 약의 양(약동학), 약의 작용(약력학), 약이 묶임(화학적)으로 나눠서 알려주세요. 사람 연구인지 동물·세포 실험인지 밝히고, 논문 제목과 링크도 알려주세요. 보고가 없으면 "보고 없음"이라고만 말하고 안전하다고 하지 마세요.</div>
+    <button class="copy" type="button">복사하기</button></div>
+
+  <h2 class="reveal">이것부터 해 보세요!</h2>
+  <div class="try reveal">
+    <p style="margin:0"><b>다음 진료 전에 10분만 써 보세요.</b></p>
+    <ol>
+      <li>지금 먹고 있는 약, 보충제, 차, 즙을 <b>하나도 빼지 말고</b> 종이에 적습니다.</li>
+      <li>각각 얼마나, 언제 먹는지 옆에 적습니다.</li>
+      <li>진료 때 그 종이를 보여주며 위의 첫 번째 질문을 합니다.</li>
+    </ol>
+  </div>
+
+  <section class="safety reveal">
+    <h2>꼭 지켜 주세요</h2>
+    <ul>
+      <li><b>먹을지, 함께 먹을지, 끊을지는 반드시 주치의와 함께 결정하세요.</b></li>
+      <li>이 글에 나온 약과 보충제는 이해를 돕기 위한 <b>예시</b>일 뿐, 먹으라거나 먹지 말라는 권고가 아닙니다.</li>
+      <li>AI는 결정을 내려주는 도구가 아니라, 주치의에게 <b>더 좋은 질문</b>을 준비하게 도와주는 도구입니다.</li>
+      <li>약·보충제별 자세한 레퍼런스 표는 <b>별도 문서</b>로 나올 예정입니다.</li>
+    </ul>
+  </section>
+
+  <div class="card reveal">
+    <p style="margin-bottom:4px"><b>이 글에 나온 연구</b></p>
+    <ol class="refs">
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/27737436/">Association of Proton Pump Inhibitors and Capecitabine Efficacy in Advanced Gastroesophageal Cancer</a> (JAMA Oncol, 2017)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/22126626/">Adverse interactions between antifungal azoles and vincristine: review and analysis of cases</a> (2012)</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5419029">OCTN1 Is a High-Affinity Carrier of Nucleoside Analogues</a> (Cancer Res, 2017)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/31855498/">Dietary Supplement Use During Chemotherapy and Survival Outcomes of Patients With Breast Cancer (SWOG S0221)</a> (J Clin Oncol, 2020)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/31513236/">Association of Prior Antibiotic Treatment With Survival and Response to Immune Checkpoint Inhibitor Therapy in Patients With Cancer</a> (JAMA Oncol, 2019)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/19190249/">Green tea polyphenols block the anticancer effects of bortezomib and other boronic acid-based proteasome inhibitors</a> (Blood, 2009)</li>
+    </ol>
+  </div>
+
+  <p class="closing reveal">걱정을 질문으로 바꾸면,<br>주치의와 함께 더 좋은 길을 찾을 수 있습니다.</p>
+  <footer>더 자세한 근거와 논문은 전문가용 문서를 참고하세요.</footer>
+</main>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('show'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('show'); io.unobserve(en.target); } });
+    }, {threshold: 0.08});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  window.addEventListener('beforeprint', function(){ els.forEach(function(e){ e.classList.add('show'); }); });
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.parentNode.querySelector('.txt').innerText;
+      var done = function(){ var o = btn.textContent; btn.textContent = '복사했습니다'; setTimeout(function(){ btn.textContent = o; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, function(){ fallback(t); done(); });
+      } else { fallback(t); done(); }
+    });
+  });
+  function fallback(t){
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly','');
+    ta.style.position='absolute'; ta.style.left='-9999px'; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
