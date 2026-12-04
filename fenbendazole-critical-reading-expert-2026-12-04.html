@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>증례보고 비판적 해석 방법론</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 방법론 논문 — 논지를 먼저 세우고 근거로 전개, 불확실성은 정직하게
+   IDEA: 한 편의 증례보고를 해부한 판독 기록(reading log)과 재사용 가능한 프로토콜
+   PICTURE: 인용 그래프 SVG, 이중 비대칭 모델, 7단계 파이프라인, AI 교차검증 행렬
+   COLOUR/TYPE: 다크 기술문서. cyan=원문 사실, amber=검증·근거, violet=문제의식·질문, rose=한계·경계, slate=AI 클로드 주석 / Noto Serif KR + Noto Sans KR + JetBrains Mono 라벨
+   LAYOUT: 960px 본문, 표는 휴대폰에서 세로 스택 */
+:root{color-scheme:dark;--bg:#0e1217;--panel:#151b22;--panel2:#1b232c;--ink:#e6e9ee;--soft:#9aa5b1;--line:#2a3440;--cy:#4fd1d9;--am:#f2b84b;--vi:#b69cff;--ro:#ff7a90;--ok:#6fd38c;--sl:#8fa3c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3.6vw,32px)}h3{font-size:19px;margin-top:1.4em}
+a{color:var(--cy)}:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+.idx{font:500 13px "JetBrains Mono",monospace;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:500;background:var(--panel)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.c-cy{color:var(--cy)}.c-am{color:var(--am)}.c-vi{color:var(--vi)}.c-ro{color:var(--ro)}.c-ok{color:var(--ok)}
+.ai{background:#18202c;border:1px solid #2c3a50;border-left:4px solid var(--sl);border-radius:10px;padding:14px 18px;margin:18px 0}
+.ai .tag{font:500 12px "JetBrains Mono",monospace;color:var(--sl);display:block;margin-bottom:6px}
+.src{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);margin-top:24px;padding-top:10px;line-height:1.65}
+.src a{word-break:break-all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:640px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{padding:48px max(5vw,16px) 36px}
+.top h1{font-size:clamp(30px,5vw,48px);margin:.2em 0 .5em}
+.thesis{border:1px solid var(--line);border-left:4px solid var(--vi);background:var(--panel);border-radius:10px;padding:18px 22px;font-size:18px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 0;font-size:14px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.toc a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px}
+@media(min-width:900px){.tocbar{position:sticky;top:0;z-index:5;background:rgba(14,18,23,.94);backdrop-filter:blur(6px);padding:8px 0;border-bottom:1px solid var(--line)}}
+</style>
+<header class="top wrap">
+  <div class="idx">해외 사례 분석집 · 전문가용 · 2026-12-04</div>
+  <h1>한 편의 부작용 증례보고를 해부하고,<br>그 질문을 프로토콜로 만들기까지</h1>
+  <div class="thesis"><strong>논지.</strong> 용도변경 약물(repurposed drugs) 문헌의 편향은 한 방향이 아니다. 부작용 증례보고는 위험을, 전임상 실험논문은 유망성을 과대 표시하는 쪽으로 기운다. 따라서 비판적 독해는 의료계 문헌만 향하는 진영 논리가 아니라, <strong>양방향에 같은 잣대를 대는 재현 가능한 질문 순서</strong>여야 한다. 이 문서는 펜벤다졸(fenbendazole) 간손상 증례 하나를 출발점으로, 문제의식이 어떻게 그런 7단계 질문 순서와 교차검증 절차로 정리되었는지 기록한다.</div>
+  <div class="legend"><span class="c-cy">원문 사실</span><span class="c-am">검증·근거</span><span class="c-vi">문제의식·질문</span><span class="c-ro">한계·경계</span><span style="color:var(--sl)">AI 클로드 주석</span></div>
+</header>
+<div class="tocbar"><nav class="toc wrap" aria-label="섹션">
+  <a href="#s1">1 원문</a><a href="#s2">2 서신 교환</a><a href="#s3">3 문제의식</a><a href="#s4">4 편향 구조</a><a href="#s5">5 7단계</a><a href="#s6">6 교차검증</a><a href="#s7">7 사용 프로토콜</a><a href="#s8">8 한계</a>
+</nav></div>
+
+<section class="band" id="s1">
+  <div class="wrap">
+    <div class="idx">§1 · 원문 판독</div>
+    <h2>원 논문: 저자들은 무엇을 근거로 인과를 주장했나</h2>
+    <p><span class="c-cy">Krishnan 외, <i>World J Clin Cases</i> 2026;14(2):116700.</span> 존스홉킨스 소화기내과의 증례보고 1건. 근거 등급은 🟧 증례(case report)이다.</p>
+    <table class="stack">
+      <thead><tr><th>항목</th><th>원문 기재 내용</th></tr></thead>
+      <tbody>
+        <tr><td>환자</td><td>47세 여성, 린치증후군(Lynch syndrome), 폐·간 전이 대장암</td></tr>
+        <tr><td>표준치료</td><td>니볼루맙/렐라틀리맙(nivolumab/relatlimab, Opdualag) 9개월째, 마지막 투여는 입원 4주 전</td></tr>
+        <tr><td>노출</td><td>펜벤다졸 222mg 주 3회 6주 → 매일 222mg(주간 노출 약 2.3배). 같은 시기 동종요법 드롭 시작</td></tr>
+        <tr><td>발현</td><td>증량 7일 뒤 메스꺼움, 피로, 짙은 소변, 황달. 1개월 전 간기능 정상</td></tr>
+        <tr><td>검사</td><td>AST 2,435 · ALT 2,407 U/L · ALP 215 U/L · 총빌리루빈 3.1 mg/dL · INR 1.52 · R ratio 11.2(간세포형)</td></tr>
+        <tr><td>배제 검사</td><td>바이러스, 자가면역, 아세트아미노펜 등 음성. 간생검·LDH·종양표지자 미시행</td></tr>
+        <tr><td>경과</td><td>펜벤다졸만 중단, 스테로이드 없음. ALT 10일 만에 2,407 → 527(약 78% 감소). 퇴원 1개월 뒤 면역항암제 재개, 재발 없음</td></tr>
+      </tbody>
+    </table>
+    <h3>저자의 인과 논거 4개와 각각의 취약점</h3>
+    <table class="stack">
+      <thead><tr><th>논거</th><th>원문 주장</th><th class="c-ro">취약점</th></tr></thead>
+      <tbody>
+        <tr><td>시점</td><td>면역항암제 간염은 보통 6~12주. 이 환자는 9개월째, 증량 7일째</td><td>증량 시점이 동종요법 드롭 시작과 겹침</td></tr>
+        <tr><td>회복</td><td>스테로이드 없이 빠른 호전</td><td>Supple: 종양 괴사의 자연 소실과 구분 불가</td></tr>
+        <tr><td>재투여</td><td>면역항암제 재투여에 재발 없음(가장 강한 근거로 제시)</td><td>면역항암제를 배제하는 근거일 뿐, 펜벤다졸을 양성으로 확증하지는 않음. 펜벤다졸 재투여는 없음</td></tr>
+        <tr><td>RUCAM</td><td>8점, probable</td><td>아래 표 참고. ALT 정상 상한 미기재로 R ratio 독립 검증 불가</td></tr>
+      </tbody>
+    </table>
+    <h3>RUCAM 8점 중 쟁점이 된 항목</h3>
+    <table class="stack">
+      <thead><tr><th>항목</th><th>배점</th><th class="c-am">쟁점</th></tr></thead>
+      <tbody>
+        <tr><td>중단 후 경과(dechallenge)</td><td>+3</td><td>약물 간손상의 회복과 종양 괴사의 자연 소실을 구분하지 못함(Supple)</td></tr>
+        <tr><td>기존 간독성 보고</td><td>+2</td><td>간독성 근거로 인용된 문헌 중 ref 5는 메벤다졸(mebendazole) 논문, ref 8은 면역항암제 대장염·간염 지침. 근거가 직접적이지 않음</td></tr>
+        <tr><td>나머지 항목</td><td>—</td><td>원문의 RUCAM 표를 참조할 것. 이 문서에서는 쟁점이 된 두 항목만 분리함</td></tr>
+      </tbody>
+    </table>
+    <div class="ai"><span class="tag">AI 클로드 주석</span>원 논문에는 "FDA와 EMA가 경고했다"는 문장에 출처가 없다. "암 환자 15~20%가 펜벤다졸을 써 봤거나 고려했다"는 수치는 한국 설문조사(Song 2022)에서 온 것이다. 미국 증례의 배경 설명에 쓰인 수치이므로 출처 집단을 함께 읽어야 한다.</div>
+    <div class="src">Krishnan A 외. Differentiating fenbendazole-induced liver injury from immunotherapy hepatitis — the importance of structured causality assessment: A case report. <i>World J Clin Cases</i> 2026;14(2):116700. <a href="https://www.wjgnet.com/2307-8960/full/v14/i2/116700.htm">https://www.wjgnet.com/2307-8960/full/v14/i2/116700.htm</a></div>
+  </div>
+</section>
+
+<style>
+.rail{display:grid;gap:0;margin:20px 0}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.node .d{font:500 12px "JetBrains Mono",monospace;color:var(--soft)}
+.conn{height:22px;margin-left:24px;border-left:2px dashed var(--line)}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:18px 0;text-align:center}
+.swap div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.swap b{font-family:"Noto Serif KR",serif;font-size:24px;display:block}
+</style>
+<section class="band" id="s2">
+  <div class="wrap">
+    <div class="idx">§2 · 출판 후 서신 교환</div>
+    <h2>반론과 답신: 확신의 강도가 어떻게 조정되었나</h2>
+    <div class="rail">
+      <div class="node"><div class="d">2026 · vol.14 no.2</div><strong>원 논문</strong> — fenbendazole-<span class="c-ro">induced</span> liver injury</div>
+      <div class="conn"></div>
+      <div class="node" style="border-left:4px solid var(--am)"><div class="d">2026-09-06 · vol.14 no.25</div><strong>Supple 서신</strong> — 벤즈이미다졸이 면역원성 종양세포사를 증강했다는 가설(onconecrosis). <span class="c-ro">이해충돌: 펜벤다졸 홍보서 저자(자기 신고)</span></div>
+      <div class="conn"></div>
+      <div class="node" style="border-left:4px solid var(--cy)"><div class="d">2026-09-26 · vol.14 no.27</div><strong>저자 답신</strong> — fenbendazole-<span class="c-cy">associated</span> drug-induced liver injury</div>
+    </div>
+    <h3>쟁점별 대응 행렬</h3>
+    <table class="stack">
+      <thead><tr><th>쟁점</th><th>Supple 주장</th><th>저자 답신</th><th class="c-am">판정</th></tr></thead>
+      <tbody>
+        <tr><td>AST:ALT</td><td>최고치 비율 1.01. 조직 확인된 펜벤다졸 간손상 증례(0.72, ALT 우세)와 대비. 종양 용해는 AST ≥ ALT</td><td>비율이 1 근처라는 것만으로는 어느 쪽도 구분 못함</td><td>양쪽 모두 결정적이지 않음</td></tr>
+        <tr><td>ALP</td><td>215 U/L(1.8×ULN)로 안정. 2,400 이상의 간세포 손상이면 ALP도 움직였을 것</td><td>경미한 ALP 상승은 간세포형 간손상과 모순되지 않음</td><td>저자 쪽이 생화학적으로 무리 없음</td></tr>
+        <tr><td>RUCAM</td><td>중단 후 호전(+3)은 종양 괴사 소실과 구분 불가. 도구의 한계이지 저자 잘못은 아님</td><td>R ratio와 RUCAM을 독립 검증할 수 없음을 인정. 단 "오류 확정"이 아닌 "검증 필요"</td><td>점수의 확실성 하향</td></tr>
+        <tr><td>누락 검사</td><td>LDH, 요산, CEA·CA19-9 미보고</td><td>LDH·조직검사 미시행 인정, 미세 괴사 배제 불가 인정</td><td>저자 인정</td></tr>
+        <tr><td>기전 근거</td><td>벤즈이미다졸의 면역관문억제제 상승효과</td><td>인용 근거는 알벤다졸·플루벤다졸·메벤다졸. 펜벤다졸은 실험 단계뿐</td><td>Supple 가설은 간접 근거</td></tr>
+        <tr><td>재투여 요구</td><td>펜벤다졸 재투여 없으면 "판단 불가"로 분류</td><td>중증 간손상 후 의도적 재투여는 윤리적으로 정당화 불가</td><td>저자 쪽 타당</td></tr>
+        <tr><td>단독 원인</td><td>—</td><td>동종요법 드롭 병용, 면역 기여 가능성으로 단독 귀속 어려움 인정</td><td>귀속 강도 하향</td></tr>
+      </tbody>
+    </table>
+    <div class="swap" role="img" aria-label="제목의 induced가 associated로 바뀜">
+      <div><span class="idx">원 논문</span><b class="c-ro">induced</b></div><div class="c-am" style="font-size:22px">→</div><div><span class="idx">답신</span><b class="c-cy">associated</b></div>
+    </div>
+    <div class="ai"><span class="tag">AI 클로드 주석</span>결과적으로 원 논문의 RUCAM 8점과 R ratio 11.2는 독자가 검증할 수 없는 숫자가 되었다. 그렇다고 종양 괴사 가설이 입증된 것도 아니다. 그 근거는 다른 벤즈이미다졸 약물과 동물실험에서 빌려온 것이고, 서신 작성자에게는 신고된 이해충돌이 있다. 가장 정확한 요약은 "펜벤다졸 가능성이 가장 높게 평가되었으나 단정 근거는 부족하며, 원인과 무관하게 ALT 2,400대는 진료가 필요한 경고 신호"이다.</div>
+    <div class="src">Supple W. Letter to the Editor: Fenbendazole liver enzyme elevation in checkpoint inhibitor-treated patients as benzimidazole potentiated immunogenic tumor cell death. <i>World J Clin Cases</i> 2026;14(25):124046. <a href="https://www.wjgnet.com/2307-8960/full/v14/i25/124046.htm">https://www.wjgnet.com/2307-8960/full/v14/i25/124046.htm</a><br>Krishnan A, Woreta TA. Letter to the Editor: Hepatocellular pattern is compatible with fenbendazole-associated drug-induced liver injury. <i>World J Clin Cases</i> 2026;14(27):127697. <a href="https://www.wjgnet.com/2307-8960/full/v14/i27/127697.htm">https://www.wjgnet.com/2307-8960/full/v14/i27/127697.htm</a></div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;gap:0;margin:20px 0}
+.fbox{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--panel)}
+.fbox.v{border-left:4px solid var(--vi)}.fbox.r{border-left:4px solid var(--ro)}.fbox.o{border-left:4px solid var(--ok)}
+.farrow{text-align:center;color:var(--soft);line-height:1.4;padding:4px 0}
+</style>
+<section class="band" id="s3">
+  <div class="wrap">
+    <div class="idx">§3 · 문제의식과 그 검토</div>
+    <h2>꿈많은사람2의 문제의식: 명제, 지지 요소, 재진술</h2>
+    <div class="flow">
+      <div class="fbox r">첫 해석: "펜벤다졸 복용하지 마"</div>
+      <div class="farrow">↓ 서신의 존재를 확인</div>
+      <div class="fbox v">질문: "표면적으로만 읽으면 많은 오류가 생긴다. 왜 그런가?"</div>
+      <div class="farrow">↓ 네 개의 명제로 분해</div>
+      <div class="fbox v">P1 출판 선택 · P2 귀속 프레이밍 · P3 인용 순환 · P4 임상 진입 장벽</div>
+      <div class="farrow">↓ 각 명제를 같은 잣대로 검토</div>
+      <div class="fbox v">메타 질문: "그렇다면 어떤 질문을 단계적으로 해야 하는가?"</div>
+      <div class="farrow">↓</div>
+      <div class="fbox o">7단계 질문 순서 → 실험논문으로 확장 → 교차검증 → v4</div>
+    </div>
+    <table class="stack">
+      <thead><tr><th>명제</th><th class="c-vi">원래 표현</th><th class="c-ok">지지되는 요소</th><th class="c-ro">과잉 일반화 위험</th><th class="c-am">재진술</th></tr></thead>
+      <tbody>
+        <tr><td>P1 출판 선택</td><td>존스홉킨스 소화기내과는 용도변경 약 호전 사례를 쓰지 않고 반대 사례만 쓴다</td><td>병용 상황의 호전은 귀속이 불가능해 논문화가 어렵고, 부작용은 표준치료 배제만으로 논문화됨</td><td>"절대"는 검증 불가. 주류 학술지의 반응 증례도 드물게 존재</td><td>의도가 아닌 <strong>구조적 출판 비대칭</strong></td></tr>
+        <tr><td>P2 귀속 프레이밍</td><td>부작용의 원인을 "의사 동의 없는 복용"으로 돌리는 편견</td><td>원 논문 결론은 대체요법 노출에 대한 일상적 문진을 강조. 프레이밍이 행위에 초점</td><td>문진 권고 자체는 환자 안전상 타당. 이번 증례에서 미고지가 진단 지연 위험이었던 것도 사실</td><td>위험 요인을 <strong>약 자체 / 무감독 / 증량 / 병용</strong>으로 분해해 읽기</td></tr>
+        <tr><td>P3 인용 순환</td><td>논문들이 서로 레퍼런스로 연결되어 근거가 확실한 것처럼 재출판</td><td>이번 원 논문에서 ref 4·5·8의 근거 직접성 문제 확인(§4)</td><td>모든 인용 연결이 순환은 아님</td><td>"보고가 여러 건"이라면 <strong>독립 사례 수를 셀 것</strong></td></tr>
+        <tr><td>P4 임상 진입 장벽</td><td>가능성이 있어도 주류 의학에서 임상시험 단계까지 갈 수 없다</td><td>특허 만료 약물은 상업적 유인이 약함</td><td>공공·학계 주도 시험 존재(예: ADD-ASPIRIN, 메트포르민 MA.32)</td><td>"불가능"이 아닌 <strong>"어렵고 느리다"</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="ai"><span class="tag">AI 클로드 주석</span>네 명제는 모두 실재하는 구조를 가리킨다. 다만 "의도"나 "절대"로 표현하면 반박 한 건에 전체가 무너진다. 같은 내용을 "구조"와 "확률"로 재진술하면 의사가 읽어도 공정하다고 느끼고, 진료실에서 실제로 쓸 수 있는 논거가 된다. 그리고 P1~P3를 의료계 문헌에만 적용하면 그 자체가 편향이 되므로, 7단계의 마지막 단계는 거울(우리 쪽 자료에 같은 질문 적용)로 설계되었다.</div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0}
+.duo .cell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.meter{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:8px 0 4px;display:flex}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;margin:18px 0}
+.fig svg{width:100%;height:auto;display:block}
+.cg{display:grid;gap:10px;margin:18px 0}.cgrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}.cl,.cr{background:var(--panel);border:1px solid var(--vi);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--soft)}.cl b,.cr b{display:block;color:var(--ink);font-weight:500}.cr.am{border-color:var(--am)}.cr.am b{color:var(--am)}.cr.ro{border-color:var(--ro)}.cr.ro b{color:var(--ro)}.ca{font-size:13px;text-align:center;white-space:nowrap}@media(max-width:640px){.cg{gap:22px}.cgrow{grid-template-columns:1fr;gap:6px}.ar{display:inline-block;transform:rotate(90deg)}.ca{text-align:left;padding-left:12px}}
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0}
+.risk div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+</style>
+<section class="band" id="s4">
+  <div class="wrap">
+    <div class="idx">§4 · 편향의 구조</div>
+    <h2>이중 비대칭과 인용 그래프</h2>
+    <div class="duo">
+      <div class="cell"><strong class="c-ro">부작용 증례보고</strong>
+        <div class="meter" aria-hidden="true"><span style="width:28%;background:var(--ok)"></span><span style="width:72%;background:var(--ro)"></span></div>
+        <div style="font-size:14px;color:var(--soft)">출판되기 쉬운 쪽: 악화 사례 → 문헌상 위험 과대 표시</div></div>
+      <div class="cell"><strong class="c-cy">전임상 실험논문</strong>
+        <div class="meter" aria-hidden="true"><span style="width:72%;background:var(--cy)"></span><span style="width:28%;background:#4a5562"></span></div>
+        <div style="font-size:14px;color:var(--soft)">출판되기 쉬운 쪽: 양성 결과 → 문헌상 유망성 과대 표시</div></div>
+    </div>
+    <p style="font-size:14px;color:var(--soft)">막대 비율은 방향을 보여주는 개념도이며 실측값이 아니다.</p>
+    <h3>원 논문의 인용 그래프</h3>
+    <div class="cg" role="list" aria-label="원 논문의 세 주장과 인용된 참고문헌의 실제 성격">
+      <div class="cgrow" role="listitem"><div class="cl"><b>주장 A</b>포괄적 동물연구에서 효과 없음</div><div class="ca c-am">범위 과장 <span class="ar">→</span></div><div class="cr am"><b>ref 4 · Jung 2023</b>암종 1 · 쥐 6~7마리/군 · 10일</div></div>
+      <div class="cgrow" role="listitem"><div class="cl"><b>주장 B</b>펜벤다졸이 종양 성장 촉진 가능</div><div class="ca c-ro">약물 불일치 <span class="ar">→</span></div><div class="cr ro"><b>ref 5 · Martarelli 2008</b>메벤다졸 논문 (다른 약물)</div></div>
+      <div class="cgrow" role="listitem"><div class="cl"><b>주장 C</b>펜벤다졸 간독성 선행 보고 (RUCAM +2)</div><div class="ca c-ro">주제 불일치 <span class="ar">→</span></div><div class="cr ro"><b>ref 8 · Dougan 2021</b>면역항암제 간염 지침 (다른 주제)</div></div>
+    </div>
+    <p style="font-size:15px;color:var(--soft)">각 연결은 원 논문 PDF의 본문과 참고문헌 목록을 대조하여 확인했다.</p>
+    <h3>결론의 재구성: 위험 요인 분해</h3>
+    <div class="risk">
+      <div><strong class="c-am">약 자체</strong><br>펜벤다졸의 내재적 간독성 — 가능성 높음, 단정 불가</div>
+      <div><strong class="c-am">무감독 복용</strong><br>의료진 미고지, 간기능 모니터링 부재</div>
+      <div><strong class="c-am">자가 증량</strong><br>주간 노출 약 2.3배 증가 후 7일</div>
+      <div><strong class="c-am">병용</strong><br>동종요법 드롭 동시 시작, 면역항암제 진행 중</div>
+    </div>
+    <p>데이터가 지지하는 결론의 범위: <strong>"감독 없이, 모니터링 없이 자가 증량하는 것은 위험할 수 있다."</strong> "펜벤다졸 금지"까지는 이 증례 하나로 지지되지 않는다.</p>
+  </div>
+</section>
+
+<style>
+.pipe{display:grid;gap:8px;margin:18px 0}
+.pstep{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:stretch}
+.pstep .k{border-radius:8px;display:grid;place-items:center;font:500 18px "JetBrains Mono",monospace;background:var(--panel2);border:1px solid var(--line)}
+.pstep .b{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.pstep.br .k{border-color:var(--am);color:var(--am)}.pstep.mi .k{border-color:var(--vi);color:var(--vi)}
+.br2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-top:6px}
+.br2 span{background:var(--panel2);border-radius:6px;padding:6px 10px;font-size:14.5px}
+</style>
+<section class="band" id="s5">
+  <div class="wrap">
+    <div class="idx">§5 · 질문의 구조화</div>
+    <h2>7단계 아키텍처: 공통 척추와 유형별 분기</h2>
+    <p>1·2·4·6·7단계는 연구 유형과 무관한 공통 척추이고, 3·5단계만 연구 유형에 따라 갈라진다. 증례보고의 핵심 질문은 "이 약이 원인이었나"이고, 실험논문의 핵심 질문은 "이 실험 조건이 사람에게 옮겨지는가"이기 때문이다.</p>
+    <div class="pipe">
+      <div class="pstep"><span class="k">1</span><div class="b"><strong>유형·출처</strong> — 근거 등급, 이해충돌(재무·비재무), 반론·정정·철회</div></div>
+      <div class="pstep"><span class="k">2</span><div class="b"><strong>사실/해석 분리</strong> — 수치 대 동사(induced/associated), 통계적 유의성 대 효과 크기</div></div>
+      <div class="pstep br"><span class="k">3</span><div class="b"><strong>분기 A</strong><div class="br2"><span><b>증례</b> 인과 사슬: 대체 원인, 동시 노출 시간표, 누락 검사, dechallenge/rechallenge, RUCAM 항목별 검토</span><span><b>실험</b> 외적 타당도: 도달 가능 농도, ADME·투여 경로, 대조군, 면역 정상 모델, 투여 시점, 측정 지표</span></div></div></div>
+      <div class="pstep"><span class="k">4</span><div class="b"><strong>인용 추적</strong> — 다른 약물, 다른 암종, 동물→사람 전용, 순환 인용, 독립 사례 수</div></div>
+      <div class="pstep br"><span class="k">5</span><div class="b"><strong>분기 B</strong><div class="br2"><span><b>증례</b> 반사실적 출판 가능성, 분모 부재</span><span><b>실험</b> 음성 결과의 행방, 재현성, 전체 근거 등급</span></div></div></div>
+      <div class="pstep"><span class="k">6</span><div class="b"><strong>결론 범위</strong> — 위험 요인 분해, "효과 없음"의 범위, 사후 선택(post hoc), 실행 가능한 행동</div></div>
+      <div class="pstep mi"><span class="k">7</span><div class="b"><strong>거울</strong> — 병용 치료, 기록 유무, 이해관계, 호전되지 않은 사례 집계</div></div>
+    </div>
+    <h3>실험논문용 검증 사례: Jung 2023</h3>
+    <table class="stack">
+      <thead><tr><th>단계</th><th>판독 결과</th></tr></thead>
+      <tbody>
+        <tr><td>1 유형</td><td>🟥 전임상. 외부 연구비·이해충돌 없음 신고</td></tr>
+        <tr><td>2 분리</td><td>시험관: IC50 0.05 µg/mL, G2/M 정지. 생체: 25 mg/kg에서 종양 무게 통계적 차이 없음, 단 평균값은 펜벤다졸군이 최대</td></tr>
+        <tr><td>3 외적 타당도</td><td>면역 정상 C57BL/6 syngeneic 모델, 종양 약 100 mm³에서 시작, 복강 주사(경구 흡수 불량 때문), day 0·3·6 투여, day 10 희생, n = 6 또는 7. 세포실험 농도는 낮았음 → 농도 문제가 아닌데도 생체에서 실패</td></tr>
+        <tr><td>4 인용</td><td>Krishnan 2026이 이 한 편을 "comprehensive animal studies using clinically relevant models"의 근거로 인용 → 범위 과장</td></tr>
+        <tr><td>5 재현</td><td>같은 연구실(교신저자 주홍구)의 이전 양성 결과(ref 7·8, HL-60 백혈병 세포, 2020·2021)와 이번 음성 결과가 모두 출판됨</td></tr>
+        <tr><td>6 범위</td><td>"이 모델·용량·경로에서 단독 효과 없음"까지. 40 mg/kg 별도 실험에서 종양 무게 증가, 체중 감소(보충자료 Figure S1)</td></tr>
+        <tr><td>7 거울</td><td>저자는 PD-L1 증가를 면역 억제로 해석. PD-1 억제제 병용 시 달라질 수 있다는 반대 가설은 <span class="c-ro">검증되지 않은 가설</span>이며 병용군이 없어 어느 쪽도 확인 불가</td></tr>
+      </tbody>
+    </table>
+    <h3>근거 등급 표기</h3>
+    <table class="stack">
+      <thead><tr><th>등급</th><th>설계</th><th>이 문서의 해당 자료</th></tr></thead>
+      <tbody>
+        <tr><td>🟥 전임상</td><td>세포·동물 실험</td><td>Jung 2023, Supple이 인용한 벤즈이미다졸 실험들</td></tr>
+        <tr><td>🟧 증례</td><td>개별 사례 보고</td><td>Krishnan 2026</td></tr>
+        <tr><td>🟨 관찰연구</td><td>후향적·코호트</td><td>해당 없음</td></tr>
+        <tr><td>🟩 임상시험</td><td>진행 중 / 결과 있음</td><td>이 문서에서 다룬 자료 중 해당 없음</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Jung H, Kim SY, Joo HG. Fenbendazole Exhibits Differential Anticancer Effects In Vitro and In Vivo in Models of Mouse Lymphoma. <i>Curr Issues Mol Biol</i> 2023;45:8925-8938. <a href="https://doi.org/10.3390/cimb45110560">https://doi.org/10.3390/cimb45110560</a></div>
+  </div>
+</section>
+
+<style>
+.vt{font:500 13px "JetBrains Mono",monospace}
+.y{color:var(--ok)}.p{color:var(--am)}.n{color:var(--ro)}.u{color:var(--soft)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:16px 0}
+.types div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ro);border-radius:10px;padding:14px 16px;font-size:15px}
+.vline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.vline div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+.vline b{display:block;font:500 15px "JetBrains Mono",monospace;color:var(--cy)}
+@media(max-width:640px){.vline{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="s6">
+  <div class="wrap">
+    <div class="idx">§6 · 외부 AI 교차검증</div>
+    <h2>세 AI의 판정과 원문 재대조</h2>
+    <p>v1 완성 후 동일한 검증 프롬프트(사실 10항목 지정 대조, 논리·공정성, 안전성, 독자 눈높이)를 세 AI에 주고, 모든 지적을 원문 PDF로 재대조한 뒤에만 반영했다.</p>
+    <div class="vline">
+      <div><b>v1</b>최초 작성 + Jung 2023 원문 확인</div>
+      <div><b>v2</b>Gemini 반영: 비재무적 이해충돌, 동시 노출 시간표, ADME, 통계 대 효과 크기, 진료실 세 문장</div>
+      <div><b>v3</b>Qwen 반영: "표준치료 우선" 명확화, RUCAM 주관성, 세포 농도 현실성</div>
+      <div><b>v4</b>DeepSeek 반영: 거울 체크리스트, 선택성, 사전 등록, 원문 인용 보강</div>
+    </div>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>항목</th><th>Gemini</th><th>Qwen</th><th>DeepSeek</th><th>원문 재대조</th></tr></thead>
+      <tbody>
+        <tr><td>a 환자·용량·수치</td><td class="vt p">부분</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">확인</td></tr>
+        <tr><td>b induced→associated</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">확인</td></tr>
+        <tr><td>c ref 5·8 성격</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt u">확인 불가</td><td class="vt y">확인</td></tr>
+        <tr><td>d 검증 불가 인정</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">확인</td></tr>
+        <tr><td>e Supple 이해충돌</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">확인</td></tr>
+        <tr><td>f 실험 조건</td><td class="vt n">일치*</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">확인(n = 6 또는 7)</td></tr>
+        <tr><td>g 25·40 mg/kg</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt n">주의(높음)</td><td class="vt y">확인(Fig. S1)</td></tr>
+        <tr><td>h 면역결핍 모델 정리</td><td class="vt p">부분</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt y">확인(저자 정리, 전수조사 아님)</td></tr>
+        <tr><td>i ref 7·8 같은 연구실</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt p">확인 필요</td><td class="vt y">확인(HL-60)</td></tr>
+        <tr><td>j "comprehensive" 과장</td><td class="vt y">일치</td><td class="vt y">일치</td><td class="vt p">확인 필요</td><td class="vt y">확인(원문 서론)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:14px;color:var(--soft)">* Gemini는 "대조군 6마리, 나머지 7마리"로 배분을 특정했으나 원문은 "n = 6 or 7"만 기재. 판정 자체는 맞았지만 근거 서술에 원문에 없는 세부를 추가했다. Qwen과 DeepSeek은 v1을 검토했다.</p>
+    <h3>관찰된 AI 검증 오류 유형</h3>
+    <div class="types">
+      <div><strong>세부 날조</strong><br>판정은 맞으나 원문보다 구체적인 세부를 생성(Gemini의 군별 마리 수). 그럴듯해서 가장 발견하기 어렵다.</div>
+      <div><strong>버전 혼동 + 과신</strong><br>구버전을 검토하고도 "100% 확인, 보류 항목 없음"(Qwen). 자기 확신 문장은 검증 품질의 지표가 아니다.</div>
+      <div><strong>거짓 경보</strong><br>원문에 있는 사실을 "원문 범위 밖일 수 있음, 심각도 높음"으로 표시(DeepSeek의 40 mg/kg). 접근 실패를 오류 가능성으로 전환.</div>
+    </div>
+    <div class="ai"><span class="tag">AI 클로드 주석</span>세 AI 모두 원문 일부에 접근하지 못했고, 그 공백을 처리하는 방식이 달랐다. 공백을 세부로 채우거나(날조), 무시하거나(과신), 의심으로 바꿨다(거짓 경보). 어느 경우든 교정 수단은 같았다. 지적을 하나씩 원문과 대조하는 것이다. AI 교차검증은 원문 대조를 대신하지 못하고, <strong>어디를 대조할지 알려 주는 도구</strong>로 쓸 때 가치가 있다. 이 문서를 작성한 Claude의 판독도 같은 원칙의 적용 대상이다.</div>
+  </div>
+</section>
+
+<style>
+.proto{counter-reset:p;list-style:none;padding:0;margin:18px 0;display:grid;gap:8px}
+.proto li{counter-increment:p;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 54px}
+.proto li::before{content:counter(p);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:6px;background:var(--panel2);border:1px solid var(--cy);color:var(--cy);display:grid;place-items:center;font:500 14px "JetBrains Mono",monospace}
+.proto .gate{display:block;font-size:14px;color:var(--am);margin-top:4px}
+.code{background:#0a0d11;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.code pre{margin:0 0 10px;font:13.5px/1.7 "JetBrains Mono","Noto Sans KR",monospace;white-space:pre-wrap;color:#d6dde6}
+.code .k{color:var(--am)}
+.copy{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--cy);background:transparent;color:var(--cy);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+</style>
+<section class="band" id="s7">
+  <div class="wrap">
+    <div class="idx">§7 · 사용 프로토콜</div>
+    <h2>7단계 문서를 재현 가능하게 쓰는 법</h2>
+    <p>배포 파일: 「논문 비판적 읽기 7단계 — ① 증례보고용 v4」(부작용·개별 사례), 「② 실험논문용 v4」(세포·동물·임상시험). 두 문서는 독립적으로 읽히며 끝에 한 장 요약 체크리스트가 있다.</p>
+    <ol class="proto">
+      <li><strong>유형 판정</strong> — 증례/증례군이면 ①, 시험관·동물·임상시험이면 ②.<span class="gate">관문: 근거 등급(🟥🟧🟨🟩)을 먼저 붙이고 시작</span></li>
+      <li><strong>출판 후 문헌 검색</strong> — 제목으로 재검색해 letter, reply, correction, retraction 확인.<span class="gate">관문: 이번 사례처럼 서신 교환이 결론 강도를 바꿀 수 있음</span></li>
+      <li><strong>사실 추출표</strong> — 날짜·용량·수치를 시간순으로, 해석 동사와 분리.</li>
+      <li><strong>분기 질문(3·5단계)</strong> — 유형별 체크리스트 수행. "확인 불가"를 정식 답으로 기록.</li>
+      <li><strong>인용 추적</strong> — 결론을 떠받치는 참고문헌 최소 2~3개를 실제로 열람.<span class="gate">관문: 약물·암종·모델·주제 일치 여부</span></li>
+      <li><strong>결론 범위 재진술</strong> — 위험 요인 분해 후 데이터가 지지하는 최대 범위를 한 문장으로.</li>
+      <li><strong>거울</strong> — 같은 질문을 커뮤니티 자료와 비판자에게 적용.</li>
+      <li><strong>임상 환원</strong> — 「진료실에서 쓸 수 있는 세 문장」으로 담당 의사와 공유. 결정은 주치의와 함께.</li>
+    </ol>
+    <h3>AI 보조 분석 프롬프트</h3>
+    <div class="code">
+<pre id="pr"><span class="k">[첨부]</span> 분석할 논문 PDF + 해당 유형의 「논문 비판적 읽기 7단계」 md 파일
+
+첨부한 7단계 문서의 순서대로 첨부한 논문을 분석해 주세요.
+<span class="k">제약 조건</span>
+- 단계마다 원문에서 확인한 사실과 당신의 해석·추론을 구분할 것
+- 근거마다 원문의 쪽·절·그림 번호를 제시할 것
+- 원문에서 찾을 수 없으면 추측하지 말고 "확인 불가"로 쓸 것
+- 참고문헌을 근거로 쓸 때는 그 문헌이 실제로 같은 약물·암종·모델인지 밝힐 것
+- 복용량·복용 방법을 권하지 말 것
+<span class="k">출력</span>
+1) 단계별 판독표  2) 데이터가 지지하는 결론의 최대 범위(한 문장)
+3) 확인하지 못한 것 목록  4) 담당 의사에게 물을 질문 3개</pre>
+      <button class="copy" data-t="pr">프롬프트 복사</button>
+    </div>
+    <p style="font-size:15px;color:var(--soft)">AI의 출력은 §6의 오류 유형(세부 날조, 버전 혼동·과신, 거짓 경보)을 기준으로 원문과 다시 대조한다.</p>
+  </div>
+</section>
+
+<style>
+.lim{display:grid;gap:8px;margin:16px 0}
+.lim div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ro);border-radius:8px;padding:12px 14px}
+.boundary{border:1px solid var(--ro);border-radius:10px;padding:16px 18px;margin-top:22px;background:#1f151a}
+.close{font-family:"Noto Serif KR",serif;font-size:20px;line-height:1.6;margin:28px 0 0}
+</style>
+<section class="band" id="s8">
+  <div class="wrap">
+    <div class="idx">§8 · 한계</div>
+    <h2>이 방법론이 구조적으로 대체하지 못하는 것</h2>
+    <div class="lim">
+      <div>7단계는 <strong>판독 품질</strong>을 높일 뿐, 증례 하나에서 없는 데이터(간생검, LDH, 재투여)를 만들어 내지 못한다. "확인 불가"는 결론이 아니라 기록이다.</div>
+      <div>출판 비대칭은 방향만 추론할 수 있고 크기는 계량할 수 없다. 분모(복용 인구)가 없으면 위험의 빈도는 어느 쪽으로도 말할 수 없다.</div>
+      <div>이 문서의 판독은 원 논문, 서신 2편, Jung 2023 원문에 근거한다. 서신의 일부 세부와 Supple이 인용한 외부 연구 원문은 전수 대조하지 않았다.</div>
+      <div>개별 환자의 치료 판단을 대신하지 않는다. 같은 논문이라도 환자의 간 기능, 병용 약물, 치료 단계에 따라 의미가 달라진다.</div>
+    </div>
+    <div class="boundary"><strong class="c-ro">안전 경계.</strong> 이 커뮤니티의 기본 틀은 표준치료 + 보완적 시도이며, 의사가 권하는 표준치료가 먼저다. 보완적 시도는 담당 의사와 상의해 표준치료를 방해하지 않는 범위에서만 한다. 문서에 등장하는 약물은 분석을 위한 예시이며 권고가 아니다. 복용·병용·중단의 최종 결정은 주치의의 몫이다. AI는 결정이 아니라 더 나은 질문을 준비하는 도구다.</div>
+    <p class="close">의료계 문헌이든 우리 쪽 자료든, 같은 질문을 같은 순서로.<br>그것이 근거 위에서 가능성을 열어 두는 방법이다.</p>
+    <p style="font-size:14px;color:var(--soft);margin-top:20px">문제의식·질문: 꿈많은사람2 · 판독 정리 및 「AI 클로드 주석」: Claude · 교차검증: Gemini, Qwen, DeepSeek</p>
+  </div>
+</section>
+
+<script>
+{
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+    const t=document.getElementById(b.dataset.t).textContent;
+    const orig=b.textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch(e){b.textContent='직접 선택해 복사해 주세요'}
+    setTimeout(()=>b.textContent=orig,2500);
+  }));
+}
+</script>
+</body>
+</html>

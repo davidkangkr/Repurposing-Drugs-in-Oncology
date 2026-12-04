@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돋보기와 거울로 읽은 논문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 차분한 이야기꾼. 불안한 독자 곁에 앉아 같이 읽는 목소리
+   IDEA: 한 사람의 독서 노트 — 돋보기(논문을 자세히)와 거울(우리 자신도 똑같이)
+   PICTURE: 첫 화면의 돋보기+거울 그림, 장마다 세로 흐름도
+   COLOUR/TYPE: 종이색 바탕, 짙은 먹색 글씨, 청록(돋보기)·호박색(거울)·초록(안전)·노랑(주의) / Noto Serif KR 제목 + Noto Sans KR 본문
+   LAYOUT: 한 줄 세로 흐름, 폭 720px, 휴대폰 우선 */
+:root{color-scheme:light;--bg:#fbf6ec;--paper:#fffdf8;--ink:#2b2420;--soft:#6b5f55;--line:#e3d8c6;--lens:#1f7a78;--lens-bg:#e4f2f0;--mirror:#b26a12;--mirror-bg:#fbefd9;--safe:#2f7d3e;--safe-bg:#e6f3e7;--warn:#9a6b00;--warn-bg:#fff4d1;--ai:#4b5a78;--ai-bg:#eef1f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.85 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.3;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,5vw,34px)}h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:var(--lens)}
+:focus-visible{outline:3px solid var(--lens);outline-offset:3px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.band{padding:56px 0}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+@media print{.reveal{opacity:1;transform:none}.copy{display:none}body{font-size:14px}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 20px 24px;text-align:center}
+.hero .kicker{color:var(--soft);font-size:16px}
+.hero h1{font-size:clamp(30px,7vw,46px);margin:.3em 0 .4em}
+.hero svg{width:100%;max-width:420px;height:auto;display:block;margin:8px auto 20px}
+.byline{color:var(--soft);font-size:15px}
+.meta-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-align:left;margin-top:24px}
+.meta-box .row{display:flex;gap:12px;align-items:flex-start;margin:.5em 0}
+.meta-box .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+</style>
+<header class="hero wrap">
+  <div class="kicker">히포크라테스의 친구들 · 해외 사례 분석집</div>
+  <h1>논문 한 편을<br>돋보기와 거울로 읽어 본 기록</h1>
+  <svg viewBox="0 0 420 230" role="img" aria-label="논문 위에 놓인 돋보기와 그 옆의 거울 그림">
+    <rect x="30" y="40" width="170" height="170" rx="10" fill="#fffdf8" stroke="#d8cbb4" stroke-width="2"/>
+    <g fill="#cbbfa9"><rect x="50" y="62" width="120" height="9" rx="4"/><rect x="50" y="84" width="130" height="7" rx="3"/><rect x="50" y="102" width="110" height="7" rx="3"/><rect x="50" y="120" width="125" height="7" rx="3"/><rect x="50" y="138" width="95" height="7" rx="3"/><rect x="50" y="156" width="118" height="7" rx="3"/><rect x="50" y="174" width="80" height="7" rx="3"/></g>
+    <circle cx="140" cy="118" r="46" fill="#e4f2f0" fill-opacity=".75" stroke="#1f7a78" stroke-width="8"/>
+    <rect x="166" y="150" width="16" height="64" rx="7" transform="rotate(-40 174 182)" fill="#1f7a78"/>
+    <ellipse cx="310" cy="112" rx="62" ry="80" fill="#fbefd9" stroke="#b26a12" stroke-width="8"/>
+    <path d="M282 72 q14 -14 34 -6" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="300" y="190" width="20" height="26" rx="4" fill="#b26a12"/><rect x="276" y="212" width="68" height="10" rx="5" fill="#b26a12"/>
+  </svg>
+  <p style="text-align:left">이런 논문을 보면 <strong>"아, 먹지 말라는 거구나"</strong> 하고 덮기 쉽습니다. 저도 처음엔 그랬습니다. 그런데 질문을 하나씩 던져 보니 결론이 조금씩 달라졌습니다. 이 글은 그 <strong>생각이 흘러간 길</strong>을 그대로 따라가 보는 기록입니다.</p>
+  <div class="meta-box">
+    <div class="row"><span class="ic" style="background:var(--lens)">돋</span><div><strong>돋보기</strong> — 논문을 자세히 들여다봅니다. 무엇이 확실하고 무엇이 아직 모르는 것인지 가려냅니다.</div></div>
+    <div class="row"><span class="ic" style="background:var(--mirror)">거</span><div><strong>거울</strong> — 같은 질문을 우리 자신에게도 던집니다. 우리에게 유리한 이야기도 똑같은 잣대로 봅니다.</div></div>
+  </div>
+  <p class="byline" style="margin-top:18px">글·질문: 꿈많은사람2 · 정리와 「AI 클로드 주석」: Claude · 2026년 12월 4일</p>
+</header>
+
+<style>
+.journey{display:grid;gap:0;margin-top:8px}
+.jstep{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;text-decoration:none;color:inherit}
+.jstep .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;background:var(--lens)}
+.jstep .t{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;line-height:1.55}
+.jstep .t small{display:block;color:var(--soft);font-size:15px}
+.jstep:hover .t{border-color:var(--lens)}
+.jarrow{width:48px;height:26px;display:grid;place-items:center;color:var(--line);font-size:22px}
+.jstep.m .n{background:var(--mirror)}
+</style>
+<section class="band" style="padding-top:24px">
+  <div class="wrap">
+    <h2>생각이 흘러간 길</h2>
+    <p>일곱 개의 장으로 나눴습니다. 눌러서 바로 가 볼 수 있습니다.</p>
+    <nav class="journey" aria-label="장 목록">
+      <a class="jstep" href="#ch1"><span class="n">1</span><span class="t">논문을 읽다<small>첫 결론: "펜벤다졸 먹지 마"</small></span></a>
+      <div class="jarrow">↓</div>
+      <a class="jstep" href="#ch2"><span class="n">2</span><span class="t">편지가 있었다<small>반론과 답신, 흔들린 확신</small></span></a>
+      <div class="jarrow">↓</div>
+      <a class="jstep" href="#ch3"><span class="n">3</span><span class="t">왜 이렇게 물었나<small>꿈많은사람2의 문제의식 네 가지</small></span></a>
+      <div class="jarrow">↓</div>
+      <a class="jstep m" href="#ch4"><span class="n">4</span><span class="t">문제의식을 거울에 비추다<small>맞는 부분과 다르게 볼 부분</small></span></a>
+      <div class="jarrow">↓</div>
+      <a class="jstep" href="#ch5"><span class="n">5</span><span class="t">질문을 일곱 계단으로<small>「논문 비판적 읽기 7단계」의 탄생</small></span></a>
+      <div class="jarrow">↓</div>
+      <a class="jstep m" href="#ch6"><span class="n">6</span><span class="t">AI 셋에게 검사받다<small>v1에서 v4까지</small></span></a>
+      <div class="jarrow">↓</div>
+      <a class="jstep" href="#ch7"><span class="n">7</span><span class="t">이제 직접 써 보기<small>다음 논문은 내가 읽는다</small></span></a>
+    </nav>
+  </div>
+</section>
+
+<style>
+.ch{border-top:1px solid var(--line)}
+.chno{display:inline-block;font-size:15px;color:#fff;background:var(--lens);border-radius:999px;padding:2px 14px;margin-bottom:12px}
+.chno.m{background:var(--mirror)}
+.tl{list-style:none;margin:20px 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:2px}
+.tl li{position:relative;padding:0 0 18px 48px;line-height:1.6}
+.tl li::before{content:"";position:absolute;left:6px;top:6px;width:21px;height:21px;border-radius:50%;background:var(--paper);border:4px solid var(--lens)}
+.tl li.hot::before{border-color:#c0392b;background:#fbe3df}
+.tl li.ok::before{border-color:var(--safe);background:var(--safe-bg)}
+.tl small{display:block;color:var(--soft);font-size:15px}
+.bars{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.bar{margin:10px 0}.bar .lbl{display:flex;justify-content:space-between;font-size:16px}
+.bar .track{height:22px;background:#f1e9db;border-radius:11px;overflow:hidden}
+.bar .fill{height:100%;border-radius:11px}
+.note{border-radius:14px;padding:16px 18px;margin:20px 0;line-height:1.7}
+.note.warn{background:var(--warn-bg);border-left:6px solid var(--warn)}
+.note.safe{background:var(--safe-bg);border-left:6px solid var(--safe)}
+.sticky{background:#fff3a8;transform:rotate(-1.5deg);padding:18px 20px;border-radius:4px;box-shadow:0 6px 14px rgba(80,60,20,.15);font-family:"Noto Serif KR",serif;font-size:22px;max-width:420px;margin:24px auto;text-align:center}
+.reasons{display:grid;gap:12px;margin:16px 0}
+.reasons div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;line-height:1.6}
+.reasons b{color:var(--lens)}
+.ask{background:var(--lens-bg);border-radius:14px;padding:16px 18px;margin:22px 0}
+.ask .h{font-weight:700;color:var(--lens);margin-bottom:6px}
+.ask q{display:block;quotes:"“" "”";font-size:18px;margin:8px 0;padding-left:14px;border-left:3px solid var(--lens)}
+.src{font-size:15px;color:var(--soft);border-top:1px dashed var(--line);margin-top:28px;padding-top:12px;line-height:1.6}
+.src a{word-break:break-all}
+</style>
+<section class="band ch reveal" id="ch1">
+  <div class="wrap">
+    <span class="chno">1장</span>
+    <h2>논문을 읽다</h2>
+    <p>2026년 초, 미국 존스홉킨스 소화기내과 의사들이 환자 한 명의 이야기를 논문으로 냈습니다. 이렇게 환자 한 명의 경과를 자세히 쓴 논문을 <strong>증례보고</strong>라고 합니다.</p>
+    <h3>무슨 일이 있었나</h3>
+    <ol class="tl">
+      <li>47세 여성, 대장암이 폐와 간으로 퍼진 상태<small>면역항암제(니볼루맙 nivolumab / 렐라틀리맙 relatlimab)를 9개월째 맞던 중</small></li>
+      <li>홀리스틱 치료사의 권유로 펜벤다졸(fenbendazole)을 먹기 시작<small>처음 6주는 일주일에 3번</small></li>
+      <li>매일 먹는 것으로 늘림<small>같은 무렵 동종요법 드롭도 시작</small></li>
+      <li class="hot">늘린 지 7일 뒤: 메스꺼움, 피로, 짙은 소변, 눈과 피부가 노래짐</li>
+      <li class="hot">입원: 간 수치가 크게 오름<small>한 달 전 검사에서는 정상이었음</small></li>
+      <li class="ok">펜벤다졸만 끊음 → 열흘 만에 간 수치가 크게 내려감<small>스테로이드도, 간 조직검사도 하지 않음</small></li>
+      <li class="ok">퇴원 한 달 뒤 면역항암제를 다시 맞음 → 간 문제 재발 없음</li>
+    </ol>
+    <div class="bars" role="img" aria-label="간 수치 ALT가 2,407에서 열흘 뒤 527로 내려감">
+      <div style="font-weight:700;margin-bottom:4px">간 수치(ALT)의 변화</div>
+      <div class="bar"><div class="lbl"><span>입원했을 때</span><span>2,407</span></div><div class="track"><div class="fill" style="width:100%;background:#c0392b"></div></div></div>
+      <div class="bar"><div class="lbl"><span>펜벤다졸을 끊고 열흘 뒤</span><span>527</span></div><div class="track"><div class="fill" style="width:22%;background:var(--warn)"></div></div></div>
+      <div style="font-size:15px;color:var(--soft)">단위 U/L. 논문에 나온 두 숫자만 그렸습니다. 열흘 사이에 약 78% 내려갔습니다.</div>
+    </div>
+    <h3 style="margin-top:28px">의사들은 왜 펜벤다졸을 범인으로 봤을까</h3>
+    <div class="reasons">
+      <div><b>시점</b> — 면역항암제 때문에 생기는 간염은 보통 치료 초기(6~12주)에 생깁니다. 이 환자는 9개월째였고, 펜벤다졸을 늘린 지는 딱 7일째였습니다.</div>
+      <div><b>회복</b> — 스테로이드 없이 금방 좋아졌습니다. 면역항암제 간염은 보통 오래가고 스테로이드가 필요합니다.</div>
+      <div><b>다시 맞기</b> — 면역항암제를 다시 맞았는데 간 문제가 재발하지 않았습니다.</div>
+      <div><b>점수</b> — 약 때문에 생긴 간 손상인지 점수로 매기는 도구(RUCAM)에서 8점, "가능성 높음"이 나왔습니다.</div>
+    </div>
+    <div class="sticky">첫 결론:<br>"펜벤다졸, 먹지 마."</div>
+    <p>여기까지만 읽으면 이 결론이 자연스럽습니다. 꿈많은사람2도 처음에는 이렇게 정리했습니다.</p>
+    <div class="ask"><div class="h">여기서 던질 수 있는 질문</div><q>이 논문은 몇 명의 이야기인가?</q><q>같은 시기에 바뀐 것이 펜벤다졸 하나뿐이었나?</q></div>
+    <div class="src">원 논문: Krishnan A 외. Differentiating fenbendazole-induced liver injury from immunotherapy hepatitis — the importance of structured causality assessment: A case report. <i>World J Clin Cases</i> 2026;14(2):116700. <a href="https://www.wjgnet.com/2307-8960/full/v14/i2/116700.htm">논문 보기</a></div>
+  </div>
+</section>
+
+<style>
+.letters{display:grid;gap:0;margin:20px 0}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.65}
+.letter .who{font-weight:700}.letter .when{font-size:15px;color:var(--soft)}
+.letter.a{border-left:6px solid var(--lens)}.letter.b{border-left:6px solid var(--mirror)}.letter.c{border-left:6px solid var(--ai)}
+.down{text-align:center;color:var(--soft);font-size:22px;line-height:1.6}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:22px 0;text-align:center}
+.swap div{border-radius:14px;padding:16px 8px}
+.swap .w{font-family:"Noto Serif KR",serif;font-size:clamp(22px,6vw,30px);font-weight:700;display:block}
+.swap .k{font-size:15px;color:var(--soft)}
+.admit{list-style:none;padding:0;margin:14px 0}
+.admit li{padding:8px 0 8px 34px;position:relative;line-height:1.6}
+.admit li::before{content:"✓";position:absolute;left:4px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--ai-bg);color:var(--ai);font-weight:700;font-size:14px;display:grid;place-items:center}
+</style>
+<section class="band ch reveal" id="ch2">
+  <div class="wrap">
+    <span class="chno">2장</span>
+    <h2>편지가 있었다</h2>
+    <p>"이 논문과 관련해서 저자가 쓴 편지가 있다고 들었어요." 이 한마디에서 이야기가 달라졌습니다. 찾아보니 같은 학술지에 편지 두 통이 차례로 실려 있었습니다.</p>
+    <div class="letters">
+      <div class="letter a"><div class="when">2026년 초</div><div class="who">원 논문</div>"펜벤다졸이 간 손상을 일으켰다."</div>
+      <div class="down">↓</div>
+      <div class="letter b"><div class="when">2026년 9월 6일</div><div class="who">반론 편지 — William Supple</div>"간 수치가 오른 건 펜벤다졸이 면역항암제를 도와 <strong>간의 암 덩어리가 파괴된 결과</strong>일 수도 있다. 이 점수 도구로는 둘을 구분할 수 없다."<div style="font-size:15px;color:var(--soft);margin-top:6px">편지를 쓴 사람은 펜벤다졸을 암 치료제로 소개하는 책의 저자라고 스스로 밝혔습니다.</div></div>
+      <div class="down">↓</div>
+      <div class="letter c"><div class="when">2026년 9월 26일</div><div class="who">저자 답신 — Krishnan & Woreta</div>"그 가설의 근거는 다른 비슷한 약들과 동물실험에서 빌려온 것이다. 그래도 우리 논문에 부족한 점이 있었다는 것은 인정한다."</div>
+    </div>
+    <h3>제목의 한 단어가 바뀌었습니다</h3>
+    <div class="swap" role="img" aria-label="원 논문 제목의 induced(유발)가 답신 제목에서 associated(연관)로 바뀜">
+      <div style="background:#fbe3df"><span class="k">원 논문 제목</span><span class="w">induced</span><span class="k">"일으켰다"</span></div>
+      <div style="font-size:28px;color:var(--soft)">→</div>
+      <div style="background:var(--ai-bg)"><span class="k">저자 답신 제목</span><span class="w">associated</span><span class="k">"관련이 있다"</span></div>
+    </div>
+    <h3>저자들이 답신에서 인정한 것</h3>
+    <ul class="admit">
+      <li>논문에 실린 정보만으로는 그 8점이라는 점수를 다른 사람이 다시 확인할 수 없다 (계산이 틀렸다는 뜻은 아님)</li>
+      <li>간의 암이 아주 조금 파괴됐을 가능성을 완전히 지울 수는 없다</li>
+      <li>함께 쓴 동종요법 드롭과 면역 반응도 영향을 줬을 수 있어서, 펜벤다졸 하나만 범인이라고 단정하기는 어렵다</li>
+    </ul>
+    <p>그러면서도 저자들은 분명히 말했습니다. <strong>간 수치가 이렇게 뛰는 것은 치료가 잘 되고 있다는 신호가 아니라 진료가 필요한 상황</strong>이고, 원인이 불확실하다고 해서 계속 먹거나 다시 먹어 볼 이유가 되지는 않는다고요.</p>
+    <div class="ask"><div class="h">여기서 던질 수 있는 질문</div><q>이 논문 뒤에 반론이나 답신이 나왔나?</q><q>반론을 쓴 사람에게는 어떤 이해관계가 있나?</q></div>
+    <div class="src">반론: Supple W. Letter to the Editor: Fenbendazole liver enzyme elevation in checkpoint inhibitor-treated patients as benzimidazole potentiated immunogenic tumor cell death. <i>World J Clin Cases</i> 2026;14(25):124046. <a href="https://www.wjgnet.com/2307-8960/full/v14/i25/124046.htm">편지 보기</a><br>답신: Krishnan A, Woreta TA. Letter to the Editor: Hepatocellular pattern is compatible with fenbendazole-associated drug-induced liver injury. <i>World J Clin Cases</i> 2026;14(27):127697. <a href="https://www.wjgnet.com/2307-8960/full/v14/i27/127697.htm">답신 보기</a></div>
+  </div>
+</section>
+
+<style>
+.bubbles{display:grid;gap:14px;margin:20px 0}
+.bub{position:relative;background:var(--paper);border:2px solid var(--mirror);border-radius:18px;padding:16px 18px 14px;line-height:1.65}
+.bub .num{position:absolute;top:-14px;left:16px;background:var(--mirror);color:#fff;border-radius:999px;padding:0 12px;font-size:15px}
+.bub .what{display:block;font-size:15px;color:var(--soft);margin-top:6px}
+</style>
+<section class="band ch reveal" id="ch3">
+  <div class="wrap">
+    <span class="chno">3장</span>
+    <h2>왜 이렇게 물었나</h2>
+    <p>편지를 찾아본 데는 이유가 있었습니다. 커뮤니티에서 이런 논문을 겉으로만 읽으면 오류가 많이 생긴다는 경험 때문이었습니다. 꿈많은사람2가 짚은 문제의식은 네 가지였습니다.</p>
+    <div class="bubbles">
+      <div class="bub"><span class="num">하나</span>"주류 의학의 증례보고에는 용도변경 약으로 <strong>좋아진 사례는 실리지 않고</strong>, 나빠진 사례만 실린다."<span class="what">→ 어떤 사례가 논문이 되는가의 문제</span></div>
+      <div class="bub"><span class="num">둘</span>"부작용의 원인을 <strong>'의사 동의 없이 먹었다'</strong>는 데로 돌리는 편견이 깊다."<span class="what">→ 결론을 어떤 틀로 짜는가의 문제</span></div>
+      <div class="bub"><span class="num">셋</span>"이런 논문들이 <strong>서로를 인용하면서</strong> 근거가 확실한 것처럼 다시 출판된다."<span class="what">→ 근거가 어떻게 쌓여 보이는가의 문제</span></div>
+      <div class="bub"><span class="num">넷</span>"용도변경 약에 가능성이 있어도 <strong>주류 의학에서는 임상시험 단계까지 갈 수 없다.</strong>"<span class="what">→ 근거가 왜 부족한가의 문제</span></div>
+    </div>
+    <p>그리고 질문이 이어졌습니다. <strong>"그렇다면 이런 논문이 나올 때마다, 우리는 어떤 질문을 단계적으로 해야 할까?"</strong></p>
+  </div>
+</section>
+
+<style>
+.ai{background:var(--ai-bg);border-radius:16px;padding:18px 20px;margin:22px 0;line-height:1.7;position:relative}
+.ai .tag{display:inline-block;background:var(--ai);color:#fff;font-size:14px;border-radius:6px;padding:1px 10px;margin-bottom:10px}
+.ai h3{font-size:20px;margin-bottom:.4em}
+.ai ul{margin:.3em 0 .6em;padding-left:1.2em}.ai li{margin:.35em 0}
+.saws{display:grid;gap:18px;margin:22px 0}
+.saw{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}
+.saw svg{width:100%;height:auto;display:block}
+.saw p{font-size:17px;margin:8px 0 0;line-height:1.6}
+.shift{display:grid;gap:10px;margin:22px 0}
+.shift div{border-radius:14px;padding:16px 18px;line-height:1.6}
+</style>
+<section class="band ch reveal" id="ch4">
+  <div class="wrap">
+    <span class="chno m">4장</span>
+    <h2>문제의식을 거울에 비추다</h2>
+    <p>문제의식이 날카로울수록 거울에도 비춰 봐야 합니다. 의료계 논문에 던진 질문을 이 문제의식 자체에도 똑같이 던져 봤습니다. 아래는 Claude가 맞다고 본 부분과 다르게 본 부분입니다.</p>
+
+    <div class="ai"><span class="tag">AI 클로드 주석</span>
+      <h3>맞다고 본 부분</h3>
+      <ul>
+        <li><strong>어떤 사례가 논문이 되는지에는 실제로 쏠림이 있습니다.</strong> 다만 의사들이 일부러 고른다기보다 구조의 문제입니다. 표준치료를 함께 받는 환자가 좋아지면, 그게 용도변경 약 덕분이라고 주장할 방법이 없습니다. 나빠지면 "표준치료 탓이 아니다"만 보이면 논문이 됩니다.</li>
+        <li><strong>인용이 근거를 부풀리는 모습도 이 논문에서 확인됐습니다.</strong> 펜벤다졸 간 독성의 근거로 붙은 문헌 중 하나는 다른 약(메벤다졸 mebendazole) 논문이었고, 하나는 면역항암제 지침이었습니다.</li>
+      </ul>
+      <h3>다르게 본 부분</h3>
+      <ul>
+        <li><strong>"절대 싣지 않는다"는 확인할 수 없습니다.</strong> 드물지만 주류 학술지에도 용도변경 약에 반응한 사례가 실린 적이 있습니다. "의도"보다 "구조"로 말해야 반박당하지 않습니다.</li>
+        <li><strong>바로 잡는 장치도 작동했습니다.</strong> 반론이 같은 학술지에 실렸고, 저자들은 "일으켰다"를 "관련이 있다"로 바꿨습니다.</li>
+        <li><strong>편향은 양쪽에 있습니다.</strong> 반론을 쓴 사람도 펜벤다졸 책의 저자였습니다.</li>
+        <li><strong>"갈 수 없다"보다 "어렵고 느리다"가 정확합니다.</strong> 특허가 끝난 약에는 돈을 댈 회사가 없지만, 공공기관과 학계가 주도한 임상시험도 실제로 있습니다.</li>
+      </ul>
+    </div>
+
+    <h3>논문이 쏠리는 방향은 두 가지입니다</h3>
+    <div class="saws">
+      <div class="saw">
+        <svg viewBox="0 0 320 150" role="img" aria-label="증례보고 시소: 위험 쪽으로 기울어 있음">
+          <polygon points="160,130 140,150 180,150" fill="#b9ab94"/>
+          <g transform="rotate(14 160 128)">
+            <rect x="30" y="122" width="260" height="10" rx="5" fill="#6b5f55"/>
+            <rect x="40" y="80" width="80" height="42" rx="8" fill="#e6f3e7" stroke="#2f7d3e" stroke-width="2"/>
+            <text x="80" y="107" text-anchor="middle" font-size="15" fill="#2f7d3e" font-family="Noto Sans KR">좋아진 사례</text>
+            <rect x="200" y="62" width="80" height="60" rx="8" fill="#fbe3df" stroke="#c0392b" stroke-width="2"/>
+            <text x="240" y="98" text-anchor="middle" font-size="15" fill="#c0392b" font-family="Noto Sans KR">나빠진 사례</text>
+          </g>
+        </svg>
+        <p><strong>부작용 증례보고</strong>는 나빠진 사례가 논문이 되기 쉬워서, 약이 <strong>실제보다 위험해 보입니다.</strong></p>
+      </div>
+      <div class="saw">
+        <svg viewBox="0 0 320 150" role="img" aria-label="실험논문 시소: 효과 있음 쪽으로 기울어 있음">
+          <polygon points="160,130 140,150 180,150" fill="#b9ab94"/>
+          <g transform="rotate(-14 160 128)">
+            <rect x="30" y="122" width="260" height="10" rx="5" fill="#6b5f55"/>
+            <rect x="40" y="62" width="80" height="60" rx="8" fill="#e4f2f0" stroke="#1f7a78" stroke-width="2"/>
+            <text x="80" y="98" text-anchor="middle" font-size="15" fill="#1f7a78" font-family="Noto Sans KR">효과 있음</text>
+            <rect x="200" y="80" width="80" height="42" rx="8" fill="#f1e9db" stroke="#b9ab94" stroke-width="2"/>
+            <text x="240" y="107" text-anchor="middle" font-size="15" fill="#6b5f55" font-family="Noto Sans KR">효과 없음</text>
+          </g>
+        </svg>
+        <p><strong>세포·동물 실험 논문</strong>은 "효과 있음"이 논문이 되기 쉬워서, 약이 <strong>실제보다 유망해 보입니다.</strong></p>
+      </div>
+    </div>
+    <p>앞쪽 쏠림만 지적하고 뒤쪽 쏠림을 놓치면 우리의 비판은 신뢰를 잃습니다. 그래서 <strong>거울</strong>이 필요합니다.</p>
+
+    <h3>그래서 결론은 이렇게 바뀌었습니다</h3>
+    <div class="shift">
+      <div style="background:#fbe3df;text-decoration:line-through;text-decoration-color:#c0392b">"펜벤다졸, 먹지 마."</div>
+      <div class="down" style="margin:-4px 0">↓</div>
+      <div style="background:var(--safe-bg)"><strong>"의사에게 알리지 않고, 검사 없이, 혼자 용량을 올리는 것은 위험할 수 있다."</strong><br><span style="font-size:16px;color:var(--soft)">펜벤다졸이 범인일 가능성이 가장 높지만 단정할 근거는 부족합니다. 그리고 원인이 무엇이든 간 수치가 이렇게 뛰는 것은 경고 신호입니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ladder{display:grid;gap:10px;margin:22px 0}
+.rung{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.5}
+.rung .k{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;background:var(--lens)}
+.rung.split{border:2px dashed var(--warn);background:var(--warn-bg)}
+.rung.split .k{background:var(--warn)}
+.rung.mir .k{background:var(--mirror)}
+.rung small{display:block;color:var(--soft);font-size:15px}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fork span{background:#fff;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.45}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:20px 0}
+.dish svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+</style>
+<section class="band ch reveal" id="ch5">
+  <div class="wrap">
+    <span class="chno">5장</span>
+    <h2>질문을 일곱 계단으로</h2>
+    <p>"어떤 질문을 단계적으로 해야 할까?"에 대한 답으로 일곱 개의 질문을 순서대로 묶었습니다. 처음에는 이번 같은 <strong>증례보고용</strong>으로 만들었습니다. 그런데 "다른 실험 논문에도 쓸 수 있을까?"라는 질문이 이어져서 <strong>실험논문용</strong>도 만들었습니다.</p>
+    <div class="ladder">
+      <div class="rung"><span class="k">1</span><div><strong>이 논문은 어떤 종류인가?</strong><small>환자 한 명 이야기? 세포 실험? 반론이나 정정이 나왔나? 이해관계는?</small></div></div>
+      <div class="rung"><span class="k">2</span><div><strong>사실과 해석을 나눴는가?</strong><small>숫자와 날짜는 따로, "일으켰다" 같은 단어는 따로</small></div></div>
+      <div class="rung split"><span class="k">3</span><div><strong>두 갈래로 나뉩니다</strong>
+        <div class="fork"><span><b>증례보고</b><br>정말 이 약이 원인이었나?</span><span><b>실험논문</b><br>이 실험 조건이 사람에게도 통할까?</span></div></div></div>
+      <div class="rung"><span class="k">4</span><div><strong>인용을 따라가 봤는가?</strong><small>붙어 있는 참고문헌을 실제로 열어 봅니다</small></div></div>
+      <div class="rung split"><span class="k">5</span><div><strong>두 갈래로 나뉩니다</strong>
+        <div class="fork"><span><b>증례보고</b><br>반대 결과였어도 논문이 됐을까?</span><span><b>실험논문</b><br>효과가 없었던 실험은 어디 있나?</span></div></div></div>
+      <div class="rung"><span class="k">6</span><div><strong>결론이 데이터보다 넓지 않은가?</strong><small>그래서 내가 실제로 바꿀 행동은 무엇인가?</small></div></div>
+      <div class="rung mir"><span class="k">7</span><div><strong>거울: 우리 쪽에도 같은 질문을 던졌는가?</strong><small>좋아진 이야기, 우리에게 유리한 논문에도 1~6단계를 똑같이</small></div></div>
+    </div>
+    <p style="font-size:17px;color:var(--soft)">1~6단계는 돋보기, 7단계는 거울입니다.</p>
+
+    <h3>실험논문용을 실제 논문으로 시험해 봤습니다</h3>
+    <p>원 논문은 펜벤다졸이 "동물실험에서 효과가 없었다"는 근거로 2023년 한국 연구팀(제주대 수의대)의 논문을 인용했습니다. 그 논문을 직접 열어 봤습니다.</p>
+    <div class="dish">
+      <svg viewBox="0 0 520 250" role="img" aria-label="왼쪽 배양접시에서는 암세포가 죽었지만 오른쪽 쥐 몸속에서는 종양이 줄지 않음">
+        <ellipse cx="130" cy="120" rx="105" ry="62" fill="#e4f2f0" stroke="#1f7a78" stroke-width="4"/>
+        <ellipse cx="130" cy="112" rx="88" ry="46" fill="#f4fbfa"/>
+        <g fill="#c9c2b6"><circle cx="95" cy="105" r="9"/><circle cx="125" cy="95" r="8"/><circle cx="160" cy="110" r="9"/><circle cx="110" cy="128" r="8"/><circle cx="148" cy="132" r="8"/></g>
+        <g stroke="#1f7a78" stroke-width="3"><line x1="88" y1="98" x2="102" y2="112"/><line x1="102" y1="98" x2="88" y2="112"/><line x1="118" y1="88" x2="132" y2="102"/><line x1="132" y1="88" x2="118" y2="102"/><line x1="153" y1="103" x2="167" y2="117"/><line x1="167" y1="103" x2="153" y2="117"/></g>
+        <text x="130" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#1f7a78" font-family="Noto Sans KR">배양접시: 암세포가 죽음</text>
+        <path d="M245 120 h30" stroke="#b9ab94" stroke-width="4" marker-end="url(#ah)"/>
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#b9ab94"/></marker></defs>
+        <ellipse cx="400" cy="125" rx="80" ry="48" fill="#efe6d6" stroke="#8a7b68" stroke-width="3"/>
+        <circle cx="462" cy="100" r="26" fill="#efe6d6" stroke="#8a7b68" stroke-width="3"/>
+        <circle cx="470" cy="94" r="4" fill="#2b2420"/><circle cx="448" cy="78" r="10" fill="#f6c9c0" stroke="#8a7b68" stroke-width="2"/>
+        <path d="M320 130 q-30 10 -36 40" stroke="#8a7b68" stroke-width="3" fill="none"/>
+        <circle cx="395" cy="122" r="22" fill="#e8a39a" stroke="#c0392b" stroke-width="3"/>
+        <text x="400" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#c0392b" font-family="Noto Sans KR">쥐의 몸속: 종양이 줄지 않음</text>
+      </svg>
+      <p style="font-size:17px;margin:12px 0 0">같은 약, 같은 암세포인데 <strong>배양접시와 살아 있는 몸에서 결과가 정반대</strong>였습니다. 이 실험은 면역이 정상인 쥐를 썼습니다. 저자들은 효과가 있었다는 기존 동물실험들이 주로 <strong>면역이 없는 쥐</strong>에서 나왔다고 정리했습니다.</p>
+    </div>
+    <div class="note warn"><strong>하지만 이 논문 한 편으로 "효과 없음이 입증됐다"고 말하는 것도 과장입니다.</strong> 암 한 종류, 쥐 6~7마리, 주사 3번, 열흘짜리 실험이었습니다. 쥐에게 입으로 먹이지 않고 배 속에 주사했다는 점도 사람과 다릅니다. 그런데 원 논문은 이 한 편을 "포괄적인 동물연구들"이라고 불렀습니다. 4단계(인용 따라가기)가 실제로 걸러낸 사례입니다.</div>
+    <div class="src">Jung H, Kim SY, Joo HG. Fenbendazole Exhibits Differential Anticancer Effects In Vitro and In Vivo in Models of Mouse Lymphoma. <i>Curr Issues Mol Biol</i> 2023;45:8925-8938. <a href="https://doi.org/10.3390/cimb45110560">논문 보기</a></div>
+  </div>
+</section>
+
+<style>
+.vers{list-style:none;margin:20px 0;padding:0;display:grid;gap:0}
+.ver{display:grid;grid-template-columns:64px 1fr;gap:14px}
+.ver .v{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;background:var(--paper);border:3px solid var(--lens);color:var(--lens)}
+.ver.fin .v{background:var(--lens);color:#fff}
+.ver .d{padding:6px 0 22px;line-height:1.6}
+.ver .d small{display:block;font-size:15px;color:var(--soft)}
+.gap{width:64px;height:16px;display:grid;place-items:center;color:var(--line)}
+.mirrorbox{background:var(--mirror-bg);border-left:6px solid var(--mirror);border-radius:14px;padding:16px 18px;margin:20px 0;line-height:1.7}
+</style>
+<section class="band ch reveal" id="ch6">
+  <div class="wrap">
+    <span class="chno m">6장</span>
+    <h2>AI 셋에게 검사받다</h2>
+    <p>회원들에게 나눠 주기 전에, 만든 문서를 다른 AI 세 곳에 보여 주고 검사를 받았습니다. 같은 질문지를 주고 "원문과 맞는지 하나씩 확인해 달라"고 했습니다.</p>
+    <ol class="vers">
+      <li class="ver"><span class="v">v1</span><div class="d"><strong>처음 만든 문서</strong><small>증례보고용과 실험논문용 두 개</small></div></li>
+      <li class="ver"><span class="v">v2</span><div class="d"><strong>제미나이(Gemini) 검사 후</strong>이해관계의 종류, 진료실에서 쓸 세 문장, 통계 읽는 법을 더함<small>그런데 제미나이는 원문에 없는 숫자 하나를 만들어 냈습니다</small></div></li>
+      <li class="ver"><span class="v">v3</span><div class="d"><strong>Qwen 검사 후</strong>"표준치료가 먼저"라는 문장을 더 분명하게 다듬음<small>그런데 Qwen은 옛 버전을 보고도 "100% 확인했다"고 했습니다</small></div></li>
+      <li class="ver fin"><span class="v">v4</span><div class="d"><strong>DeepSeek 검사 후</strong>거울 체크리스트 네 가지를 더함<small>그런데 DeepSeek은 원문에 실제로 있는 내용을 "틀렸을 수 있다"고 했습니다</small></div></li>
+    </ol>
+    <div class="mirrorbox"><strong>여기서 배운 것:</strong> AI의 검사 결과도 그대로 믿지 않았습니다. AI가 지적한 것은 하나하나 <strong>원문 논문을 다시 열어서</strong> 맞는지 확인한 뒤에 반영했습니다. AI의 말에도 7단계를 똑같이 적용한 셈입니다.</div>
+  </div>
+</section>
+
+<style>
+.pick{display:grid;gap:12px;margin:20px 0}
+.qnode{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;text-align:center;font-weight:700}
+.opts{display:grid;gap:12px}
+.opt{background:var(--paper);border:2px solid var(--lens);border-radius:14px;padding:14px 16px;line-height:1.6}
+.opt .file{display:block;font-size:15px;color:var(--lens);font-weight:700;margin-top:4px;word-break:break-all}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 58px;background:var(--paper);border:1px solid var(--line);border-radius:12px;line-height:1.6}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--lens);color:#fff;display:grid;place-items:center;font-weight:700}
+.copybox{background:var(--paper);border:2px dashed var(--lens);border-radius:14px;padding:16px 18px;margin:16px 0;position:relative}
+.copybox pre{white-space:pre-wrap;font:17px/1.7 "Noto Sans KR",sans-serif;margin:0 0 10px}
+.copy{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--lens);color:#fff;font:600 16px "Noto Sans KR",sans-serif;cursor:pointer}
+.three{display:grid;gap:10px;margin:16px 0}
+.three div{background:var(--safe-bg);border-radius:12px;padding:14px 16px;line-height:1.6}
+.three b{color:var(--safe)}
+</style>
+<section class="band ch reveal" id="ch7">
+  <div class="wrap">
+    <span class="chno">7장</span>
+    <h2>이제 직접 써 보기</h2>
+    <p>이 기록과 함께 두 개의 문서(md 파일)가 나갑니다. 다음에 용도변경 약에 관한 논문을 만나면, 이번에는 직접 일곱 계단을 올라가 보세요.</p>
+    <h3>어떤 문서를 쓸까요?</h3>
+    <div class="pick">
+      <div class="qnode">이 논문은 무엇에 대한 이야기인가요?</div>
+      <div class="down">↓</div>
+      <div class="opts">
+        <div class="opt"><strong>환자 한 명(또는 몇 명)이 약을 먹고 생긴 일</strong><br>특히 부작용 이야기<span class="file">→ ① 증례보고용 v4</span></div>
+        <div class="opt"><strong>배양접시의 세포, 쥐 같은 동물, 또는 여러 환자를 나눠서 비교한 실험</strong><span class="file">→ ② 실험논문용 v4</span></div>
+      </div>
+    </div>
+    <h3>이렇게 써 보세요</h3>
+    <ol class="steps">
+      <li>논문 제목으로 한 번 더 검색해서 <strong>반론이나 답신</strong>이 있는지 찾아봅니다. (이번에도 여기서 이야기가 달라졌습니다.)</li>
+      <li>문서 맨 끝의 <strong>한 장 요약 체크리스트</strong>를 옆에 펴 둡니다.</li>
+      <li>1단계부터 차례로, 답을 찾은 것과 못 찾은 것을 적습니다. <strong>"모르겠다"도 훌륭한 답</strong>입니다.</li>
+      <li>마지막 7단계에서 같은 질문을 <strong>우리 쪽 이야기</strong>에도 던져 봅니다.</li>
+      <li>궁금한 점이 남으면 문서 안의 <strong>「진료실에서 쓸 수 있는 세 문장」</strong>을 들고 담당 의사와 이야기합니다.</li>
+    </ol>
+    <h3>AI에게 도움을 받고 싶다면</h3>
+    <p>논문 파일과 7단계 문서를 함께 AI에 올리고 아래 문장을 붙여 넣으세요. 그리고 AI의 답도 원문으로 꼭 다시 확인하세요. 6장에서 본 것처럼 AI도 틀립니다.</p>
+    <div class="copybox">
+<pre id="p1">첨부한 「논문 비판적 읽기 7단계」 문서의 순서대로, 첨부한 논문을 분석해 주세요.
+- 단계마다 원문에서 확인한 사실과 당신의 해석을 나눠서 써 주세요.
+- 원문에서 찾을 수 없는 것은 추측하지 말고 "확인 불가"라고 써 주세요.
+- 근거를 들 때는 원문의 쪽이나 절을 알려 주세요.
+- 복용량이나 복용 방법은 권하지 말아 주세요.</pre>
+      <button class="copy" data-t="p1">복사하기</button>
+    </div>
+    <h3>진료실에서 쓸 수 있는 세 문장 (예시)</h3>
+    <div class="three">
+      <div><b>알리기</b> — "표준치료는 계속 받을 생각입니다. 다만 지금 ○○을 함께 먹고 있어서 말씀드립니다."</div>
+      <div><b>확인하기</b> — "이것이 지금 치료와 부딪히거나 간·콩팥에 부담을 줄 위험이 있을까요?"</div>
+      <div><b>정하기</b> — "그렇다면 어떤 검사를 얼마마다 하면 좋을까요? 수치가 어느 정도면 바로 연락드려야 하나요?"</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.closing{background:var(--paper);border-top:1px solid var(--line)}
+.boundary{border:3px solid var(--safe);border-radius:18px;padding:20px 22px;background:var(--safe-bg);line-height:1.75}
+.boundary h3{color:var(--safe)}
+.last{text-align:center;font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.6;margin:36px 0 8px}
+</style>
+<section class="band closing">
+  <div class="wrap">
+    <div class="boundary">
+      <h3>꼭 기억할 안전선</h3>
+      <p style="margin:0">이 글은 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <strong>표준치료 + 보완적 시도</strong>입니다. <strong>의사가 권하는 표준치료가 먼저</strong>이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. 이 글에 나온 약 이름은 이야기를 위한 <strong>예시</strong>일 뿐, 먹으라는 권유도 먹지 말라는 지시도 아닙니다. 복용, 병용, 중단의 최종 결정은 반드시 <strong>주치의</strong>와 함께 하세요.</p>
+    </div>
+    <p class="last">논문을 이기려고 읽는 게 아닙니다.<br>정확히 알고, 더 좋은 질문을 들고<br>진료실에 가기 위해 읽습니다.</p>
+    <p class="byline" style="text-align:center">함께 보는 문서: 「논문 비판적 읽기 7단계 — ① 증례보고용 v4」 「② 실험논문용 v4」</p>
+  </div>
+</section>
+
+<script>
+{
+  const els=document.querySelectorAll('.reveal');
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce){els.forEach(e=>e.classList.add('in'))}
+  else{const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});els.forEach(e=>io.observe(e))}
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+    const t=document.getElementById(b.dataset.t).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='복사했습니다'}catch(e){b.textContent='길게 눌러 직접 복사해 주세요'}
+    setTimeout(()=>b.textContent='복사하기',2500);
+  }));
+}
+</script>
+</body>
+</html>
