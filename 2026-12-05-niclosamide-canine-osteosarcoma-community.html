@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 약, 다른 결과 — 니클로사미드 개 골육종 논문 읽기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 차분한 이야기꾼. 희망도 위험도 같은 크기로 말한다
+   IDEA: "약이 안 들었던 게 아니라, 몸에 들어가지 못했다" — 흡수와 농도의 이야기
+   PICTURE: 알약이 막히는 그림 vs 주사가 도달하는 그림, 농도 로그 막대, 치료 순서 흐름도
+   COLOUR/TYPE: 종이색 바탕, 먹색 글씨, 청록(확인된 사실)·호박색(주의)·초록(안전)·붉은색(위험) / Noto Serif KR 제목 + Noto Sans KR 본문
+   LAYOUT: 한 줄 세로 흐름, 폭 720px, 휴대폰 우선 */
+:root{color-scheme:light;--bg:#fbf6ec;--paper:#fffdf8;--ink:#2b2420;--soft:#6b5f55;--line:#e3d8c6;--lens:#1f7a78;--lens-bg:#e4f2f0;--mirror:#b26a12;--mirror-bg:#fbefd9;--safe:#2f7d3e;--safe-bg:#e6f3e7;--warn:#9a6b00;--warn-bg:#fff4d1;--bad:#b4342a;--bad-bg:#fbe6e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.85 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.3;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,5vw,34px)}h3{font-size:22px;margin-top:1.5em}
+p{margin:0 0 1em}
+a{color:var(--lens)}
+:focus-visible{outline:3px solid var(--lens);outline-offset:3px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.band{padding:52px 0}
+.ch{border-top:1px solid var(--line)}
+.chno{display:inline-block;font-size:15px;color:#fff;background:var(--lens);border-radius:999px;padding:2px 14px;margin-bottom:12px}
+.chno.m{background:var(--mirror)}
+svg{max-width:100%;height:auto}
+.note{border-radius:14px;padding:16px 18px;margin:20px 0;line-height:1.7}
+.note.warn{background:var(--warn-bg);border-left:6px solid var(--warn)}
+.note.safe{background:var(--safe-bg);border-left:6px solid var(--safe)}
+.note.bad{background:var(--bad-bg);border-left:6px solid var(--bad)}
+.note.lens{background:var(--lens-bg);border-left:6px solid var(--lens)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.sticky{background:#fff3a8;transform:rotate(-1.2deg);padding:18px 22px;border-radius:4px;box-shadow:0 6px 14px rgba(80,60,20,.15);font-family:"Noto Serif KR",serif;font-size:21px;max-width:460px;margin:26px auto;text-align:center;line-height:1.5}
+.bar{margin:12px 0}
+.bar .lbl{display:flex;justify-content:space-between;gap:10px;font-size:16px;line-height:1.4}
+.bar .track{height:22px;background:#f1e9db;border-radius:11px;overflow:hidden;margin-top:3px}
+.bar .fill{height:100%;border-radius:11px}
+.two{display:grid;gap:14px;margin:18px 0}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.two>div{border-radius:14px;padding:16px 18px;line-height:1.65}
+.two .can{background:var(--safe-bg);border:1px solid #c3e0c6}
+.two .cant{background:var(--bad-bg);border:1px solid #ecc6c0}
+.two h3{margin:0 0 .4em;font-size:19px}
+.two ul{margin:0;padding-left:1.1em}.two li{margin:.4em 0}
+.flow{display:grid;gap:0;margin:20px 0}
+.fstep{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.fstep .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--lens);font-size:17px}
+.fstep .t{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;line-height:1.55}
+.fstep .t small{display:block;color:var(--soft);font-size:15px}
+.farrow{width:44px;height:24px;display:grid;place-items:center;color:var(--line);font-size:22px}
+.fstep.m .n{background:var(--mirror)}
+.toc{display:grid;gap:8px;margin:18px 0}
+.toc a{display:flex;gap:12px;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 16px;line-height:1.5}
+.toc a:hover{border-color:var(--lens)}
+.toc b{color:var(--lens);flex:none}
+.src{font-size:15px;color:var(--soft);border-top:1px dashed var(--line);margin-top:26px;padding-top:12px;line-height:1.6}
+.src a{word-break:break-all}
+.tag{display:inline-block;font-size:14px;border-radius:999px;padding:2px 10px;margin-right:6px;font-weight:700}
+.tag.v{background:var(--lens-bg);color:var(--lens)}
+.tag.g{background:var(--mirror-bg);color:var(--mirror)}
+.tag.x{background:#eee;color:#666}
+dl.kv{margin:10px 0}
+dl.kv dt{font-weight:700;color:var(--lens);margin-top:.8em}
+dl.kv dd{margin:.2em 0 0}
+@media print{body{font-size:14px}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 20px 20px;text-align:center}
+.hero .kicker{color:var(--soft);font-size:16px}
+.hero h1{font-size:clamp(28px,6.4vw,42px);margin:.3em 0 .4em}
+.hero .sub{font-size:20px;color:var(--soft)}
+.byline{color:var(--soft);font-size:15px;margin-top:18px}
+.grade{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 0}
+.grade span{font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+</style>
+<header class="hero wrap">
+  <div class="kicker">히포크라테스의 친구들 · 용도변경 약물 논문 읽기</div>
+  <h1>같은 약인데<br>왜 결과가 달랐을까</h1>
+  <p class="sub">니클로사미드(구충제)를 알약으로 먹었을 때와<br>나노입자 주사로 넣었을 때</p>
+
+  <svg viewBox="0 0 440 290" role="img" aria-label="위쪽: 알약이 장 벽에 막혀 거의 흡수되지 않는 그림. 아래쪽: 나노입자 주사가 혈관으로 바로 들어가 온몸에 도달하는 그림">
+    <!-- 위: 경구 -->
+    <text x="12" y="22" font-size="14" fill="#6b5f55">① 알약으로 먹었을 때</text>
+    <circle cx="44" cy="58" r="17" fill="#fbefd9" stroke="#b26a12" stroke-width="3"/>
+    <path d="M34 58 h20" stroke="#b26a12" stroke-width="3"/>
+    <rect x="96" y="34" width="116" height="48" rx="12" fill="#fffdf8" stroke="#d8cbb4" stroke-width="2"/>
+    <text x="154" y="63" font-size="14" fill="#6b5f55" text-anchor="middle">위·장</text>
+    <path d="M66 58 h24" stroke="#b26a12" stroke-width="3" stroke-dasharray="5 4"/>
+    <!-- 막힘 -->
+    <line x1="228" y1="30" x2="228" y2="86" stroke="#b4342a" stroke-width="5"/>
+    <circle cx="228" cy="58" r="15" fill="#fbe6e3" stroke="#b4342a" stroke-width="3"/>
+    <path d="M221 51 l14 14 M235 51 l-14 14" stroke="#b4342a" stroke-width="3"/>
+    <path d="M212 58 h-0" stroke="#b26a12"/>
+    <path d="M244 58 h58" stroke="#cbbfa9" stroke-width="2" stroke-dasharray="3 5"/>
+    <rect x="306" y="36" width="122" height="44" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/>
+    <text x="367" y="55" font-size="13" fill="#b4342a" text-anchor="middle">혈액에 도달한 양</text>
+    <text x="367" y="72" font-size="14" font-weight="700" fill="#b4342a" text-anchor="middle">먹은 양의 0.014%</text>
+
+    <line x1="12" y1="112" x2="428" y2="112" stroke="#e3d8c6" stroke-width="2"/>
+
+    <!-- 아래: 주사 -->
+    <text x="12" y="142" font-size="14" fill="#6b5f55">② 지방산에 붙여 나노입자로 만들어 정맥주사했을 때</text>
+    <!-- 주사기 -->
+    <rect x="22" y="176" width="54" height="22" rx="4" fill="#fffdf8" stroke="#1f7a78" stroke-width="3"/>
+    <rect x="76" y="183" width="22" height="8" fill="#1f7a78"/>
+    <rect x="12" y="180" width="12" height="14" rx="3" fill="#1f7a78"/>
+    <g fill="#1f7a78"><circle cx="36" cy="187" r="3"/><circle cx="48" cy="187" r="3"/><circle cx="60" cy="187" r="3"/></g>
+    <text x="49" y="216" font-size="12" fill="#6b5f55" text-anchor="middle">나노입자 24nm</text>
+    <!-- 혈관 -->
+    <path d="M104 187 H300" stroke="#b03a4a" stroke-width="16" stroke-linecap="round" opacity=".25"/>
+    <path d="M104 187 H300" stroke="#b03a4a" stroke-width="4" stroke-dasharray="8 6"/>
+    <text x="200" y="170" font-size="14" fill="#6b5f55" text-anchor="middle">혈관 — 장을 거치지 않음</text>
+    <g fill="#1f7a78"><circle cx="140" cy="187" r="4"/><circle cx="180" cy="187" r="4"/><circle cx="220" cy="187" r="4"/><circle cx="260" cy="187" r="4"/></g>
+    <rect x="306" y="165" width="122" height="44" rx="12" fill="#e6f3e7" stroke="#2f7d3e" stroke-width="2"/>
+    <text x="367" y="184" font-size="13" fill="#2f7d3e" text-anchor="middle">세포실험 효과 농도의</text>
+    <text x="367" y="201" font-size="16" font-weight="700" fill="#2f7d3e" text-anchor="middle">약 30배</text>
+
+    <!-- 하단 경고 -->
+    <rect x="12" y="236" width="416" height="44" rx="12" fill="#fff4d1" stroke="#9a6b00" stroke-width="2"/>
+    <text x="220" y="255" font-size="13.5" fill="#7a5500" text-anchor="middle">단, ②는 개 7마리에게 전용 주사제를 쓴 실험입니다.</text>
+    <text x="220" y="272" font-size="13.5" font-weight="700" fill="#7a5500" text-anchor="middle">시중 구충제 알약을 먹는 것과는 전혀 다른 일입니다.</text>
+  </svg>
+
+  <div class="grade">
+    <span>🟩 개 대상 임상시험</span><span>대조군 없음</span><span>7마리</span><span>사람 자료 아님</span>
+  </div>
+  <p class="byline">원 논문: Eward 외, <i>American Journal of Veterinary Research</i>, 2025<br>
+  「논문 비판적 읽기 7단계 — ② 실험논문용 v5」(꿈많은사람2) 틀로 정리 · 2026년 12월 5일</p>
+</header>
+
+<section class="band" style="padding-top:12px">
+  <div class="wrap">
+    <div class="note bad" style="margin-top:0">
+      <strong>먼저 읽어 주세요.</strong> 이 문서는 치료 결정을 대신하지 않습니다. 기본 틀은 <strong>표준치료 + 보완적 시도</strong>이고, 보완적 시도는 담당 의사와 상의해 <strong>표준치료를 방해하지 않는 범위</strong>에서만 합니다. 이 논문에 나온 약은 시중에서 구할 수 있는 형태가 아니라 <strong>연구실에서 만든 전용 정맥주사제</strong>입니다.
+    </div>
+    <h2>읽어 갈 순서</h2>
+    <nav class="toc" aria-label="목차">
+      <a href="#c1"><b>1</b><span>무슨 일이 있었나 — 개 10마리의 이야기</span></a>
+      <a href="#c2"><b>2</b><span>핵심은 "농도"였다 — 알약 vs 주사</span></a>
+      <a href="#c3"><b>3</b><span>생존 숫자, 그리고 그 숫자를 믿기 어려운 이유</span></a>
+      <a href="#c4"><b>4</b><span>농도를 올린 대가 — 부작용</span></a>
+      <a href="#c5"><b>5</b><span>이 논문이 말할 수 있는 것과 없는 것</span></a>
+      <a href="#c6"><b>6</b><span>비슷한 생각을 한 또 하나의 논문 (고려대, PNAS 2023)</span></a>
+      <a href="#c7"><b>7</b><span>우리 자신에게도 같은 질문 — 거울</span></a>
+      <a href="#c8"><b>8</b><span>커뮤니티가 가져갈 결론</span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="band ch" id="c1">
+  <div class="wrap">
+    <span class="chno">1장</span>
+    <h2>무슨 일이 있었나</h2>
+    <p>미국 듀크대학교와 노스캐롤라이나주립대 연구팀이, <strong>뼈암(골육종)에 걸린 반려견</strong>에게 니클로사미드를 새로운 방식으로 투여한 결과를 2025년에 발표했습니다. 쥐에 암세포를 심은 실험이 아니라, <strong>원래 면역이 정상인 개에게 자연적으로 생긴 암</strong>입니다.</p>
+
+    <h3>치료 순서</h3>
+    <div class="flow">
+      <div class="fstep"><span class="n">1</span><span class="t">수술<small>다리 절단 또는 종양 절제 — 개 골육종의 표준치료</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep"><span class="n">2</span><span class="t">표준 항암제 카보플라틴 4회<small>300 mg/m², 3주 간격 — 이것도 표준치료</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep m"><span class="n">3</span><span class="t">니클로사미드 나노입자 정맥주사 4회<small>카보플라틴 끝난 1주 뒤부터, 주 1회 — 이 부분이 새로운 시도</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep"><span class="n">4</span><span class="t">2년간 추적<small>3개월마다 신체검사와 흉부 X선</small></span></div>
+    </div>
+    <div class="note lens">
+      <strong>구조가 눈에 익지 않으신가요?</strong> 표준치료를 먼저 다 하고, 그 뒤에 보완적인 약을 더한 설계입니다. 커뮤니티에서 많이 이야기하는 방식과 구조가 같습니다. 다만 뒤에 나오듯, <strong>이 설계로는 니클로사미드 단독 효과를 알 수 없습니다.</strong>
+    </div>
+
+    <h3>몇 마리였나</h3>
+    <svg viewBox="0 0 440 150" role="img" aria-label="등록 10마리 중 3마리는 카보플라틴 단계에서 전이가 생겨 탈락하고 7마리가 니클로사미드를 투여받았으며 그중 5마리에서 혈액 농도를 측정했다">
+      <rect x="8" y="22" width="112" height="56" rx="12" fill="#fffdf8" stroke="#d8cbb4" stroke-width="2"/>
+      <text x="64" y="45" font-size="13" fill="#6b5f55" text-anchor="middle">등록</text>
+      <text x="64" y="68" font-size="22" font-weight="700" fill="#2b2420" text-anchor="middle">10마리</text>
+      <path d="M124 50 h30" stroke="#cbbfa9" stroke-width="3"/><path d="M150 44 l8 6 l-8 6" fill="#cbbfa9"/>
+      <rect x="160" y="22" width="112" height="56" rx="12" fill="#e4f2f0" stroke="#1f7a78" stroke-width="2"/>
+      <text x="216" y="45" font-size="13" fill="#1f7a78" text-anchor="middle">실제 주사받음</text>
+      <text x="216" y="68" font-size="22" font-weight="700" fill="#1f7a78" text-anchor="middle">7마리</text>
+      <path d="M276 50 h30" stroke="#cbbfa9" stroke-width="3"/><path d="M302 44 l8 6 l-8 6" fill="#cbbfa9"/>
+      <rect x="312" y="22" width="120" height="56" rx="12" fill="#fffdf8" stroke="#d8cbb4" stroke-width="2"/>
+      <text x="372" y="45" font-size="13" fill="#6b5f55" text-anchor="middle">혈액 농도 측정</text>
+      <text x="372" y="68" font-size="22" font-weight="700" fill="#2b2420" text-anchor="middle">5마리</text>
+      <path d="M64 82 v22 h56" stroke="#b4342a" stroke-width="3" fill="none"/>
+      <rect x="120" y="92" width="300" height="46" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/>
+      <text x="270" y="110" font-size="13" fill="#b4342a" text-anchor="middle">3마리는 카보플라틴 단계에서 이미 전이가 생겨 탈락</text>
+      <text x="270" y="128" font-size="13" font-weight="700" fill="#b4342a" text-anchor="middle">→ 남은 7마리가 더 예후 좋은 쪽일 수 있음</text>
+    </svg>
+    <p>7마리 중 1마리는 4회가 아니라 3회만 투여받았습니다. 등록은 2018년 9월부터 2019년 2월까지였고, 개들의 평균 체중은 40.75 kg이었습니다.</p>
+    <div class="src">Eward WC 외. <i>Novel niclosamide stearate prodrug therapeutic shows potential efficacy against naturally occurring canine osteosarcoma in a clinical feasibility study.</i> Am J Vet Res. 2025. <a href="https://doi.org/10.2460/ajvr.24.06.0176">doi:10.2460/ajvr.24.06.0176</a> (오픈 액세스)</div>
+  </div>
+</section>
+
+<section class="band ch" id="c2">
+  <div class="wrap">
+    <span class="chno">2장</span>
+    <h2>핵심은 "농도"였다</h2>
+    <p>이 논문에서 가장 중요한 숫자는 생존 기간이 아닙니다. <strong>혈액 속 약 농도</strong>입니다.</p>
+
+    <h3>먼저, 알약은 왜 실패했나</h3>
+    <p>2018년 미국에서 전립선암 환자들에게 <strong>니클로사미드 알약</strong>을 하루 1,500 mg씩 4주간 먹이는 임상시험이 있었습니다. 결과는 이랬습니다.</p>
+    <div class="card">
+      <dl class="kv">
+        <dt>혈액에 도달한 농도</dt>
+        <dd>35~182 ng/mL — 먹은 양의 <strong>약 0.014%</strong></dd>
+        <dt>종양 지표(PSA)가 내려간 참가자</dt>
+        <dd><strong>한 명도 없었음</strong></dd>
+        <dt>시험의 운명</dt>
+        <dd>효과 없음으로 <strong>조기 종료</strong>. 논문의 결론 문장은 "경구 니클로사미드는 용도변경 후보로 쓸 수 없는 화합물이다"</dd>
+      </dl>
+    </div>
+    <p>개 골육종 논문의 저자들은 <strong>이 불리한 자료를 서론에 그대로 인용</strong>했습니다. 숨기지 않았습니다. 그리고 바로 그 한계를 넘으려고 투여 방식을 바꿨습니다.</p>
+
+    <h3>세 가지 농도를 나란히 놓으면</h3>
+    <div class="card" role="img" aria-label="로그 눈금 막대그래프. 사람이 알약으로 먹었을 때 최대 0.182 마이크로그램, 세포실험에서 효과를 본 농도 0.76 마이크로그램, 개에게 주사했을 때 23.11 마이크로그램">
+      <div style="font-weight:700;margin-bottom:6px">혈액 1 mL 속 니클로사미드 (µg/mL)</div>
+      <div class="bar">
+        <div class="lbl"><span>사람이 <b>알약</b>으로 먹어서 나온 최대 농도</span><span>0.182</span></div>
+        <div class="track"><div class="fill" style="width:10.4%;background:#b4342a"></div></div>
+      </div>
+      <div class="bar">
+        <div class="lbl"><span>세포실험에서 암세포에 <b>효과를 본</b> 농도</span><span>0.76</span></div>
+        <div class="track"><div class="fill" style="width:35.2%;background:var(--warn)"></div></div>
+      </div>
+      <div class="bar">
+        <div class="lbl"><span><b>개에게 나노입자 주사</b>로 올린 농도</span><span>23.11</span></div>
+        <div class="track"><div class="fill" style="width:94.6%;background:var(--safe)"></div></div>
+      </div>
+      <div style="font-size:15px;color:var(--soft);margin-top:10px">⚠️ 막대는 <strong>로그 눈금</strong>입니다(한 칸이 10배). 실제 차이는 보이는 것보다 훨씬 큽니다. 알약 농도는 효과 농도의 <strong>4분의 1에도 못 미치고</strong>, 주사 농도는 효과 농도의 <strong>약 30배</strong>, 알약 농도의 <strong>약 130배</strong>입니다.</div>
+    </div>
+
+    <div class="sticky">"약이 안 들었던 게 아니라,<br>약이 몸에 들어가지 못했던 것일 수 있다."</div>
+
+    <h3>왜 하필 니클로사미드였나</h3>
+    <p>저자들이 서론에 밝힌 이유는 네 가지입니다.</p>
+    <div class="card">
+      <dl class="kv">
+        <dt>① 여러 신호를 윗단에서 한꺼번에 건드린다</dt>
+        <dd>암세포의 성장 신호 경로(Wnt/β-catenin, Akt/mTOR, JAK/STAT3, Notch, NF-κB)를 각각이 아니라 상류에서 함께 억제한다고 보고되어 있습니다.</dd>
+        <dt>② 골육종에서 선행 실험이 있었다</dt>
+        <dd>같은 연구팀의 세포실험과 쥐 실험(2020년).</dd>
+        <dt>③ 골육종은 40년 가까이 성적이 나아지지 않았다</dt>
+        <dd>전이가 생긴 사람 골육종의 5년 생존율은 26% 수준으로 보고됩니다. 새로운 접근이 필요한 영역입니다.</dd>
+        <dt>④ 개 골육종이 사람 골육종의 좋은 모델이다</dt>
+        <dd>미국에서 대형견에게 연간 5만 건 이상 발생하는 것으로 추정되고, 개:사람 발생 비율이 약 6~10:1, 경과가 12~16개월로 압축되어 관찰에 유리합니다.</dd>
+      </dl>
+    </div>
+
+    <h3>어떻게 바꿨나</h3>
+    <p>니클로사미드는 물에 거의 녹지 않습니다. 그래서 연구팀은 두 단계를 거쳤습니다.</p>
+    <div class="flow">
+      <div class="fstep"><span class="n">A</span><span class="t">지방산(스테아르산)에 화학적으로 붙이기<small>'니클로사미드 스테아레이트'라는 전구약물(prodrug)이 됩니다. 몸 안에서 효소가 잘라내면 원래 니클로사미드가 풀려나옵니다</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep"><span class="n">B</span><span class="t">지질과 함께 섞어 아주 작은 알갱이로 만들기<small>크기 약 24 nm(머리카락 두께의 3천분의 1). 물에 뜬 상태로 주사할 수 있게 됩니다</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep m"><span class="n">C</span><span class="t">정맥으로 주사<small>장을 거치지 않으니 흡수 문제가 사라집니다</small></span></div>
+    </div>
+    <div class="note warn">
+      <strong>그런데 여기에 작은 함정이 있습니다.</strong> 쥐 실험에서 효과를 봤던 원래 조성은 대량으로 만들 때 재료가 잘 녹지 않아서 <strong>조성을 바꿔야 했습니다</strong>. 즉 <strong>쥐에서 효과를 본 약과 개에게 넣은 약이 완전히 같은 것이 아닙니다.</strong> 저자들이 직접 밝힌 사실입니다. 제형이 달라지면 결과도 달라질 수 있습니다.
+    </div>
+    <div class="src">알약 실패 자료: Schweizer MT 외. <i>A phase I study of niclosamide in combination with enzalutamide in men with castration-resistant prostate cancer.</i> PLoS One. 2018;13(6):e0198389. <a href="https://doi.org/10.1371/journal.pone.0198389">doi:10.1371/journal.pone.0198389</a></div>
+  </div>
+</section>
+
+<section class="band ch" id="c3">
+  <div class="wrap">
+    <span class="chno">3장</span>
+    <h2>생존 숫자, 그리고 그 숫자를 믿기 어려운 이유</h2>
+    <p>주사를 받은 7마리의 생존 기간은 이랬습니다.</p>
+    <div class="card" role="img" aria-label="과거 기록 34마리의 중앙 생존 383일, 이번 연구 7마리의 중앙 생존 632일. 이 비교는 역사적 대조이며 대조군이 아니다">
+      <div style="font-weight:700;margin-bottom:2px">중앙 생존 기간 (일)</div>
+      <div style="display:inline-block;background:var(--bad-bg);color:var(--bad);border:1px solid #ecc6c0;border-radius:999px;padding:3px 12px;font-size:14.5px;font-weight:700;margin-bottom:8px">⚠️ 역사적 대조 — 대조군이 아닙니다</div>
+      <div class="bar">
+        <div class="lbl"><span>과거 기록 — 수술 + 카보플라틴만 받은 개 34마리</span><span>383일</span></div>
+        <div class="track"><div class="fill" style="width:60.6%;background:#9aa0a6"></div></div>
+      </div>
+      <div class="bar">
+        <div class="lbl"><span>이번 연구 — 거기에 니클로사미드 주사를 더한 개 7마리</span><span>632일</span></div>
+        <div class="track"><div class="fill" style="width:100%;background:var(--lens)"></div></div>
+      </div>
+      <div style="font-size:15px;color:var(--soft);margin-top:10px">전이까지 걸린 기간도 327일 → 510일. 등록된 10마리 전체로 계산하면 331.5일과 607일입니다. 그리고 <strong>3마리는 4년 넘게 살았고 골육종이 아닌 다른 원인으로 사망</strong>했습니다.</div>
+    </div>
+    <p>숫자만 보면 좋습니다. 그런데 이 숫자를 "효과가 증명됐다"로 읽으면 안 되는 이유가 네 가지 있습니다.</p>
+    <div class="card">
+      <dl class="kv">
+        <dt>① 대조군이 없습니다</dt>
+        <dd>같은 시기에 같은 병원에서 니클로사미드 없이 치료받은 비교 그룹이 없습니다. 비교 대상은 <strong>과거 기록 34마리</strong>입니다. 저자들도 "역사적 비교이지 직접 비교가 아니다"라고 못 박았습니다.</dd>
+        <dt>② 7마리입니다</dt>
+        <dd>한두 마리의 운이 중앙값을 크게 움직일 수 있는 규모입니다. 대조군이 없으므로 <strong>p값이나 통계적 유의성 검정이 애초에 없습니다.</strong> "유의하다"는 말을 할 수 있는 설계가 아닙니다.</dd>
+        <dt>③ 3마리가 먼저 탈락했습니다</dt>
+        <dd>10마리 중 3마리(30%)가 카보플라틴 단계에서 이미 전이가 생겨 주사 단계로 가지 못했습니다. 즉 <strong>원래 예후가 나쁜 개들이 먼저 걸러진 뒤</strong>의 7마리입니다. <span class="tag g">분석자 지적</span></dd>
+        <dt>④ 니클로사미드 단독 효과는 모릅니다</dt>
+        <dd>7마리 모두 수술 + 카보플라틴을 받았습니다. 어디까지가 표준치료의 몫인지 이 설계로는 구분할 수 없습니다.</dd>
+      </dl>
+    </div>
+    <div class="note warn">
+      <strong>"효과가 입증돼서 3상으로 간다"가 아닙니다.</strong> 저자들의 결론은 "효과가 입증되었다"가 아니라 <strong>"가능성이 보이니 더 큰 시험이 필요하다"</strong>이고, 초록의 표현도 "potential efficacy(효능 <em>가능성</em>)", "suggest(시사한다)"입니다.
+      <br><br>그리고 저자들이 말한 그 다음 3상 시험은 <strong>개를 대상으로 한 시험</strong>입니다. <strong>사람 대상 임상시험은 이 제형으로 아직 하나도 없습니다.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="c4">
+  <div class="wrap">
+    <span class="chno">4장</span>
+    <h2>농도를 올린 대가 — 부작용</h2>
+    <p>이 부분을 빼고 생존 숫자만 옮기면, 이 논문을 정확하게 전한 것이 아닙니다.</p>
+    <svg viewBox="0 0 440 180" role="img" aria-label="주사받은 개 7마리 전부에게 임상적으로 의미 있는 부작용이 하나 이상 생겼고, 그중 1마리는 생명을 위협하는 고열로 응급처치가 필요했다">
+      <text x="12" y="20" font-size="14" fill="#6b5f55">주사받은 개 7마리</text>
+      <g>
+        <!-- 7 dog icons, all red-tinted, one darker -->
+        <g transform="translate(14,34)">
+          <rect width="56" height="56" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/>
+          <text x="28" y="36" font-size="26" text-anchor="middle">🐕</text>
+        </g>
+        <g transform="translate(76,34)"><rect width="56" height="56" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/><text x="28" y="36" font-size="26" text-anchor="middle">🐕</text></g>
+        <g transform="translate(138,34)"><rect width="56" height="56" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/><text x="28" y="36" font-size="26" text-anchor="middle">🐕</text></g>
+        <g transform="translate(200,34)"><rect width="56" height="56" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/><text x="28" y="36" font-size="26" text-anchor="middle">🐕</text></g>
+        <g transform="translate(262,34)"><rect width="56" height="56" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/><text x="28" y="36" font-size="26" text-anchor="middle">🐕</text></g>
+        <g transform="translate(324,34)"><rect width="56" height="56" rx="12" fill="#fbe6e3" stroke="#b4342a" stroke-width="2"/><text x="28" y="36" font-size="26" text-anchor="middle">🐕</text></g>
+        <g transform="translate(386,34)"><rect width="42" height="56" rx="12" fill="#b4342a" stroke="#7d201a" stroke-width="2"/><text x="21" y="36" font-size="24" text-anchor="middle">🐕</text></g>
+      </g>
+      <text x="12" y="112" font-size="14" font-weight="700" fill="#b4342a">7마리 전부 — 임상적으로 의미 있는 부작용 1개 이상</text>
+      <text x="12" y="134" font-size="14" fill="#7d201a">가장 오른쪽 1마리 — 생명을 위협하는 고열, 응급처치 필요</text>
+      <rect x="12" y="146" width="416" height="28" rx="8" fill="#fff4d1" stroke="#9a6b00" stroke-width="1.5"/>
+      <text x="220" y="165" font-size="13" fill="#7a5500" text-anchor="middle">주요 부작용: 간 수치 상승 · 심한 헐떡임 · 고열</text>
+    </svg>
+    <div class="note bad">
+      <strong>저자들이 추정한 고열의 원인이 중요합니다.</strong> 니클로사미드는 세포의 발전소인 미토콘드리아에서 에너지 생산을 "짝풀림(uncoupling)"시킵니다. 그 열이 체온으로 나옵니다. 저자들은 이 기전이 <strong>2,4-디니트로페놀(DNP)</strong> — 과거 다이어트약으로 쓰였다가 사망 사례 때문에 금지된 물질 — 의 독성과 같을 수 있다고 적었습니다.
+      <br><br>즉 <strong>혈중 농도를 억지로 올리는 방향 자체가 위험할 수 있다는 신호</strong>입니다.
+    </div>
+    <p>그리고 용량에 관해 솔직하게 적어 둘 점이 있습니다. 연구팀은 <strong>개에게 안전한 최대 용량이 얼마인지 모르는 상태에서</strong> 용량을 정했습니다. 근거는 "만들 수 있는 최대 농도"와 "쥐에서는 한계에 도달하지 않았다"는 것이었습니다. 저자들도 결론에서 "10 mg/kg 또는 그 이하가 개의 최대 내성 용량일 것"이라며 별도의 용량 탐색 시험이 필요하다고 썼습니다.</p>
+  </div>
+</section>
+
+<section class="band ch" id="c5">
+  <div class="wrap">
+    <span class="chno">5장</span>
+    <h2>이 논문이 말할 수 있는 것과 없는 것</h2>
+    <div class="two">
+      <div class="can">
+        <h3>✅ 말할 수 있는 것</h3>
+        <ul>
+          <li>이 나노입자 주사제를 <strong>대형견 10마리분으로 대량 생산해 다른 기관으로 운반해 투여하는 것이 실제로 가능했다</strong></li>
+          <li>정맥주사로 세포실험 효과 농도의 <strong>30배 이상</strong>을 혈중에 올릴 수 있었다</li>
+          <li>이 용량에서 <strong>7마리 전부에게 부작용</strong>이 생겼고 1마리는 응급처치가 필요했다</li>
+          <li>표준치료 + 이 주사를 받은 7마리의 생존이 <strong>과거 기록보다 길었다</strong></li>
+          <li>측정한 것이 중간 지표가 아니라 <strong>전이까지의 기간과 실제 생존</strong>이다 (강점)</li>
+        </ul>
+      </div>
+      <div class="cant">
+        <h3>❌ 말할 수 없는 것</h3>
+        <ul>
+          <li><strong>사람</strong>에서의 효과와 안전성 — 이 제형의 사람 임상시험은 아직 없음</li>
+          <li><strong>니클로사미드 단독</strong> 효과 — 전원이 카보플라틴 병용</li>
+          <li><strong>골육종이 아닌 다른 암</strong>에서의 효과</li>
+          <li><strong>알약·가루로 먹는 것</strong>의 효과 — 오히려 실패 자료가 이 논문 서론에 있음</li>
+          <li>생존이 길어진 것이 <strong>약 때문인지</strong> — 대조군이 없어 확정 불가</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note lens">
+      <strong>근거 등급을 정확히 붙이면:</strong> 🟩 임상시험이지만 <strong>"개 환자" 대상</strong>입니다. 사람 기준으로 보면 전임상과 임상 사이의 중간 단계(비교종양학)이고, 설계는 <strong>단일군·대조군 없음·7마리 타당성 연구</strong>로 사람 기준 1상에 가깝습니다.
+      <br><br>다만 모델 자체는 상당히 강합니다. 사람 암세포를 쥐에 심은 것이 아니라 <strong>면역이 정상인 개에게 자연적으로 생긴 암</strong>이고, 개 골육종은 사람 골육종의 좋은 모델로 알려져 있습니다(미국에서 개:사람 발생 비율 약 6~10:1, 경과가 12~16개월로 압축되어 관찰에 유리). 개들의 체중도 평균 40.75 kg으로 사람과 비슷한 규모입니다.
+    </div>
+  </div>
+</section>
+
+<section class="band ch" id="c6">
+  <div class="wrap">
+    <span class="chno">6장</span>
+    <h2>비슷한 생각을 한 또 하나의 논문</h2>
+    <p>같은 생각을 다른 방법으로 실험한 팀이 한국에도 있습니다. <strong>고려대학교</strong> 화학과와 의대 종양내과 공동 연구팀이 2023년 <i>PNAS</i>에 발표한 논문입니다.</p>
+    <div class="card">
+      <dl class="kv">
+        <dt>무엇을 만들었나</dt>
+        <dd>니클로사미드를 그냥 쓰지 않고, <strong>탄산탈수효소 IX 억제제(아세타졸아미드)와 이황화결합으로 묶은 프로드러그 'Nic-A'</strong>를 합성했습니다. 암줄기세포 안의 환원 환경에서만 결합이 끊어져 니클로사미드가 풀려나오도록 설계한 것입니다.</dd>
+        <dt>어떻게 투여했나</dt>
+        <dd><strong>꼬리정맥 정맥주사</strong>. 5 mg/kg/일, 주 2회 8주.</dd>
+        <dt>무엇을 봤나</dt>
+        <dd>사람 삼중음성유방암 세포(MDA-MB-231)를 누드마우스 유선에 이식한 모델에서 <strong>종양 성장 89.4% 억제</strong>, 체중과 간·신장 수치 이상 없음. 별도의 전이 모델(4T1)에서 폐 전이 신호 감소.</dd>
+      </dl>
+    </div>
+    <div class="note lens">
+      <strong>왜 "같은 의미"인가.</strong> 두 논문 모두 출발점이 같습니다. <em>경구 니클로사미드는 흡수가 안 돼 사람에서 실패했다</em>. 그리고 해법의 방향도 같습니다. <em>약을 바꾸지 말고, 약이 도달하는 방식을 바꾼다</em>. Eward 팀은 <strong>제형(나노입자)</strong>으로, 고려대 팀은 <strong>분자 구조(프로드러그)</strong>로 풀었습니다. 둘 다 결론은 정맥주사입니다.
+    </div>
+    <div class="note warn">
+      <strong>다만 같은 무게로 놓으면 안 됩니다.</strong>
+      <br>· Eward 2025 — <strong>개에게 자연적으로 생긴 암</strong>, 실제 생존 기간 측정, 부작용도 보고. 사람 쪽으로 한 걸음 더 간 자료입니다.
+      <br>· 고려대 PNAS 2023 — <strong>쥐에 사람 암세포를 이식한 전임상 모델</strong>, 종양 크기 중심. 근거 등급은 🟥 전임상입니다.
+      <br>· 그리고 고려대 논문의 비교군은 '경구 니클로사미드'가 아니라 표적기가 없는 참조화합물이어서, <strong>"경구는 무효, 주사는 유효"를 직접 보여준 설계는 아닙니다.</strong> <span class="tag g">분석자 지적</span>
+    </div>
+    <p>이 논문도 같은 7단계 틀로 따로 분석할 가치가 있습니다. 지금 이 문서에서는 "같은 개념의 다른 접근"으로만 소개했습니다.</p>
+    <div class="src">Kim JH, Park S, Jung E, Shin J, Kim YJ, Kim JY, Sessler JL, Seo JH, Kim JS. <i>A dual-action niclosamide-based prodrug that targets cancer stem cells and inhibits TNBC metastasis.</i> PNAS. 2023;120(21). <a href="https://doi.org/10.1073/pnas.2304081120">doi:10.1073/pnas.2304081120</a> (오픈 액세스)</div>
+  </div>
+</section>
+
+<section class="band ch" id="c7">
+  <div class="wrap">
+    <span class="chno m">7장</span>
+    <h2>우리 자신에게도 같은 질문 — 거울</h2>
+    <p>이 논문은 커뮤니티에 <strong>유리하게도 불리하게도</strong> 쓸 수 있습니다. 그래서 양쪽에 같은 잣대를 대야 합니다.</p>
+
+    <h3>"구충제가 개 암을 고쳤다"로 쓰고 싶을 때</h3>
+    <div class="note warn">
+      함께 말해야 합니다. 대조군 없는 7마리, 역사적 비교, 30% 탈락, 그리고 <strong>이 약은 알약이 아니라 전용 나노입자 정맥주사</strong>였다는 점. 특히 정확한 문장은 "니클로사미드가 효과 있다"가 아니라 <strong>"이 제형이 효과 있을 수 있다"</strong>입니다.
+    </div>
+
+    <h3>"그래서 구충제는 소용없다"로 쓰고 싶을 때</h3>
+    <div class="note safe">
+      이 논문은 경구 실패의 원인이 <strong>약 자체가 아니라 흡수(제형)</strong>였을 수 있음을 보여주고, 제형을 바꾸면 혈중 농도가 130배 올라간다는 것을 실제로 <strong>측정</strong>했습니다. "흡수가 안 돼서 실패했다"와 "약효가 없어서 실패했다"는 다른 말입니다.
+    </div>
+
+    <h3>한 연구팀이 처음부터 끝까지 했습니다</h3>
+    <div class="note warn">
+      제형을 개발한 것도, 쥐에서 효과를 본 선행 실험도, 특허도, 이번 개 임상시험도 <strong>전부 같은 연구팀에서 나왔습니다.</strong> 다른 팀이 같은 결과를 재현한 자료는 이 논문에 없습니다.
+      <br><br>이것은 부정이 아니라 <strong>아직 검증 단계가 남아 있다는 뜻</strong>입니다. 한 팀의 결과가 다른 팀에서 다시 나올 때 근거의 무게가 달라집니다.
+    </div>
+
+    <h3>의료계의 지적 중 맞는 부분</h3>
+    <div class="card">
+      "사람 대상 근거가 아니다", "대조군이 없다", "n이 너무 작다" — <strong>모두 맞습니다.</strong> 저자들 자신이 논문에 그렇게 썼습니다. 이 지적을 반박하려 애쓰는 대신, 그대로 인정하고 <strong>근거 등급을 정확히 붙여</strong> 공유하는 것이 더 강한 태도입니다.
+    </div>
+
+    <h3>짚어 둘 작은 것들</h3>
+    <ul>
+      <li>2026년 1월 23일, 잘못 실렸던 <strong>Figure 2를 교체하는 정정(correction)</strong>이 있었습니다. 철회는 아니고 그림 교체입니다.</li>
+      <li>초록과 본문은 세포 효과 농도를 1.27 µM로 적었는데 Figure 2 설명에는 "1.27mM"로 적혀 있습니다. 백만 배 차이이고, 0.76 µg/mL로 환산되는 값은 µM 쪽이 맞으니 <strong>그림 설명의 표기 오류</strong>로 보입니다. <span class="tag g">분석자 판단</span></li>
+      <li>저자들은 이해충돌을 "공개할 것 없음"으로 신고했습니다. 그런데 참고문헌에 <strong>자신들의 특허</strong>가 있고, 공동저자 한 명이 이 제형을 <strong>직접 개발한 사람</strong>입니다. 7단계 틀이 말하는 비재무적 이해충돌(특허, 명성)에 해당하므로, "공개할 것 없음"은 <strong>좁은 의미의 금전적 이해충돌만 가리킨 것으로 읽어야</strong> 합니다. <span class="tag g">분석자 지적</span></li>
+      <li>골육종 + 이 제형의 선행 근거는 <strong>거의 전부 같은 연구팀에서 나왔습니다.</strong> 다른 팀이 재현한 자료는 이 논문에 없습니다.</li>
+      <li>약동학 채혈을 주사 후 <strong>2시간까지만</strong> 했습니다. 주인이 키우는 개라서 그랬고, 저자들도 "포괄적인 약동학 분석은 불가능했다"고 명시합니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band ch" id="c8">
+  <div class="wrap">
+    <span class="chno">8장</span>
+    <h2>커뮤니티가 가져갈 결론</h2>
+    <div class="note lens" style="font-size:20px">
+      이 논문의 진짜 메시지는 <strong>"니클로사미드가 듣는다"가 아니라 "어떻게 몸에 넣느냐가 약효를 결정한다"</strong>입니다.
+    </div>
+    <p>같은 약을 <strong>입으로 먹었을 때는</strong> 사람에서 완전히 실패했습니다. 혈중 농도가 필요량의 4분의 1에도 못 미쳤고 임상시험이 무효로 종료됐습니다. 같은 약을 <strong>지방산에 붙여 나노입자로 만들어 정맥주사했을 때는</strong> 세포실험 효과 농도의 30배가 혈중에 도달했고, 개 7마리에서 생존이 과거 기록보다 길었습니다.</p>
+    <p>이것은 7단계 틀 3단계가 묻는 <strong>"농도·투여 경로·제형"</strong> 질문이 왜 가장 많은 논문을 걸러내는지 보여주는 교과서적인 예입니다.</p>
+    <div class="note bad">
+      <strong>동시에, 시중에서 구할 수 있는 구충제 알약을 먹는 것과 이 연구는 전혀 다른 일입니다.</strong> 이 논문을 근거로 경구 복용을 정당화할 수는 없습니다. 오히려 이 논문의 서론이 경구 복용 실패의 가장 명확한 근거를 담고 있습니다.
+      <br><br>그리고 혈중 농도를 올리는 데 성공한 결과, <strong>모든 개에게 부작용이 생겼고 한 마리는 고열로 응급처치를 받았습니다.</strong> "농도만 올리면 된다"는 희망과 "농도를 올리면 독성도 따라온다"는 현실이 같은 논문에 들어 있습니다.
+    </div>
+    <h3>지금 할 수 있는 일</h3>
+    <div class="flow">
+      <div class="fstep"><span class="n">1</span><span class="t">근거 등급을 정확히 붙여 공유하기<small>"개 대상 단일군 타당성 연구 · 사람 임상 아님 · 7마리 · 대조군 없음"</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep"><span class="n">2</span><span class="t">니클로사미드 관련 사람 임상시험이 진행 중인지 확인하기<small>이 제형의 사람 시험은 아직 없습니다. 다른 제형은 찾아볼 수 있습니다</small></span></div>
+      <div class="farrow">↓</div>
+      <div class="fstep"><span class="n">3</span><span class="t">담당 의사에게 물어보기<small>"이 약의 문제가 약효가 아니라 흡수였을 가능성"에 대해</small></span></div>
+    </div>
+    <div class="note bad"><strong>이 단계의 결과로 복용량이나 일정을 정하지 않습니다.</strong> 표준치료를 먼저, 보완적 시도는 담당 의사와 상의해 표준치료를 방해하지 않는 범위에서만.</div>
+  </div>
+</section>
+
+<section class="band ch">
+  <div class="wrap">
+    <h2>원문에서 확인한 것 / 추론 / 확인 불가</h2>
+    <p>7단계 틀이 요구하는 구분입니다. 이 문서의 모든 문장은 아래 세 칸 중 하나에 들어갑니다.</p>
+    <div class="card">
+      <p><span class="tag v">원문 확인</span> 모든 수치(약동학 값, 생존 일수, 입자 크기, 용량, 부작용 빈도) · 제형 조성과 잔류 용매 · 쥐 제형과 개 제형이 다르다는 점과 그 이유 · 역사적 비교라는 저자 명시 · 경구 1상의 실패와 그 결론 문장 · 최대 내성 용량을 모른 채 용량을 정했다는 점 · Figure 2 정정 · 이해충돌 신고 내용과 연구비 출처</p>
+      <p><span class="tag g">분석자 추론·지적</span> 자기 특허와 제형 개발자가 저자인 점이 비재무적 이해충돌에 해당한다는 지적 · 본문의 "resulted in cures(완치에 이른)"가 결과에 비해 강한 표현이라는 판단 · 30% 탈락이 선택 편향을 만들 수 있다는 지적 · Figure 2의 "1.27mM"가 표기 오류라는 판단 · 고려대 논문의 비교군 설계에 대한 지적</p>
+      <p><span class="tag x">확인 불가</span> 결정 구조 분석(X선 회절, DSC 등) — 논문에 없음 · 분포용적·청소율 등 완전한 약동학 파라미터 — 2시간 채혈로 계산 불가 · 1차 평가지표의 사전 공개 등록 여부 — 공개 등록번호 없음 · 역사적 대조군 34마리 수치의 출처 문헌 — 해당 문장에 참고문헌 번호 없음 · 니클로사미드 단독 효과 · 사람에서의 효과와 안전성</p>
+    </div>
+    <div class="src">
+      <strong>참고문헌</strong><br>
+      · Eward WC, Pavic K, Spasojevic I, Somarelli JA, Brighton H, Cullen M, Jung SH, Visgauss JD, Brigman BE, Needham D, Suter SE. <i>Novel niclosamide stearate prodrug therapeutic shows potential efficacy against naturally occurring canine osteosarcoma in a clinical feasibility study.</i> Am J Vet Res. 2025. <a href="https://doi.org/10.2460/ajvr.24.06.0176">doi:10.2460/ajvr.24.06.0176</a><br>
+      · Schweizer MT 외. <i>A phase I study of niclosamide in combination with enzalutamide in men with castration-resistant prostate cancer.</i> PLoS One. 2018;13(6):e0198389. <a href="https://doi.org/10.1371/journal.pone.0198389">doi:10.1371/journal.pone.0198389</a><br>
+      · Reddy GB 외. <i>Preclinical testing of a novel niclosamide stearate prodrug therapeutic (NSPT) shows efficacy against osteosarcoma.</i> Mol Cancer Ther. 2020;19(7):1448. <a href="https://doi.org/10.1158/1535-7163.MCT-19-0689">doi:10.1158/1535-7163.MCT-19-0689</a><br>
+      · Kim JH 외. <i>A dual-action niclosamide-based prodrug that targets cancer stem cells and inhibits TNBC metastasis.</i> PNAS. 2023;120(21). <a href="https://doi.org/10.1073/pnas.2304081120">doi:10.1073/pnas.2304081120</a><br><br>
+      분석 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용 v5」(2026-12-04, 꿈많은사람2 / 히포크라테스의 친구들)<br>
+      정리: Claude · 2026년 12월 5일 · 전문가용 상세 분석은 같은 날짜의 expert 문서 참조
+    </div>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.ch').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+<style>.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media print{.reveal{opacity:1;transform:none}}</style>
+</body>
+</html>
