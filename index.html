@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Repurposing Drugs in Oncology 저장소의 최신 문서 19편을 Novak식 주제 관계 지도, 최신순·약물별·암종별 목록으로 나눈 인덱스">
+<meta name="keywords" content="용도 변경 약물, 펜벤다졸, 메벤다졸, 이버멕틴, 니클로사미드, 메트포르민, ROOT10, FMD, 약물 상호작용, 난소암, 삼중음성유방암">
+<link rel="icon" href="data:,">
+<title>용도 변경 약물과 암 — Repurposing Drugs in Oncology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f3f4f6; --ink:#1f2933; --muted:#52615b; --line:#d9e2de;
+  --teal:#0f766e; --teal-bg:#ccfbf1; --teal-ink:#134e4a;
+  --amber:#b45309; --amber-bg:#fef3c7;
+  --blue:#2563eb; --blue-bg:#dbeafe; --blue-ink:#1e40af;
+  --rose:#be123c; --rose-bg:#ffe4e6;
+  --gap:#2563eb;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ffffff;overflow-x:hidden;color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;line-height:1.65;font-size:16px}
+a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:"Noto Serif KR",serif;font-size:2rem;line-height:1.25;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.note{background:#fffbeb;border-left:4px solid #f0b429;padding:10px 14px;font-size:.92rem;border-radius:0 8px 8px 0;color:#451a03;margin:0 0 10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+nav.toc a{background:#ffffff;border:1px solid var(--line);border-radius:999px;padding:12px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:.9rem;color:var(--ink);font-weight:700}
+section{margin-top:38px}
+h2{font-family:"Noto Serif KR",serif;font-size:1.45rem;margin:0 0 6px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+h2 .no{color:var(--teal)}
+.lead{color:var(--muted);margin:8px 0 16px;font-size:.96rem}
+.map-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 6px 4px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node circle{fill:var(--surface2);stroke:var(--line);stroke-width:1.5;transition:.15s}
+.node text{fill:var(--ink);font-weight:800;text-anchor:middle;pointer-events:none}
+.node .subt{font-weight:500;fill:var(--muted)}
+.node.hub circle{fill:var(--teal);stroke:var(--teal)}
+.node.hub text{fill:#fff}.node.hub .subt{fill:#ccfbf1}
+.node.selected circle{stroke:var(--teal);stroke-width:3.5}
+.node.dim,.edge.dim,.elabel.dim{opacity:.18}
+.edge{cursor:pointer}
+.edge line{stroke:#94a8a1;stroke-width:2}
+.edge.weak line{stroke-dasharray:5 5;stroke:#9aa8a3}
+.edge.gap line{stroke:var(--gap);stroke-dasharray:6 5;stroke-width:2}
+.edge.selected line{stroke:var(--teal);stroke-width:3.5}
+.elabel{cursor:pointer}
+.elabel rect{fill:var(--surface);stroke:var(--line)}
+.elabel text{fill:var(--ink);text-anchor:middle;font-size:13px;font-weight:700}
+.elabel.gap text{fill:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 12px 14px;font-size:.85rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.ln{display:inline-block;width:28px;height:0;vertical-align:middle;margin-right:6px}
+.ln.s{border-top:3px solid #94a8a1}.ln.w{border-top:3px dashed #9aa8a3}.ln.g{border-top:3px dashed var(--gap)}
+.tier{font-size:13px;fill:var(--muted);font-weight:700;letter-spacing:.08em}
+.info-panel{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:86px}
+.info-panel h3{margin:0 0 4px;font-size:1.05rem}
+.info-panel p{margin:0;color:var(--muted);font-size:.93rem}
+.info-panel .src{margin-top:6px;font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:inherit;font-size:.88rem;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.cards{display:flex;flex-direction:column;gap:12px}
+.pair{border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:#fbfcfb}
+.pair-head{font-size:.85rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.pair-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card time{font-size:.85rem;color:var(--muted);font-weight:700}
+.card h3{margin:6px 0 6px;font-size:1.08rem;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+.b-comm{background:var(--teal-bg);color:var(--teal-ink)}
+.b-exp{background:var(--blue-bg);color:var(--blue-ink)}
+.b-single{background:#e5e7eb;color:#374151}
+.b-report{background:var(--amber-bg);color:var(--amber)}
+.b-guide{background:var(--rose-bg);color:var(--rose)}
+.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.dl{margin-top:10px;font-size:.9rem;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.group h3{margin:0 0 4px;font-size:1.05rem}
+.group p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.group ul{margin:0;padding-left:18px;font-size:.92rem}
+.group li{margin:4px 0}
+.group a{min-height:32px;display:inline-block;padding:4px 0}
+footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+.map-simple .edge.weak,.map-simple .edge.gap,.map-simple .elabel.weak,.map-simple .elabel.gap{display:none}
+.detail-toggle{display:inline-flex;align-items:center;min-height:44px;padding:12px 18px;margin-top:12px;border-radius:999px;border:1px solid #d9e2de;background:#ffffff;color:#1f2933;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+@media(max-width:680px){.wrap{padding:20px 14px 48px} h1{font-size:1.6rem} .elabel text{font-size:13px} .map-box{padding:8px 2px 2px}}
+.hidden-card{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>용도 변경 약물 문서 모음</h1>
+  <p class="sub">Repurposing Drugs in Oncology 저장소 — 최신 문서 19편을 주제 지도와 목록으로 정리했습니다 · 히포크라테스의 친구들</p>
+  <p class="note">교육·정보 목적의 정리이며 의학적 조언이 아닙니다. 치료 결정은 반드시 담당 의료진과 상의하세요. 용도 변경 약물의 상당수는 암 치료로 임상시험에서 입증된 치료가 아닙니다.</p>
+
+  <nav class="toc" aria-label="섹션 바로가기">
+    <a href="#map">1. 주제 관계 지도</a><a href="#latest">2. 최신순</a><a href="#drugs">3. 약물별</a><a href="#cancer">4. 암종별</a><a href="#data">5. 자료</a><a href="#researchers">6. 연구자 지도</a>
+  </nav>
+
+  <!-- 1. 주제 관계 지도 -->
+  <section id="map">
+    <h2><span class="no">1.</span> 주제 관계 지도</h2>
+    <p class="lead">Novak 개념도 방식입니다. 가운데 <strong>항암제 상호작용·안전성</strong>이 거의 모든 약물과 이어지는 허브입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 문서가 아래에 뜹니다. 실선은 문서에 명시된 연결, 회색 점선은 근거가 약하거나 분류 수준인 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 문서로 확인되지 않은 빈틈 후보</span>입니다. 기본 보기에는 실선만 보이고, 점선은 “자세히 보기”를 눌러야 나옵니다.</p>
+    <div class="map-box map-simple" id="mapBox">
+      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="문서 19편의 주제 관계 지도"></svg>
+      <div class="legend">
+        <span><span class="ln s"></span><b>실선</b> 문서에 명시</span>
+        <span><span class="ln w"></span><b>회색 점선</b> 근거 약함 · 분류 수준</span>
+        <span><span class="ln g"></span><b>파란 점선</b> 빈틈 후보 (아직 확인 안 된 연결)</span>
+        <span><b>큰 원</b> 여러 문서를 잇는 허브 주제</span>
+      </div>
+    </div>
+    <button type="button" class="detail-toggle" id="detailToggle" aria-expanded="false">자세히 보기 — 근거 약함·빈틈 후보 보기</button>
+    <div class="info-panel" id="info" aria-live="polite">
+      <h3>주제나 선을 눌러 보세요</h3>
+      <p>항암제 상호작용·안전성이 가장 큰 허브입니다 — 상호작용 기초 문서와 표 묶음 1·2를 통해 거의 모든 약물 문서와 이어집니다. 반대로 ROOT10 약물 10개와 상호작용 표의 교차 검증, 니클로사미드의 사람 임상은 아직 없는 빈틈입니다.</p>
+    </div>
+    <div class="chips" id="chips" aria-label="주제로 문서 걸러 보기"></div>
+  </section>
+
+  <!-- 2. 최신순 -->
+  <section id="latest">
+    <h2><span class="no">2.</span> 문서 목록 — 최신순</h2>
+    <p class="lead">날짜가 새 문서부터입니다. 같은 주제에 커뮤니티용·전문가용이 있으면 <strong>짝으로 묶어</strong> 보여줍니다. 처음 읽는 분은 커뮤니티용부터, 근거와 수치를 확인하려면 전문가용을 보세요.</p>
+    <div class="cards" id="latestList"></div>
+  </section>
+
+  <!-- 3. 약물별 -->
+  <section id="drugs">
+    <h2><span class="no">3.</span> 약물별</h2>
+    <p class="lead">관심 있는 약부터 찾아보는 길입니다. 한 약이 여러 문서에 걸쳐 나오면 함께 묶었습니다.</p>
+    <div class="grid3">
+      <div class="group"><h3>펜벤다졸</h3><p>난소암 해설과 증례보고 비판적 읽기, 4편이 중심입니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-ovarian-community-20261109-v2.html">펜벤다졸과 난소암 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-ovarian-expert-20261109-v2.html">펜벤다졸 난소암 전사체 연구 (전문가용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-critical-reading-community-2026-12-04.html">돋보기와 거울로 읽은 논문 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-critical-reading-expert-2026-12-04.html">증례보고 비판적 해석 방법론 (전문가용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/medical-gaze-ivermectin-fenbendazole-community-2026-11-23-v2.html">의료계의 시선 — 이버멕틴과 함께 다룹니다</a></li>
+      </ul></div>
+      <div class="group"><h3>메벤다졸</h3><p>소아 저등급 교종 단일 문서가 중심입니다. TNBC 문서와 상호작용 표 묶음 1에도 등장합니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/mebendazole-pediatric-low-grade-glioma-2026-v3.html">메벤다졸 × 소아 저등급 교종</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-community-2026-11-13.html">TNBC 용도변경 약물군 (커뮤니티용) — 약물군 중 하나로 포함</a></li>
+      </ul></div>
+      <div class="group"><h3>이버멕틴</h3><p>의료계의 시선 문서의 두 주제 중 하나입니다. TNBC 문서와 상호작용 표 묶음 1에도 포함됩니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/medical-gaze-ivermectin-fenbendazole-community-2026-11-23-v2.html">의료계의 시선 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-expert-2026-11-13.html">TNBC 용도변경 약물군 심화 분석 (전문가용) — 약물군 중 하나로 포함</a></li>
+      </ul></div>
+      <div class="group"><h3>니클로사미드</h3><p>개 골육종 논문을 두 판으로 읽었습니다. 사람 대상 연구는 아직 없습니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/2026-12-05-niclosamide-canine-osteosarcoma-community.html">같은 약, 다른 결과 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/2026-12-05-niclosamide-canine-osteosarcoma-expert.html">니클로사미드 개 골육종 타당성 연구 — 7단계 판독 (전문가용)</a></li>
+      </ul></div>
+      <div class="group"><h3>메트포르민</h3><p>단독 문서 없이, 대사 접근 약물로 여러 곳에 등장합니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261130-batch2-interaction-table.md">상호작용 표 묶음 2 (표 원문 .md) — 12개 물질 중 하나</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-community-2026-11-13.html">TNBC 용도변경 약물군 (커뮤니티용) — 약물군 중 하나로 포함</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/daily-pills-root10-community-20261203.html">ROOT10 쉽게 읽기 — 프로토콜에 포함</a></li>
+      </ul></div>
+      <div class="group"><h3>이트라코나졸·독시사이클린 등 처방약</h3><p>상호작용 표 묶음 2와 TNBC 문서에서 다룹니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261130-batch2-interaction-table.md">상호작용 표 묶음 2 (표 원문 .md)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-community-2026-11-13.html">TNBC 용도변경 약물군 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-expert-2026-11-13.html">TNBC 용도변경 약물군 심화 분석 (전문가용)</a></li>
+      </ul></div>
+      <div class="group"><h3>ROOT10</h3><p>매일 먹는 알약 10가지를 쌓는 예방 프로토콜, 두 판이 있습니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/daily-pills-root10-community-20261203.html">ROOT10 프로토콜 쉽게 읽기 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/daily-pills-root10-expert-20261203.html">ROOT10 프로토콜 심층 분석 (전문가용)</a></li>
+      </ul></div>
+      <div class="group"><h3>약물 무관 · 일반</h3><p>특정 약이 아니라 읽는 법, 안전성, 동향 자체를 다루는 문서입니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261129-drug-interaction-basics-community-v3.html">항암제 상호작용 기초 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261129-drug-interaction-basics-expert-v3.html">항암제 상호작용 기초 (전문가용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fmd-community-2026-10-28.html">FMD 단식 모방 식단 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fmd-expert-2026-10-28.html">FMD 임상 번역 노트 (전문가용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/lung-cancer-trials-trend-report-2026-10.html">폐암 임상시험 동향 리포트</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/ReviewFast-Use-Guide.html">ReviewFast 활용 가이드</a></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 4. 암종별 -->
+  <section id="cancer">
+    <h2><span class="no">4.</span> 암종별</h2>
+    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 특정 암종을 정해 다룬 문서는 8편이고, 나머지는 암종과 무관한 일반 주제입니다.</p>
+    <div class="grid3">
+      <div class="group"><h3>난소암</h3><p>펜벤다졸 난소암 연구(BMC Cancer 2024)를 두 판으로 풀었습니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-ovarian-community-20261109-v2.html">펜벤다졸과 난소암 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-ovarian-expert-20261109-v2.html">펜벤다졸 난소암 전사체 연구 (전문가용)</a></li>
+      </ul></div>
+      <div class="group"><h3>삼중음성유방암 (TNBC)</h3><p>용도변경 약물 6개 약물군을 암종 하나로 모아 본 문서입니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-community-2026-11-13.html">오래된 약, 새로운 싸움 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/tnbc-repurposed-classes-expert-2026-11-13.html">TNBC 용도변경 약물군 심화 분석 (전문가용)</a></li>
+      </ul></div>
+      <div class="group"><h3>폐암</h3><p>임상시험이 어디로 가는지를 본 동향 리포트입니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/lung-cancer-trials-trend-report-2026-10.html">폐암 임상시험 동향 리포트 (2026년 10월)</a></li>
+      </ul></div>
+      <div class="group"><h3>소아 저등급 교종</h3><p>메벤다졸 시험관 연구의 가능성과 한계를 본 단일 문서입니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/mebendazole-pediatric-low-grade-glioma-2026-v3.html">메벤다졸 × 소아 저등급 교종</a></li>
+      </ul></div>
+      <div class="group"><h3>개 골육종</h3><p>사람이 아닌 개의 암 연구입니다. 제형(나노입자)으로 흡수 문제를 우회한 사례를 읽습니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/2026-12-05-niclosamide-canine-osteosarcoma-community.html">같은 약, 다른 결과 (커뮤니티용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/2026-12-05-niclosamide-canine-osteosarcoma-expert.html">니클로사미드 개 골육종 타당성 연구 (전문가용)</a></li>
+      </ul></div>
+      <div class="group"><h3>암종 무관 · 일반</h3><p>특정 암이 아니라 약물, 안전성, 읽는 법 자체를 다루는 11편입니다.</p><ul>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-critical-reading-community-2026-12-04.html">돋보기와 거울로 읽은 논문</a> · <a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fenbendazole-critical-reading-expert-2026-12-04.html">비판적 해석 방법론</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/daily-pills-root10-community-20261203.html">ROOT10 쉽게 읽기</a> · <a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/daily-pills-root10-expert-20261203.html">심층 분석</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261129-drug-interaction-basics-community-v3.html">상호작용 기초 (커뮤니티용)</a> · <a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261129-drug-interaction-basics-expert-v3.html">(전문가용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/medical-gaze-ivermectin-fenbendazole-community-2026-11-23-v2.html">의료계의 시선</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fmd-community-2026-10-28.html">FMD (커뮤니티용)</a> · <a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/fmd-expert-2026-10-28.html">(전문가용)</a></li>
+        <li><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/ChemoThermia_author_network_and_papers.html">ChemoThermia 저자 지도</a> · <a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/ReviewFast-Use-Guide.html">ReviewFast 활용 가이드</a></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 5. 자료 -->
+  <section id="data">
+    <h2><span class="no">5.</span> 자료</h2>
+    <p class="lead">문서가 아니라 직접 펼쳐 보는 표 원문입니다. 링크를 누르면 마크다운 원문(.md)이 그대로 열립니다 — 표가 길어서, 필요한 약물 이름으로 검색해 읽는 편이 빠릅니다.</p>
+    <div class="cards">
+      <article class="card">
+        <time>2026-11-29</time><span class="badge b-single">표 원문 (.md)</span>
+        <h3><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261129-batch1-interaction-table-reviewed.md">상호작용 표 묶음 1 — 구충제·항말라리아제 (검토 반영본)</a></h3>
+        <p>용도변경 약물 ↔ 항암제 상호작용 표. 펜벤다졸·메벤다졸·알벤다졸·이버멕틴·니클로사미드·피르비늄·아르테수네이트·아르테미시닌 8개 물질, 근거 등급 ①②③ 표기.</p>
+        <div class="tags"><span class="tag">펜벤다졸</span><span class="tag">메벤다졸·알벤다졸</span><span class="tag">이버멕틴</span><span class="tag">니클로사미드</span></div>
+      </article>
+      <article class="card">
+        <time>2026-11-30</time><span class="badge b-single">표 원문 (.md)</span>
+        <h3><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/20261130-batch2-interaction-table.md">상호작용 표 묶음 2 — 기타 처방약</a></h3>
+        <p>메트포르민·이트라코나졸·독시사이클린·아지스로마이신·셀레콕시브·아스피린·실데나필·시메티딘·디설피람·LDN·라파마이신·탈리도마이드 12개 물질, 본표 48행.</p>
+        <div class="tags"><span class="tag">메트포르민</span><span class="tag">이트라코나졸</span><span class="tag">독시사이클린</span><span class="tag">시메티딘</span></div>
+      </article>
+      <article class="card">
+        <time>2026-10-24 생성</time><span class="badge b-single">데이터 (.json)</span>
+        <h3><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/reviewfast-repurposed-drugs-in-oncology.json">ReviewFast 선별 원자료 (JSON, 4.4 MB)</a></h3>
+        <p>ReviewFast 가이드에 나오는 “1,984편 선별 연습장”의 원자료입니다. 파일이 커서, 가이드 문서를 먼저 읽고 필요할 때 내려받으세요.</p>
+        <p class="dl"><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/ReviewFast-Use-Guide.html">→ ReviewFast 활용 가이드 먼저 보기</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. 연구자 지도 -->
+  <section id="researchers">
+    <h2><span class="no">6.</span> 연구자 지도</h2>
+    <p class="lead">이 저장소에서 유일하게 “누가, 누구와, 어떤 논문을 냈나”를 다룬 문서입니다. 약이 아니라 연구자들의 관계를 봅니다.</p>
+    <div class="cards">
+      <article class="card">
+        <time>날짜 없음</time><span class="badge b-report">리포트 · 지도</span>
+        <h3><a href="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/ChemoThermia_author_network_and_papers.html">ChemoThermia 연구진: 저자 관계와 논문 지도</a></h3>
+        <p>ChemoThermia(항암온열) 연구진의 저자 관계와 논문을 지도로 정리했습니다. 어떤 연구자가 어떤 팀과 이어져 있는지, 그 팀이 어떤 논문을 냈는지를 따라갑니다.</p>
+        <div class="tags"><span class="tag">ChemoThermia</span><span class="tag">저자 관계</span><span class="tag">연구 계보</span></div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>출처 저장소: <a href="https://github.com/davidkangkr/Repurposing-Drugs-in-Oncology">github.com/davidkangkr/Repurposing-Drugs-in-Oncology</a> · 이전 판 문서 6개는 목록에서 뺐고, 저장소에는 그대로 남아 있습니다.</p>
+  </footer>
+</div>
+
+<script>
+var BASE="https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/";
+<!-- LIST:START -->
+var DOCS=[
+ {date:"2026-12-05",file:"2026-12-05-niclosamide-canine-osteosarcoma-community.html",title:"같은 약, 다른 결과 — 니클로사미드 개 골육종 논문 읽기",desc:"같은 약인데 결과가 달랐던 이유를 따지는 개 골육종 니클로사미드 논문 읽기 (커뮤니티용)",badge:["b-comm","커뮤니티용"],tags:["니클로사미드","개 골육종"],topics:["niclo"],pair:"niclo",pairLabel:"짝 문서 — 니클로사미드 개 골육종 · 2026-12-05"},
+ {date:"2026-12-05",file:"2026-12-05-niclosamide-canine-osteosarcoma-expert.html",title:"니클로사미드 스테아레이트 나노입자 개 골육종 타당성 연구 — 7단계 판독",desc:"경구 실패를 제형(스테아레이트 나노입자)으로 우회한 사례를 7단계로 해부 (전문가용)",badge:["b-exp","전문가용"],tags:["니클로사미드","개 골육종","제형"],topics:["niclo"],pair:"niclo"},
+ {date:"2026-12-04",file:"fenbendazole-critical-reading-community-2026-12-04.html",title:"돋보기와 거울로 읽은 논문",desc:"펜벤다졸 부작용 증례보고 한 편을 돋보기와 거울로 읽은 기록 (커뮤니티용)",badge:["b-comm","커뮤니티용"],tags:["펜벤다졸","증례보고 읽기"],topics:["fenben","evidence"],pair:"crit",pairLabel:"짝 문서 — 펜벤다졸 증례보고 비판적 읽기 · 2026-12-04"},
+ {date:"2026-12-04",file:"fenbendazole-critical-reading-expert-2026-12-04.html",title:"증례보고 비판적 해석 방법론",desc:"한 편의 부작용 증례보고를 해부하고, 그 질문을 프로토콜로 만들기까지 (전문가용)",badge:["b-exp","전문가용"],tags:["펜벤다졸","방법론"],topics:["fenben","evidence"],pair:"crit"},
+ {date:"2026-12-03",file:"daily-pills-root10-community-20261203.html",title:"매일 먹는 알약으로 암을 막을 수 있을까? — ROOT10 프로토콜 쉽게 읽기",desc:"매일 먹는 알약 몇 개로 암을 막을 수 있을까 — ROOT10 프로토콜 쉽게 읽기",badge:["b-comm","커뮤니티용"],tags:["ROOT10","암 예방"],topics:["root10","metformin"],pair:"root10",pairLabel:"짝 문서 — ROOT10 매일 먹는 알약 · 2026-12-03"},
+ {date:"2026-12-03",file:"daily-pills-root10-expert-20261203.html",title:"ROOT10 프로토콜 심층 분석 — 근거는 1층에서 끝나고, 위층은 외삽이다",desc:"ROOT10 프로토콜 심층 분석. 근거는 1층에서 끝나고 위층은 외삽이라는 결론",badge:["b-exp","전문가용"],tags:["ROOT10","근거 등급"],topics:["root10","metformin"],pair:"root10"},
+ {date:"2026-11-29",file:"20261129-drug-interaction-basics-community-v3.html",title:"항암제와 함께 먹는 약·보충제, 어떻게 부딪힐까? — 기초 설명 (초보자용)",desc:"항암제와 함께 먹는 약·보충제가 어떻게 부딪히는지, 기초부터 설명 (초보자용)",badge:["b-comm","커뮤니티용"],tags:["상호작용","안전성","기초"],topics:["interact"],pair:"inter",pairLabel:"짝 문서 — 약물 상호작용 기초 · 2026-11-29 (v3)"},
+ {date:"2026-11-29",file:"20261129-drug-interaction-basics-expert-v3.html",title:"용도변경 약물·보충제 ↔ 항암제 상호작용: 분류 체계와 근거 판정 — 기초 설명 (전문가용)",desc:"상호작용 분류 체계(K/D 코드)와 근거 판정 방법 (전문가용)",badge:["b-exp","전문가용"],tags:["상호작용","분류 체계","근거 판정"],topics:["interact"],pair:"inter"},
+ {date:"2026-11-23",file:"medical-gaze-ivermectin-fenbendazole-community-2026-11-23-v2.html",title:"의사들은 우리의 검색을 어떻게 읽고 있을까? — 이버멕틴·펜벤다졸 논문으로 보는 의료계의 시선",desc:"이버멕틴·펜벤다졸 논문으로 보는 의료계의 시선 — 의사들은 환자의 검색을 어떻게 읽는가 (커뮤니티용, 전문가판 없음)",badge:["b-comm","커뮤니티용"],tags:["이버멕틴","펜벤다졸","의료계의 시선"],topics:["iver","fenben","evidence"],pair:null},
+ {date:"2026-11-13",file:"tnbc-repurposed-classes-community-2026-11-13.html",title:"오래된 약, 새로운 싸움 — 삼중음성유방암과 용도변경 약물 (커뮤니티용)",desc:"오래된 약, 새로운 싸움 — 삼중음성유방암과 용도변경 약물 6개 약물군 (커뮤니티용)",badge:["b-comm","커뮤니티용"],tags:["TNBC","6개 약물군"],topics:["meben","iver","metformin","presc"],pair:"tnbc",pairLabel:"짝 문서 — TNBC 용도변경 약물군 · 2026-11-13"},
+ {date:"2026-11-13",file:"tnbc-repurposed-classes-expert-2026-11-13.html",title:"Old Drugs, New Battles — TNBC 용도변경 약물군 심화 분석 (전문가용)",desc:"TNBC 용도변경 6개 약물군의 기전·근거·병목 심화 분석 (전문가용)",badge:["b-exp","전문가용"],tags:["TNBC","기전","근거"],topics:["meben","iver","metformin","presc"],pair:"tnbc"},
+ {date:"2026-11-09",file:"fenbendazole-ovarian-community-20261109-v2.html",title:"펜벤다졸과 난소암 — 이번 논문은 무엇이 다른가요? | 커뮤니티판",desc:"펜벤다졸 난소암 연구(BMC Cancer 2024)를 처음 보는 분도 이해할 수 있게 풀어 쓴 해설",badge:["b-comm","커뮤니티용"],tags:["펜벤다졸","난소암"],topics:["fenben"],pair:"fenov",pairLabel:"짝 문서 — 펜벤다졸 난소암 · 2026-11-09 (v2)"},
+ {date:"2026-11-09",file:"fenbendazole-ovarian-expert-20261109-v2.html",title:"펜벤다졸 난소암 전사체 연구 — 기전·용량환산·근거등급 분석 | 전문가판",desc:"Wang et al. BMC Cancer 2024;24:1593 — 전사체 기전, FDA BSA 기준 HED 환산, 제형·투여경로, 근거 등급과 구조적 한계",badge:["b-exp","전문가용"],tags:["펜벤다졸","난소암","용량 환산"],topics:["fenben"],pair:"fenov"},
+ {date:"2026-10-28",file:"fmd-community-2026-10-28.html",title:"굶는 척하는 식단, FMD",desc:"단식 모방 식단(FMD)과 암 치료 — 연구자들은 왜 주목하는가 (초보자용 안내)",badge:["b-comm","커뮤니티용"],tags:["FMD","식이"],topics:["fmd"],pair:"fmd",pairLabel:"짝 문서 — FMD 단식 모방 식단 · 2026-10-28"},
+ {date:"2026-10-28",file:"fmd-expert-2026-10-28.html",title:"FMD 임상 번역 노트",desc:"Fasting-Mimicking Diet: 차별적 스트레스 반응의 임상 번역 — 기전, 병용 매트릭스, 임상 근거 원장, 근거 등급, 한계 (전문가용)",badge:["b-exp","전문가용"],tags:["FMD","기전","병용"],topics:["fmd"],pair:"fmd"},
+ {date:"2026년",file:"mebendazole-pediatric-low-grade-glioma-2026-v3.html",title:"메벤다졸 × 소아 저등급 교종 — 시험관에서 본 가능성과 한계 (2026)",desc:"메벤다졸 × 소아 저등급 교종 — 시험관 연구에서 본 가능성과 한계 (커뮤니티/전문가 구분 없음, 단일 문서)",badge:["b-single","단일 문서"],tags:["메벤다졸","소아 저등급 교종"],topics:["meben"],pair:null},
+ {date:"2026년 10월",file:"lung-cancer-trials-trend-report-2026-10.html",title:"폐암 임상시험 동향 리포트 (2026년 10월)",desc:"지금 폐암 임상시험은 어디로 가고 있나 — 2026년 10월 동향 리포트",badge:["b-report","리포트"],tags:["폐암","임상시험 동향"],topics:["trials"],pair:null},
+ {date:"날짜 없음",file:"ChemoThermia_author_network_and_papers.html",title:"ChemoThermia 연구진: 저자 관계와 논문 지도",desc:"ChemoThermia 연구진: 누가, 누구와, 어떤 논문을 냈나 — 저자 관계와 논문 지도 (아래 6. 연구자 지도에도 소개)",badge:["b-report","리포트 · 지도"],tags:["ChemoThermia","저자 관계"],topics:["trials"],pair:null},
+ {date:"날짜 없음",file:"ReviewFast-Use-Guide.html",title:"ReviewFast 활용 가이드",desc:"용도변경 약물 커뮤니티를 위한 ReviewFast(Jev) 사용 가이드와 1,984편 선별 연습장",badge:["b-guide","가이드"],tags:["ReviewFast","도구 가이드"],topics:["evidence"],pair:null,json:true}
+];
+<!-- LIST:END -->
+<!-- MAP-DATA:START -->
+var NODES=[
+ {id:"fenben",label:"펜벤다졸",sub:"난소암 · 증례보고",x:140,y:110,r:56},
+ {id:"evidence",label:"근거 읽기",sub:"비판적 해석",x:370,y:100,r:56},
+ {id:"meben",label:"메벤다졸·알벤다졸",sub:"벤즈이미다졸 계열",x:640,y:110,r:58},
+ {id:"niclo",label:"니클로사미드",sub:"개 골육종",x:885,y:140,r:56},
+ {id:"metformin",label:"메트포르민",sub:"대사 접근",x:120,y:320,r:56},
+ {id:"interact",label:"상호작용·안전성",sub:"항암제와 겹침",x:500,y:320,r:68,hub:true},
+ {id:"iver",label:"이버멕틴",sub:"의료계의 시선",x:885,y:320,r:56},
+ {id:"presc",label:"기타 처방약",sub:"이트라코나졸 등",x:140,y:540,r:56},
+ {id:"root10",label:"ROOT10",sub:"10개 약물 프로토콜",x:370,y:550,r:58},
+ {id:"trials",label:"임상시험 동향",sub:"폐암 리포트",x:640,y:545,r:56},
+ {id:"fmd",label:"FMD",sub:"단식 모방 식단",x:880,y:535,r:56}
+];
+var NODE_INFO={
+ fenben:"난소암 연구 해설(2편)과 부작용 증례보고 비판적 읽기(2편), 의료계의 시선 문서에 등장합니다. 상호작용 표 묶음 1에도 실려 있습니다.",
+ evidence:"논문을 어떻게 읽을 것인가. 증례보고 비판적 읽기, 의료계의 시선, ReviewFast 활용 가이드가 이 주제에 속합니다.",
+ meben:"메벤다졸은 소아 저등급 교종 단일 문서의 주제이고, 알벤다졸과 함께 벤즈이미다졸 계열로 TNBC 문서와 상호작용 표 묶음 1에 등장합니다.",
+ niclo:"개 골육종 논문을 커뮤니티용·전문가용 두 편으로 읽었습니다. 사람 대상 연구는 아직 없어, 개 연구 결과를 사람에게 옮겨 읽을 때는 주의가 필요합니다.",
+ metformin:"단독 문서의 주제는 아니고, TNBC 문서·상호작용 표 묶음 2·ROOT10 프로토콜에 등장하는 대사 접근 약물입니다.",
+ interact:"허브 주제. 상호작용 기초 문서(커뮤니티용·전문가용)와 상호작용 표 묶음 1·2가 중심이고, 거의 모든 약물 문서와 이어집니다.",
+ iver:"의료계의 시선 문서의 두 주제 중 하나입니다. TNBC 문서와 상호작용 표 묶음 1에도 포함됩니다.",
+ presc:"이트라코나졸·독시사이클린·아지스로마이신·셀레콕시브 등 처방약은 상호작용 표 묶음 2와 TNBC 문서에서 다룹니다.",
+ root10:"매일 먹는 알약 10가지를 쌓는 예방 프로토콜. 쉽게 읽기와 심층 분석 두 편이 있고, 심층 분석의 결론은 ‘근거는 1층에서 끝나고 위층은 외삽’입니다.",
+ trials:"폐암 임상시험 동향 리포트와 ChemoThermia 저자 지도가 속합니다. 지금 어떤 시험이 어디로 가는지 보는 자리입니다.",
+ fmd:"단식 모방 식단(Fasting-Mimicking Diet). 약이 아니라 식이 접근으로, 커뮤니티용·전문가용 두 편이 있습니다."
+};
+var EDGES=[
+ {a:"fenben",b:"evidence",label:"증례보고를 읽었다",type:"solid",lx:255,ly:72,src:"펜벤다졸 증례보고 비판적 읽기 (2026-12-04, 커뮤니티용·전문가용) — 부작용 증례보고 한 편을 읽는 법을 다룬 문서"},
+ {a:"fenben",b:"interact",label:"간독성이 겹친다",type:"solid",lx:315,ly:222,src:"상호작용 표 묶음 1 — 펜벤다졸 항목의 간독성 겹침 (F-1 등)"},
+ {a:"evidence",b:"iver",label:"의료계의 시선을 읽다",type:"solid",lx:685,ly:255,src:"의료계의 시선 (2026-11-23) — 이버멕틴·펜벤다졸 논문으로 의사들이 환자의 검색을 어떻게 읽는지 본 문서"},
+ {a:"meben",b:"interact",label:"구충제 묶음에 포함",type:"solid",lx:572,ly:218,src:"상호작용 표 묶음 1 — 메벤다졸·알벤다졸이 8개 물질에 포함"},
+ {a:"niclo",b:"interact",label:"표에서 겹침을 본다",type:"solid",lx:725,ly:205,src:"상호작용 표 묶음 1 — 니클로사미드가 8개 물질에 포함"},
+ {a:"iver",b:"interact",label:"표 묶음 1에 포함",type:"solid",lx:692,ly:290,src:"상호작용 표 묶음 1 — 이버멕틴이 8개 물질에 포함"},
+ {a:"metformin",b:"interact",label:"표 묶음 2에 포함",type:"solid",lx:310,ly:290,src:"상호작용 표 묶음 2 — 메트포르민이 12개 물질에 포함"},
+ {a:"presc",b:"interact",label:"처방약 묶음으로 본다",type:"solid",lx:290,ly:425,src:"상호작용 표 묶음 2 — 이트라코나졸·독시사이클린 등 처방약 12개 물질의 상호작용 표"},
+ {a:"metformin",b:"root10",label:"ROOT10에 포함된다",type:"solid",lx:240,ly:458,src:"ROOT10 문서 (2026-12-03) — 메트포르민이 ROOT10 프로토콜 구성 약물에 포함"},
+ {a:"fmd",b:"interact",label:"장내균 경로가 닿는다",type:"solid",lx:690,ly:428,src:"상호작용 조사 분류의 D4(장내균) 경로에 FMD가 명시됨 — FMD 문서와 상호작용 기초 문서"},
+ {a:"evidence",b:"root10",label:"근거를 층층이 나눠 읽다",type:"weak",lx:350,ly:320,src:"ROOT10 심층 분석 (2026-12-03, 전문가용) — 프로토콜의 근거를 층별로 나눠 판정한 문서. ‘읽는 법’과의 연결은 분류 수준이라 점선"},
+ {a:"root10",b:"interact",label:"빈틈: 표와 교차 검증 없음",type:"gap",lx:445,ly:400,src:"빈틈 후보 — ROOT10 약물 10개와 상호작용 표 묶음 1·2의 교차 검증은 아직 문서로 없습니다"},
+ {a:"niclo",b:"trials",label:"빈틈: 사람 임상은 아직",type:"gap",lx:745,ly:300,src:"빈틈 후보 — 니클로사미드는 개 골육종 연구만 있고, 사람 임상시험으로 이어진 문서는 아직 없습니다"}
+];
+<!-- MAP-DATA:END -->
+function nodeById(id){for(var i=0;i<NODES.length;i++)if(NODES[i].id===id)return NODES[i];}
+function cardHtml(b){
+  var h='<article class="card"><time>'+b.date+'</time><span class="badge '+b.badge[0]+'">'+b.badge[1]+'</span><h3><a href="'+BASE+b.file+'">'+b.title+'</a></h3><p>'+b.desc+'</p><div class="tags">'+b.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>';
+  if(b.json)h+='<p class="dl"><a href="'+BASE+'reviewfast-repurposed-drugs-in-oncology.json">↓ 선별 원자료 (JSON, 4.4 MB) 내려받기</a></p>';
+  return h+'</article>';
+}
+function renderLatest(filter){
+  var html="",i=0;
+  if(filter){
+    DOCS.forEach(function(b){ if(b.topics.indexOf(filter)>=0) html+=cardHtml(b); });
+    if(!html) html='<p class="lead">이 주제를 직접 다룬 문서가 없습니다.</p>';
+  } else {
+    while(i<DOCS.length){
+      var b=DOCS[i];
+      if(b.pair && i+1<DOCS.length && DOCS[i+1].pair===b.pair){
+        html+='<div class="pair"><p class="pair-head">'+b.pairLabel+'</p><div class="pair-grid">'+cardHtml(b)+cardHtml(DOCS[i+1])+'</div></div>';
+        i+=2;
+      } else { html+=cardHtml(b); i+=1; }
+    }
+  }
+  document.getElementById("latestList").innerHTML=html;
+}
+function draw(){
+  var svg=document.getElementById("graph"), s="";
+  s+='<text class="tier" x="24" y="34">▲ 약물 — 구충제 계열과 읽는 법</text><text class="tier" x="24" y="254">▲ 안전성 허브와 대사 · 시선</text><text class="tier" x="24" y="474">▲ 프로토콜 · 동향 · 식이</text>';
+  EDGES.forEach(function(e,i){
+    var A=nodeById(e.a),B=nodeById(e.b),mx=e.lx,my=e.ly,w=Math.max(96,e.label.length*12.5+22);
+    s+='<g class="edge '+e.type+'" data-edge="'+i+'"><line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'"/></g>';
+    s+='<g class="elabel '+(e.type==="gap"?"gap":"")+' '+e.type+'" data-edge="'+i+'"><rect x="'+(mx-w/2)+'" y="'+(my-13)+'" width="'+w+'" height="26" rx="13"/><text x="'+mx+'" y="'+(my+4)+'">'+e.label+'</text></g>';
+  });
+  NODES.forEach(function(n){
+    s+='<g class="node'+(n.hub?" hub":"")+'" data-node="'+n.id+'"><circle cx="'+n.x+'" cy="'+n.y+'" r="'+n.r+'"/><text x="'+n.x+'" y="'+(n.y-2)+'" font-size="'+(n.label.length>6?15:18)+'">'+n.label+'</text><text class="subt" x="'+n.x+'" y="'+(n.y+18)+'" font-size="13">'+n.sub+'</text></g>';
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll(".node").forEach(function(el){el.addEventListener("click",function(){selectNode(el.getAttribute("data-node"));});});
+  svg.querySelectorAll("[data-edge]").forEach(function(el){el.addEventListener("click",function(){selectEdge(parseInt(el.getAttribute("data-edge"),10));});});
+}
+function clearSel(){document.querySelectorAll(".selected").forEach(function(e){e.classList.remove("selected");});document.querySelectorAll(".dim").forEach(function(e){e.classList.remove("dim");});}
+function setInfo(title,body,src){document.getElementById("info").innerHTML="<h3>"+title+"</h3><p>"+body+"</p>"+(src?'<p class="src">근거: '+src+"</p>":"");}
+function selectNode(id){
+  clearSel(); var n=nodeById(id), linked={}; linked[id]=1;
+  EDGES.forEach(function(e,i){ if(e.a===id||e.b===id){linked[e.a]=1;linked[e.b]=1; document.querySelectorAll('[data-edge="'+i+'"]').forEach(function(el){el.classList.add("selected");});}});
+  document.querySelectorAll(".node").forEach(function(el){var nid=el.getAttribute("data-node"); if(nid===id)el.classList.add("selected"); else if(!linked[nid])el.classList.add("dim");});
+  document.querySelectorAll(".edge,.elabel").forEach(function(el){if(!el.classList.contains("selected"))el.classList.add("dim");});
+  setInfo(n.label, NODE_INFO[id], DOCS.filter(function(b){return b.topics.indexOf(id)>=0;}).map(function(b){return b.title;}).join(" · ")||"직접 다룬 문서 없음 (빈틈과 연결된 주제)");
+  renderLatest(id); markChip(id);
+}
+function selectEdge(i){
+  clearSel(); var e=EDGES[i],A=nodeById(e.a),B=nodeById(e.b);
+  document.querySelectorAll('[data-edge="'+i+'"]').forEach(function(el){el.classList.add("selected");});
+  document.querySelectorAll(".node").forEach(function(el){var nid=el.getAttribute("data-node"); if(nid!==e.a&&nid!==e.b)el.classList.add("dim");});
+  document.querySelectorAll(".edge,.elabel").forEach(function(el){if(!el.classList.contains("selected"))el.classList.add("dim");});
+  var kind=e.type==="solid"?"문서에 명시된 연결":(e.type==="weak"?"근거 약함 — 분류 수준의 연결":"빈틈 후보 — 아직 문서로 확인되지 않은 연결");
+  setInfo(A.label+" —"+e.label+"→ "+B.label, kind+"입니다.", e.src);
+}
+function markChip(id){
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.getAttribute("data-t")===id||(!id&&c.getAttribute("data-t")===""));});
+}
+function buildChips(){
+  var h='<button class="chip on" data-t="">전체 주제</button>';
+  NODES.forEach(function(n){h+='<button class="chip" data-t="'+n.id+'">'+n.label+'</button>';});
+  document.getElementById("chips").innerHTML=h;
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","항암제 상호작용·안전성이 가장 큰 허브입니다 — 상호작용 기초 문서와 표 묶음 1·2를 통해 거의 모든 약물 문서와 이어집니다.","");} else selectNode(t);});});
+}
+draw(); renderLatest(null); buildChips();
+(function(){var b=document.getElementById("detailToggle"),box=document.getElementById("mapBox");if(!b||!box)return;b.addEventListener("click",function(){var simple=box.classList.toggle("map-simple");b.setAttribute("aria-expanded",String(!simple));b.textContent=simple?"자세히 보기 — 근거 약함·빈틈 후보 보기":"간단히 보기 — 실선만 보기";});})();
+</script>
+</body>
+</html>

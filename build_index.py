@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""build_index.py — Repurposing-Drugs-in-Oncology index generator.
+
+Usage:
+    python3 build_index.py            # regenerate index.html in place
+
+What it does:
+    Reads index.html in this same directory as a template and regenerates
+    ONLY two regions inside the <script> block, from the data below:
+      * the DOCS array  (between <!-- LIST:START --> and <!-- LIST:END -->)
+        — this array is what the page renders as section 2 (latest list),
+        and it also drives the topic-chip filtering and the map info panel.
+      * the map data    (between <!-- MAP-DATA:START --> and <!-- MAP-DATA:END -->)
+        — NODES + NODE_INFO + EDGES for the Novak topic map (section 1).
+    Everything else in index.html is preserved byte-for-byte: the static
+    sections (3. 약물별, 4. 암종별, 5. 자료, 6. 연구자 지도) are NOT
+    regenerated — if a new doc belongs in one of those groups, edit that
+    section's HTML by hand.
+
+How to add a new document:
+    1. Add ONE dict to CURATED below (copy a neighbouring entry), in
+       latest-first order. Fill in date (display string), file, title,
+       desc (one line), kind, drugs, cancer, tags, topics (map topic ids).
+       If it is the first of a community/expert pair, set "pair" to a
+       short pair id on BOTH entries and "pair_label" on the FIRST one only.
+    2. If it introduces a new map topic, add a NODES entry (pick x/y/r so
+       it does not overlap), a NODE_INFO line, and EDGES with short verb
+       labels. Line style: "solid" = stated in a doc, "weak" = weak
+       evidence / classification level, "gap" = gap candidate, not confirmed.
+    3. Run: python3 build_index.py
+    4. Check the diff of index.html, then commit index.html + this file.
+
+Notes:
+    * Old versions are EXCLUDED from the list on purpose (e.g. the v1
+      files superseded by v2/v3). Do not add them to CURATED; they stay
+      in the repo untouched, and the footer of index.html says so.
+    * Filenames in this repo use MIXED date formats (2026-12-05-...,
+      20261129-..., 20261203, 2026-10, 2026, or no date at all), so the
+      displayed date always comes from CURATED — never parse it from the
+      filename. The same goes for list order: CURATED order is the
+      display order.
+    * kind -> badge: community = 커뮤니티용, expert = 전문가용,
+      single = 단일 문서, report = 리포트, guide = 가이드. If a doc's
+      badge label differs (e.g. ChemoThermia "리포트 · 지도"), set
+      "badge_label" on that entry to override it.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE = "https://davidkangkr.github.io/Repurposing-Drugs-in-Oncology/"
+INDEX = Path(__file__).resolve().parent / "index.html"
+
+KIND_BADGE = {
+    "community": ("b-comm", "커뮤니티용"),
+    "expert": ("b-exp", "전문가용"),
+    "single": ("b-single", "단일 문서"),
+    "report": ("b-report", "리포트"),
+    "guide": ("b-guide", "가이드"),
+}
+
+CURATED = [
+    {'date': '2026-12-05', 'file': '2026-12-05-niclosamide-canine-osteosarcoma-community.html', 'title': '같은 약, 다른 결과 — 니클로사미드 개 골육종 논문 읽기',
+     'desc': '같은 약인데 결과가 달랐던 이유를 따지는 개 골육종 니클로사미드 논문 읽기 (커뮤니티용)', 'kind': 'community', 'drugs': ['니클로사미드'], 'cancer': '개 골육종',
+     'tags': ['니클로사미드', '개 골육종'], 'topics': ['niclo'], 'pair': 'niclo', 'pair_label': '짝 문서 — 니클로사미드 개 골육종 · 2026-12-05'},
+    {'date': '2026-12-05', 'file': '2026-12-05-niclosamide-canine-osteosarcoma-expert.html', 'title': '니클로사미드 스테아레이트 나노입자 개 골육종 타당성 연구 — 7단계 판독',
+     'desc': '경구 실패를 제형(스테아레이트 나노입자)으로 우회한 사례를 7단계로 해부 (전문가용)', 'kind': 'expert', 'drugs': ['니클로사미드'], 'cancer': '개 골육종',
+     'tags': ['니클로사미드', '개 골육종', '제형'], 'topics': ['niclo'], 'pair': 'niclo'},
+    {'date': '2026-12-04', 'file': 'fenbendazole-critical-reading-community-2026-12-04.html', 'title': '돋보기와 거울로 읽은 논문',
+     'desc': '펜벤다졸 부작용 증례보고 한 편을 돋보기와 거울로 읽은 기록 (커뮤니티용)', 'kind': 'community', 'drugs': ['펜벤다졸'], 'cancer': '암종 무관',
+     'tags': ['펜벤다졸', '증례보고 읽기'], 'topics': ['fenben', 'evidence'], 'pair': 'crit', 'pair_label': '짝 문서 — 펜벤다졸 증례보고 비판적 읽기 · 2026-12-04'},
+    {'date': '2026-12-04', 'file': 'fenbendazole-critical-reading-expert-2026-12-04.html', 'title': '증례보고 비판적 해석 방법론',
+     'desc': '한 편의 부작용 증례보고를 해부하고, 그 질문을 프로토콜로 만들기까지 (전문가용)', 'kind': 'expert', 'drugs': ['펜벤다졸'], 'cancer': '암종 무관',
+     'tags': ['펜벤다졸', '방법론'], 'topics': ['fenben', 'evidence'], 'pair': 'crit'},
+    {'date': '2026-12-03', 'file': 'daily-pills-root10-community-20261203.html', 'title': '매일 먹는 알약으로 암을 막을 수 있을까? — ROOT10 프로토콜 쉽게 읽기',
+     'desc': '매일 먹는 알약 몇 개로 암을 막을 수 있을까 — ROOT10 프로토콜 쉽게 읽기', 'kind': 'community', 'drugs': ['ROOT10'], 'cancer': '암종 무관',
+     'tags': ['ROOT10', '암 예방'], 'topics': ['root10', 'metformin'], 'pair': 'root10', 'pair_label': '짝 문서 — ROOT10 매일 먹는 알약 · 2026-12-03'},
+    {'date': '2026-12-03', 'file': 'daily-pills-root10-expert-20261203.html', 'title': 'ROOT10 프로토콜 심층 분석 — 근거는 1층에서 끝나고, 위층은 외삽이다',
+     'desc': 'ROOT10 프로토콜 심층 분석. 근거는 1층에서 끝나고 위층은 외삽이라는 결론', 'kind': 'expert', 'drugs': ['ROOT10'], 'cancer': '암종 무관',
+     'tags': ['ROOT10', '근거 등급'], 'topics': ['root10', 'metformin'], 'pair': 'root10'},
+    {'date': '2026-11-29', 'file': '20261129-drug-interaction-basics-community-v3.html', 'title': '항암제와 함께 먹는 약·보충제, 어떻게 부딪힐까? — 기초 설명 (초보자용)',
+     'desc': '항암제와 함께 먹는 약·보충제가 어떻게 부딪히는지, 기초부터 설명 (초보자용)', 'kind': 'community', 'drugs': ['용도변경 약물', '보충제'], 'cancer': '암종 무관',
+     'tags': ['상호작용', '안전성', '기초'], 'topics': ['interact'], 'pair': 'inter', 'pair_label': '짝 문서 — 약물 상호작용 기초 · 2026-11-29 (v3)'},
+    {'date': '2026-11-29', 'file': '20261129-drug-interaction-basics-expert-v3.html', 'title': '용도변경 약물·보충제 ↔ 항암제 상호작용: 분류 체계와 근거 판정 — 기초 설명 (전문가용)',
+     'desc': '상호작용 분류 체계(K/D 코드)와 근거 판정 방법 (전문가용)', 'kind': 'expert', 'drugs': ['용도변경 약물', '보충제'], 'cancer': '암종 무관',
+     'tags': ['상호작용', '분류 체계', '근거 판정'], 'topics': ['interact'], 'pair': 'inter'},
+    {'date': '2026-11-23', 'file': 'medical-gaze-ivermectin-fenbendazole-community-2026-11-23-v2.html', 'title': '의사들은 우리의 검색을 어떻게 읽고 있을까? — 이버멕틴·펜벤다졸 논문으로 보는 의료계의 시선',
+     'desc': '이버멕틴·펜벤다졸 논문으로 보는 의료계의 시선 — 의사들은 환자의 검색을 어떻게 읽는가 (커뮤니티용, 전문가판 없음)', 'kind': 'community', 'drugs': ['이버멕틴', '펜벤다졸'], 'cancer': '암종 무관',
+     'tags': ['이버멕틴', '펜벤다졸', '의료계의 시선'], 'topics': ['iver', 'fenben', 'evidence'], 'pair': None},
+    {'date': '2026-11-13', 'file': 'tnbc-repurposed-classes-community-2026-11-13.html', 'title': '오래된 약, 새로운 싸움 — 삼중음성유방암과 용도변경 약물 (커뮤니티용)',
+     'desc': '오래된 약, 새로운 싸움 — 삼중음성유방암과 용도변경 약물 6개 약물군 (커뮤니티용)', 'kind': 'community', 'drugs': ['용도변경 약물 6개군'], 'cancer': '삼중음성유방암',
+     'tags': ['TNBC', '6개 약물군'], 'topics': ['meben', 'iver', 'metformin', 'presc'], 'pair': 'tnbc', 'pair_label': '짝 문서 — TNBC 용도변경 약물군 · 2026-11-13'},
+    {'date': '2026-11-13', 'file': 'tnbc-repurposed-classes-expert-2026-11-13.html', 'title': 'Old Drugs, New Battles — TNBC 용도변경 약물군 심화 분석 (전문가용)',
+     'desc': 'TNBC 용도변경 6개 약물군의 기전·근거·병목 심화 분석 (전문가용)', 'kind': 'expert', 'drugs': ['용도변경 약물 6개군'], 'cancer': '삼중음성유방암',
+     'tags': ['TNBC', '기전', '근거'], 'topics': ['meben', 'iver', 'metformin', 'presc'], 'pair': 'tnbc'},
+    {'date': '2026-11-09', 'file': 'fenbendazole-ovarian-community-20261109-v2.html', 'title': '펜벤다졸과 난소암 — 이번 논문은 무엇이 다른가요? | 커뮤니티판',
+     'desc': '펜벤다졸 난소암 연구(BMC Cancer 2024)를 처음 보는 분도 이해할 수 있게 풀어 쓴 해설', 'kind': 'community', 'drugs': ['펜벤다졸'], 'cancer': '난소암',
+     'tags': ['펜벤다졸', '난소암'], 'topics': ['fenben'], 'pair': 'fenov', 'pair_label': '짝 문서 — 펜벤다졸 난소암 · 2026-11-09 (v2)'},
+    {'date': '2026-11-09', 'file': 'fenbendazole-ovarian-expert-20261109-v2.html', 'title': '펜벤다졸 난소암 전사체 연구 — 기전·용량환산·근거등급 분석 | 전문가판',
+     'desc': 'Wang et al. BMC Cancer 2024;24:1593 — 전사체 기전, FDA BSA 기준 HED 환산, 제형·투여경로, 근거 등급과 구조적 한계', 'kind': 'expert', 'drugs': ['펜벤다졸'], 'cancer': '난소암',
+     'tags': ['펜벤다졸', '난소암', '용량 환산'], 'topics': ['fenben'], 'pair': 'fenov'},
+    {'date': '2026-10-28', 'file': 'fmd-community-2026-10-28.html', 'title': '굶는 척하는 식단, FMD',
+     'desc': '단식 모방 식단(FMD)과 암 치료 — 연구자들은 왜 주목하는가 (초보자용 안내)', 'kind': 'community', 'drugs': [], 'cancer': '암종 무관',
+     'tags': ['FMD', '식이'], 'topics': ['fmd'], 'pair': 'fmd', 'pair_label': '짝 문서 — FMD 단식 모방 식단 · 2026-10-28'},
+    {'date': '2026-10-28', 'file': 'fmd-expert-2026-10-28.html', 'title': 'FMD 임상 번역 노트',
+     'desc': 'Fasting-Mimicking Diet: 차별적 스트레스 반응의 임상 번역 — 기전, 병용 매트릭스, 임상 근거 원장, 근거 등급, 한계 (전문가용)', 'kind': 'expert', 'drugs': [], 'cancer': '암종 무관',
+     'tags': ['FMD', '기전', '병용'], 'topics': ['fmd'], 'pair': 'fmd'},
+    {'date': '2026년', 'file': 'mebendazole-pediatric-low-grade-glioma-2026-v3.html', 'title': '메벤다졸 × 소아 저등급 교종 — 시험관에서 본 가능성과 한계 (2026)',
+     'desc': '메벤다졸 × 소아 저등급 교종 — 시험관 연구에서 본 가능성과 한계 (커뮤니티/전문가 구분 없음, 단일 문서)', 'kind': 'single', 'drugs': ['메벤다졸'], 'cancer': '소아 저등급 교종',
+     'tags': ['메벤다졸', '소아 저등급 교종'], 'topics': ['meben'], 'pair': None},
+    {'date': '2026년 10월', 'file': 'lung-cancer-trials-trend-report-2026-10.html', 'title': '폐암 임상시험 동향 리포트 (2026년 10월)',
+     'desc': '지금 폐암 임상시험은 어디로 가고 있나 — 2026년 10월 동향 리포트', 'kind': 'report', 'drugs': [], 'cancer': '폐암',
+     'tags': ['폐암', '임상시험 동향'], 'topics': ['trials'], 'pair': None},
+    {'date': '날짜 없음', 'file': 'ChemoThermia_author_network_and_papers.html', 'title': 'ChemoThermia 연구진: 저자 관계와 논문 지도',
+     'desc': 'ChemoThermia 연구진: 누가, 누구와, 어떤 논문을 냈나 — 저자 관계와 논문 지도 (아래 6. 연구자 지도에도 소개)', 'kind': 'report', 'drugs': ['ChemoThermia'], 'cancer': '암종 무관',
+     'tags': ['ChemoThermia', '저자 관계'], 'topics': ['trials'], 'pair': None, 'badge_label': '리포트 · 지도'},
+    {'date': '날짜 없음', 'file': 'ReviewFast-Use-Guide.html', 'title': 'ReviewFast 활용 가이드',
+     'desc': '용도변경 약물 커뮤니티를 위한 ReviewFast(Jev) 사용 가이드와 1,984편 선별 연습장', 'kind': 'guide', 'drugs': [], 'cancer': '암종 무관',
+     'tags': ['ReviewFast', '도구 가이드'], 'topics': ['evidence'], 'pair': None, 'json': True},
+]
+
+
+NODES = [
+    {'id': 'fenben', 'label': '펜벤다졸', 'sub': '난소암 · 증례보고', 'x': 140, 'y': 110, 'r': 56},
+    {'id': 'evidence', 'label': '근거 읽기', 'sub': '비판적 해석', 'x': 370, 'y': 100, 'r': 56},
+    {'id': 'meben', 'label': '메벤다졸·알벤다졸', 'sub': '벤즈이미다졸 계열', 'x': 640, 'y': 110, 'r': 58},
+    {'id': 'niclo', 'label': '니클로사미드', 'sub': '개 골육종', 'x': 885, 'y': 140, 'r': 56},
+    {'id': 'metformin', 'label': '메트포르민', 'sub': '대사 접근', 'x': 120, 'y': 320, 'r': 56},
+    {'id': 'interact', 'label': '상호작용·안전성', 'sub': '항암제와 겹침', 'x': 500, 'y': 320, 'r': 68, 'hub': True},
+    {'id': 'iver', 'label': '이버멕틴', 'sub': '의료계의 시선', 'x': 885, 'y': 320, 'r': 56},
+    {'id': 'presc', 'label': '기타 처방약', 'sub': '이트라코나졸 등', 'x': 140, 'y': 540, 'r': 56},
+    {'id': 'root10', 'label': 'ROOT10', 'sub': '10개 약물 프로토콜', 'x': 370, 'y': 550, 'r': 58},
+    {'id': 'trials', 'label': '임상시험 동향', 'sub': '폐암 리포트', 'x': 640, 'y': 545, 'r': 56},
+    {'id': 'fmd', 'label': 'FMD', 'sub': '단식 모방 식단', 'x': 880, 'y': 535, 'r': 56},
+]
+
+
+NODE_INFO = {
+    'fenben': '난소암 연구 해설(2편)과 부작용 증례보고 비판적 읽기(2편), 의료계의 시선 문서에 등장합니다. 상호작용 표 묶음 1에도 실려 있습니다.',
+    'evidence': '논문을 어떻게 읽을 것인가. 증례보고 비판적 읽기, 의료계의 시선, ReviewFast 활용 가이드가 이 주제에 속합니다.',
+    'meben': '메벤다졸은 소아 저등급 교종 단일 문서의 주제이고, 알벤다졸과 함께 벤즈이미다졸 계열로 TNBC 문서와 상호작용 표 묶음 1에 등장합니다.',
+    'niclo': '개 골육종 논문을 커뮤니티용·전문가용 두 편으로 읽었습니다. 사람 대상 연구는 아직 없어, 개 연구 결과를 사람에게 옮겨 읽을 때는 주의가 필요합니다.',
+    'metformin': '단독 문서의 주제는 아니고, TNBC 문서·상호작용 표 묶음 2·ROOT10 프로토콜에 등장하는 대사 접근 약물입니다.',
+    'interact': '허브 주제. 상호작용 기초 문서(커뮤니티용·전문가용)와 상호작용 표 묶음 1·2가 중심이고, 거의 모든 약물 문서와 이어집니다.',
+    'iver': '의료계의 시선 문서의 두 주제 중 하나입니다. TNBC 문서와 상호작용 표 묶음 1에도 포함됩니다.',
+    'presc': '이트라코나졸·독시사이클린·아지스로마이신·셀레콕시브 등 처방약은 상호작용 표 묶음 2와 TNBC 문서에서 다룹니다.',
+    'root10': '매일 먹는 알약 10가지를 쌓는 예방 프로토콜. 쉽게 읽기와 심층 분석 두 편이 있고, 심층 분석의 결론은 ‘근거는 1층에서 끝나고 위층은 외삽’입니다.',
+    'trials': '폐암 임상시험 동향 리포트와 ChemoThermia 저자 지도가 속합니다. 지금 어떤 시험이 어디로 가는지 보는 자리입니다.',
+    'fmd': '단식 모방 식단(Fasting-Mimicking Diet). 약이 아니라 식이 접근으로, 커뮤니티용·전문가용 두 편이 있습니다.',
+}
+
+
+EDGES = [
+    {'a': 'fenben', 'b': 'evidence', 'label': '증례보고를 읽었다', 'type': 'solid', 'lx': 255, 'ly': 72, 'src': '펜벤다졸 증례보고 비판적 읽기 (2026-12-04, 커뮤니티용·전문가용) — 부작용 증례보고 한 편을 읽는 법을 다룬 문서'},
+    {'a': 'fenben', 'b': 'interact', 'label': '간독성이 겹친다', 'type': 'solid', 'lx': 315, 'ly': 222, 'src': '상호작용 표 묶음 1 — 펜벤다졸 항목의 간독성 겹침 (F-1 등)'},
+    {'a': 'evidence', 'b': 'iver', 'label': '의료계의 시선을 읽다', 'type': 'solid', 'lx': 685, 'ly': 255, 'src': '의료계의 시선 (2026-11-23) — 이버멕틴·펜벤다졸 논문으로 의사들이 환자의 검색을 어떻게 읽는지 본 문서'},
+    {'a': 'meben', 'b': 'interact', 'label': '구충제 묶음에 포함', 'type': 'solid', 'lx': 572, 'ly': 218, 'src': '상호작용 표 묶음 1 — 메벤다졸·알벤다졸이 8개 물질에 포함'},
+    {'a': 'niclo', 'b': 'interact', 'label': '표에서 겹침을 본다', 'type': 'solid', 'lx': 725, 'ly': 205, 'src': '상호작용 표 묶음 1 — 니클로사미드가 8개 물질에 포함'},
+    {'a': 'iver', 'b': 'interact', 'label': '표 묶음 1에 포함', 'type': 'solid', 'lx': 692, 'ly': 290, 'src': '상호작용 표 묶음 1 — 이버멕틴이 8개 물질에 포함'},
+    {'a': 'metformin', 'b': 'interact', 'label': '표 묶음 2에 포함', 'type': 'solid', 'lx': 310, 'ly': 290, 'src': '상호작용 표 묶음 2 — 메트포르민이 12개 물질에 포함'},
+    {'a': 'presc', 'b': 'interact', 'label': '처방약 묶음으로 본다', 'type': 'solid', 'lx': 290, 'ly': 425, 'src': '상호작용 표 묶음 2 — 이트라코나졸·독시사이클린 등 처방약 12개 물질의 상호작용 표'},
+    {'a': 'metformin', 'b': 'root10', 'label': 'ROOT10에 포함된다', 'type': 'solid', 'lx': 240, 'ly': 458, 'src': 'ROOT10 문서 (2026-12-03) — 메트포르민이 ROOT10 프로토콜 구성 약물에 포함'},
+    {'a': 'fmd', 'b': 'interact', 'label': '장내균 경로가 닿는다', 'type': 'solid', 'lx': 690, 'ly': 428, 'src': '상호작용 조사 분류의 D4(장내균) 경로에 FMD가 명시됨 — FMD 문서와 상호작용 기초 문서'},
+    {'a': 'evidence', 'b': 'root10', 'label': '근거를 층층이 나눠 읽다', 'type': 'weak', 'lx': 350, 'ly': 320, 'src': 'ROOT10 심층 분석 (2026-12-03, 전문가용) — 프로토콜의 근거를 층별로 나눠 판정한 문서. ‘읽는 법’과의 연결은 분류 수준이라 점선'},
+    {'a': 'root10', 'b': 'interact', 'label': '빈틈: 표와 교차 검증 없음', 'type': 'gap', 'lx': 445, 'ly': 400, 'src': '빈틈 후보 — ROOT10 약물 10개와 상호작용 표 묶음 1·2의 교차 검증은 아직 문서로 없습니다'},
+    {'a': 'niclo', 'b': 'trials', 'label': '빈틈: 사람 임상은 아직', 'type': 'gap', 'lx': 745, 'ly': 300, 'src': '빈틈 후보 — 니클로사미드는 개 골육종 연구만 있고, 사람 임상시험으로 이어진 문서는 아직 없습니다'},
+]
+
+def js(s):
+    """One JS string literal (double-quoted, non-ASCII kept as-is)."""
+    return json.dumps(s, ensure_ascii=False)
+
+
+def js_list(items):
+    return "[" + ",".join(js(x) for x in items) + "]"
+
+
+def render_docs():
+    lines = []
+    for d in CURATED:
+        cls, label = KIND_BADGE[d["kind"]]
+        label = d.get("badge_label", label)
+        parts = [
+            "date:" + js(d["date"]),
+            "file:" + js(d["file"]),
+            "title:" + js(d["title"]),
+            "desc:" + js(d["desc"]),
+            "badge:" + js_list([cls, label]),
+            "tags:" + js_list(d["tags"]),
+            "topics:" + js_list(d["topics"]),
+            "pair:" + (js(d["pair"]) if d.get("pair") else "null"),
+        ]
+        if d.get("pair_label"):
+            parts.append("pairLabel:" + js(d["pair_label"]))
+        if d.get("json"):
+            parts.append("json:true")
+        lines.append(" {" + ",".join(parts) + "}")
+    return "var DOCS=[\n" + ",\n".join(lines) + "\n];"
+
+
+def render_nodes():
+    lines = []
+    for n in NODES:
+        parts = [
+            "id:" + js(n["id"]),
+            "label:" + js(n["label"]),
+            "sub:" + js(n["sub"]),
+            "x:" + str(n["x"]),
+            "y:" + str(n["y"]),
+            "r:" + str(n["r"]),
+        ]
+        if n.get("hub"):
+            parts.append("hub:true")
+        lines.append(" {" + ",".join(parts) + "}")
+    return "var NODES=[\n" + ",\n".join(lines) + "\n];"
+
+
+def render_info():
+    items = list(NODE_INFO.items())
+    lines = [
+        " " + k + ":" + js(v) + ("," if i < len(items) - 1 else "")
+        for i, (k, v) in enumerate(items)
+    ]
+    return "var NODE_INFO={\n" + "\n".join(lines) + "\n};"
+
+
+def render_edges():
+    lines = []
+    for e in EDGES:
+        parts = [
+            "a:" + js(e["a"]),
+            "b:" + js(e["b"]),
+            "label:" + js(e["label"]),
+            "type:" + js(e["type"]),
+            "lx:" + str(e["lx"]),
+            "ly:" + str(e["ly"]),
+            "src:" + js(e["src"]),
+        ]
+        lines.append(" {" + ",".join(parts) + "}")
+    return "var EDGES=[\n" + ",\n".join(lines) + "\n];"
+
+
+def replace_region(text, start_marker, end_marker, new_body):
+    pat = re.compile(
+        r"(" + re.escape(start_marker) + r"\n).*?(\n" + re.escape(end_marker) + r")",
+        re.S,
+    )
+    new_text, n = pat.subn(lambda m: m.group(1) + new_body + m.group(2), text, count=1)
+    if n != 1:
+        raise SystemExit(f"marker region not found exactly once: {start_marker}")
+    return new_text
+
+
+def main():
+    text = INDEX.read_text(encoding="utf-8")
+    new_text = replace_region(text, "<!-- LIST:START -->", "<!-- LIST:END -->", render_docs())
+    new_text = replace_region(
+        new_text,
+        "<!-- MAP-DATA:START -->",
+        "<!-- MAP-DATA:END -->",
+        render_nodes() + "\n" + render_info() + "\n" + render_edges(),
+    )
+    if new_text != text:
+        INDEX.write_text(new_text, encoding="utf-8")
+        print(f"index.html updated ({len(CURATED)} docs, {len(NODES)} topics, {len(EDGES)} edges)")
+    else:
+        print(f"index.html already up to date ({len(CURATED)} docs, {len(NODES)} topics, {len(EDGES)} edges)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
