@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="NIC–MgO–HPMC(CP-COV03) GMP 제조법, 이온 결합 기전, 제형 선택 근거와 니클로사마이드 용해도·생체이용률 향상 전략(나노하이브리드·전구약물·지질 제형)을 원문 수치로 정리한 전문가용 문서">
+<meta name="keywords" content="니클로사마이드, niclosamide, NIC-MgO-HPMC, CP-COV03, 제프티, Xafty, 생체이용률, 용해도, 볼밀, SMEDDS, SNEDDS, 전구약물, MgO, HPMC, Kim 2025">
+<link rel="icon" href="data:,">
+<title>NIC–MgO–HPMC 제조와 니클로사마이드 생체이용률 향상 전략 — 전문가용</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181d;--muted:#5a6470;--line:#dde2e8;--line2:#eef1f4;--navy:#17365d;--teal:#0e6b6e;--red:#b42318;--redbg:#fff4f2;--amber:#8a5a00;--amberbg:#fff8e6;--green:#17633a;--greenbg:#eef7f1;--bluebg:#eef3fa;--chip:#f1f4f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;font-size:15.5px;line-height:1.72;word-break:keep-all}
+a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 20px}
+.kicker{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--teal);text-transform:uppercase}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(26px,5vw,38px);line-height:1.28;margin:10px 0 10px;font-weight:900}
+.sub{color:var(--muted);font-size:14.5px;max-width:760px}
+.meta{margin-top:14px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+nav.toc{margin:22px 0 6px;border:1px solid var(--line);background:#fbfcfd;padding:14px 16px}
+nav.toc b{font-size:13px}
+nav.toc ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.9}
+h2{font-size:21px;margin:44px 0 6px;padding-top:18px;border-top:2px solid var(--ink);line-height:1.35}
+h2 .no{color:var(--teal);margin-right:8px}
+h3{font-size:16.5px;margin:26px 0 6px}
+p{margin:8px 0}
+.small{font-size:13px;color:var(--muted)}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55;margin:14px 0}
+th{background:var(--ink);color:#fff;text-align:left;padding:8px 10px;font-weight:700;vertical-align:top}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.callout{border:1px solid var(--line);border-left:5px solid var(--teal);background:var(--bluebg);padding:14px 16px;margin:16px 0}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+.danger{border:1.5px solid var(--red);background:var(--redbg);padding:16px 18px;margin:18px 0}
+.danger h3{color:var(--red);margin-top:0}
+.warn{border:1px solid #e6cf8a;background:var(--amberbg);padding:14px 16px;margin:16px 0}
+.ai{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;background:var(--ink);color:#fff;border-radius:3px;padding:1px 6px;vertical-align:2px;margin-right:4px}
+.unv{display:inline-block;font-size:11px;font-weight:700;background:#fde8e5;color:var(--red);border:1px solid #f3b8b1;border-radius:3px;padding:0 5px;white-space:nowrap}
+.grade{white-space:nowrap;font-size:12.5px;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:16px 0}
+.flow div{flex:1 1 120px;border:1px solid var(--line);background:#fbfcfd;padding:10px 12px;text-align:center;font-size:13px}
+.flow div b{display:block;font-size:14px}
+.flow .arr{flex:0 0 22px;border:none;background:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);padding:0}
+.flow .bottleneck{border-color:var(--red);background:var(--redbg)}
+figure{margin:20px 0;border:1px solid var(--line);padding:16px 14px 10px;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+figcaption b{color:var(--ink)}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.refs{font-size:13px;line-height:1.65}
+.refs li{margin:8px 0;overflow-wrap:anywhere}
+.disc{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;font-weight:700}
+.foot{font-size:12.5px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.kv div{border:1px solid var(--line);padding:12px 14px;background:#fbfcfd}
+.kv b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kv span{font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){body{font-size:15px}.wrap{padding:0 14px 48px}table{font-size:12.5px}th,td{padding:7px 7px}.flow div{flex:1 1 100%}.flow .arr{flex:1 1 100%;transform:rotate(90deg);padding:2px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">Expert Briefing · Formulation &amp; Pharmacokinetics</div>
+<h1>NIC–MgO–HPMC 제조와 니클로사마이드 생체이용률 향상 전략 — 전문가용</h1>
+<p class="sub">CP-COV03(NIC–MgO–HPMC)의 GMP 제조법을 보충자료 원문 수치로 재구성하고, 결합 기전·제형 선택·원문 모순을 짚은 뒤, 전구약물과 지질 기반 제형까지 같은 문제 — 낮은 용해도와 낮은 생체이용률 — 를 푸는 전략들을 비교한다.</p>
+<div class="meta"><span>근거 중심 문서 · 수치는 출처가 있는 것만 사용</span><span>확인되지 않은 항목은 <span class="unv">미확인</span> / 확인 불가로 명시</span><span>해석이 개입된 곳은 <span class="ai">AI 판단</span> 표시</span></div>
+</header>
+
+<nav class="toc" aria-label="목차"><b>목차</b>
+<ol>
+<li><a href="#s1">요약</a></li><li><a href="#s2">문제의 정의 — 용해도 vs 생체이용률</a></li><li><a href="#s3">제조법 — NIC–MgO–HPMC</a></li><li><a href="#s4">계보 — 2021년에서 2024년으로</a></li><li><a href="#s5">다른 전략들 — 비교</a></li><li><a href="#s6">계면활성제</a></li><li><a href="#s7">부형제 분류</a></li><li><a href="#s8">미확인 / 확인 불가 목록</a></li><li><a href="#s9">참고문헌</a></li>
+</ol></nav>
+
+<section id="s1"><h2><span class="no">1</span>요약</h2>
+<ul>
+<li><strong>병목은 용해다.</strong> 니클로사마이드 수용해도는 0.23 µg/mL, 경구 생체이용률은 약 10%이며 BCS class II(저용해도·고투과)다. 장벽 투과가 아니라 녹는 단계에서 막힌다.</li>
+<li><strong>NIC–MgO–HPMC는 물리적(비공유) 제형이다.</strong> 염기성 환경에서 탈양성자화된 니클로사마이드가 양전하 MgO 표면에 이온 결합으로 붙고, 그 결합은 pH를 오가며 가역적이다. 가교제·커플링 시약은 쓰지 않았다.</li>
+<li><strong>사람에서 치료 농도에 처음 닿았다.</strong> 원형 니클로사마이드의 사람 C<sub>max</sub>는 35.7–182 ng/mL(Schweizer 2018)에 그쳤으나, CP-COV03는 저용량 285.25, 고용량 389.90 ng/mL(Kim 2025)를 기록했다 — in-vitro IC<sub>50</sub> 약 100 ng/mL, IC<sub>100</sub> 약 300 ng/mL와 비교되는 수치다. 단, 임상시험 1차 평가변수는 PPS(계획서 순응군)에서만 유의했다.</li>
+<li><strong>원문에 모순이 두 개 있다.</strong> 혼합액 양(20.8 g 표기 vs 성분 합계 약 698 g)과 MgO 일일 섭취량(본문 630/945 mg vs 레시피 계산 약 210/315 mg, 정확히 3배 차이)이 보충자료 안에서 풀리지 않는다. §3.5 참조.</li>
+<li><strong>“생체이용률 4배”는 <span class="unv">미확인</span>이다.</strong> 그 수치는 유료로 막힌 Small 2024에만 있고, RCT 보충자료에서는 측정되지 않았다. 지질 제형의 4.1–10배, 전구약물의 활성 유지 주장도 전부 동물 또는 in-vitro 단계다.</li>
+</ul>
+<div class="callout"><p><strong>근거 등급 표기</strong> — 🟥 전임상(세포·동물) / 🟧 증례 / 🟨 관찰 / 🟩 임상시험. 이 문서의 핵심 임상 근거는 Kim et al. 2025 무작위 대조시험 <span class="grade">🟩 임상시험</span>이며, 제형 비교 수치 대부분은 <span class="grade">🟥 전임상</span>이다.</p></div>
+</section>
+
+<section id="s2"><h2><span class="no">2</span>문제의 정의 — 용해도 vs 생체이용률</h2>
+<p>두 용어는 다른 개념이다. <strong>용해도</strong>는 물리화학적 성질 — 주어진 용매에 얼마나 녹는가. <strong>생체이용률(F)</strong>은 결과 — 투여량의 몇 %가 전신 순환에 도달했는가로, AUC(혈중농도–시간 곡선하면적) 기반으로 정의된다. 잘 녹아도 간 초회통과에서 대사되거나 배출되면 F는 낮게 남고, 반대로 투과성이 낮으면 녹아도 흡수되지 않는다.</p>
+<div class="kv">
+<div><b>0.23 µg/mL</b><span>수용해도 (aqueous solubility)</span></div>
+<div><b>4.723</b><span>logP — 지용성 높음</span></div>
+<div><b>95.15</b><span>PSA (polar surface area)</span></div>
+<div><b>~10%</b><span>경구 생체이용률 (Long COVID 리뷰 인용 수치)</span></div>
+<div><b>BCS II</b><span>저용해도 · 고투과</span></div>
+</div>
+<div class="flow" aria-label="흡수 경로">
+<div><b>용해</b>dissolution</div><div class="arr">→</div>
+<div><b>장벽 투과</b>intestinal permeation</div><div class="arr">→</div>
+<div><b>초회통과</b>first-pass</div><div class="arr">→</div>
+<div><b>전신 노출</b>systemic exposure</div>
+</div>
+<p><span class="ai">AI 판단</span>니클로사마이드의 병목은 첫 단계인 <strong>용해</strong>다. logP 4.723으로 막 투과 성향 자체는 나쁘지 않으나, 녹지 않으면 흡수가 시작되지 않는다. 이 문서의 모든 전략은 결국 이 첫 단계를 어떻게 우회하거나 넓히는가의 차이다.</p>
+<div class="warn"><p style="margin:0"><strong>규모 감각 (산술 예시).</strong> 500 mg을 0.23 µg/mL로 녹이려면 물이 약 2.17×10⁶ mL, 즉 <strong>약 2,174 L</strong>가 필요하다. 장내에는 담즙 등 용해를 돕는 요소가 있어 실제 조건은 물보다 낫지만, 용해도가 병목이라는 점의 규모는 이렇다.</p></div>
+<h3>원형(pristine) 니클로사마이드의 사람 실패 기록</h3>
+<table>
+<tr><th style="width:22%">연구</th><th>설계·용량</th><th>결과</th><th style="width:13%">등급</th></tr>
+<tr><td><strong>Schweizer et al. 2018</strong><br><span class="small">NCT02532114, 전립선암</span></td><td>원형 니클로사마이드, MTD 500 mg TID</td><td>사람 C<sub>max</sub> <span class="num">35.7–182 ng/mL</span> — 치료 역치 미달. PSA 감소 없음. 무익성(futility)으로 조기 종료.</td><td><span class="grade">🟩 임상시험</span></td></tr>
+<tr><td><strong>Cairns et al. 2022</strong><br><span class="small">JAMA Network Open, COVID-19</span></td><td>원형 니클로사마이드 2 g/day × 7일</td><td>증상 기간을 단축하지 못함 — 1차 평가변수 유의하지 않음(ns).</td><td><span class="grade">🟩 임상시험</span></td></tr>
+</table>
+<p class="small">항바이러스 기준값: in-vitro SARS-CoV-2 IC<sub>50</sub> 0.28 µM(약 100 ng/mL), IC<sub>100</sub> 1 µM(약 300 ng/mL). 원형 제형의 사람 C<sub>max</sub> 상한(182 ng/mL)조차 IC<sub>100</sub>에 닿지 않는다.</p>
+</section>
+
+<section id="s3"><h2><span class="no">3</span>제조법 — NIC–MgO–HPMC (CP-COV03)</h2>
+<p>출처는 Kim et al., <em>Nature Communications</em> 2025;16:7084의 보충자료(Supplementary Methods p. 25)다. 제조는 유영제약(YOOYOUNG Pharm)의 GMP 공정으로, 방법명은 <strong>“solid-liquid interface activating method(고체–액체 계면 활성화법)”</strong>이다.</p>
+<h3>3.1 GMP 레시피</h3>
+<table>
+<tr><th style="width:8%">단계</th><th style="width:30%">공정</th><th>조건·수치</th></tr>
+<tr><td>1</td><td>칭량</td><td>니클로사마이드 <span class="num">2,400 g</span> + MgO <span class="num">1,680 g</span> + HPMC <span class="num">600 g</span> → <strong>NIC:MgO:HPMC = 4 : 2.8 : 1</strong> (총 4,680 g)</td></tr>
+<tr><td>2</td><td>수작업 혼합 (hand-mix)</td><td>세 성분을 손으로 예비 혼합</td></tr>
+<tr><td>3</td><td>분취</td><td>혼합물 중 <span class="num">195 g</span> 사용</td></tr>
+<tr><td>4</td><td>건식 볼밀</td><td>Retsch PM100, <span class="num">170 rpm, 10분</span></td></tr>
+<tr><td>5</td><td>혼합액 첨가</td><td>에탄올 95.0% <span class="num">419.95 g</span> + 물 <span class="num">277.76 g</span>으로 조제한 혼합액 첨가 — 단, §3.5 모순 ① 참조</td></tr>
+<tr><td>6</td><td>습식 볼밀</td><td><span class="num">170 rpm</span>, 2분 × 5회 후 10분 × 4회</td></tr>
+<tr><td>7</td><td>진공 건조</td><td><span class="num">45 °C, 1시간 이상</span> — 에탄올·물은 이 단계에서 제거됨</td></tr>
+<tr><td>8</td><td>캡슐 충전</td><td>캡슐당 니클로사마이드 <span class="num">50 mg</span></td></tr>
+</table>
+<table>
+<tr><th>파생 수치 (레시피에서 계산)</th><th>값</th><th>근거</th></tr>
+<tr><td>니클로사마이드 함량</td><td class="num">51.3%</td><td>2,400 / 4,680 g</td></tr>
+<tr><td>캡슐당 충전량</td><td class="num">약 97.5 mg</td><td>50 mg ÷ 51.3%</td></tr>
+<tr><td>캡슐당 MgO</td><td class="num">약 35 mg</td><td>97.5 mg × (1,680/4,680)</td></tr>
+<tr><td>임상 용법 (Kim 2025)</td><td>캡슐을 1일 3회, 5일간 복용</td><td>저용량 300 mg/day(6캡슐/일), 고용량 450 mg/day(9캡슐/일) — 캡슐당 NIC 50 mg 기준 환산</td></tr>
+</table>
+<h3>3.2 결합 기전 — 이온 결합, 가역적, 비공유</h3>
+<p>보충자료 Note-1(pp. 32–35)의 설명은 다음과 같다. MgO는 양전하를 띠는 고체 염기다. 70% 에탄올(pH 약 9.4)에서 제타 전위는 <span class="num">+35.04 ± 2.34 mV</span>. 니클로사마이드는 염기성 pH에서 탈양성자화된다(pKa ≈ 6.8) — 페놀 –OH와 아마이드 –NH의 양성자 신호(12.7 / 11.3 ppm)가 pH 약 13.5에서 사라지는 것으로 확인됐다. 음전하를 띤 니클로사마이드와 양전하 MgO 표면 사이의 <strong>양이온–음이온(정전기) 상호작용</strong>이 결합의 실체다.</p>
+<ul>
+<li><strong>가역성:</strong> pH 13.5 ↔ 3을 3회 오가는 동안 결합이 풀렸다 다시 형성됨(Fig. S2C/D). FT-IR로 확인.</li>
+<li><strong>비공유:</strong> 새로운 공유결합은 생기지 않으며, 가교제(crosslinker)나 커플링 시약은 레시피에 없다. 최종 제품에 남는 성분은 니클로사마이드·MgO·HPMC 세 가지뿐이고, 에탄올·물은 용매로서 건조 단계에서 제거된다.</li>
+<li><strong>특성 분석:</strong> MgO는 구형 약 200 nm(HAADF-STEM/HR-TEM), 격자 간격 0.211 nm(200면)·0.153 nm(220면), XRD는 MgO와 일치, BET상 마이크로/메조 기공 없음. XPS 원자% 변화(C% 23.97 → 76.44 → 80.22; MgO / NIC–MgO / NIC–MgO–HPMC 순)는 HPMC 코팅을 뒷받침한다.</li>
+</ul>
+<h3>3.3 왜 볼밀인가</h3>
+<p><span class="ai">AI 판단</span>보충자료가 방법명을 “계면 활성화”로 명시한 것과 공정 조건에서 읽히는 해석이다. 볼밀은 두 가지 일을 한다. (1) <strong>미분화</strong> — 입자를 잘게 갈아 표면적을 넓히면 난용성 약물의 용해 속도가 오른다. (2) <strong>계면 형성</strong> — 건식으로 먼저 갈아 고체끼리 밀착시킨 뒤, 에탄올–물을 넣고 다시 갈면 에탄올에 녹은 니클로사마이드가 염기성 환경(pH 약 9.4)에서 탈양성자화된 상태로 MgO 표면과 접촉·흡착하고, 함께 녹아 있던 HPMC가 건조 과정에서 입자 표면에 코팅된다. 에탄올은 니클로사마이드의 용매, 물은 MgO와 만나 염기성 환경을 만드는 쪽으로 기능한다.</p>
+<h3>3.4 제형 선택 — 보충자료 Fig. S11</h3>
+<p>Balb/c nude 마우스 경구 PK(n=3, NIC 300 mg/kg). NIC:MgO를 4:2.8로 고정하고 HPMC만 바꿨다.</p>
+<table>
+<tr><th>제형</th><th>NIC:MgO:HPMC</th><th>C<sub>max</sub> (ng/mL)</th><th>양상</th></tr>
+<tr><td><strong>Formulation 1 (임상 채택)</strong></td><td class="num">4 : 2.8 : 1</td><td class="num">약 2,250</td><td>HPMC 최대 — C<sub>max</sub> 최저, 지속 최장</td></tr>
+<tr><td>Formulation 2</td><td class="num">4 : 2.8 : 0.53</td><td class="num">약 3,150</td><td rowspan="2">세 제형 모두 약 1.5 h에 정점, 12 h에 거의 0</td></tr>
+<tr><td>Formulation 3</td><td class="num">4 : 2.8 : 0.27</td><td class="num">약 3,150</td></tr>
+</table>
+<p>규칙은 <strong>HPMC↑ → C<sub>max</sub>↓, 지속↑</strong>이다. 임상 제형은 피크보다 지속을 택한 Formulation 1이다. 다만 기본 비율 <strong>NIC:MgO = 4:2.8이 어떻게 정해졌는지는 보충자료에 없다 — <span class="unv">확인 불가</span></strong>. <span class="ai">AI 판단</span>Small 2024의 최적화에서 도출됐을 것으로 추정되나, 그 논문은 유료 장벽 뒤에 있어 읽지 못했다.</p>
+<h3>3.5 사람 약동학 (Kim et al. 2025, 본문)</h3>
+<table>
+<tr><th>군</th><th>C<sub>max</sub> (ng/mL)</th><th>AUC<sub>t</sub> (ng·h/mL)</th></tr>
+<tr><td>저용량 300 mg/day</td><td class="num">285.25</td><td class="num">10,562.09</td></tr>
+<tr><td>고용량 450 mg/day</td><td class="num">389.90</td><td class="num">12,876.29</td></tr>
+</table>
+<figure>
+<figcaption style="margin:0 0 8px"><b>그림 1. 사람 C<sub>max</sub> 비교</b> — 원형 니클로사마이드(Schweizer 2018, 범위) vs CP-COV03(Kim 2025). 점선은 in-vitro 기준값.</figcaption>
+<svg viewBox="0 0 720 250" role="img" aria-label="사람 Cmax 막대 그래프">
+<line x1="185" y1="10" x2="185" y2="210" stroke="#dde2e8"/><line x1="290" y1="10" x2="290" y2="210" stroke="#eef1f4"/><line x1="395" y1="10" x2="395" y2="210" stroke="#eef1f4"/><line x1="500" y1="10" x2="500" y2="210" stroke="#eef1f4"/><line x1="605" y1="10" x2="605" y2="210" stroke="#eef1f4"/>
+<line x1="290" y1="10" x2="290" y2="210" stroke="#b42318" stroke-dasharray="5 4"/><text x="294" y="22" font-size="11" fill="#b42318">IC50 ≈100</text>
+<line x1="500" y1="10" x2="500" y2="210" stroke="#8a5a00" stroke-dasharray="5 4"/><text x="504" y="22" font-size="11" fill="#8a5a00">IC100 ≈300</text>
+<text x="185" y="228" font-size="11" fill="#5a6470" text-anchor="middle">0</text><text x="290" y="228" font-size="11" fill="#5a6470" text-anchor="middle">100</text><text x="395" y="228" font-size="11" fill="#5a6470" text-anchor="middle">200</text><text x="500" y="228" font-size="11" fill="#5a6470" text-anchor="middle">300</text><text x="605" y="228" font-size="11" fill="#5a6470" text-anchor="middle">400</text><text x="660" y="228" font-size="11" fill="#5a6470">ng/mL</text>
+<text x="0" y="62" font-size="12">원형 (2018)</text><text x="0" y="78" font-size="10.5" fill="#5a6470">35.7–182 범위</text>
+<rect x="185" y="48" width="38" height="26" fill="#c8d2de"/><rect x="223" y="48" width="168" height="26" fill="#7d93ad"/><text x="399" y="66" font-size="12" font-weight="700">최대 182</text>
+<text x="0" y="122" font-size="12">CP-COV03 저용량</text><text x="0" y="138" font-size="10.5" fill="#5a6470">300 mg/day</text>
+<rect x="185" y="108" width="300" height="26" fill="#0e6b6e"/><text x="493" y="126" font-size="12" font-weight="700">285.25</text>
+<text x="0" y="182" font-size="12">CP-COV03 고용량</text><text x="0" y="198" font-size="10.5" fill="#5a6470">450 mg/day</text>
+<rect x="185" y="168" width="409" height="26" fill="#17365d"/><text x="602" y="186" font-size="12" font-weight="700">389.90</text>
+</svg>
+<figcaption>원형 제형은 범위 상한으로도 IC<sub>100</sub>(약 300 ng/mL)에 닿지 못한다. CP-COV03 저용량은 IC<sub>50</sub>을 넘고 IC<sub>100</sub>에 근접하며, 고용량은 IC<sub>100</sub>을 넘는다. 단, 이는 혈중 농도와 in-vitro 농도의 단순 대조이며 조직 농도·단백 결합을 반영하지 않는다. <span class="ai">AI 판단</span> 1차 평가변수는 PPS에서만 유의했다는 점이 이 그래프와 함께 읽혀야 한다.</figcaption>
+</figure>
+<div class="danger">
+<h3>⚠ 원문의 모순 두 가지 — 보충자료 안에서 풀리지 않음</h3>
+<p><strong>모순 ① 혼합액의 양.</strong> 방법은 “조제된 혼합액(20.8 g)”에 에탄올 95.0% 419.95 g + 물 277.76 g이 들어 있다고 적는다 — 합계 약 698 g이 20.8 g일 수는 없어, <strong>기재 그대로는 성립하지 않는다</strong>. 또 95% 에탄올 419.95 g + 물 277.76 g이면 질량 기준 에탄올은 약 57%인데, Note-1은 볼밀 용매를 “70% 에탄올, 30% 물”이라 부른다 — 정확히 일치하지 않는다. 어느 쪽이 맞는지는 보충자료만으로 <span class="unv">확인 불가</span>.</p>
+<p><strong>모순 ② MgO 일일 섭취량.</strong> 본문은 저용량 630 mg/day, 고용량 945 mg/day로 적지만, 레시피에서 계산하면 캡슐당 약 35 mg × 6/9캡슐 = <strong>약 210 / 315 mg/day</strong>로, 본문 수치는 정확히 3배다. <span class="ai">AI 판단</span>캡슐에 나노하이브리드와 별도로 MgO가 부형제로 추가됐을 가능성, 또는 본문 기재 오류 가능성이 있으나 원문만으로 판정할 수 없다. 참고로 본문 수치 기준 고용량 945 mg/day는 권장 상한 800 mg/day를 넘으며, 논문은 고용량군의 위장관 증상이 MgO 때문일 수 있다고 적고 있다.</p>
+</div>
+<h3>3.6 보충자료에 없는 것</h3>
+<ul>
+<li>MgO 분말의 공급원·등급·입도 분포</li>
+<li>HPMC 등급 — 보충자료에 기재 없음 (2021년 논문은 6 mPa·s 사용)</li>
+<li>볼의 크기, 볼/분말 비율, 수율(yield)</li>
+<li>최종 하이브리드 입자 크기 — MgO 코어 약 200 nm만 제시됨</li>
+<li>안정성(stability) 데이터</li>
+<li>PAMPA, 용출(dissolution) 시험 — 없음</li>
+<li>“생체이용률 4배” 수치 — 보충자료에 없음 (§8 참조)</li>
+</ul>
+</section>
+
+<section id="s4"><h2><span class="no">4</span>계보 — 2021년 하이드로탈사이트/점토에서 2024년 MgO–HPMC로</h2>
+<p>CP-COV03는 갑자기 나온 제형이 아니다. 같은 연구팀(최진호 그룹, 단국대)이 2021년에 발표한 세 편의 제형 논문이 그 전신이며, 2021년 담체 자체가 이미 MgO 계열이었다는 점이 핵심이다.</p>
+<table>
+<tr><th style="width:20%">논문</th><th>담체·방법</th><th>핵심 수치</th><th style="width:12%">등급</th></tr>
+<tr><td><strong>Choi et al. 2021</strong><br><span class="small">Pharmaceuticals 14:486 — 경구 하이드로탈사이트</span></td><td>하이드로탈사이트를 약 300 °C, 8 h 소성 → DHT. DHT 3.0 g + NIC 1.0 g을 에탄올에서 6 h 교반 → NIC–DHT. 이후 HPMC 또는 Tween 60 코팅(회전증발 건조)</td><td>표면적 9.05 → 62.18 m²/g; 공극 부피 0.061 → 0.099 cm³/g. XRD상 DHT는 Al³⁺를 함유한 비화학량론적 페리클레이스(MgO). 약물 함량 약 43.3%, 입자 약 293 nm. 쥐 PK: C<sub>max</sub> 2.0배, AUC<sub>last</sub> 1.6배 vs Yomesan</td><td><span class="grade">🟥 전임상</span></td></tr>
+<tr><td><strong>Yu et al. 2021</strong><br><span class="small">Polymers 13:1044 — 경구 점토(MMT)</span></td><td>점토 층간 삽입(intercalation)</td><td>층간 간격 9.9 → 12.8 Å. 쥐 PK(50 mg/kg, n=5/군): C<sub>max</sub> 2.0배, AUC<sub>last</sub> 1.6배, AUC<sub>0–∞</sub> 1.5배 vs Yomesan</td><td><span class="grade">🟥 전임상</span></td></tr>
+<tr><td><strong>Rejinold et al. 2021</strong><br><span class="small">Colloids Surf B 208:112063 — 주사형</span></td><td>PEG-BSA 나노입자 — 제프티(CP-COV03)의 기반이 <em>아닌</em> 별도 갈래</td><td>크기 153 → 110 ± 3.67 nm(&lt;120 nm), 약물 함량 2.2–2.5%. 쥐 PK: C<sub>max</sub> 904.76 ± 117.52, t<sub>1/2</sub> 1.28 ± 0.41 h(대조 0.15 h). 단, <strong>AUC는 대조군이 더 높았음(552.40 vs 375.49)</strong>. 방법에는 수컷 쥐, 결과에는 암컷 쥐로 기재된 불일치 존재</td><td><span class="grade">🟥 전임상</span></td></tr>
+</table>
+<h3>2021년 쥐 PK의 세부 (Choi 2021)</h3>
+<ul>
+<li>Tween 60 제형(50 mg/kg): 0.25 h에 혈장 농도 1,350.37 ± 613.98 ng/mL.</li>
+<li>IC<sub>50</sub> 이상 유지 시간은 제형별로 갈린다 — Tween 60(200 mg/kg) 최대 8 h; HPMC(200 mg/kg) 24 h 이상; IC<sub>100</sub> 이상은 12 h. “8–12 h”라는 단일 수치는 제형 구분 없는 요약이다.</li>
+<li>HPMC 코팅은 화학적 변형이 아니라 물리적 혼합·흡착 — UV 피크 이동이 없는 것으로 확인.</li>
+<li>HP-β-CD는 유의한 차이 없음; PEG는 PK 데이터 자체가 없음.</li>
+<li><strong>주의:</strong> Yomesan 대조 수치는 동시 대조가 아니라 팀의 이전 논문(ref 51)에서 가져온 값이다.</li>
+</ul>
+<div class="callout"><p><strong>진화의 방향.</strong> DHT(Al 함유 MgO) → 순수 MgO 나노입자: 알루미늄을 제거하고 담체를 단순화했다. HPMC 코팅은 2021년부터 2024년까지 그대로 이어졌다. <span class="ai">AI 판단</span>즉 CP-COV03의 새로움은 담체의 발견이 아니라, 이미 MgO였던 담체를 순수 MgO로 정제하고 GMP 공정(볼밀 계면 활성화)으로 옮긴 데 있다.</p></div>
+</section>
+
+<section id="s5"><h2><span class="no">5</span>다른 전략들 — 같은 문제, 다른 해법</h2>
+<table>
+<tr><th style="width:15%">전략</th><th style="width:20%">기전</th><th style="width:13%">무엇이 바뀌나</th><th>최고 근거</th><th style="width:9%">배수</th><th style="width:16%">단계·한계</th></tr>
+<tr><td><strong>나노하이브리드</strong><br><span class="small">NIC–MgO–HPMC</span></td><td>고체 염기 담체에 이온 결합 + HPMC 코팅으로 용해·지속 개선</td><td>제형만 (분자 불변)</td><td>사람 RCT: C<sub>max</sub> 285.25 / 389.90 ng/mL <span class="grade">🟩</span></td><td class="num">“4배” <span class="unv">미확인</span></td><td>사람 데이터가 있는 유일한 전략. 단 1차 변수는 PPS만 유의; 제조 모순 2건</td></tr>
+<tr><td><strong>전구약물</strong><br><span class="small">prodrug</span></td><td>페놀 –OH에 에스터/카보네이트를 붙여 물성을 바꾸고, 체내에서 수 시간 내 가수분해돼 니클로사마이드로 복귀</td><td><strong>분자 자체</strong></td><td>유도체 21종: 세포 5종(HCT-116, HT-29, A549, MDA-MB-231, B16F10)에서 동등한 항증식 활성, Wnt1 억제 유지(TCF/LEF 리포터), SwissADME in-silico <span class="grade">🟥</span></td><td class="num">— (미측정)</td><td>가장 초기 단계. 동물 PK·사람 데이터 없음. “흡수 개선”은 예측이지 측정이 아님</td></tr>
+<tr><td><strong>지질 SMEDDS/SNEDDS</strong></td><td>유상+계면활성제가 장액에서 20–200 nm 미세유화 방울을 자발 형성, 림프(카일로미크론) 경로 흡수</td><td>제형만 (분자 불변)</td><td>동물 PK 다수 (아래 그림 2) <span class="grade">🟥</span></td><td class="num">4.1–10배</td><td>사람 데이터 없음. 약물 탑재율이 낮음(Nic-SMEDDS 5.6%)</td></tr>
+<tr><td><strong>원형 (pristine)</strong></td><td>제형 개입 없음</td><td>—</td><td>사람 2건 모두 실패 (§2) <span class="grade">🟩</span></td><td class="num">기준 (F 약 10%)</td><td>C<sub>max</sub>가 치료 농도에 닿지 않음</td></tr>
+</table>
+<h3>전구약물의 선행 연구 (MDPI 2026 논문이 인용한 것들)</h3>
+<p class="small">아세테이트 에스터(신경모세포종·교모세포종·SCLC), 벤조에이트 에스터(Coomar), 발프로에이트 에스터(Yuan), 부티레이트 에스터(Wang), 스테아레이트 에스터(골육종에서 ADME/생체이용률 개선으로 in-vivo 효능 향상, 50 mg/kg IV), 알킬 포스페이트 전구약물(SCLC), O-알킬아미노 연결 유도체(Chen), PEG화 에스터 나노소재. 전구약물 본 논문 자체(ASDRP, Fremont, CA; <em>MDPI</em>, 2026-10-08 게재 표기)은 in-vitro + in-silico만으로 구성된다.</p>
+<h3>지질 제형의 세부 수치</h3>
+<table>
+<tr><th style="width:20%">제형</th><th>조성·방법</th><th>결과</th><th style="width:10%">종</th></tr>
+<tr><td><strong>Nic-SMEDDS</strong><br><span class="small">Int J Nanomedicine</span></td><td>Labrasol ALF 66.94%, Plurol oleique 13.36%, Labrafac lipophile WL1349 14.09%; NIC 300 mg을 50 °C에서 계면활성제/보조계면활성제에 용해; 탑재율 5.6%</td><td>경구 생체이용률 <strong>4.1배</strong>, C<sub>max</sub> 1.8배 vs 경구 니클로사마이드. 카일로미크론 경로 흡수 — cycloheximide 전처치 시 흡수 차단. HCC PDX에서 NEN(니클로사마이드 에탄올아민염) 대조 대비 효능; 종료 시점 지질 상승</td><td>마우스</td></tr>
+<tr><td><strong>Solid SNEDDS</strong><br><span class="small">PMID 39735329</span></td><td>옥수수유 : Cremophor RH40 : Tween 80 = 20:24:56; 칼슘실리케이트로 분무건조; 무정형 전환</td><td>용해도 약 <strong>2,500배</strong>(표면 코팅 미세구 158배와 비교), 경구 생체이용률 약 <strong>10배</strong>(미세구 1.65배와 비교)</td><td>쥐</td></tr>
+<tr><td><strong>서브마이크론 지질 에멀젼</strong><br><span class="small">Zhang et al. 2015</span></td><td>용융 분산/고압 균질화; 307.8 nm 및 162.2 nm; 탑재율 49.0%</td><td>상대 생체이용률 441.11% 및 463.55% (약 <strong>4.4–4.6배</strong>)</td><td>동물</td></tr>
+<tr><td><strong>나노에멀젼</strong></td><td>중쇄 지질이 장쇄보다 용해도 우위; Miglyol 812 + poloxamer 188 적합; 약 200 nm</td><td>56일간 안정 (HCT-116 모델)</td><td>🟥 전임상</td></tr>
+</table>
+<figure>
+<figcaption style="margin:0 0 8px"><b>그림 2. 동물 생체이용률 배수 비교</b> — 대조(원형/Yomesan) 대비 상대 생체이용률. 종이 다르고 대조 조건이 달라 직접 순위 비교는 불가하다.</figcaption>
+<svg viewBox="0 0 720 300" role="img" aria-label="동물 생체이용률 배수 막대 그래프">
+<line x1="225" y1="8" x2="225" y2="262" stroke="#dde2e8"/><line x1="269" y1="8" x2="269" y2="262" stroke="#eef1f4"/><line x1="357" y1="8" x2="357" y2="262" stroke="#eef1f4"/><line x1="445" y1="8" x2="445" y2="262" stroke="#eef1f4"/><line x1="533" y1="8" x2="533" y2="262" stroke="#eef1f4"/><line x1="621" y1="8" x2="621" y2="262" stroke="#eef1f4"/>
+<text x="225" y="280" font-size="11" fill="#5a6470" text-anchor="middle">0×</text><text x="269" y="280" font-size="11" fill="#5a6470" text-anchor="middle">1×</text><text x="357" y="280" font-size="11" fill="#5a6470" text-anchor="middle">3×</text><text x="445" y="280" font-size="11" fill="#5a6470" text-anchor="middle">5×</text><text x="533" y="280" font-size="11" fill="#5a6470" text-anchor="middle">7×</text><text x="621" y="280" font-size="11" fill="#5a6470" text-anchor="middle">9×</text>
+<text x="0" y="30" font-size="12">NIC–DHT AUC (쥐)</text><rect x="225" y="16" width="70" height="22" fill="#7d93ad"/><text x="303" y="32" font-size="12" font-weight="700">1.6×</text>
+<text x="0" y="70" font-size="12">점토 AUC (쥐)</text><rect x="225" y="56" width="70" height="22" fill="#7d93ad"/><text x="303" y="72" font-size="12" font-weight="700">1.6×</text>
+<text x="0" y="110" font-size="12">SMEDDS (마우스)</text><rect x="225" y="96" width="180" height="22" fill="#0e6b6e"/><text x="413" y="112" font-size="12" font-weight="700">4.1×</text>
+<text x="0" y="150" font-size="12">지질 에멀젼 (동물)</text><rect x="225" y="136" width="202" height="22" fill="#0e6b6e"/><text x="435" y="152" font-size="12" font-weight="700">4.4–4.6×</text>
+<text x="0" y="190" font-size="12">고체 SNEDDS (쥐)</text><rect x="225" y="176" width="440" height="22" fill="#17365d"/><text x="657" y="192" font-size="12" font-weight="700" fill="#fff" text-anchor="end">약 10×</text>
+<text x="0" y="230" font-size="12">CP-COV03 4배 주장</text><rect x="225" y="216" width="176" height="22" fill="#fff" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 3"/><text x="409" y="232" font-size="12" font-weight="700" fill="#b42318">4× — 미확인 (Small 2024)</text>
+</svg>
+<figcaption>모든 막대는 동물 데이터다(<span class="grade">🟥 전임상</span>). 지질 제형 어느 것도 사람 데이터가 없다. CP-COV03의 “4배”는 이 그래프의 다른 수치들과 달리 측정 논문 원문을 확인하지 못한 주장이라 빗금 테두리로 구분했다.</figcaption>
+</figure>
+</section>
+
+<section id="s6"><h2><span class="no">6</span>계면활성제 — 왜 필요한가, 무엇을 고르고 무엇을 피하나</h2>
+<p>지질 제형에서 계면활성제가 빠지면 성립하지 않는다. 기름에 녹인 약물이라도 장에서 희석되면 에탄올 같은 공용매가 퍼지면서 약물이 결정으로 다시 떨어질(침전) 수 있다. 계면활성제는 장액과 만났을 때 <strong>20–200 nm의 나노 방울을 자발적으로 형성</strong>해 약물을 녹은 상태로 유지하고, 흡수 표면적을 만든다. 위 §5의 지질 제형은 전부 계면활성제를 포함한다 — Labrasol, Cremophor RH40, Tween 80, poloxamer 188 등.</p>
+<table>
+<tr><th style="width:18%">계면활성제</th><th>구입·용도</th><th>안전성 데이터</th></tr>
+<tr><td><strong>레시틴</strong> (E322)</td><td>식품 유화제. 해바라기·대두·계란 유래. 가장 구하기 쉬움. 단, 유화력은 합성 계면활성제보다 약해 나노유화까지는 어려울 수 있음 <span class="ai">AI 판단</span></td><td>EFSA FEEDAP 2016: <strong>모든 동물 종에 안전, 최대 함량 제한 불필요</strong>. 동식물의 정상 구성 성분. 개 쿠키 0.55%, 고양이 사료 0.2% 수준으로 사용·시험됨</td></tr>
+<tr><td><strong>Tween 80</strong> (폴리소르베이트 80, E433)</td><td>SNEDDS 연구의 실제 구성 성분. 식품첨가물</td><td>EFSA/JECFA ADI <span class="num">25 mg/kg/day</span>. Pouliot et al. 2022(개 — 주사 경로에서 가장 민감한 종): 경구 10 mg/kg, 피하 15 mg/kg에서 심혈관 변화 없음. 반면 IV 볼루스 ≥0.5 mg/kg에서 혈압 저하·심박 상승, IV 주입 ≥1.0 mg/kg에서도 영향 — <strong>경구와 주사는 별개로 봐야 한다</strong></td></tr>
+<tr><td><strong>Cremophor RH40 / Labrasol / poloxamer 188</strong></td><td>의약품 등급 계면활성제·가용화제. 논문 제형의 표준 구성이나 일반 소비재로는 구하기 어려움</td><td>이 문서에서 종별 안전 수치 <span class="unv">미확인</span> — 식품 수준 안전성으로 일반화할 수 없음</td></tr>
+</table>
+<div class="danger"><h3 style="margin-top:0">피해야 할 것</h3>
+<ul style="margin-bottom:0">
+<li><strong>프로필렌글라이콜</strong> — 고양이에서 하인츠 소체 용혈성 빈혈을 일으켜 고양이 사료에 사용 금지(FDA).</li>
+<li><strong>에센셜 오일</strong>(티트리·유칼립투스·페퍼민트) — 고양이에게 유해.</li>
+<li><strong>SLS</strong> 등 세정용 계면활성제 — 자극성으로 경구 제형용이 아님.</li>
+</ul></div>
+<p class="small">위 안전성은 식품·사료 수준 용량에서의 평가다. 질환이 있는 동물에 대한 약물 제형 적용은 용량 산정과 수의사 판단이 별도로 필요하다.</p>
+</section>
+
+<section id="s7"><h2><span class="no">7</span>부형제 분류 — MgO는 부형제인가</h2>
+<p>그렇다. 단, 종류가 다르다. 부형제(excipient)는 유효성분(API) 외의 모든 보조 성분으로, 약효가 목적이 아니라 제조·복용·흡수를 돕는 역할을 한다.</p>
+<table>
+<tr><th style="width:18%">분류</th><th style="width:18%">CP-COV03에서</th><th>역할</th></tr>
+<tr><td><strong>API (유효성분)</strong></td><td>니클로사마이드</td><td>유일한 약효 성분. FDA 승인 구충제</td></tr>
+<tr><td><strong>기능성 부형제 / 무기 담체</strong></td><td>MgO</td><td>약물을 표면에 이온 결합으로 싣고, 염기성 환경을 만들며, 결정화를 막는 담체. 단순 충전재가 아님</td></tr>
+<tr><td><strong>고전적 부형제</strong></td><td>HPMC</td><td>코팅·서방 매트릭스. 친수성 코팅과 지속 방출 담당</td></tr>
+</table>
+<div class="warn"><p style="margin:0"><strong>MgO는 완전히 불활성(inert)이지 않다.</strong> 제산제·완하제로도 쓰이는 물질이며, 고용량에서는 위장관 효과를 낸다. Kim 2025가 고용량군 위장관 증상의 원인으로 MgO를 지목한 것, 그리고 §3.5 모순 ②(MgO 섭취량 3배 차이)가 “캡슐에 담체 외 MgO가 부형제로 추가됐을 가능성”과 연결되는 것도 이 비불활성성 때문이다. <span class="ai">AI 판단</span></p></div>
+</section>
+
+<section id="s8"><h2><span class="no">8</span>미확인 / 확인 불가 목록</h2>
+<table>
+<tr><th style="width:34%">항목</th><th>상태</th></tr>
+<tr><td>“생체이용률 4배” 수치</td><td><span class="unv">미확인</span> — Small 2024(Choi et al., <em>Small</em> 2024;20(39):e2305148)에만 근거. 유료 장벽으로 원문 미독. RCT 보충자료에서는 측정되지 않음</td></tr>
+<tr><td>NIC:MgO = 4:2.8 기본 비율의 도출 과정</td><td><span class="unv">확인 불가</span> — 보충자료에 기재 없음</td></tr>
+<tr><td>혼합액 총량(20.8 g 표기)과 에탄올 비율(57% vs 70%)</td><td><span class="unv">확인 불가</span> — 원문 내 모순, 보충자료만으로 해소 불가 (§3.5)</td></tr>
+<tr><td>MgO 일일 섭취량(본문 630/945 mg vs 계산 210/315 mg)</td><td><span class="unv">확인 불가</span> — 원문 내 모순 (§3.5)</td></tr>
+<tr><td>MgO 분말 공급원·등급·입도, HPMC 등급, 볼 크기·볼/분말비, 수율, 최종 입자 크기, 안정성</td><td><span class="unv">확인 불가</span> — 보충자료에 없음 (§3.6)</td></tr>
+<tr><td>지질 제형(SMEDDS/SNEDDS/에멀젼)의 사람 생체이용률</td><td><span class="unv">미확인</span> — 사람 데이터 자체가 없음. 전부 동물 수치</td></tr>
+<tr><td>전구약물의 생체이용률 개선 폭</td><td><span class="unv">미확인</span> — 동물 PK 없이 in-vitro + in-silico만 존재</td></tr>
+<tr><td>Cremophor RH40·Labrasol·poloxamer의 개·고양이 종별 안전 수치</td><td><span class="unv">미확인</span> — 이 문서의 출처 범위에서 확인되지 않음</td></tr>
+</table>
+</section>
+
+<section id="s9"><h2><span class="no">9</span>참고문헌</h2>
+<ol class="refs">
+<li>Kim et al. NIC–MgO–HPMC (CP-COV03) randomized controlled trial. <em>Nature Communications</em> 2025;16:7084. — 본문 및 보충자료(Supplementary Methods p. 25; Note-1 pp. 32–35; Fig. S11).</li>
+<li>Choi et al. Oral niclosamide–hydrotalcite (DHT) nanohybrid. <em>Pharmaceuticals</em> 2021;14:486.</li>
+<li>Yu et al. Oral niclosamide–clay nanohybrid. <em>Polymers</em> 2021;13:1044.</li>
+<li>Rejinold et al. Injectable PEG-BSA niclosamide nanoparticles. <em>Colloids and Surfaces B</em> 2021;208:112063.</li>
+<li>Choi et al. NIC–MgO–HPMC optimisation. <em>Small</em> 2024;20(39):e2305148. — 유료, 원문 미독. “4배” 수치의 유일한 근거로 지목됨 <span class="unv">미확인</span>.</li>
+<li>Niclosamide nanoengineering safety study. <em>Materials Today Bio</em> 2025.</li>
+<li>Development of Niclosamide Prodrugs Preserves Wnt Inhibition and Anticancer Activity Through Rapid Bioactivation. <em>MDPI</em> 2026. <a href="https://www.mdpi.com/2813-3137/4/4/32">https://www.mdpi.com/2813-3137/4/4/32</a></li>
+<li>Nic-SMEDDS study. <em>International Journal of Nanomedicine</em>. — Labrasol ALF / Plurol oleique / Labrafac lipophile WL1349 조성, 마우스 F 4.1배.</li>
+<li>Solid SNEDDS study. PubMed PMID 39735329. — corn oil:Cremophor RH40:Tween 80 = 20:24:56.</li>
+<li>Zhang et al. Submicron lipid emulsions of niclosamide. <em>Journal of Microencapsulation</em> 2015. DOI: 10.3109/02652048.2015.1057251.</li>
+<li>Schweizer et al. Pristine niclosamide in prostate cancer, NCT02532114. 2018.</li>
+<li>Cairns et al. Pristine niclosamide in COVID-19. <em>JAMA Network Open</em> 2022.</li>
+<li>EFSA FEEDAP Panel. Safety of lecithins for all animal species. 2016 opinion.</li>
+<li>Pouliot et al. Polysorbate 80 cardiovascular effects in dogs. 2022. — EFSA/JECFA ADI 25 mg/kg/day 병기.</li>
+</ol>
+<p class="disc">이 문서는 치료 결정을 대신하지 않습니다. 표준치료가 먼저입니다.</p>
+<p class="foot">이 문서는 공개된 논문 본문·보충자료와 규제기관 의견만을 근거로 작성됐으며, 출처를 넘어선 해석에는 ‘AI 판단’ 표시를 붙였습니다. 확인되지 않은 수치는 미확인/확인 불가로 명시했습니다.</p>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="니클로사마이드가 왜 물에 안 녹는지, 그리고 MgO·HPMC 나노하이브리드, 전구약물, 기름 제형이 흡수를 높이는 원리를 비유와 그림으로 쉽게 설명합니다." />
+<meta name="keywords" content="니클로사마이드, 용해도, 생체이용률, CP-COV03, MgO, HPMC, 나노하이브리드, 전구약물, 계면활성제, SMEDDS, SNEDDS, 히포크라테스의 친구들" />
+<link rel="icon" href="data:," />
+<title>니클로사마이드, 왜 안 녹을까? — 제조 과정 이야기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff;
+    --bg-warm:#fff8f1;
+    --bg-soft:#fdf3e7;
+    --ink:#2b2118;
+    --ink-2:#5c4f42;
+    --ink-3:#8a7a68;
+    --line:#efe3d3;
+    --accent:#c2611f;
+    --accent-dark:#9a4a12;
+    --accent-soft:#fdeeda;
+    --teal:#1f7a6d;
+    --teal-soft:#e6f4f1;
+    --red:#b3402e;
+    --red-soft:#fdeeea;
+    --blue:#2f639e;
+    --blue-soft:#eaf2fa;
+    --card:#ffffff;
+    --shadow:0 1px 3px rgba(90,55,20,.07), 0 8px 24px rgba(90,55,20,.05);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size:16.5px; line-height:1.75; word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 20px 64px;}
+  a{color:var(--accent-dark); text-underline-offset:3px;}
+  a:focus-visible, summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px;}
+
+  /* ---------- header ---------- */
+  header{padding:36px 0 8px;}
+  .community{font-size:13px; font-weight:700; letter-spacing:.06em; color:var(--accent); margin:0 0 10px;}
+  h1{font-family:"Noto Serif KR", serif; font-weight:900; font-size:31px; line-height:1.32; margin:0 0 14px; letter-spacing:-.01em;}
+  .lede{font-size:17px; color:var(--ink-2); margin:0 0 6px;}
+  .lede strong{color:var(--ink);}
+  .meta-line{font-size:13px; color:var(--ink-3); margin:10px 0 0;}
+
+  /* ---------- summary ---------- */
+  .summary{
+    background:var(--bg-warm); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 20px 8px; margin:22px 0 8px;
+  }
+  .summary h2{font-size:15px; margin:0 0 10px; color:var(--accent-dark); letter-spacing:.02em;}
+  .summary ul{margin:0; padding:0; list-style:none;}
+  .summary li{padding:7px 0 7px 26px; position:relative; border-top:1px dashed var(--line);}
+  .summary li:first-child{border-top:none;}
+  .summary li::before{content:""; position:absolute; left:2px; top:15px; width:9px; height:9px; border-radius:50%; background:var(--accent);}
+  .summary li b{color:var(--accent-dark);}
+
+  /* ---------- sections ---------- */
+  section{margin-top:48px;}
+  .sec-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:10px; background:var(--accent); color:#fff;
+    font-size:15px; font-weight:900; margin-bottom:10px;
+  }
+  h2.sec-title{font-family:"Noto Serif KR", serif; font-size:24px; font-weight:900; line-height:1.4; margin:0 0 6px;}
+  .sec-sub{color:var(--ink-2); margin:0 0 16px; font-size:15.5px;}
+  h3{font-size:18px; font-weight:900; margin:28px 0 8px; line-height:1.5;}
+  p{margin:0 0 14px;}
+  .small{font-size:14px; color:var(--ink-2);}
+  .tiny{font-size:12.5px; color:var(--ink-3);}
+
+  /* analogy callout */
+  .analogy{
+    background:var(--accent-soft); border-radius:14px; padding:16px 18px; margin:16px 0;
+  }
+  .analogy .a-label{font-size:12.5px; font-weight:900; letter-spacing:.05em; color:var(--accent-dark); display:block; margin-bottom:4px;}
+  .analogy p{margin:0;}
+  .analogy.teal{background:var(--teal-soft);}
+  .analogy.teal .a-label{color:var(--teal);}
+  .analogy.blue{background:var(--blue-soft);}
+  .analogy.blue .a-label{color:var(--blue);}
+
+  /* AI 판단 badge */
+  .ai{
+    display:inline-block; font-size:11.5px; font-weight:900; letter-spacing:.04em;
+    background:var(--ink); color:var(--bg); border-radius:999px; padding:2px 9px;
+    vertical-align:2px; margin-right:6px; white-space:nowrap;
+  }
+  .ai-note{
+    border:1px dashed var(--ink-3); border-radius:12px; padding:12px 15px; margin:14px 0;
+    font-size:14.5px; color:var(--ink-2);
+  }
+  .ai-note p{margin:0;}
+
+  /* key number cards */
+  .nums{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0;}
+  .num-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow);}
+  .num-card .v{font-size:24px; font-weight:900; color:var(--accent-dark); line-height:1.25; display:block;}
+  .num-card .k{font-size:13.5px; color:var(--ink-2); display:block; margin-top:2px;}
+  @media (max-width:420px){ .nums{grid-template-columns:1fr;} }
+
+  /* figure */
+  figure{margin:20px 0; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 14px 12px; box-shadow:var(--shadow);}
+  figure svg{display:block; width:100%; height:auto; margin:0 auto;}
+  figcaption{font-size:13.5px; color:var(--ink-2); text-align:center; padding:10px 8px 4px; line-height:1.6;}
+  .fig-narrow{max-width:430px; margin-left:auto; margin-right:auto;}
+
+  /* recipe steps */
+  .steps{list-style:none; margin:18px 0; padding:0; counter-reset:step;}
+  .steps li{
+    position:relative; padding:14px 16px 14px 58px; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; margin-bottom:10px; box-shadow:var(--shadow);
+  }
+  .steps li::before{
+    counter-increment:step; content:counter(step);
+    position:absolute; left:14px; top:14px; width:30px; height:30px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent-dark); font-weight:900; font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .steps b{display:block; font-size:16px;}
+  .steps span{font-size:14.5px; color:var(--ink-2);}
+
+  /* fact / warn boxes */
+  .fact{background:var(--teal-soft); border-radius:14px; padding:15px 18px; margin:16px 0; font-size:15px;}
+  .fact p{margin:0;}
+  .fact b{color:var(--teal);}
+  .warn{background:var(--red-soft); border-radius:14px; padding:15px 18px; margin:16px 0; font-size:15px;}
+  .warn p{margin:0 0 8px;}
+  .warn p:last-child{margin-bottom:0;}
+  .warn b{color:var(--red);}
+  .unknown{
+    display:inline-block; font-size:12px; font-weight:900; color:var(--red);
+    border:1.5px solid var(--red); border-radius:999px; padding:1px 9px; vertical-align:2px; white-space:nowrap;
+  }
+
+  ul.plain{margin:0 0 14px; padding-left:20px;}
+  ul.plain li{margin-bottom:6px;}
+
+  /* two ingredient cards */
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0;}
+  .duo .d-card{border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--card); box-shadow:var(--shadow);}
+  .duo .d-card h4{margin:0 0 6px; font-size:16.5px;}
+  .duo .d-card p{font-size:14.5px; color:var(--ink-2); margin:0 0 8px;}
+  .duo .d-card p:last-child{margin-bottom:0;}
+  .tag{display:inline-block; font-size:11.5px; font-weight:900; border-radius:999px; padding:2px 9px; margin-bottom:8px;}
+  .tag.safe{background:var(--teal-soft); color:var(--teal);}
+  .tag.use{background:var(--accent-soft); color:var(--accent-dark);}
+  @media (max-width:520px){ .duo{grid-template-columns:1fr;} }
+
+  /* comparison */
+  .cmp{display:grid; gap:12px; margin:18px 0;}
+  .cmp-card{border:1px solid var(--line); border-radius:var(--radius); padding:18px; background:var(--card); box-shadow:var(--shadow);}
+  .cmp-card h4{margin:0 0 4px; font-size:17.5px;}
+  .cmp-card .row{display:flex; gap:10px; padding:8px 0; border-top:1px dashed var(--line); font-size:14.5px;}
+  .cmp-card .row:first-of-type{border-top:none;}
+  .cmp-card .rk{flex:0 0 64px; font-weight:900; color:var(--accent-dark); font-size:13px; padding-top:3px;}
+  .cmp-card .rv{color:var(--ink-2);}
+  .stage{display:inline-block; font-size:12px; font-weight:900; border-radius:999px; padding:2px 10px;}
+  .stage.human{background:var(--teal-soft); color:var(--teal);}
+  .stage.animal{background:var(--accent-soft); color:var(--accent-dark);}
+  .stage.cell{background:var(--blue-soft); color:var(--blue);}
+  @media (min-width:640px){ .cmp{grid-template-columns:repeat(3,1fr);} .cmp-card .row{flex-direction:column; gap:2px;} }
+
+  /* sources */
+  .sources{margin-top:44px; border-top:1px solid var(--line); padding-top:20px;}
+  .sources h3{margin-top:0; font-size:16px;}
+  .sources ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);}
+  .sources li{margin-bottom:7px;}
+  .sources a{display:inline-block; padding:4px 0; min-height:32px;}
+
+  footer.disclaimer{
+    margin-top:36px; background:var(--bg-warm); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px; text-align:center;
+  }
+  footer.disclaimer .big{font-weight:900; font-size:16.5px; margin:0 0 6px;}
+  footer.disclaimer p{margin:0; font-size:14px; color:var(--ink-2);}
+
+  .toc{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 4px;}
+  .toc a{
+    font-size:13.5px; font-weight:700; text-decoration:none; color:var(--ink-2);
+    border:1px solid var(--line); border-radius:999px; padding:8px 14px; min-height:36px;
+    display:inline-flex; align-items:center; background:var(--card);
+  }
+  .toc a:active{background:var(--accent-soft);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="community">히포크라테스의 친구들 · 커뮤니티 브리핑</p>
+  <h1>니클로사마이드, 왜 안 녹을까?<br />— 제조 과정 이야기</h1>
+  <p class="lede">60년 넘게 쓰인 구충제 니클로사마이드. 효과는 있는데 <strong>물에 거의 녹지 않아</strong> 몸에 잘 안 들어갑니다. 과학자들이 이 문제를 풀려고 한 세 가지 방법 — 그리고 그 약을 <strong>어떻게 만드는지</strong> — 를 비유와 그림으로 풀어 봅니다.</p>
+  <p class="meta-line">원문 논문을 읽고 정리한 문서입니다. 해석이 들어간 곳에는 <span class="ai">AI 판단</span> 표시를 붙였습니다.</p>
+  <nav class="toc" aria-label="목차">
+    <a href="#problem">문제: 안 녹는 약</a>
+    <a href="#answer1">답 ① 나노하이브리드</a>
+    <a href="#answer2">답 ② 전구약물</a>
+    <a href="#answer3">답 ③ 기름에 녹이기</a>
+    <a href="#surfactant">계면활성제 이야기</a>
+    <a href="#excipient">부형제란?</a>
+    <a href="#compare">한눈에 보기</a>
+  </nav>
+</header>
+
+<!-- 1. 30초 요약 -->
+<div class="summary" aria-label="30초 요약">
+  <h2>⏱ 30초 요약</h2>
+  <ul>
+    <li><b>문제</b> — 니클로사마이드는 물에 거의 안 녹습니다. 안 녹으면 장에서 흡수가 안 됩니다.</li>
+    <li><b>답 ①</b> — 약 분자는 그대로 두고, 산화마그네슘(MgO)에 붙이고 HPMC로 코팅한 <b>나노하이브리드</b>. 사람 임상 2상까지 갔습니다.</li>
+    <li><b>답 ②</b> — 약 분자 자체를 화학적으로 바꿔 두는 <b>전구약물</b>. 아직 세포 실험 단계입니다.</li>
+    <li><b>답 ③</b> — 기름에 녹이고 계면활성제로 미세 물방울을 만드는 <b>기름 제형</b>. 동물 실험에서 흡수가 4~10배 올랐습니다.</li>
+  </ul>
+</div>
+
+<!-- 2. 문제 -->
+<section id="problem">
+  <span class="sec-num">1</span>
+  <h2 class="sec-title">문제 — “안 녹는 약”</h2>
+  <p class="sec-sub">약은 먼저 녹아야 합니다. 이 첫 단추에서 니클로사마이드가 걸립니다.</p>
+
+  <p>니클로사마이드는 미국 FDA 승인을 받은 구충제로, 약 60년 동안 쓰여 온 약입니다. 그런데 치명적인 약점이 하나 있습니다. <strong>물에 거의 녹지 않는다</strong>는 것입니다.</p>
+
+  <div class="nums">
+    <div class="num-card"><span class="v">0.23 µg/mL</span><span class="k">물에 녹는 양 (용해도). 물 1mL에 0.23마이크로그램 — 눈에도 안 보이는 양입니다.</span></div>
+    <div class="num-card"><span class="v">약 10%</span><span class="k">먹은 약 중 혈액에 도달하는 비율 (생체이용률, 롱코비드 리뷰 기준).</span></div>
+  </div>
+
+  <div class="analogy">
+    <span class="a-label">비유 · 각설탕과 가루설탕</span>
+    <p>각설탕 한 덩어리와 가루설탕 한 숟갈을 물에 넣으면 어느 쪽이 빨리 녹을까요? 가루설탕입니다. 잘게 부서질수록 물에 닿는 면이 넓어져 빨리 녹습니다. 니클로사마이드는 <strong>녹기 싫어하는 각설탕</strong> 같은 약입니다. 게다가 기름을 좋아하는 성질(지용성, logP 4.723)이 강해서 물을 더 피합니다.</p>
+  </div>
+
+  <p>감이 잘 안 오면 이렇게 생각해 보세요. <strong>500mg 한 알을 물에 다 녹이려면 물이 약 2,000리터 넘게 필요합니다.</strong> 욕조 열 개 분량이 넘는 물입니다.</p>
+  <p class="tiny">※ 이 숫자는 용해도 0.23 µg/mL로 나눠 본 단순 산수 계산 예시입니다. 실제 장 속에는 담즙 같은 성분이 있어 물보다는 낫지만, 규모가 이 정도라는 뜻입니다.</p>
+
+  <h3>“녹는 것”과 “몸에 들어가는 것”은 다릅니다</h3>
+  <p><strong>용해도</strong>는 물질의 성질입니다. “얼마나 녹는가”예요. <strong>생체이용률</strong>은 몸 안에서의 결과입니다. “먹은 약 중 얼마나 혈액까지 도달했는가”예요. 약이 혈액에 닿으려면 네 단계를 차례로 통과해야 합니다.</p>
+
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 360 372" role="img" aria-label="흡수 4단계 흐름도: 녹는다, 장벽 통과, 간 통과, 혈액 도달. 니클로사마이드는 첫 단계에서 막힌다.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,0 L5,10 z" fill="#c2611f"/>
+        </marker>
+      </defs>
+      <!-- step 1 blocked -->
+      <rect x="30" y="8" width="300" height="56" rx="14" fill="#fdeeea" stroke="#b3402e" stroke-width="2"/>
+      <text x="180" y="32" text-anchor="middle" font-size="16" font-weight="900" fill="#b3402e">① 녹는다</text>
+      <text x="180" y="53" text-anchor="middle" font-size="12.5" fill="#5c4f42">위·장 속 액체에 녹아야 시작됩니다</text>
+      <circle cx="312" cy="22" r="13" fill="#b3402e"/>
+      <text x="312" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#ffffff">✕</text>
+      <text x="180" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b3402e">← 니클로사마이드는 여기서 막힙니다</text>
+      <line x1="180" y1="92" x2="180" y2="106" stroke="#c2611f" stroke-width="2.5" marker-end="url(#arr)"/>
+      <!-- step 2 -->
+      <rect x="30" y="112" width="300" height="56" rx="14" fill="#ffffff" stroke="#efe3d3" stroke-width="2"/>
+      <text x="180" y="136" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2118">② 장벽 통과</text>
+      <text x="180" y="157" text-anchor="middle" font-size="12.5" fill="#5c4f42">녹은 약만 장 벽을 건널 수 있습니다</text>
+      <line x1="180" y1="170" x2="180" y2="184" stroke="#c2611f" stroke-width="2.5" marker-end="url(#arr)"/>
+      <!-- step 3 -->
+      <rect x="30" y="190" width="300" height="56" rx="14" fill="#ffffff" stroke="#efe3d3" stroke-width="2"/>
+      <text x="180" y="214" text-anchor="middle" font-size="16" font-weight="900" fill="#2b2118">③ 간 통과</text>
+      <text x="180" y="235" text-anchor="middle" font-size="12.5" fill="#5c4f42">간에서 일부가 분해됩니다</text>
+      <line x1="180" y1="248" x2="180" y2="262" stroke="#c2611f" stroke-width="2.5" marker-end="url(#arr)"/>
+      <!-- step 4 -->
+      <rect x="30" y="268" width="300" height="56" rx="14" fill="#e6f4f1" stroke="#1f7a6d" stroke-width="2"/>
+      <text x="180" y="292" text-anchor="middle" font-size="16" font-weight="900" fill="#1f7a6d">④ 혈액 도달</text>
+      <text x="180" y="313" text-anchor="middle" font-size="12.5" fill="#5c4f42">여기까지 온 비율이 생체이용률입니다</text>
+      <text x="180" y="342" text-anchor="middle" font-size="12.5" fill="#8a7a68">잘 녹아도 ③에서 걸리면 생체이용률은 낮습니다.</text>
+      <text x="180" y="360" text-anchor="middle" font-size="12.5" fill="#8a7a68">그래서 두 말은 다릅니다.</text>
+    </svg>
+    <figcaption>먹은 약이 혈액에 닿기까지의 4단계. 니클로사마이드의 병목은 ①번, 녹는 단계입니다.</figcaption>
+  </figure>
+
+  <h3>그냥 먹으면 어떻게 됐을까 — 사람에서 확인됐습니다</h3>
+  <ul class="plain">
+    <li><strong>2018년 전립선암 임상시험</strong>(Schweizer 등, NCT02532114) — 가공하지 않은 니클로사마이드를 먹였더니 혈중 최고 농도(Cmax)가 35.7~182 ng/mL에 그쳤습니다. 치료에 필요한 수준에 못 미쳐 <strong>시험이 조기 종료</strong>됐습니다.</li>
+    <li><strong>2022년 코로나 임상시험</strong>(Cairns 등) — 가공하지 않은 니클로사마이드로는 <strong>증상이 짧아지지 않았습니다.</strong></li>
+  </ul>
+  <p>즉 “안 녹는 문제”는 이론이 아니라, 사람 임상에서 실제로 발목을 잡은 문제입니다. 그래서 여러 팀이 각자 방법으로 이 문제를 풀기 시작했습니다.</p>
+</section>
+
+<!-- 3. 첫 번째 답 -->
+<section id="answer1">
+  <span class="sec-num">2</span>
+  <h2 class="sec-title">첫 번째 답 — 나노하이브리드</h2>
+  <p class="sec-sub">약 분자는 그대로 두고, “실어 나르는 짝꿍”을 붙여 주는 방법. 최진호 교수팀(단국대)과 유영제약의 CP-COV03 이야기입니다.</p>
+
+  <p>재료는 세 가지뿐입니다. <strong>니클로사마이드 + 산화마그네슘(MgO) + HPMC</strong>(식물성 셀룰로오스 코팅 재료). 만드는 법의 이름은 “고체-액체 계면 활성화법”입니다. 말이 어렵지만, 한 단계씩 보면 왜 그렇게 했는지 보입니다.</p>
+
+  <h3>실제 제조 과정 (GMP 레시피)</h3>
+  <p class="small">아래는 2025년 《네이처 커뮤니케이션즈》 임상시험 논문의 보충자료(25쪽)에 적힌 실제 제조법입니다.</p>
+  <ol class="steps">
+    <li><b>재료를 잰다</b><span>니클로사마이드 2,400g, MgO 1,680g, HPMC 600g. 비율로 <strong>4 : 2.8 : 1</strong>입니다. 손으로 섞습니다.</span></li>
+    <li><b>건식으로 간다</b><span>195g을 덜어 볼밀(쇠공이 들어간 분쇄기, Retsch PM100)로 170rpm, 10분간 맷돌처럼 갑니다.</span></li>
+    <li><b>에탄올+물을 넣고 다시 간다</b><span>에탄올-물 용액을 넣고 젖은 상태로 다시 갑니다(2분×5회, 이어서 10분×4회).</span></li>
+    <li><b>말린다</b><span>45°C 진공에서 1시간 이상 건조합니다. 에탄올과 물은 이때 날아갑니다.</span></li>
+    <li><b>캡슐에 채운다</b><span>캡슐 1개에 니클로사마이드 50mg이 들어갑니다.</span></li>
+  </ol>
+
+  <h3>왜 볼밀로 갈까요?</h3>
+  <div class="analogy">
+    <span class="a-label">비유 · 바위를 모래로</span>
+    <p>바위 한 덩어리보다 모래 한 줌이 물에 빨리 녹습니다. 표면적이 넓어지기 때문입니다. 볼밀은 쇠공으로 재료를 <strong>바위에서 모래로</strong> 만드는 기계입니다. 입자가 작아지면 안 녹던 약도 녹기 시작합니다. 덤으로, 세 재료가 빈틈없이 섞이기도 합니다.</p>
+  </div>
+  <p>그런데 왜 <strong>두 번</strong> 갈까요? 처음 건식 분쇄는 입자를 작게 만드는 단계입니다. 에탄올+물을 넣고 가는 두 번째 단계에서 진짜 결합이 일어납니다.</p>
+  <ul class="plain">
+    <li><strong>에탄올</strong> — 니클로사마이드를 녹이는 용매입니다.</li>
+    <li><strong>물 + MgO</strong> — 만나면 염기성 환경(pH 약 9.4)이 됩니다. 이 환경에서 니클로사마이드가 전하를 띠게 됩니다.</li>
+    <li><strong>HPMC</strong> — 액체에 녹아 있다가, 말릴 때 입자 겉에 코팅으로 남습니다.</li>
+  </ul>
+  <div class="ai-note">
+    <p><span class="ai">AI 판단</span>두 번째 분쇄에서 각 재료가 이런 역할을 한다는 설명은, 논문에 한 문장으로 적힌 것이 아니라 방법의 이름(“고체-액체 계면 활성화”)과 제조 조건에서 읽어 낸 해석입니다.</p>
+  </div>
+
+  <h3>붙는 원리 — 화학이 아니라 “자석”입니다</h3>
+  <p>가장 많이 받는 질문입니다. “화학적으로 붙인 건가요?” <strong>아닙니다. 물리적으로 붙인 것입니다.</strong> 니클로사마이드 분자 자체는 하나도 바뀌지 않았습니다.</p>
+
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 360 218" role="img" aria-label="자석 비유 그림: 음전하를 띤 니클로사마이드가 양전하를 띤 MgO 표면에 정전기로 붙는다.">
+      <!-- MgO block -->
+      <rect x="196" y="34" width="128" height="120" rx="16" fill="#eaf2fa" stroke="#2f639e" stroke-width="2"/>
+      <text x="260" y="66" text-anchor="middle" font-size="16" font-weight="900" fill="#2f639e">MgO 표면</text>
+      <text x="260" y="90" text-anchor="middle" font-size="13" fill="#5c4f42">양전하 (+)</text>
+      <text x="260" y="112" text-anchor="middle" font-size="12" fill="#5c4f42">제타전위 +35.04 mV</text>
+      <text x="260" y="138" text-anchor="middle" font-size="20" font-weight="900" fill="#2f639e">+ + + +</text>
+      <!-- NIC particle -->
+      <circle cx="88" cy="94" r="46" fill="#fdeeda" stroke="#c2611f" stroke-width="2"/>
+      <text x="88" y="88" text-anchor="middle" font-size="14.5" font-weight="900" fill="#9a4a12">니클로</text>
+      <text x="88" y="108" text-anchor="middle" font-size="14.5" font-weight="900" fill="#9a4a12">사마이드</text>
+      <circle cx="126" cy="58" r="13" fill="#b3402e"/>
+      <text x="126" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#ffffff">−</text>
+      <!-- attraction arrows -->
+      <line x1="140" y1="80" x2="188" y2="80" stroke="#c2611f" stroke-width="3"/>
+      <path d="M188,80 l-12,-6 v12 z" fill="#c2611f"/>
+      <line x1="188" y1="110" x2="140" y2="110" stroke="#2f639e" stroke-width="3"/>
+      <path d="M140,110 l12,-6 v12 z" fill="#2f639e"/>
+      <text x="164" y="66" text-anchor="middle" font-size="12" font-weight="900" fill="#2b2118">당긴다</text>
+      <text x="180" y="182" text-anchor="middle" font-size="13" fill="#5c4f42">염기성 환경에서 니클로사마이드는 양성자를 잃고</text>
+      <text x="180" y="202" text-anchor="middle" font-size="13" fill="#5c4f42">음전하(−)를 띱니다 (pKa 약 6.8)</text>
+    </svg>
+    <figcaption>반대 전하는 서로 당깁니다. 자석처럼 붙지만, 자석처럼 뗄 수도 있는 결합입니다.</figcaption>
+  </figure>
+
+  <div class="analogy">
+    <span class="a-label">비유 · 자석</span>
+    <p>자석의 N극과 S극이 붙는 것과 같습니다. 용접한 게 아니라 <strong>붙어 있는 것</strong>이라, 조건이 바뀌면 떨어집니다. 실제로 pH를 13.5와 3 사이로 세 번 오가게 해도 원래 상태로 돌아오는 것이 확인됐습니다. 이 “되돌아감”이 물리적 결합이라는 증거입니다.</p>
+  </div>
+  <div class="fact">
+    <p><b>화학 결합제는 없습니다.</b> 레시피에 들어간 것은 니클로사마이드, MgO, HPMC, 에탄올, 물 — 다섯 가지뿐입니다. 가교제나 커플링 시약 같은 “분자를 이어 붙이는 재료”는 쓰지 않았습니다. 에탄올과 물은 건조할 때 날아가고, 최종 캡슐에 남는 것은 세 가지뿐입니다.</p>
+  </div>
+
+  <h3>HPMC는 왜 입힐까요?</h3>
+  <div class="analogy teal">
+    <span class="a-label">비유 · 우비와 코트</span>
+    <p>HPMC는 입자 겉에 입히는 <strong>얇은 코트</strong>입니다. 물과 친한 재료라 약이 물에 젖는 것을 돕고, 약이 한꺼번에 쏟아지지 않고 오래 머물게 합니다. 같은 팀의 2021년 실험에서 다른 코팅(Tween 60)은 효과가 최대 8시간이었는데, HPMC는 <strong>24시간 이상</strong> 갔습니다.</p>
+  </div>
+
+  <h3>비율 4 : 2.8 : 1 — 느낌으로 정한 걸까요?</h3>
+  <p><strong>아닙니다. 세 가지 배합을 만들어 쥐에게 먹여 보고 골랐습니다.</strong> 보충자료 그림 S11의 실험입니다. 니클로사마이드와 MgO 비율은 고정하고, HPMC 양만 1 / 0.53 / 0.27로 바꿔 세 배합을 비교했습니다.</p>
+  <ul class="plain">
+    <li>HPMC가 가장 많은 <strong>제형 1</strong> — 혈중 최고 농도는 가장 낮았지만(약 2,250 ng/mL, 다른 둘은 약 3,150 ng/mL), <strong>가장 오래 유지</strong>됐습니다.</li>
+    <li>임상에 쓰인 것은 바로 이 제형 1입니다. <span class="ai">AI 판단</span>“세 가지를 만들어 맛보고 고른 레시피”와 같은 방식입니다. 최고 농도보다 오래 가는 쪽을 택한 선택으로 읽힙니다.</li>
+  </ul>
+  <p>다만 솔직히 모르는 부분도 있습니다. HPMC를 뺀 <strong>기본 비율 4 : 2.8 자체</strong>가 어떻게 정해졌는지는 보충자료에 없습니다. <span class="unknown">확인 불가</span> 아마 Small 2024 논문의 최적화 결과로 보이지만, 그 논문은 유료라 원문을 읽지 못했습니다.</p>
+
+  <h3>이 길의 앞 단계 — 2021년의 시도들</h3>
+  <p>CP-COV03는 하루아침에 나온 게 아닙니다. 같은 팀이 2021년에 먼저 시도한 하이드로탈사이트 담체(DHT — 소성하면 MgO 계열이 되는 물질)에서는 쥐에서 최고 농도 <strong>2.0배</strong>, 전체 노출량(AUC) <strong>1.6배</strong>가 나왔고, 약효 기준선(IC50) 위로 8~12시간 머물렀습니다. 효과가 없던 재료도 있었습니다. HP-β-CD는 유의한 차이가 없었고, PEG는 약동학 데이터 자체가 없었습니다.</p>
+
+  <h3>그래서 사람에서는?</h3>
+  <p>2025년, 코로나 환자 300명을 대상으로 한 임상 2상(Kim 등, 《네이처 커뮤니케이션즈》) 결과입니다. 하루 3번, 5일간 복용했고, 저용량은 하루 300mg, 고용량은 하루 450mg(캡슐당 50mg)이었습니다.</p>
+
+  <figure>
+    <svg viewBox="0 0 360 272" role="img" aria-label="사람 혈중 최고 농도 막대그래프: 가공 안 한 약 최대 182, CP-COV03 저용량 285, 고용량 390 ng/mL. 기준선 IC50 약 100, IC100 약 300.">
+      <!-- IC lines: scale 0.8 px per unit, origin x=10 -->
+      <line x1="90" y1="24" x2="90" y2="224" stroke="#b3402e" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <line x1="250" y1="24" x2="250" y2="224" stroke="#b3402e" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text x="90" y="14" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b3402e">IC50 ≈100</text>
+      <text x="250" y="14" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b3402e">IC100 ≈300</text>
+      <!-- entry 1 -->
+      <text x="10" y="48" font-size="13" font-weight="700" fill="#2b2118">가공 안 한 약 <tspan font-size="11" font-weight="400" fill="#8a7a68">(2018 전립선 시험)</tspan></text>
+      <text x="350" y="48" text-anchor="end" font-size="13" font-weight="900" fill="#2b2118">최대 182</text>
+      <rect x="10" y="56" width="146" height="24" rx="6" fill="#cbb79e"/>
+      <!-- entry 2 -->
+      <text x="10" y="118" font-size="13" font-weight="700" fill="#2b2118">CP-COV03 저용량 <tspan font-size="11" font-weight="400" fill="#8a7a68">(하루 300mg)</tspan></text>
+      <text x="350" y="118" text-anchor="end" font-size="13" font-weight="900" fill="#2b2118">285</text>
+      <rect x="10" y="126" width="228" height="24" rx="6" fill="#e88a45"/>
+      <!-- entry 3 -->
+      <text x="10" y="188" font-size="13" font-weight="700" fill="#2b2118">CP-COV03 고용량 <tspan font-size="11" font-weight="400" fill="#8a7a68">(하루 450mg)</tspan></text>
+      <text x="350" y="188" text-anchor="end" font-size="13" font-weight="900" fill="#9a4a12">390</text>
+      <rect x="10" y="196" width="312" height="24" rx="6" fill="#c2611f"/>
+      <!-- axis -->
+      <line x1="10" y1="224" x2="330" y2="224" stroke="#8a7a68" stroke-width="1.5"/>
+      <text x="10" y="242" text-anchor="middle" font-size="11" fill="#8a7a68">0</text>
+      <text x="90" y="242" text-anchor="middle" font-size="11" fill="#8a7a68">100</text>
+      <text x="170" y="242" text-anchor="middle" font-size="11" fill="#8a7a68">200</text>
+      <text x="250" y="242" text-anchor="middle" font-size="11" fill="#8a7a68">300</text>
+      <text x="330" y="242" text-anchor="middle" font-size="11" fill="#8a7a68">400</text>
+      <text x="350" y="264" text-anchor="end" font-size="11" fill="#8a7a68">단위: ng/mL</text>
+    </svg>
+    <figcaption>사람 혈중 최고 농도(Cmax) 비교. 가공 안 한 약은 범위 35.7~182 ng/mL이라 가장 큰 값으로 그렸습니다. 점선은 바이러스를 절반 막는 농도(IC50)와 완전히 막는 농도(IC100)입니다. CP-COV03는 두 용량 모두 IC50을 넘었고, 고용량은 IC100도 넘었습니다.</figcaption>
+  </figure>
+  <p class="small">참고로 “생체이용률 4배”라는 숫자는 Small 2024 논문에만 있는 주장으로, 그 논문이 유료라 원문을 확인하지 못했습니다. <span class="unknown">미확인</span> 으로 보셔야 합니다.</p>
+</section>
+
+<!-- 4. 두 번째 답 -->
+<section id="answer2">
+  <span class="sec-num">3</span>
+  <h2 class="sec-title">두 번째 답 — 전구약물</h2>
+  <p class="sec-sub">이번에는 정반대입니다. 분자는 건드리지 않던 첫 번째 답과 달리, 분자 자체를 바꿔 두는 방법입니다.</p>
+
+  <div class="analogy blue">
+    <span class="a-label">비유 · 변장</span>
+    <p>약에게 <strong>변장</strong>을 시켜서 몸 안으로 들여보내는 것과 같습니다. 니클로사마이드의 페놀 –OH 부분에 에스터·카보네이트라는 “꼬리”를 붙이면 성질이 달라져 다루기 쉬워집니다. 몸 안에 들어가면 이 꼬리가 떨어져 나가(가수분해) <strong>다시 원래 니클로사마이드로 돌아옵니다.</strong> 변장을 벗는 셈입니다.</p>
+  </div>
+  <p>2026년 10월 8일 MDPI에 실린 논문은 이런 방식으로 만든 화합물 <strong>21종</strong>을 보고했습니다. 암세포를 죽이는 힘(Wnt 신호 억제와 항암 활성)은 유지됐다고 합니다.</p>
+  <div class="warn">
+    <p><b>단계는 아주 초기입니다.</b> 근거는 세포 실험뿐입니다 — 대장암(HCT-116, HT-29), 폐암(A549), 유방암(MDA-MB-231), 흑색종(B16F10) 세포와 컴퓨터 예측(SwissADME)이 전부입니다.</p>
+    <p><strong>동물 약동학도, 사람 데이터도 아직 없습니다.</strong> “흡수가 좋아진다”는 것은 측정한 결과가 아니라 예측에서 추론한 것입니다. 목표는 같지만, 길은 완전히 다른 방법입니다.</p>
+  </div>
+  <p class="small">원문: <a href="https://www.mdpi.com/2813-3137/4/4/32" target="_blank" rel="noopener">Development of Niclosamide Prodrugs Preserves Wnt Inhibition and Anticancer Activity Through Rapid Bioactivation (MDPI, 2026)</a></p>
+</section>
+
+<!-- 5. 세 번째 답 -->
+<section id="answer3">
+  <span class="sec-num">4</span>
+  <h2 class="sec-title">세 번째 답 — 기름에 녹이기</h2>
+  <p class="sec-sub">“에탄올에 녹여 기름에 섞으면 되지 않을까?” — 커뮤니티에서 나온 이 아이디어, 사실 논문으로 나와 있는 정식 방법입니다.</p>
+
+  <p>니클로사마이드는 물을 싫어하지만 기름은 좋아합니다. 그래서 기름에 녹여서 보내는 방법이 연구돼 왔습니다. 이름은 <strong>자가유화 제형(SMEDDS/SNEDDS)</strong> — “스스로 유화되는 약물 전달”이라는 뜻입니다. 장 속 액체와 만나면 저절로 아주 작은 기름방울로 쪼개지는 제형입니다.</p>
+
+  <div class="analogy teal">
+    <span class="a-label">비유 · 미세 물방울 택시</span>
+    <p>약을 <strong>아주 작은 택시</strong>에 태워 보내는 그림입니다. 기름방울 하나하나가 20~200nm(머리카락 굵기의 수백 분의 1) 크기로 쪼개지면서, 약을 녹은 상태 그대로 싣고 장까지 갑니다. 방울이 작을수록 닿는 면이 넓어 흡수가 잘 됩니다.</p>
+  </div>
+
+  <h3>그런데 기름+에탄올만으로는 부족합니다</h3>
+  <p>빠진 재료가 하나 있습니다. <strong>계면활성제</strong>입니다. 에탄올에 녹여 기름에 섞기만 하면, 장 속 액체와 만나는 순간 에탄올이 퍼져 나가면서 약이 <strong>다시 결정으로 떨어질 수</strong> 있습니다. 논문에 나온 제형들은 전부 계면활성제(Labrasol, Cremophor RH40, Tween 80, 폴록사머 등)를 넣어, 작은 방울이 유지되게 만들었습니다.</p>
+
+  <h3>기름은 어떤 기름이 좋을까요?</h3>
+  <ul class="plain">
+    <li><strong>MCT 오일(중쇄지방)이 유리했습니다.</strong> 나노에멀젼 연구에서 중쇄지방이 장쇄지방보다 약을 더 잘 녹였고, 의약품용 MCT인 Miglyol 812에 폴록사머 188을 쓴 제형은 약 200nm 크기로 56일간 안정했습니다.</li>
+    <li><strong>들깨기름·올리브유는 장쇄지방</strong>입니다. 쓸 수 없는 건 아니지만, 녹이는 힘은 MCT보다 떨어지고 산패(기름이 상하는 것)도 더 쉽습니다.</li>
+    <li>마트에서 파는 MCT 오일(예: Melrose MCT Oil 500mL, Coles $29)은 <strong>식품용</strong>입니다. 논문의 Miglyol 812는 <strong>의약품용 등급</strong>으로, 순도 기준이 다릅니다. <a href="https://www.coles.com.au/product/melrose-mct-oil-kickstart-500ml-1750968" target="_blank" rel="noopener">Coles 상품 페이지</a></li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 360 292" role="img" aria-label="동물 실험 생체이용률 배수 막대그래프: 고체 SNEDDS 약 10배, 지질 에멀젼 약 4.5배, Nic-SMEDDS 4.1배, CP-COV03 4배는 미확인.">
+      <!-- scale: width = fold * 30, origin x=10 -->
+      <text x="10" y="22" font-size="13" font-weight="700" fill="#2b2118">고체 SNEDDS <tspan font-size="11" font-weight="400" fill="#8a7a68">(쥐)</tspan></text>
+      <text x="350" y="22" text-anchor="end" font-size="13" font-weight="900" fill="#2b2118">약 10배</text>
+      <rect x="10" y="30" width="300" height="24" rx="6" fill="#1f7a6d"/>
+      <text x="10" y="84" font-size="13" font-weight="700" fill="#2b2118">지질 에멀젼 <tspan font-size="11" font-weight="400" fill="#8a7a68">(동물)</tspan></text>
+      <text x="350" y="84" text-anchor="end" font-size="13" font-weight="900" fill="#2b2118">약 4.4~4.6배</text>
+      <rect x="10" y="92" width="135" height="24" rx="6" fill="#4fae9e"/>
+      <text x="10" y="146" font-size="13" font-weight="700" fill="#2b2118">Nic-SMEDDS <tspan font-size="11" font-weight="400" fill="#8a7a68">(생쥐)</tspan></text>
+      <text x="350" y="146" text-anchor="end" font-size="13" font-weight="900" fill="#2b2118">4.1배</text>
+      <rect x="10" y="154" width="123" height="24" rx="6" fill="#4fae9e"/>
+      <text x="10" y="208" font-size="13" font-weight="700" fill="#2b2118">CP-COV03 <tspan font-size="11" font-weight="400" fill="#8a7a68">(주장)</tspan></text>
+      <text x="350" y="208" text-anchor="end" font-size="13" font-weight="900" fill="#b3402e">“4배” 미확인</text>
+      <rect x="10" y="216" width="120" height="24" rx="6" fill="none" stroke="#b3402e" stroke-width="2" stroke-dasharray="6 4"/>
+      <!-- axis -->
+      <line x1="10" y1="244" x2="310" y2="244" stroke="#8a7a68" stroke-width="1.5"/>
+      <text x="10" y="262" text-anchor="middle" font-size="11" fill="#8a7a68">0배</text>
+      <text x="70" y="262" text-anchor="middle" font-size="11" fill="#8a7a68">2배</text>
+      <text x="130" y="262" text-anchor="middle" font-size="11" fill="#8a7a68">4배</text>
+      <text x="190" y="262" text-anchor="middle" font-size="11" fill="#8a7a68">6배</text>
+      <text x="250" y="262" text-anchor="middle" font-size="11" fill="#8a7a68">8배</text>
+      <text x="310" y="262" text-anchor="middle" font-size="11" fill="#8a7a68">10배</text>
+      <text x="350" y="284" text-anchor="end" font-size="11" fill="#8a7a68">원래 약 대비 몇 배인가 (동물 실험)</text>
+    </svg>
+    <figcaption>기름 제형들의 생체이용률 향상 폭 — 전부 <strong>동물 실험</strong> 결과입니다. 사람에서 확인된 수치는 아닙니다. CP-COV03의 “4배”는 유료 논문에만 있는 주장이라 미확인으로 표시했습니다. Nic-SMEDDS는 최고 농도도 1.8배 올랐습니다.</figcaption>
+  </figure>
+</section>
+
+<!-- 6. 계면활성제 -->
+<section id="surfactant">
+  <span class="sec-num">5</span>
+  <h2 class="sec-title">계면활성제 — 사실 가장 놀라운 재료</h2>
+  <p class="sec-sub">“약에 계면활성제를 넣는다고?” 그런데 이 재료, 이미 매일 먹고 바르고 맞는 것들 속에 들어 있습니다.</p>
+
+  <p>계면활성제는 <strong>기름과 물 사이를 중재하는 재료</strong>입니다. 원래 기름과 물은 섞이지 않습니다. 샐러드드레싱이 층이 나뉘는 것처럼요. 계면활성제가 들어가면 둘이 섞인 상태가 유지됩니다.</p>
+
+  <figure class="fig-narrow">
+    <svg viewBox="0 0 360 226" role="img" aria-label="계면활성제 그림: 한 손은 기름을, 한 손은 물을 잡은 분자가 기름방울과 물 사이에 서 있다.">
+      <!-- oil side -->
+      <rect x="16" y="30" width="150" height="130" rx="16" fill="#fdeeda"/>
+      <circle cx="66" cy="76" r="24" fill="#e8a54b" opacity=".55"/>
+      <circle cx="112" cy="112" r="30" fill="#e8a54b" opacity=".45"/>
+      <circle cx="58" cy="126" r="15" fill="#e8a54b" opacity=".6"/>
+      <text x="91" y="182" text-anchor="middle" font-size="14" font-weight="900" fill="#9a4a12">기름</text>
+      <!-- water side -->
+      <rect x="194" y="30" width="150" height="130" rx="16" fill="#eaf2fa"/>
+      <path d="M214,74 q8,-10 16,0 q-8,8 -16,0" fill="#7fb0dd"/>
+      <path d="M286,66 q8,-10 16,0 q-8,8 -16,0" fill="#7fb0dd"/>
+      <path d="M246,116 q8,-10 16,0 q-8,8 -16,0" fill="#7fb0dd"/>
+      <path d="M300,124 q8,-10 16,0 q-8,8 -16,0" fill="#7fb0dd"/>
+      <text x="269" y="182" text-anchor="middle" font-size="14" font-weight="900" fill="#2f639e">물</text>
+      <!-- surfactant mediator -->
+      <circle cx="180" cy="72" r="17" fill="#1f7a6d"/>
+      <text x="180" y="68" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">물</text>
+      <text x="180" y="81" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">좋아함</text>
+      <path d="M172,88 q-4,22 -14,34 M182,89 q2,24 -4,38 M190,86 q8,20 4,36" stroke="#1f7a6d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <text x="180" y="146" text-anchor="middle" font-size="11" font-weight="900" fill="#1f7a6d">꼬리는 기름을 좋아함</text>
+      <!-- hands arrows -->
+      <line x1="163" y1="72" x2="128" y2="72" stroke="#2b2118" stroke-width="2.5"/>
+      <path d="M128,72 l11,-5 v10 z" fill="#2b2118"/>
+      <line x1="197" y1="72" x2="232" y2="72" stroke="#2b2118" stroke-width="2.5"/>
+      <path d="M232,72 l-11,-5 v10 z" fill="#2b2118"/>
+      <text x="180" y="212" text-anchor="middle" font-size="13" fill="#5c4f42">머리(물 쪽)와 꼬리(기름 쪽)를 한 몸에 가진 중재자</text>
+    </svg>
+    <figcaption>계면활성제 분자 하나가 기름과 물을 양쪽에서 붙잡습니다. 그래서 기름방울이 물속에서 흩어진 채로 유지됩니다.</figcaption>
+  </figure>
+
+  <div class="analogy">
+    <span class="a-label">비유 · 한 손은 기름, 한 손은 물</span>
+    <p>계면활성제는 <strong>한 손으로는 기름을, 다른 한 손으로는 물을 잡은 사람</strong>과 같습니다. 양쪽을 잡고 서 있으니 둘이 떨어지지 않습니다. 기름 제형에서는 이 중재자가 있어야 약이 실린 미세 방울이 장 속에서도 유지됩니다.</p>
+  </div>
+
+  <p>놀라운 건 이 재료가 이미 우리 곁에 있다는 점입니다. <strong>아이스크림</strong>(부드럽게 섞이도록), <strong>안약</strong>, <strong>백신</strong>에도 계면활성제가 들어갑니다. “세제 같은 것”이라는 인상과 달리, 먹는 약과 식품에 오래 쓰여 온 재료입니다.</p>
+
+  <h3>흔히 구할 수 있고, 반려동물에게도 비교적 안전한 것</h3>
+  <div class="duo">
+    <div class="d-card">
+      <span class="tag safe">가장 무난</span>
+      <h4>레시틴</h4>
+      <p>해바라기·대두·계란에서 얻는 식품 유화제입니다. 건강식품점과 마트에서 쉽게 구합니다.</p>
+      <p>유럽식품안전청(EFSA)은 2016년 “<strong>모든 동물 종에 안전하며 최대 함량을 정할 필요가 없다</strong>”고 결론 냈습니다. 반려동물 사료에도 실제로 들어갑니다.</p>
+      <p>단, 유화하는 힘은 Tween 80보다 약합니다.</p>
+    </div>
+    <div class="d-card">
+      <span class="tag use">논문에서 쓴 것</span>
+      <h4>Tween 80 (폴리소르베이트 80)</h4>
+      <p>SNEDDS 연구에서 실제로 쓰인 계면활성제입니다. 식품첨가물(E433)로 아이스크림 등에도 들어갑니다.</p>
+      <p>개 연구에서 입으로 10 mg/kg까지 심혈관 변화가 없었습니다. 개는 <strong>주사(정맥)</strong>로는 폴리소르베이트에 가장 민감한 종이라, 문제가 되는 것은 주사 경로이지 먹는 제형 수준이 아닙니다.</p>
+    </div>
+  </div>
+
+  <div class="warn">
+    <p><b>피해야 할 것들</b></p>
+    <ul class="plain" style="margin-bottom:0;">
+      <li><strong>프로필렌글라이콜</strong> — 고양이에게 하인츠 소체 빈혈을 일으켜 고양이 사료에 금지돼 있습니다.</li>
+      <li><strong>에센셜 오일</strong>(티트리, 유칼립투스, 페퍼민트) — 특히 고양이에게 해롭습니다.</li>
+      <li><strong>SLS 같은 세정용 계면활성제</strong> — 자극성이라 먹는 제형용이 아닙니다.</li>
+    </ul>
+    <p class="small" style="margin-top:8px;">“안전하다”는 말은 식품·사료 수준의 양에서입니다. 아픈 동물에게 약 제형으로 주는 일은 양과 수의사 판단이 따로 필요합니다.</p>
+  </div>
+</section>
+
+<!-- 7. 부형제 -->
+<section id="excipient">
+  <span class="sec-num">6</span>
+  <h2 class="sec-title">부형제란? — MgO도 부형제인가요?</h2>
+  <p class="sec-sub">네, MgO는 부형제입니다. 다만 그냥 채우는 부형제가 아니라, 일을 하는 부형제입니다.</p>
+
+  <div class="analogy">
+    <span class="a-label">비유 · 주연과 조연</span>
+    <p>영화로 치면 <strong>약효 성분(API)은 주연 배우</strong>이고, <strong>부형제는 조연들</strong>입니다. 부형제란 약효 성분을 뺀 나머지 모든 재료입니다. 약효는 없지만, 약이 만들어지고, 녹고, 흡수되게 돕는 역할을 합니다.</p>
+  </div>
+  <ul class="plain">
+    <li><strong>이 약의 주연은 니클로사마이드 하나뿐</strong>입니다. MgO와 HPMC는 둘 다 부형제예요.</li>
+    <li><strong>HPMC</strong>는 고전적인 조연 — 코팅과 서방(천천히 풀리기)을 맡습니다.</li>
+    <li><strong>MgO</strong>는 <strong>기능성 부형제, 즉 담체</strong>입니다. 약을 표면에 실어 나르고, 염기성 환경을 만들고, 위에서 약이 다시 결정으로 굳는 것을 막습니다.</li>
+  </ul>
+  <p>한 가지 알아둘 점. MgO는 완전히 “아무 작용도 없는” 물질은 아닙니다. 제산제·완하제로도 쓰이는 물질이라, 임상시험 논문 스스로 “고용량군의 위장관 증상은 MgO 때문일 수 있다”고 적고 있습니다.</p>
+</section>
+
+<!-- 8. 한눈에 보기 -->
+<section id="compare">
+  <span class="sec-num">7</span>
+  <h2 class="sec-title">한눈에 보기 — 세 가지 답 비교</h2>
+  <p class="sec-sub">같은 문제(안 녹는 약)를 푸는 세 가지 길. 어디까지 와 있는지가 서로 다릅니다.</p>
+
+  <div class="cmp">
+    <div class="cmp-card">
+      <h4>① 나노하이브리드</h4>
+      <p class="small" style="margin:0 0 6px;">NIC–MgO–HPMC (CP-COV03)</p>
+      <div class="row"><span class="rk">방법</span><span class="rv">분자는 그대로. MgO에 정전기로 붙이고 HPMC로 코팅</span></div>
+      <div class="row"><span class="rk">근거</span><span class="rv">사람 임상 2상, 300명 무작위시험</span></div>
+      <div class="row"><span class="rk">단계</span><span class="rv"><span class="stage human">사람 데이터 있음</span></span></div>
+    </div>
+    <div class="cmp-card">
+      <h4>② 전구약물</h4>
+      <p class="small" style="margin:0 0 6px;">분자를 바꿔 두는 방법</p>
+      <div class="row"><span class="rk">방법</span><span class="rv">분자에 꼬리를 붙여 변장시키고, 몸 안에서 원래 약으로 복귀</span></div>
+      <div class="row"><span class="rk">근거</span><span class="rv">세포 실험 + 컴퓨터 예측</span></div>
+      <div class="row"><span class="rk">단계</span><span class="rv"><span class="stage cell">가장 초기</span></span></div>
+    </div>
+    <div class="cmp-card">
+      <h4>③ 기름 제형</h4>
+      <p class="small" style="margin:0 0 6px;">SMEDDS / SNEDDS</p>
+      <div class="row"><span class="rk">방법</span><span class="rv">기름에 녹이고 계면활성제로 20~200nm 미세 방울 유지</span></div>
+      <div class="row"><span class="rk">근거</span><span class="rv">동물 실험에서 생체이용률 4~10배</span></div>
+      <div class="row"><span class="rk">단계</span><span class="rv"><span class="stage animal">동물 데이터만</span></span></div>
+    </div>
+  </div>
+  <div class="ai-note">
+    <p><span class="ai">AI 판단</span>세 방법을 나란히 놓으면 그림이 보입니다. 분자를 건드리지 않는 방법(①③)은 “녹는 단계”를 돕는 것이고, 분자를 바꾸는 방법(②)은 녹는 것과 통과하는 것을 함께 바꾸려는 시도입니다. 지금 사람 데이터가 있는 것은 ①뿐입니다.</p>
+  </div>
+</section>
+
+<!-- 9. 주의 -->
+<section id="caution">
+  <span class="sec-num">8</span>
+  <h2 class="sec-title">읽고 나서 — 꼭 알아둘 것</h2>
+  <div class="warn">
+    <p><b>근거 수준을 구분해 주세요.</b> 이 문서의 수치 중 사람에서 확인된 것은 CP-COV03의 임상 2상뿐입니다. 기름 제형의 4~10배는 동물 실험 수치이고, 전구약물은 세포 실험 단계입니다.</p>
+    <p><b>이 문서는 “만드는 법”이 아닙니다.</b> 발표된 제조 과정을 이해를 돕기 위해 설명한 것으로, 집에서 따라 만드는 레시피가 아닙니다. 제형은 함량·순도·안전성 검사가 함께 가야 하는 일입니다.</p>
+    <p><b>“4배”라는 숫자는 미확인입니다.</b> 유료 논문(Small 2024)에만 있는 주장이라 원문을 대조하지 못했습니다.</p>
+  </div>
+</section>
+
+<div class="sources">
+  <h3>원문·출처</h3>
+  <ul>
+    <li>Kim et al. NIC–MgO–HPMC(CP-COV03) 무작위 임상시험, <i>Nature Communications</i> 2025;16:7084 — 제조법은 보충자료 Supplementary Methods p.25, 배합 비교는 Fig. S11.</li>
+    <li>Schweizer et al. 전립선암 임상시험 NCT02532114 (2018) — 가공 안 한 니클로사마이드 Cmax 35.7~182 ng/mL, 조기 종료.</li>
+    <li>Cairns et al. 코로나 임상시험 (2022) — 가공 안 한 니클로사마이드, 증상 단축 없음.</li>
+    <li>최진호 팀 2021년 논문들 — 하이드로탈사이트(DHT) 담체, Tween 60·HPMC 코팅 비교 (Pharmaceuticals / Polymers / Colloids Surf. B).</li>
+    <li>전구약물 논문: <a href="https://www.mdpi.com/2813-3137/4/4/32" target="_blank" rel="noopener">Development of Niclosamide Prodrugs Preserves Wnt Inhibition and Anticancer Activity Through Rapid Bioactivation, MDPI (2026.10.8)</a></li>
+    <li>기름 제형: Nic-SMEDDS (Int. J. Nanomedicine, 생쥐 생체이용률 4.1배), 고체 SNEDDS (쥐, 약 10배), 서브마이크론 지질 에멀젼 (약 4.4~4.6배) — 모두 동물 실험.</li>
+    <li>레시틴 안전성: EFSA 2016 의견 — 모든 동물 종에 안전, 최대 함량 불필요.</li>
+    <li>Melrose MCT Oil 500mL 가격: <a href="https://www.coles.com.au/product/melrose-mct-oil-kickstart-500ml-1750968" target="_blank" rel="noopener">Coles 상품 페이지 ($29)</a> — 식품용 제품입니다.</li>
+  </ul>
+</div>
+
+<footer class="disclaimer">
+  <p class="big">이 문서는 치료 결정을 대신하지 않습니다. 표준치료가 먼저입니다.</p>
+  <p>이 문서는 발표된 논문의 제조 과정과 원리를 쉽게 풀어 설명한 정보 자료입니다. 복용·제조에 관한 판단은 반드시 담당 의료진과 상의해 주세요.</p>
+</footer>
+
+</div>
+</body>
+</html>
