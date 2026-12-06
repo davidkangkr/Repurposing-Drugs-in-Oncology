@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="최진호 그룹 니클로사마이드 점토 경구제 논문(Polymers 2021)을 '논문 비판적 읽기 7단계 — 실험논문용 v5'로 읽은 페이지. 근거 등급 🟥 전임상.">
+<meta name="keywords" content="니클로사마이드, 몬모릴로나이트, 점토, Polymers 2021, 비판적 읽기 7단계, 전임상, 최진호, 단국대">
+<link rel="icon" href="data:,">
+<title>니클로사마이드 점토 경구제 — 7단계 비판적 읽기 (논문 ①)</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb;
+    --accent:#0f766e; --accent-light:#f0fdfa; --accent-dark:#115e59;
+    --blue:#1d4ed8; --blue-light:#eff6ff;
+    --amber:#92400e; --amber-light:#fffbeb;
+    --rose:#9f1239; --rose-light:#fff1f2;
+    --card:#f9fafb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px 56px}
+  header{padding:28px 0 8px;border-bottom:3px solid var(--ink)}
+  .kicker{font-size:13px;letter-spacing:.06em;font-weight:700;color:var(--accent)}
+  h1{font-size:28px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 8px;font-weight:800}
+  @media(min-width:640px){h1{font-size:34px}}
+  .orig-title{font-size:15.5px;color:var(--muted);line-height:1.55;margin:0 0 6px;font-style:italic}
+  .subtitle{font-size:16.5px;color:#374151;line-height:1.65;margin:8px 0 0}
+  .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:#374151;background:#fff}
+  .chip strong{color:var(--ink)}
+  .grade{display:inline-flex;align-items:center;gap:6px;background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+  nav.toc{margin:18px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  nav.toc p{margin:0 0 8px;font-weight:700;font-size:14px}
+  nav.toc ol{margin:0;padding-left:20px}
+  nav.toc li{margin:2px 0}
+  nav.toc a{display:inline-block;min-height:36px;line-height:36px;text-decoration:none;color:var(--ink)}
+  nav.toc a:hover{text-decoration:underline}
+  section{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:22px;line-height:1.35;margin:0 0 6px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline}
+  h2 .num{display:inline-flex;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;align-items:center;justify-content:center;transform:translateY(4px)}
+  h3{font-size:18px;margin:22px 0 8px;line-height:1.4}
+  p{margin:10px 0}
+  .lead{font-size:17.5px}
+  .muted{color:var(--muted);font-size:14.5px}
+  .summary-box{background:var(--accent-light);border:1px solid #99f6e4;border-radius:14px;padding:18px 18px 10px;margin:14px 0}
+  .summary-box ul{margin:8px 0 8px;padding-left:20px}
+  .summary-box li{margin:6px 0}
+  .callout{border-radius:12px;padding:14px 16px;margin:16px 0;border:1px solid var(--line)}
+  .callout.warn{background:var(--amber-light);border-color:#fde68a}
+  .callout.blue{background:var(--blue-light);border-color:#bfdbfe}
+  .callout.rose{background:var(--rose-light);border-color:#fecdd3}
+  .callout-title{font-weight:800;font-size:14px;letter-spacing:.02em;margin:0 0 4px}
+  .ai-label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;background:#111827;color:#fff;padding:2px 7px;border-radius:999px;vertical-align:2px;margin-right:6px}
+  .ai-box{background:#f9fafb;border:1px dashed #9ca3af;border-radius:12px;padding:14px 16px;margin:16px 0}
+  .qa{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+  .qa .q{font-weight:800;margin:0 0 4px}
+  .qa .q::before{content:"Q. ";color:var(--accent)}
+  .qa .a{margin:0;color:#1f2937}
+  .qa .a::before{content:"→ ";color:var(--accent);font-weight:800}
+  blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #9ca3af;background:#f9fafb;font-size:15px;color:#374151}
+  blockquote p{margin:4px 0}
+  table.data{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0}
+  table.data th,table.data td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  table.data th{background:#f9fafb;font-weight:800}
+  .cards{display:grid;gap:12px;margin:14px 0}
+  @media(min-width:720px){.cards{display:none}}
+  .dcard{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .dcard h4{margin:0 0 8px;font-size:16px}
+  .dcard dl{margin:0;display:grid;gap:6px}
+  .dcard dt{font-weight:700;font-size:13px;color:var(--muted)}
+  .dcard dd{margin:0}
+  @media(max-width:719px){table.data.wide{display:none}}
+  .conclusion{border:2px solid var(--ink);border-radius:14px;padding:18px;margin:18px 0}
+  .doi-link{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--blue);border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;margin-top:6px}
+  .series{display:grid;gap:10px;margin:14px 0}
+  @media(min-width:640px){.series{grid-template-columns:1fr 1fr 1fr}}
+  .series a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);min-height:44px}
+  .series a:hover{border-color:var(--accent)}
+  .series .s-role{font-size:12.5px;font-weight:800;color:var(--accent-dark)}
+  .series .s-title{font-weight:700;font-size:15px;line-height:1.45;margin-top:2px}
+  .series a.current{background:var(--accent-light);border-color:#99f6e4}
+  .sources{font-size:14px}
+  .sources li{margin:8px 0;word-break:break-word}
+  .disclaimer{font-size:13.5px;color:var(--muted);background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:20px 0}
+  footer{padding:20px 0 0;color:var(--muted);font-size:13.5px}
+  ul.compact{margin:8px 0;padding-left:20px}
+  ul.compact li{margin:4px 0}
+  .verdict{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:2px}
+  .verdict.good{background:#dcfce7;color:#166534}
+  .verdict.mid{background:#fef9c3;color:#854d0e}
+  .verdict.weak{background:#fee2e2;color:#991b1b}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 ② 실험논문용 (v5)</div>
+  <h1>논문 ① 점토에 끼워 넣은 니클로사마이드 — 먹는 약, 점토 버전</h1>
+  <p class="orig-title">Yu S, Piao H, Rejinold NS, Jin G, Choi G, Choy J-H. “Niclosamide–Clay Intercalate Coated with Nonionic Polymer for Enhanced Bioavailability toward COVID-19 Treatment.” Polymers 2021;13(7):1044.</p>
+  <p class="subtitle">최진호 그룹 2021년 논문 3편 중 첫 번째. 니클로사마이드를 점토(몬모릴로나이트) 층 사이에 끼우고 Tween 60으로 코팅해, <strong>쥐</strong>에서 혈중 농도가 시판약보다 높아지는지를 본 논문입니다. 7단계 틀로 한 단계씩 따져 봅니다.</p>
+  <div class="meta">
+    <span class="grade">🟥 전임상 — 세포·동물 실험 단계</span>
+    <span class="chip">저널 <strong>&nbsp;Polymers (MDPI)</strong></span>
+    <span class="chip">발행 <strong>&nbsp;2021년 3월 26일</strong></span>
+    <span class="chip">연구실 <strong>&nbsp;단국대 INML (최진호)</strong></span>
+  </div>
+  <p><a class="doi-link" href="https://doi.org/10.3390/polym13071044" target="_blank" rel="noopener">원문 보기 · DOI 10.3390/polym13071044 →</a></p>
+  <nav class="toc" aria-label="목차">
+    <p>이 페이지의 순서</p>
+    <ol>
+      <li><a href="#s0">30초 요약 — 증명한 것과 증명하지 못한 것</a></li>
+      <li><a href="#s1">1단계 · 이 논문은 어떤 종류인가?</a></li>
+      <li><a href="#s2">2단계 · 사실과 해석을 분리했는가?</a></li>
+      <li><a href="#s3">3단계 · 실험 조건이 사람에게 옮겨질 수 있는가?</a></li>
+      <li><a href="#s4">4단계 · 인용 사슬을 따라가 봤는가?</a></li>
+      <li><a href="#s5">5단계 · 효과가 없었던 실험은 어디에 있는가?</a></li>
+      <li><a href="#s6">6단계 · 결론이 데이터의 범위를 넘지 않는가?</a></li>
+      <li><a href="#s7">7단계 · 같은 질문을 우리 쪽 해석에도 던졌는가?</a></li>
+      <li><a href="#s8">커뮤니티가 가져갈 결론 · 진료실에서 쓸 수 있는 세 문장</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- 30초 요약 -->
+<section id="s0">
+  <h2><span class="num">✓</span> 30초 요약</h2>
+  <div class="summary-box">
+    <p style="margin-top:0"><strong>이 논문이 한 일</strong></p>
+    <ul>
+      <li>니클로사마이드(NIC)를 층상 점토 몬모릴로나이트(MMT)의 층 사이에 끼워 넣고(층 간격 9.9 Å → 12.8 Å, X선 회절로 확인), 겉에 Tween 60을 코팅한 새 제형을 만들었습니다.</li>
+      <li>건강한 <strong>쥐</strong>에게 먹여 혈중 농도를 시판 니클로사마이드(요메산®)와 비교했습니다.</li>
+    </ul>
+    <p><strong>증명한 것 (쥐에서)</strong></p>
+    <ul>
+      <li>최고 혈중 농도(C<sub>max</sub>) <strong>2.0배</strong>, 전체 노출량(AUC<sub>last</sub>) <strong>1.6배</strong>, AUC<sub>0–∞</sub> <strong>1.5배</strong> — 요메산보다 높았고, 최고 농도에 닿는 시간(T<sub>max</sub>)도 길어졌습니다.</li>
+    </ul>
+    <p><strong>증명하지 못한 것</strong></p>
+    <ul>
+      <li>바이러스에 감염된 동물이 아닙니다. <strong>바이러스 양, 생존, 증상 개선은 재지 않았습니다.</strong> 이 논문이 보인 것은 “혈액에 약이 더 많이, 더 오래 머문다”까지입니다.</li>
+      <li>사람에서는 아무것도 확인되지 않았습니다. 그래서 등급은 🟥 전임상입니다.</li>
+    </ul>
+  </div>
+  <div class="disclaimer">이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <strong>표준치료 + 보완적 시도</strong>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. 🟥 단계의 결과로 복용량이나 일정을 정하지 않습니다.</div>
+</section>
+
+<!-- 1단계 -->
+<section id="s1">
+  <h2><span class="num">1</span> 1단계 · 이 논문은 어떤 종류인가?</h2>
+
+  <div class="qa">
+    <p class="q">세포실험인가, 동물실험인가, 사람 임상인가?</p>
+    <p class="a">셋이 섞여 있지만 사람 임상은 없습니다. ① 제형 만들기와 성질 확인(재료 분석: XRD, FT-IR), ② 시험관에서 녹는 정도(용출 실험), ③ <strong>건강한 쥐</strong>에게 먹여 혈중 농도를 재는 약동학(PK) 실험. 항바이러스 효과 자체를 새로 잰 세포실험도 이 논문에는 없습니다 — 항바이러스 근거는 전부 <strong>인용</strong>으로 가져왔습니다(4단계에서 확인). 등급은 🟥 <strong>전임상</strong>입니다.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">연구비는 누가 냈고, 이해충돌은 무엇인가?</p>
+    <p class="a">논문이 직접 밝힌 연구비는 한국연구재단(NRF) 3건입니다 — 교육부 기초연구사업(2020R1I1A2074844), 과학기술정보통신부 NRF 과제(2020R1F1A1075509), 국제협력 프로그램(2017K2A9A2A10013104). 이해충돌에 대해 논문은 이렇게 적었습니다.</p>
+    <blockquote>
+      <p>“The authors declare no conflict of interest. The funders had no role in the design of the study…”</p>
+      <p>(저자들은 이해충돌이 없다고 선언합니다. 연구비 제공자는 연구 설계·자료 수집·해석·집필·출판 결정에 관여하지 않았습니다.)</p>
+    </blockquote>
+    <p class="a">다만 7단계 틀은 “돈만이 이해충돌이 아니다”라고 말합니다. 이 논문에서 독자가 함께 봐야 할 사실이 논문 안에 있습니다. 공저자 <strong>진근우의 소속은 이 제형을 개발·사업화하는 회사인 CnPharm의 R&amp;D센터</strong>이고, 실험에 쓴 니클로사마이드와 요메산®도 <strong>CnPharm이 무상 제공</strong>했다고 재료 부분에 적혀 있습니다(Section 3.1). 또 이 연구실은 층상 점토·나노하이브리드 전달 기술을 오래 밀어온 곳이라, “점토가 답이다”라는 <strong>공개된 학문적 입장</strong> 자체도 비재무적 이해충돌로 볼 수 있습니다. 신고 문구와 실제 구조가 어긋난다는 뜻이 아니라, <strong>“이해충돌 없음” 한 줄로 끝내지 말고 이 사실들을 같이 놓고 읽자</strong>는 것이 이 단계의 취지입니다.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">동료심사를 거친 논문인가?</p>
+    <p class="a">네. MDPI <em>Polymers</em>에 정식 출판된 동료심사 논문입니다(preprint 아님). 동물실험은 노터스(KNOTUS) 동물실험윤리위원회 승인(IACUC No. 20-KE-608)을 받았습니다.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">출판 뒤 반론·정정·철회가 나왔는가?</p>
+    <p class="a"><strong>확인 불가</strong> — 이 페이지 작성 시점에 논문 원문만으로는 확인할 수 없었습니다. 정정·철회 여부는 별도로 확인이 필요한 항목으로 남겨 둡니다.</p>
+  </div>
+</section>
+
+<!-- 2단계 -->
+<section id="s2">
+  <h2><span class="num">2</span> 2단계 · 사실과 해석을 분리했는가?</h2>
+  <p>논문의 <strong>수치</strong>와 논문의 <strong>표현</strong>을 나눠 봅니다.</p>
+
+  <h3>사실 — 논문이 실제로 잰 수치 (전부 쥐)</h3>
+  <div class="cards" aria-label="쥐 약동학 결과 (모바일)">
+    <div class="dcard"><h4>쥐 약동학 — 요메산® 대비 (경구 50 mg/kg)</h4><dl>
+      <dt>C<sub>max</sub> (최고 혈중 농도)</dt><dd>2.0배 높음</dd>
+      <dt>AUC<sub>last</sub> (측정 구간 전체 노출량)</dt><dd>1.6배 높음</dd>
+      <dt>AUC<sub>0–∞</sub> (전체 노출량 추정)</dt><dd>1.5배 높음</dd>
+      <dt>T<sub>max</sub> (최고 농도 도달 시간)</dt><dd>길어짐 (서방성 방출과 일치)</dd>
+    </dl></div>
+    <div class="dcard"><h4>시험관 용출 — 위 조건(pH 1.2, 2시간)</h4><dl>
+      <dt>그냥 니클로사마이드</dt><dd>8%만 녹아 나옴</dd>
+      <dt>NIC(1.3)–MMT-E</dt><dd>0.5시간에 55.0% 방출</dd>
+      <dt>장 조건(pH 6.8)</dt><dd>그냥 NIC 2시간 15% / NIC(1.0) 계열은 10시간까지 서서히 방출</dd>
+    </dl></div>
+  </div>
+  <table class="data wide">
+    <thead><tr><th>지표</th><th>결과 (쥐, 경구 50 mg/kg)</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>C<sub>max</sub></td><td>요메산®의 <strong>2.0배</strong></td><td>혈중 최고 농도가 두 배</td></tr>
+      <tr><td>AUC<sub>last</sub></td><td>요메산®의 <strong>1.6배</strong></td><td>몸에 머문 약의 총량이 1.6배</td></tr>
+      <tr><td>AUC<sub>0–∞</sub></td><td>요메산®의 <strong>1.5배</strong></td><td>무한 시간까지 외삽한 총 노출량</td></tr>
+      <tr><td>T<sub>max</sub></td><td>증가</td><td>천천히 오래 나오는 제형과 일치</td></tr>
+      <tr><td>시험관 용출 (pH 1.2)</td><td>그냥 NIC 2시간 8% vs 하이브리드 최대 55% (0.5시간)</td><td>“녹지 않는 약”이 점토 안에서는 훨씬 잘 녹음</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">원논문 Table 1의 절대값(ng/mL 단위)은 이 페이지에서 다시 옮기지 않았습니다. 배수(倍數)는 논문 본문과 결론에 문장으로 명시된 값입니다.</p>
+
+  <h3>해석 — 표현이 수치를 앞지르는 곳</h3>
+  <div class="qa">
+    <p class="q">초록·결론의 표현은 수치와 같은가?</p>
+    <p class="a">대체로 조심스럽지만, 제목과 초록 마지막 문장은 한 걸음 앞서 있습니다. 제목은 “…toward COVID-19 <strong>Treatment</strong>(치료)”이고, 초록은 이 제형이 “for treating Covid-19” 쓸 수 있다고 닫습니다. 그러나 잰 것은 <strong>혈중 농도뿐</strong>이고, 치료 효과는 재지 않았습니다. 커뮤니티로 퍼질 때 이 문장이 “쥐에서 코로나 치료 효과가 확인됐다”로 바뀌면, 그건 논문이 말한 것보다 큽니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">may / suggest가 “~한다”로 바뀌지 않았는가?</p>
+    <p class="a">논문 본문은 기전 설명에서 “could”, “might”, “plausible(그럴듯한)” 같은 단서를 꾸준히 답니다. 예: SKP2 차단 기전은 “this <strong>might</strong> be the same mechanism for SARS-CoV-2”. 공유할 때는 이 단서를 떼지 않는 것이 규칙입니다. <strong>“~할 수 있다”를 “~한다”로 바꾸는 순간, 없는 근거가 생깁니다.</strong></p>
+  </div>
+  <div class="qa">
+    <p class="q">통계적 유의성과 효과 크기를 구분했는가?</p>
+    <p class="a">이 논문의 핵심 수치는 p값이 아니라 <strong>배수</strong>입니다. C<sub>max</sub> 2.0배는 효과 크기로는 분명한 차이입니다. 다만 “2배”의 기준이 <strong>원래 흡수가 극히 낮은 약(요메산)</strong>이라는 점을 같이 봐야 합니다. 낮은 기준선의 2배가 “치료에 충분한 농도”인지는 별도 질문이고, 그 답은 3단계에서 사람 수치와 나란히 놓고 봅니다.</p>
+  </div>
+</section>
+
+<!-- 3단계 -->
+<section id="s3">
+  <h2><span class="num">3</span> 3단계 · 실험 조건이 사람에게 옮겨질 수 있는가?</h2>
+  <p class="lead">이 논문의 핵심 단계입니다. 질문은 하나입니다 — <strong>“쥐에서 본 혈중 농도 상승이, 사람 몸에서도 재현될 수 있는가?”</strong></p>
+
+  <h3>농도 — 사람 숫자와 나란히 놓기</h3>
+  <p>니클로사마이드가 바이러스를 막는 데 필요한 농도는 <strong>세포실험</strong>에서 나왔습니다. IC<sub>50</sub> 0.28 µM(약 100 ng/mL), IC<sub>100</sub> 1 µM(약 300 ng/mL). 그리고 사람이 그냥 니클로사마이드를 먹었을 때 실제로 도달한 농도는 2018년 전립선암 임상(NCT02532114)에서 이미 재어져 있습니다.</p>
+  <div class="cards" aria-label="농도 비교 (모바일)">
+    <div class="dcard"><h4>필요한 농도 vs 사람이 도달한 농도</h4><dl>
+      <dt>필요 수준 IC<sub>50</sub> (세포실험)</dt><dd>~100 ng/mL</dd>
+      <dt>필요 수준 IC<sub>100</sub> (세포실험)</dt><dd>~300 ng/mL</dd>
+      <dt>2018년 사람 임상 C<sub>max</sub> (그냥 NIC)</dt><dd>35.7–182 ng/mL — 필요 수준에 못 미침</dd>
+      <dt>이 논문의 쥐 결과</dt><dd>요메산 대비 C<sub>max</sub> 2.0배 (쥐 수치이며 사람 수치와 직접 비교 불가)</dd>
+    </dl></div>
+  </div>
+  <table class="data wide">
+    <thead><tr><th>숫자</th><th>값</th><th>어디서 나온 값인가</th></tr></thead>
+    <tbody>
+      <tr><td>IC<sub>50</sub></td><td>0.28 µM ≈ <strong>100 ng/mL</strong></td><td>세포실험 (SARS-CoV-2)</td></tr>
+      <tr><td>IC<sub>100</sub></td><td>1 µM ≈ <strong>300 ng/mL</strong></td><td>세포실험 (SARS-CoV-2)</td></tr>
+      <tr><td>사람 C<sub>max</sub> (그냥 NIC)</td><td><strong>35.7–182 ng/mL</strong></td><td>2018년 전립선암 임상 NCT02532114 (사람)</td></tr>
+      <tr><td>쥐 C<sub>max</sub> 변화</td><td>요메산 대비 <strong>2.0배</strong></td><td>이 논문 (쥐, 50 mg/kg 경구)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout blue">
+    <p class="callout-title">이 표를 읽는 법</p>
+    <p style="margin:0">사람 임상의 최고치(182 ng/mL)는 IC<sub>50</sub>(100)에는 닿지만 IC<sub>100</sub>(300)에는 못 미쳤고, 개인차가 커서 “안정적으로 치료 농도 유지”와는 거리가 멀었습니다. 이 논문의 쥐 결과는 “제형을 바꾸면 농도를 올릴 수 있다”는 <strong>방향</strong>을 보여줍니다. 그러나 쥐의 “2배”를 사람 수치에 그대로 곱할 수는 없습니다. <strong>쥐 수치와 사람 수치는 나란히 놓되, 섞지 않습니다.</strong></p>
+  </div>
+
+  <h3>용량 — 쥐 용량을 사람으로 바꾸면?</h3>
+  <div class="qa">
+    <p class="q">쥐에게 쓴 50 mg/kg은 사람 기준으로 현실적인가?</p>
+    <p class="a">쥐 50 mg/kg을 체표면적 기준으로 환산하면 사람 약 8 mg/kg, 즉 60 kg 성인 기준 대략 480 mg 한 번 분량에 해당합니다. <span class="ai-label">AI 판단</span>이 환산 자체는 2018년 임상에서 사람이 실제로 먹은 용량(1회 500 mg, 하루 3회)과 크게 벗어나지 않는 범위입니다. 즉 “접시에서만 가능한 비현실적 고용량” 문제는 이 논문에서는 크지 않습니다. 다만 환산은 어디까지나 거친 추정이고, <strong>이 숫자로 복용량을 정해서는 안 됩니다.</strong></p>
+  </div>
+
+  <h3>투여 경로와 몸속 여정 (ADME)</h3>
+  <div class="qa">
+    <p class="q">먹는 약인가? <span class="verdict good">강점</span></p>
+    <p class="a">네. 이 논문은 처음부터 <strong>경구(입으로 먹기)</strong> 제형이고, 쥐에게도 입으로 먹였습니다. 사람이 실제로 쓸 경로와 같다는 점은 주사로 넣고 먹는 약처럼 말하는 실험들과 다른, 이 논문의 분명한 강점입니다. 점토의 점막 부착성(장에 달라붙어 머무는 성질)과 위(pH 1.2)·장(pH 6.8) 조건 용출 실험도 그 경로에 맞춰 설계됐습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">흡수 뒤의 여정은 봤는가?</p>
+    <p class="a">부분적으로만입니다. 이 논문이 잰 것은 혈장에 나타난 니클로사마이드 농도와 시간뿐입니다. 니클로사마이드는 간에서 빠르게 글루쿠론산 결합체(NIC-glucuronic acid)로 대사되는 것으로 알려져 있어, “혈장에 얼마나 오래, 활성형으로 머무는가”는 흡수율만큼 중요한데, 이 논문은 대사체나 조직 분포를 재지 않았습니다. <strong>흡수 → 대사 → 배출 중 흡수 단계만 확인된 셈입니다.</strong></p>
+  </div>
+
+  <h3>결정형과 제형</h3>
+  <div class="qa">
+    <p class="q">무엇에, 어떻게 실었는가 — 밝혔는가?</p>
+    <p class="a">이 논문은 v5가 추가한 이 질문에 <strong>가장 잘 답하는 편</strong>입니다. 운반체는 몬모릴로나이트(Kunipia-F, 양이온교환용량 115 mequiv./100 g), 삽입은 기계화학법(에탄올 유무 두 방식), 코팅은 Tween 60(하이브리드:Tween 60 = 3:2 w/w). 삽입 성공은 XRD로 <strong>실제로 확인</strong>했습니다 — 층 간격 9.9 Å → 12.8 Å. 약 함량도 쟀습니다(코팅 전 25.7–32.8%, Tween 60 코팅 후 15.5–17.7%). 입자 크기는 코팅 후 약 630–700 nm였습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">그 제형이 사람이 먹는 형태와 얼마나 다른가?</p>
+    <p class="a">상당히 다릅니다. 이 제형은 연구실에서 만든 <strong>가루(분말)</strong>이고, 쥐에게는 그 가루를 먹였습니다. 시판 정제·캡슐로 만들어진 제품이 아니며, 사람용 제형으로의 공정·안정성 검증은 이 논문 범위 밖입니다. “점토 + Tween 60 가루”와 “내가 사 먹는 알약” 사이에는 아직 제조 단계가 하나 더 있습니다.</p>
+  </div>
+
+  <h3>대조군 · 단독/병용 · 측정 지표 · 동물 모델</h3>
+  <div class="qa">
+    <p class="q">대조군과 비교했는가? <span class="verdict good">강점</span></p>
+    <p class="a">네. 대조군은 <strong>실제 시판약 요메산®</strong>입니다. 아무것도 안 넣은 군이 아니라 “지금 사람이 먹는 바로 그 약”과 비교했기 때문에, 개선 폭(2.0배 등)의 의미가 분명합니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">단독인가, 병용인가?</p>
+    <p class="a">니클로사마이드 <strong>단독</strong> 제형 실험입니다. 표준치료와의 병용 효과나 상호작용은 이 논문에서 다루지 않습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">측정 지표는 무엇인가? <span class="verdict weak">한계</span></p>
+    <p class="a"><strong>혈중 농도 하나뿐</strong>입니다. 바이러스 양, 생존, 증상, 폐 손상 같은 “치료 결과” 지표는 없습니다. 혈중 농도는 중간 지표입니다 — 필요조건이지 충분조건이 아닙니다. 2023년 펜벤다졸 사례(Jung 외)가 보여주듯, 농도가 맞아도 몸속에서 효과가 없는 경우가 있습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">동물 모델과 규모, 독성은?</p>
+    <p class="a">수컷 Sprague–Dawley 쥐(약 300 g), <strong>건강한 쥐</strong>입니다(감염 모델 아님). 군당 <strong>n = 5</strong>(요메산군 5, 하이브리드 3개 군 각 5) — 약동학 실험으로는 흔한 규모지만 개체 차이에 흔들리기 쉬운 작은 수입니다. 채혈은 투여 후 0–24시간, 10개 시점. <strong>독성 지표(체중, 간수치 등)는 이 논문에서 보고되지 않았습니다.</strong> 안전성은 MMT가 FDA에서 경구용 희석제로 승인된 물질이라는 서론의 설명에 기대고 있을 뿐, 이 실험에서 직접 잰 것은 아닙니다.</p>
+  </div>
+</section>
+
+<!-- 4단계 -->
+<section id="s4">
+  <h2><span class="num">4</span> 4단계 · 인용 사슬을 따라가 봤는가?</h2>
+  <p>이 논문의 항바이러스 주장은 전부 인용에서 옵니다. 그 인용들을 실제로 열어 보면 이렇습니다.</p>
+  <div class="qa">
+    <p class="q">“ACE2를 통한 진입 차단”의 근거는?</p>
+    <p class="a">서론은 니클로사마이드가 SARS-CoV-2의 엔도사이토시스를 막는다고 쓰면서 참고문헌 16번을 답니다. 그 문헌은 Pindiprolu 등의 <em>Medical Hypotheses</em> 2020 — 제목 그대로 <strong>“가설”을 제안하는 종류의 논문</strong>입니다. 논문 스스로도 “the actual blocking mechanism of NIC on the ACE-2 protein is <strong>still not clear</strong>(아직 명확하지 않다)”라고 적었습니다. 즉 진입 차단은 <strong>확인된 기전이 아니라 제안된 가설</strong>입니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">“SKP2 차단으로 자가포식 억제”의 근거는?</p>
+    <p class="a">참고문헌 17번, Gassen 등 <em>Nature Communications</em> 2019 — 좋은 저널의 탄탄한 연구이지만, 대상 바이러스가 <strong>MERS-CoV</strong>입니다. SARS-CoV-2가 아닙니다. 논문은 “this might be the same mechanism for SARS-CoV-2”라고 단서를 달았지만, 공유 과정에서 이 단서가 떨어지면 <strong>다른 바이러스의 결과가 SARS-CoV-2의 결과처럼</strong> 둔갑합니다. 7단계 틀이 경고하는 바로 그 패턴입니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">“뛰어난 체외 항바이러스 효과”의 근거는?</p>
+    <p class="a">참고문헌 13번, Xu 등 <em>ACS Infectious Diseases</em> 2020 — 니클로사마이드의 항바이러스 가능성을 정리한 <strong>리뷰 논문</strong>입니다. 원 실험 데이터가 아니라 정리 문헌을 근거로 삼고 있습니다. 틀린 인용은 아니지만, 사슬이 한 단계 더 길다는 뜻입니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">같은 연구팀의 이전 논문만 반복 인용하지는 않았는가?</p>
+    <p class="a">제형(운반체) 쪽 인용은 자기 팀 비중이 높습니다. MMT·LDH 전달 관련 문헌에 최진호 그룹의 이전 논문들(참고문헌 28, 29, 35, 36, 45–47 등)이 여럿 포함돼 있고, 서론도 “Previously, <strong>our own research group</strong> has published several papers on MMT…”라고 직접 밝힙니다. 자기 분야의 축적을 인용하는 것은 자연스럽지만, <strong>“점토 운반체가 좋다”는 판단의 근거가 상당 부분 같은 연구실의 이전 결과</strong>라는 점은 알고 읽어야 합니다. 독립적인 다른 팀의 검증과는 무게가 다릅니다.</p>
+  </div>
+</section>
+
+<!-- 5단계 -->
+<section id="s5">
+  <h2><span class="num">5</span> 5단계 · 효과가 없었던 실험은 어디에 있는가?</h2>
+  <p>실험 논문에서는 “효과가 있었다”는 결과만 논문이 되기 쉽습니다(출판 편향). 그래서 반대쪽 기록을 의식적으로 찾아야 합니다.</p>
+  <div class="qa">
+    <p class="q">이 논문 안에 “안 됐다”는 기록이 있는가? <span class="verdict good">의외의 강점</span></p>
+    <p class="a">있습니다. 서론이 이전 제형 시도들의 실패를 스스로 적었습니다. HP-β-CD(사이클로덱스트린) 포접 복합체는 약동학에서 <strong>대조군과 유의한 차이가 없었고</strong>, PEG 변형(PEGylation)은 <strong>약동학 데이터 자체가 보고되지 않았다</strong>고요. “남들은 못 했고 우리 방식은 됐다”는 서사이지만, 어쨌든 <strong>부정적 선행 결과가 논문 안에 인용돼 있다</strong>는 점은 공정합니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">사람에서 “안 됐다”는 기록은?</p>
+    <p class="a">2018년 전립선암 임상 NCT02532114(니클로사마이드 + 엔잘루타마이드, Schweizer 등, <em>PLoS One</em> 2018)입니다. 사람 혈중 최고 농도가 35.7–182 ng/mL에 그쳐 치료 수준에 못 미쳤고, 최대 내약 용량은 하루 3회 500 mg, PSA 감소가 없어 <strong>조기 종료</strong>됐습니다. 부정적 결과인데도 정식 출판됐습니다. 이 논문(점토 제형)은 바로 그 실패 — “약이 나쁜 게 아니라 농도가 안 나왔다” — 에 대한 답으로 설계된 것입니다. <span class="muted">(이 임상은 이 Polymers 논문이 직접 인용한 것은 아니고, 같은 그룹의 하이드로탈사이트 논문 ②가 인용합니다. 여기서는 맥락으로 함께 놓습니다.)</span></p>
+  </div>
+  <div class="qa">
+    <p class="q">다른 연구팀이 이 제형 결과를 재현했는가?</p>
+    <p class="a"><strong>확인 불가</strong> — 이 페이지 작성 시점에, MMT–Tween 60 제형의 약동학을 독립적인 다른 연구팀이 재현했다는 기록은 확인하지 못했습니다. 현재로서는 <strong>한 연구실의 결과</strong>입니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">니클로사마이드의 코로나 치료 근거는 전체적으로 어느 등급까지 왔는가?</p>
+    <p class="a">이 논문(2021년 3월) 시점에서는 🟥 전임상이었습니다. 이후 같은 흐름이 사람을 대상으로 한 임상시험까지 이어졌습니다 — 2025년 <em>Nature Communications</em>에 300명 무작위 이중맹검 임상(CP-COV03)이 실렸습니다. 단, 그것은 <strong>이 제형(MMT)이 아니라 진화한 제형(NIC–MgO–HPMC)</strong>의 결과입니다. 이 논문 자체의 등급은 여전히 🟥이며, 뒤의 임상 결과가 이 논문의 등급을 올려주지는 않습니다. 흐름 전체는 <a href="2026-12-06-niclosamide-nanohybrid-overview.html">연관성 문서</a>에서 따로 정리했습니다.</p>
+  </div>
+</section>
+
+<!-- 6단계 -->
+<section id="s6">
+  <h2><span class="num">6</span> 6단계 · 결론이 데이터의 범위를 넘지 않는가?</h2>
+  <div class="qa">
+    <p class="q">단계를 건너뛰지는 않았는가?</p>
+    <p class="a">결론 부분은 비교적 절제돼 있습니다 — “생체이용률을 높이는 유망한 전달 시스템으로 제안할 수 있다” 수준입니다. 문제는 <strong>제목과 초록의 “COVID-19 Treatment”</strong>라는 단어 선택입니다. 데이터는 “건강한 쥐의 혈중 농도”인데, 제목은 “치료”를 말합니다. 독자가 제목만 보고 가져가면 단계 건너뛰기가 일어납니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">효과가 확인된 조건은 어디까지인가?</p>
+    <p class="a">정확히 이 조건에서만입니다 — <strong>건강한 수컷 쥐, 경구 50 mg/kg 1회 투여, 요메산®과 비교한 혈중 농도</strong>. 감염 상태, 반복 투여, 암 환자, 다른 약과의 병용에 대해서는 이 논문이 말할 수 있는 것이 없습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+    <ul class="compact" style="margin-top:2px">
+      <li>🟥 등급을 붙여서 커뮤니티에 공유하기 — “쥐에서 혈중 농도 2배, 치료 효과는 아직 모름”이라고 정확히 말하기.</li>
+      <li>담당 의사와 이야기할 때 “흡수를 높인 제형 연구가 동물 단계에 있다”는 정보로 가져가기.</li>
+      <li>이 흐름이 사람 임상까지 갔는지, 등록된 임상시험(예: CP-COV03 관련 등록)으로 확인하기.</li>
+      <li><strong>하지 않을 것:</strong> 🟥 결과로 복용량·일정을 정하지 않기. 시판 구충제를 이 제형과 같은 것으로 여기지 않기 — 제형이 다르면 혈중 농도가 다릅니다. 그게 이 논문 전체의 주제이기도 합니다.</li>
+    </ul>
+  </div>
+  <div class="qa">
+    <p class="q">주요 결과를 미리 정해 둔 실험인가? (사후 선택 점검)</p>
+    <p class="a">세포·동물실험은 임상시험처럼 사전 등록이 드뭅니다. 이 논문은 제형 3종을 만들어 그중 가장 좋은 것(NIC(1.0)–MMT-E)을 골라 결론의 중심에 뒀습니다. 제형 개발 연구에서는 자연스러운 과정이지만, <strong>“만들어 본 것 중 가장 잘된 것”이라는 선택이 개입돼 있다</strong>는 점은 기억해 둘 만합니다. 잘 안된 변형(NIC(1.3)–MMT-E의 용출 감소 등)도 본문에 함께 보고한 점은 투명합니다.</p>
+  </div>
+</section>
+
+<!-- 7단계 -->
+<section id="s7">
+  <h2><span class="num">7</span> 7단계 · 같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+  <p>우리 커뮤니티는 니클로사마이드에 호의적입니다. 그래서 이 논문을 더 엄격하게 읽어야 합니다. 거울 점검 4항목을 우리 쪽에 적용합니다.</p>
+  <div class="qa">
+    <p class="q">거울 1 — 좋아졌다는 사람은 다른 치료를 함께 받고 있지 않았나?</p>
+    <p class="a">니클로사마이드 복용 후 좋아졌다는 경험담을 볼 때, 표준치료·다른 보충제를 함께 했는지를 먼저 확인합니다. 이 논문 자체도 <strong>단독 제형</strong> 실험이라, 병용 상황의 경험담을 뒷받침하지 못합니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">거울 2 — 기록이 있는가?</p>
+    <p class="a">검사 수치·영상·날짜가 있는 이야기와, 느낌만 있는 이야기를 나눕니다. 이 논문이 우리에게 주는 기준도 같습니다 — <strong>“혈중 농도를 쟀다”는 기록이 있기에 이만큼 말할 수 있는 것</strong>이고, 재지 않은 것(치료 효과)은 말하지 않습니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">거울 3 — 공유한 사람에게 이해관계가 있는가?</p>
+    <p class="a">이 논문을 퍼뜨리는 채널이 니클로사마이드 관련 제품 판매, 유튜브 수익, 책과 연결돼 있는지 봅니다. 논문 쪽 이해충돌(1단계 — CnPharm 소속 공저자, 회사의 시약 제공)을 봤던 것과 <strong>같은 잣대</strong>를 우리 쪽 공유자에게도 적용합니다.</p>
+  </div>
+  <div class="qa">
+    <p class="q">거울 4 — 나아지지 않은 사람도 함께 세고 있는가?</p>
+    <p class="a">좋아진 이야기만 퍼지고 그렇지 않은 이야기는 조용히 사라지기 쉽습니다. 2018년 임상의 조기 종료 같은 <strong>부정적 기록을 우리 페이지에 함께 싣는 이유</strong>가 이것입니다. 의료계가 “이건 전임상일 뿐”이라고 말할 때, 그 지적의 맞는 부분 — 이 논문이 치료 효과를 보인 게 아니라는 점 — 은 인정합니다. 그 인정이 있어야 진료실에서 대화가 열립니다.</p>
+  </div>
+</section>
+
+<!-- 결론 -->
+<section id="s8">
+  <h2><span class="num">✎</span> 커뮤니티가 가져갈 결론</h2>
+  <div class="conclusion">
+    <p style="margin-top:0">이 논문은 <strong>“니클로사마이드를 점토에 실으면, 쥐에서 혈중 농도가 시판약의 약 2배까지 오른다”</strong>를 보인 제형 연구입니다. 대조군(요메산®) 설정과 제형 정보 공개는 탄탄합니다. 그러나 감염 동물이 아니고, 치료 결과 지표가 없고, 사람 데이터는 없습니다.</p>
+    <p>한 줄로 등급을 붙이면 — <strong>🟥 전임상. “흡수 문제에 대한 유망한 답안지 한 장”이지, “치료법”이 아닙니다.</strong> 이 답안지가 이후 하이드로탈사이트 제형(논문 ②)과 사람 임상까지 이어졌다는 것은 <a href="2026-12-06-niclosamide-nanohybrid-overview.html">연관성 문서</a>에서 확인하세요.</p>
+  </div>
+
+  <h3>진료실에서 쓸 수 있는 세 문장 (이 논문에 맞춘 예시)</h3>
+  <ol>
+    <li><strong>알리기:</strong> “표준치료는 계속 받을 생각입니다. 니클로사마이드의 흡수를 높인 점토 제형 연구를 읽었는데, 쥐 실험 단계(전임상)라는 것은 알고 있습니다.”</li>
+    <li><strong>확인하기:</strong> “제 현재 치료와 상호작용하거나 부작용이 겹칠 위험이 있을까요? 혹시 관련 임상시험이 있는지 아시나요?”</li>
+    <li><strong>정하기:</strong> “만약 시도해 본다면 어떤 검사로 안전을 확인하면 좋을까요? 어떤 증상이나 수치가 나오면 바로 멈춰야 하나요?”</li>
+  </ol>
+
+  <h3>함께 읽기 — 3편 시리즈와 연관성 문서</h3>
+  <div class="series">
+    <a href="2026-12-06-niclosamide-nanohybrid-overview.html">
+      <div class="s-role">연관성 문서</div>
+      <div class="s-title">니클로사마이드, 흡수율을 뚫다 — 논문 3편과 저자 관계, 그 이후</div>
+    </a>
+    <a class="current" href="#s0" aria-current="page">
+      <div class="s-role">논문 ① · 이 페이지</div>
+      <div class="s-title">점토(MMT) 경구제 — Polymers 2021 · 7단계 읽기</div>
+    </a>
+    <a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html">
+      <div class="s-role">논문 ②</div>
+      <div class="s-title">하이드로탈사이트 경구제 — Pharmaceuticals 2021 · 7단계 읽기</div>
+    </a>
+    <a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html">
+      <div class="s-role">논문 ③</div>
+      <div class="s-title">주사형 나노하이브리드 — Colloids Surf B 2021 · 7단계 읽기</div>
+    </a>
+  </div>
+
+  <h3>출처</h3>
+  <ul class="sources">
+    <li>Yu S, Piao H, Rejinold NS, Jin G, Choi G, Choy J-H. Niclosamide–Clay Intercalate Coated with Nonionic Polymer for Enhanced Bioavailability toward COVID-19 Treatment. <em>Polymers</em> 2021;13(7):1044. — <a href="https://doi.org/10.3390/polym13071044" target="_blank" rel="noopener">doi.org/10.3390/polym13071044</a> (이 페이지의 모든 논문 수치는 원문에서 직접 확인했습니다)</li>
+    <li>Schweizer MT et al. 전립선암 임상 NCT02532114 (niclosamide + enzalutamide), <em>PLoS One</em> 2018 — 사람 C<sub>max</sub> 35.7–182 ng/mL, 조기 종료.</li>
+    <li>Gassen NC et al. SKP2 attenuates autophagy… reduces MERS-Coronavirus infection. <em>Nat Commun</em> 2019;10:5770. (이 논문의 참고문헌 17 — MERS-CoV 연구)</li>
+    <li>Pindiprolu SKSS, Pindiprolu SH. Plausible mechanisms of Niclosamide as an antiviral agent against COVID-19. <em>Med Hypotheses</em> 2020;140. (이 논문의 참고문헌 16 — 가설 논문)</li>
+    <li>분석 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2 · 히포크라테스의 친구들.</li>
+  </ul>
+  <p class="muted">쥐 수치와 사람 수치는 본문에서 섞지 않고 출처를 나눠 적었습니다. 원문에서 확인되지 않은 항목은 “확인 불가”로 표시했습니다. 환산·해석 등 원문에 없는 판단에는 “AI 판단” 표시를 붙였습니다.</p>
+</section>
+
+<footer>
+  히포크라테스의 친구들을 위한 논문 비판적 읽기 · 미리보기 문서로, GitHub에는 올리지 않았습니다.
+</footer>
+</div>
+</body>
+</html>

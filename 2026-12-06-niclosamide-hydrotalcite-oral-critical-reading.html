@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Choi et al., Pharmaceuticals 2021 하이드로탈사이트–니클로사마이드 경구 제형 논문을 '논문 비판적 읽기 7단계(실험논문용)'로 읽은 커뮤니티 브리핑. 쥐에서 혈중 농도는 올렸지만, 항바이러스 효과는 증명하지 않은 전임상 논문입니다." />
+    <meta name="keywords" content="니클로사마이드, 하이드로탈사이트, CP-COV03, 제프티, 논문 비판적 읽기, 전임상, 약동학, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>니클로사마이드 하이드로탈사이트 경구제 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      /* ---------- header ---------- */
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      /* ---------- summary box ---------- */
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 86px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+
+      /* ---------- steps ---------- */
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+
+      /* ---------- tables & chart ---------- */
+      .tbl-scroll{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.chart{ margin:16px 0 6px; }
+      figure.chart figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      .bar-row{ display:grid; grid-template-columns:118px 1fr 92px; gap:8px; align-items:center; margin:7px 0; font-size:13.8px; }
+      .bar-row .lbl{ color:var(--ink-soft); line-height:1.4; }
+      .bar-track{ background:var(--wash2); border-radius:6px; height:20px; position:relative; }
+      .bar-fill{ height:100%; border-radius:6px; background:#7d94b5; }
+      .bar-fill.rat{ background:var(--accent); }
+      .bar-fill.human{ background:#c08a3e; }
+      .bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; font-size:13.5px; }
+      .thresh{ display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--ink-soft); margin-top:8px; }
+      .thresh span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:#7d94b5; }
+      .thresh span.rat::before{ background:var(--accent); }
+      .thresh span.human::before{ background:#c08a3e; }
+
+      /* ---------- conclusion / clinic ---------- */
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      /* ---------- links & footer ---------- */
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        .bar-row{ grid-template-columns:96px 1fr 78px; font-size:12.8px; }
+        th,td{ padding:8px 7px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>하이드로탈사이트에 실은 니클로사마이드 — 먹는 약으로 혈중 농도를 올릴 수 있을까</h1>
+      <p class="orig-title">“Hydrotalcite–Niclosamide Nanohybrid as Oral Formulation towards SARS-CoV-2 Viral Infections”</p>
+      <p class="meta"><b>저자</b> 최고은(Goeun Choi), 피아오 후이얀(Huiyan Piao), N. Sanoj Rejinold, 유승진(Seungjin Yu), 김기혁(Ki-yeok Kim), 진근우(Geun-woo Jin), 최진호(Jin-Ho Choy, 교신저자)</p>
+      <p class="meta"><b>연구실</b> 단국대학교 지능형 나노하이브리드 연구실(INML) · 조직재생공학연구소(ITREN), 천안</p>
+      <p class="meta"><b>저널</b> Pharmaceuticals 2021;14(5):486 · 2021년 5월 19일 출판 · 동료심사 논문 · 오픈 액세스</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.3390/ph14050486" target="_blank" rel="noopener">doi.org/10.3390/ph14050486</a> · PMID 34069716</p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 세포·동물 실험만</span>
+        <span class="badge paper2">니클로사마이드 논문 3편 중 ② · 경구용(하이드로탈사이트)</span>
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">한 일</dt>
+            <dd>물에 잘 녹지 않는 구충제 니클로사마이드(NIC)를 점토 광물 하이드로탈사이트를 구워 만든 물질(DHT)에 실어 약 함량 약 43.3%의 나노입자를 만들고, 겉을 Tween 60이나 HPMC로 코팅해 <b>건강한 쥐</b>에게 먹인 뒤 혈중 농도를 24시간 동안 쟀습니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">증명한 것</dt>
+            <dd>쥐에서는 혈중 농도가 확실히 올랐습니다. Tween 60 제형 50 mg/kg을 먹인 지 15분 만에 1,350 ng/mL — 시판약 요메산의 최고치보다 높았고, 1회 투여로 바이러스를 막는 데 필요한 농도(IC<sub>50</sub>) 이상을 8~12시간 유지했습니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것</dt>
+            <dd>바이러스에 감염된 동물은 한 마리도 없었습니다. 바이러스 양이 줄었는지, 병이 나았는지는 <b>측정하지 않았습니다.</b> 이 논문이 보인 것은 “건강한 쥐의 피 속에 약이 얼마나 들어갔나”까지입니다. 사람에서의 효과는 이 논문으로는 알 수 없습니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">세포실험인가, 동물실험인가, 사람 임상인가? 돈과 이해충돌은?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a">두 부분으로 이뤄져 있습니다. ① 시험관 안에서 제형의 성질을 확인한 부분(입자 크기, 약 함량, 결정 구조 분석)과 ② 건강한 쥐에게 먹여 혈중 농도를 잰 동물 약동학(PK) 실험입니다. 사람을 대상으로 한 실험은 없습니다. 근거 등급은 가장 낮은 <b>🟥 전임상</b>입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">동료심사를 거친 논문인가?</p>
+          <p class="a">네. 국제 학술지 Pharmaceuticals(MDPI)에 정식 출판된 논문으로, 심사 전 원고(preprint)가 아닙니다. 출판 뒤 철회나 정정 공지는, 이 페이지를 만든 2026년 12월 6일 확인 시점까지 <b>발견되지 않았습니다</b>.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">논문 말미의 연구비(Funding) 항목에 따르면 전부 한국 정부 연구비입니다.</p>
+          <blockquote class="paper">
+            <p>“This research was supported by Basic Science Research Program through the National Research Foundation of Korea (NRF) funded by the Ministry of Education (No. 2020R1I1A2074844), by the NRF grant funded by the Korea government (MSIT) (No. 2020R1F1A1075509), and under the framework of the International Cooperation Program managed by NRF (2017K2A9A2A10013104).”</p>
+            <span class="src">— 논문 Funding 항목 (한국연구재단 과제 3건)</span>
+          </blockquote>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict warn">주의</span></p>
+          <p class="a">논문은 “이해충돌 없음”이라고 신고했습니다.</p>
+          <blockquote class="paper">
+            <p>“The authors declare no conflict of interest. The funders had no role in the design of the study…”</p>
+            <span class="src">— 논문 Conflicts of Interest 항목</span>
+          </blockquote>
+          <p class="a">다만 비판적 읽기 틀에서는 돈이 아닌 이해충돌도 봅니다. 첫째, 이 연구실은 층상 점토(LDH)를 약물 운반체로 쓰는 연구를 2008년부터 십수 년 해 온 곳으로, “점토 나노하이브리드가 답이다”라는 <b>오랜 공개적 입장</b> 자체가 판단을 기울게 할 수 있습니다. 둘째, 공저자 7명 중 김기혁·진근우 두 사람은 논문의 “소속 5”로 묶여 있는데, 이 페이지 작성 과정에서 확인한 원문 텍스트에서는 <b>소속 5의 기관명을 확인할 수 없었습니다</b>. 그래서 두 사람이 회사 소속인지를 이 논문만으로는 판단할 수 없습니다(확인 불가). 셋째, 이 제형 흐름이 뒤에 현대바이오사이언스의 경구용 약 CP-COV03(제프티)으로 이어졌다는 점은 연관성 문서에서 따로 다룹니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>“이해충돌 없음”이라는 신고와 “읽는 사람이 알아둘 맥락이 있다”는 것은 양립합니다. 신고가 거짓이라는 뜻이 아니라, 회사 연계 가능성을 원문에서 확인할 수 없다는 것 자체가 독자가 기억할 정보입니다.</div>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">수치와 표현을 나눠 봅니다. “~할 수 있다”가 “~한다”로 바뀌지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">숫자만 놓고 보면 무엇이 사실인가?</p>
+          <p class="a">핵심 수치는 아래 표와 같습니다. 전부 <b>쥐</b>의 수치입니다.</p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 1. 쥐 약동학 결과 (단회 경구 투여, 군당 5마리)</caption>
+              <thead><tr><th>제형 · 용량</th><th>결과</th><th>비고</th></tr></thead>
+              <tbody>
+                <tr><td>NIC–DHT/Tween 60 · 50 mg/kg</td><td class="num">투여 15분 뒤 1,350.37 ± 613.98 ng/mL</td><td>요메산의 최고 농도(투여 4시간 시점)보다 높음</td></tr>
+                <tr><td>NIC–DHT/Tween 60 · 200 mg/kg</td><td class="num">15분 농도가 50 mg/kg의 약 4.7배</td><td>IC<sub>50</sub> 이상 최대 8시간 유지</td></tr>
+                <tr><td>NIC–DHT/HPMC · 200 mg/kg</td><td class="num">IC<sub>50</sub> 이상 24시간 넘게 유지</td><td>IC<sub>100</sub> 이상도 12시간 유지</td></tr>
+              </tbody>
+            </table>
+            <p class="note">초록은 이를 “1회 투여로 IC<sub>50</sub> 이상을 8~12시간 유지”라고 요약합니다. 제형마다 유지 시간이 다르므로, “8~12시간”은 제형별 결과(8시간~24시간 이상)를 뭉뚱그린 표현입니다.</p>
+          </div>
+        </div>
+
+        <div class="qa">
+          <p class="q">“1,350”이라는 숫자를 얼마나 믿을 수 있나?<span class="verdict warn">주의</span></p>
+          <p class="a">평균값 옆의 <b>± 613.98</b>에 주목하세요. 표준편차가 평균의 절반 가까이 됩니다. 쥐 5마리의 평균이 1,350 ng/mL라는 뜻이지, 모든 쥐에서 그 농도가 나온 것이 아닙니다. 개체 차이가 큰 결과이므로 “1,350까지 올랐다”를 대표값처럼 인용하면 과장됩니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표현이 수치를 앞지른 곳은?</p>
+          <p class="a">초록에는 “코로나19를 치료할 수 있는 잠재력이 매우 높은 선택지(highly potential options for treating the ongoing pandemic)”, “매우 성공적으로 개발했다(we were very successfully able to develop)” 같은 강한 표현이 있습니다. 그러나 실제로 잰 것은 혈중 농도뿐이고, 항바이러스 효과는 재지 않았습니다. 커뮤니티에서 이 논문을 소개할 때 “쥐에서 혈중 농도가 올랐다”까지가 사실이고, “코로나 치료제 후보가 증명됐다”로 바뀌면 해석이 사실을 앞지른 것입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">통계적 유의성과 실제 효과 크기를 구분했나?</p>
+          <p class="a">이 논문의 주된 비교는 “요메산보다 높은가”인데, 한 가지 짚을 점이 있습니다. 요메산의 쥐 혈중 농도 데이터는 <b>이번 실험에서 새로 잰 것이 아니라, 같은 연구팀의 이전 논문(참고문헌 51, 점토 논문)에서 가져와 재사용</b>한 것입니다(논문 표 2 각주에 명시). 같은 조건에서 나란히 비교한 대조 실험이 아니므로, “몇 배 높다”는 식의 정밀한 비교로 읽으면 안 됩니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>실험 조건이 사람에게 옮겨질 수 있는가?</h2>
+          <p class="step-q">이 논문의 핵심 단계입니다. 농도·용량·투여 경로·제형·대조군을 하나씩 봅니다.</p>
+        </div></div>
+
+        <figure class="chart">
+          <figcaption>그림 1. “필요한 농도”와 실제로 나온 농도 — 쥐와 사람을 섞지 마세요</figcaption>
+          <div class="bar-row"><span class="lbl">세포실험 IC<sub>50</sub><br>(필요한 최소선)</span><div class="bar-track"><div class="bar-fill" style="width:7.4%"></div></div><span class="val">~100 ng/mL</span></div>
+          <div class="bar-row"><span class="lbl">세포실험 IC<sub>100</sub><br>(완전 억제선)</span><div class="bar-track"><div class="bar-fill" style="width:22.2%"></div></div><span class="val">~300 ng/mL</span></div>
+          <div class="bar-row"><span class="lbl">사람 임상 최고 농도<br>(2018, 500 mg 하루 3회)</span><div class="bar-track"><div class="bar-fill human" style="width:13.5%"></div></div><span class="val">35.7–182</span></div>
+          <div class="bar-row"><span class="lbl">쥐 NIC–DHT 15분<br>(50 mg/kg, Tween 60)</span><div class="bar-track"><div class="bar-fill rat" style="width:100%"></div></div><span class="val">1,350</span></div>
+          <div class="thresh"><span>세포 기준선</span><span class="human">사람 수치</span><span class="rat">쥐 수치</span></div>
+          <p class="note">막대는 개념을 돕기 위한 비례 표시입니다. 마지막 줄(쥐)과 위 줄들(사람·세포)은 서로 다른 몸에서 나온 값이라 직접 비교할 수 없습니다. 방향만 보세요 — 제형을 바꾸자 쥐에서는 필요한 선을 훌쩍 넘겼다는 것입니다.</p>
+        </figure>
+
+        <div class="qa">
+          <p class="q">농도는 현실적인가?</p>
+          <p class="a">쥐 기준으로는 여유 있습니다. 15분 농도 1,350 ng/mL는 완전 억제선 IC<sub>100</sub>(~300 ng/mL)의 4배가 넘습니다. 다만 “IC<sub>50</sub> 이상 유지”라는 말의 기준선은 ~100 ng/mL로, 완전 억제선이 아닙니다. 어떤 선을 기준으로 몇 시간 유지됐는지를 나눠 읽어야 합니다(표 1 참고: HPMC 제형만 IC<sub>100</sub> 이상 12시간 유지).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">쥐 용량을 사람으로 바꾸면 얼마인가?</p>
+          <div class="ai"><span class="tag">AI 판단</span>체표면적 기준 단순 환산(쥐 용량 × 6/37)입니다. 쥐 50 mg/kg → 사람 약 8.1 mg/kg → 체중 60 kg 성인 기준 <b>약 490 mg 1회분</b>. 쥐 200 mg/kg → 약 32 mg/kg → <b>약 1,950 mg 1회분</b>입니다. 50 mg/kg 쪽은 2018년 사람 임상의 1회 용량(500 mg)과 비슷한 크기라 “말이 안 되는 용량”은 아닙니다. 하지만 쥐와 사람은 대사 속도가 달라, 같은 mg을 먹는다고 같은 혈중 농도가 나오지 않습니다. 이 환산은 “용량이 터무니없는지”를 가늠하는 용도로만 쓰세요. 복용량을 정하는 근거가 될 수 없습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">투여 경로와 몸속 여정은?<span class="verdict ok">강점</span></p>
+          <p class="a">먹는 약(경구)이라 사람이 실제로 쓸 경로와 같습니다. 주사로 넣은 실험을 먹는 약 얘기로 옮기는 오류가 없다는 점은 이 논문의 강점입니다. 논문이 스스로 밝힌 몸속 여정은 이렇습니다. NIC는 간에서 빠르게 대사돼 NIC-글루쿠론산으로 빠져나가며(그래서 그냥 먹으면 혈중 농도가 안 오릅니다), 연구팀은 점토에 약을 고정하고 점막 접착성 코팅을 입히면 장에 오래 머물러 이 문제를 피할 수 있다고 <b>가설</b>을 세웠습니다. 실제로 대사가 피해서 이뤄졌는지는 이 논문에서 직접 증명하지 않았습니다. 또 논문은 “위장관에 바이러스 양이 많다”는 점을 경구 투여가 유리한 이유로 듭니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">결정형과 제형은 밝혔나?<span class="verdict warn">부분적</span></p>
+          <p class="a">제형 쪽은 이 논문의 본업이라 상세합니다. 하이드로탈사이트(HT; Mg<sub>6</sub>Al<sub>2</sub>(OH)<sub>16</sub>CO<sub>3</sub>·4H<sub>2</sub>O)를 약 300 °C로 구워 물을 빼면 표면적이 9.05 → 62.18 m²/g, 기공 부피가 0.061 → 0.099 cm³/g으로 늘어납니다(DHT). 여기에 NIC를 실으면 약 함량 43.3 ± 1.5%(코팅 후 Tween 60형 33.5%, HPMC형 29.3%), 입자 크기는 HT 279.9 ± 35.6 nm, DHT 268.5 ± 23.8 nm, NIC–DHT 292.7 ± 28.3 nm. 코팅은 화학 결합이 아닌 물리적 흡착이라고 명시했습니다.</p>
+          <p class="a">반면 <b>NIC 자체의 결정형(다형)은 밝히지 않았습니다</b>. X선 회절(PXRD)로 NIC와 DHT의 특징 피크가 그대로 남아 있는지는 확인했지만, 쓴 NIC가 어떤 결정형인지는 적혀 있지 않습니다. NIC 원료는 DERIVADOS QUIMICOS에서 구입했다고만 기재돼 있습니다. 그리고 쥐에게 준 형태는 물(또는 5% Tween 60 수용액)에 분산시킨 현탁액으로, 사람이 삼키는 정제·캡슐과는 거리가 있습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">대조군, 단독/병용, 측정 지표는?</p>
+          <p class="a"><b>대조:</b> 시판 구충제 요메산과 비교한 것은 강점이지만, 위에서 본 대로 그 수치는 이전 논문에서 가져온 것입니다. <b>단독/병용:</b> NIC 단독 제형 실험으로, 다른 치료와의 병용은 없습니다. <b>측정 지표:</b> 혈중 농도 하나뿐입니다. 바이러스 양, 생존, 증상 같은 실제 효과 지표는 없습니다. 중간 지표(혈중 농도)가 좋아졌다고 최종 효과(치료)가 좋아졌다고 말할 수 없는 이유입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">동물 모델·규모·독성은?</p>
+          <p class="a">모델은 생후 7주, 232–255 g의 수컷 Sprague-Dawley 쥐로, <b>감염되지 않은 건강한 쥐</b>입니다. 군당 5마리씩 3개 군(Tween 60 50 mg/kg, Tween 60 200 mg/kg, HPMC 200 mg/kg), 24시간 동안 10개 시점에서 채혈했고, 동물실험 윤리 승인(KNOTUS IACUC 21-KE-110)을 받았습니다. 군당 5마리는 약동학 탐색으로는 흔한 규모지만 개체 차이에 흔들리기 쉬운 작은 규모입니다. <b>독성 지표(체중 변화, 간수치 등)는 이 논문에서 보고되지 않았습니다</b> — 안전성을 이 논문으로 판단할 수 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">“~로 알려져 있다”의 근거 문헌을 실제로 열어 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">“NIC가 코로나바이러스에 효과가 있다”의 근거는?</p>
+          <p class="a">서론이 드는 근거는 바이러스별로 갈립니다. Wu 등(2004, 참고문헌 6)은 <b>SARS-CoV(사스)</b>, Gassen 등(2019, 참고문헌 7)은 <b>MERS-CoV(메르스)</b>에 대한 결과입니다. 둘 다 SARS-CoV-2가 아닙니다. 정작 SARS-CoV-2에 대한 IC<sub>50</sub> 0.28 µM(~100 ng/mL)·IC<sub>100</sub> 1 µM(~300 ng/mL) 수치는 별도의 2020년 연구(Jeon 등, 참고문헌 8)에서 온 것이고, 이것도 세포실험 수치입니다. “코로나에 효과”라는 한 문장 안에 서로 다른 바이러스 3종의 세포실험이 섞여 있다는 점을 알고 읽어야 합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">같은 연구팀의 이전 논문이 인용의 중심인가?<span class="verdict warn">주의</span></p>
+          <p class="a">상당 부분 그렇습니다. 점토 운반체의 근거로 드는 문헌(도네페질, 아르테수닉산, 우르소데옥시콜산 등, 참고문헌 35~39, 44~46, 52, 54)은 대부분 최진호 그룹 자신의 LDH 연구입니다. 결정적으로, 비교 대상인 요메산 데이터 자체가 같은 팀의 직전 논문(참고문헌 51 = 점토 논문 ①)에서 온 것입니다. 자기 연구 흐름 안에서의 인용이 나쁜 것은 아니지만, “남들도 확인했다”가 아니라 “우리 연구실이 쌓아 온 결과”로 읽는 것이 정확합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">사람 실패 사례의 인용은 정확한가?<span class="verdict ok">정확</span></p>
+          <p class="a">네. 논문은 임상시험 NCT02532114가 낮은 경구 생체이용률 때문에 종료됐고, 하루 3회 500 mg을 먹어도 최고 혈중 농도가 200 ng/mL에 못 미쳤다고 인용합니다(참고문헌 9, Schweizer 등 PLoS One 2018). 원전의 세부 수치(사람 C<sub>max</sub> 35.7–182 ng/mL, 최대 내약 용량 500 mg 하루 3회, PSA 감소 없이 조기 종료)와 어긋나지 않습니다. 자기 제형의 필요성을 세우면서 불리한 사람 데이터를 정확히 인용한 점은 공정합니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>효과가 없었던 실험은 어디에 있는가?</h2>
+          <p class="step-q">출판 편향 — 실험 논문에서는 “효과 있었다”만 논문이 되기 쉽습니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">같은 약으로 실패한 기록이 출판돼 있나?</p>
+          <p class="a">있습니다. 2018년 전립선암 임상(NCT02532114)은 혈중 농도가 치료 수준에 못 미쳐 조기 종료됐고, 그 결과가 정식 출판돼 이 논문이 인용하고 있습니다. “사람에게 그냥 먹이는 방식은 실패했다”는 기록이 서랍이 아니라 문헌에 남아 있는 셈입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">비슷한 시도가 실패한 적은?</p>
+          <p class="a">논문 스스로 밝힙니다. 고분자 기반 제형(하이드록시프로필-β-사이클로덱스트린, 키토산)으로 NIC 흡수를 높이려던 이전 시도들은 약동학 지표에서 <b>유의한 개선을 보이지 못했습니다</b>. 즉 “제형을 바꾸면 된다”는 발상 자체가 여러 번 좌절된 뒤에 나온 것이 이 점토 방식입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">다른 연구팀이 재현했나? 전체 근거 등급은?</p>
+          <p class="a">이 제형의 쥐 약동학 결과를 다른 연구팀이 독립적으로 재현했다는 보고는 확인되지 않았습니다(확인 불가). 그리고 NIC의 코로나19 치료 근거 전체를 보면, 이 논문이 나온 2021년 5월 시점에는 사람 임상 근거가 없었고 근거는 🟥 전임상에 머물러 있었습니다. 이후 같은 흐름의 제형이 사람 임상(2025년 Nature Communications, 300명)까지 간 것은 사실이지만, 그것은 이 논문이 아니라 후속 제형·후속 연구의 결과입니다. 두 가지를 섞어 “이 논문이 사람에서 증명됐다”고 말하면 안 됩니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 데이터의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“쥐 혈중 농도 상승”에서 “코로나 치료”로 단계를 건너뛰지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문이 실제로 보여준 범위는?</p>
+          <p class="a">정확히 적으면 이렇습니다. “<b>건강한 쥐</b>에게, <b>이 제형</b>을, <b>이 용량</b>으로 1회 먹였을 때, 혈중 NIC 농도가 기존 시판약보다 높게, 필요한 선(IC<sub>50</sub>) 위로 8시간~24시간 이상 유지됐다.” 감염 동물의 치료 효과, 사람에서의 흡수, 안전성 — 셋 다 이 범위 밖입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">저자들의 결론은 범위를 지켰나?<span class="verdict warn">반반</span></p>
+          <p class="a">절반은 지켰습니다. 결론에서 “개념 증명(proof of concept)”이라고 선을 긋고, 체내 항바이러스 효능 연구는 “진행 중(further studies are on the way)”이라고 밝혔습니다. 다른 한편, 초록의 “팬데믹을 치료할 잠재력이 매우 높은 선택지”, “이상적인 항바이러스 치료제가 될 수 있다” 같은 표현은 혈중 농도 데이터만으로 하기엔 큰 말입니다. 논문을 인용할 때는 저자들의 강한 표현이 아니라 데이터의 범위를 따라가세요.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">① 담당 의사에게 “흡수를 높인 제형 연구가 쥐 단계에 있다”고 근거 등급과 함께 알리기, ② 같은 제형·같은 약의 등록된 임상시험이 있는지 확인하기, ③ 커뮤니티에 공유할 때 반드시 🟥 전임상 등급을 붙이기. 반대로 하지 말아야 할 일도 분명합니다. <b>🟥 단계 결과로 복용량이나 복용 일정을 정하지 않습니다.</b> 쥐 50 mg/kg을 사람 용량으로 환산한 숫자는 이 페이지에도 계산해 두었지만, 그것은 “터무니없는 용량인지”를 가늠하는 참고일 뿐 처방이 아닙니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 더 엄격하게.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 이 논문은 쥐 실험이라 해당이 없지만, NIC 복용 경험을 공유하는 회원 사례에는 반드시 이 질문을 붙이세요. 표준치료나 다른 보충제를 함께 쓴 경우가 대부분입니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 논문은 기록(수치, 조건, 마리 수)이 분명한 편입니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 날짜와 검사 수치가 없는 “좋아졌다”는 이 논문보다 근거가 약합니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 이 논문을 퍼뜨리는 채널이 제형 관련 제품이나 회사를 홍보하는 곳이라면, 1단계에서 본 이해충돌 질문을 공유자에게도 똑같이 던지세요.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — NIC를 쓰고도 좋아지지 않은 이야기는 잘 퍼지지 않습니다. 2018년 임상처럼 “안 된 기록”도 함께 세는 것이 이 틀의 핵심입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">의료계의 “전임상일 뿐”이라는 지적, 맞는 부분은?</p>
+          <p class="a">맞습니다. 이 논문에 대한 “쥐 혈중 농도를 올렸을 뿐, 치료 효과는 모른다”는 지적은 정확하고, 우리도 같은 문장을 씁니다. 다만 “효과에 대한 근거가 아직 없다(no evidence of effect)”와 “효과가 없다는 근거가 있다(evidence of no effect)”는 다릅니다. 이 논문은 후자가 아니라 전자이며, 특허가 끝난 약은 대규모 임상이 쌓이기 어렵고 느리다는 사정도 함께 기억할 가치가 있습니다. 그래서 결론은 “실험 결과만으로 충분하다”가 아니라 “근거 등급을 정확히 붙여서 말하자”입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>이 논문은 “니클로사마이드는 몸에 안 들어간다”는 오래된 벽을, 점토 운반체로 <b>쥐에서는</b> 실제로 넘었다는 것을 보여줍니다. 투여 경로가 사람이 쓸 먹는 약 그대로이고, 실패한 사람 임상을 정확히 인용하며 출발한 점은 공정합니다.</p>
+        <p>그러나 넘은 것은 “흡수”라는 첫 번째 벽뿐입니다. 감염된 몸에서 바이러스가 줄었는지, 사람 몸에서 같은 농도가 나오는지, 안전한지는 이 논문 어디에도 없습니다. 요메산 비교 수치가 같은 팀의 이전 논문에서 온 것이라는 점, 개체 차이(±613.98)가 크다는 점도 함께 기억하세요.</p>
+        <p><b>한 줄로:</b> 좋은 출발점인 🟥 전임상 논문입니다. 희망의 근거로 쓰되, 복용의 근거로 쓰지는 마세요.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료는 계속 받을 생각입니다. 니클로사마이드를 점토에 실어 흡수를 높인 쥐 실험 논문을 읽었는데, 전임상 단계라는 것은 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “혹시 이 약이나 이 제형으로 진행 중인 임상시험이 있는지, 제 현재 치료와 상호작용할 위험은 없는지 아시나요?”</li>
+          <li><b>정하기:</b> “만약 관련 정보를 계속 추적한다면, 어떤 검사 수치나 소식이 있을 때 다시 여쭤보면 좋을까요?”</li>
+        </ol>
+      </div>
+
+      <!-- ================= 함께 읽기 ================= -->
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 논문 3편과 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문 3편의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Choi G, Piao H, Rejinold NS, Yu S, Kim K-y, Jin G-w, Choy J-H. Hydrotalcite–Niclosamide Nanohybrid as Oral Formulation towards SARS-CoV-2 Viral Infections. Pharmaceuticals 2021;14(5):486. <a href="https://doi.org/10.3390/ph14050486" target="_blank" rel="noopener">doi.org/10.3390/ph14050486</a> (이 페이지의 모든 수치는 원문에서 직접 대조했습니다. 요메산 비교 데이터는 원문 표 2 각주대로 참고문헌 51에서 재사용된 값입니다.)</li>
+          <li>Schweizer MT et al. A phase I study of niclosamide in combination with enzalutamide in men with castration-resistant prostate cancer. PLoS ONE 2018;13:e0198389. 임상시험 등록 NCT02532114 — 본 논문 참고문헌 9.</li>
+          <li>Jeon S et al. Identification of Antiviral Drug Candidates against SARS-CoV-2 from FDA-Approved Drugs. Antimicrob Agents Chemother 2020;64:e00819-20 — IC<sub>50</sub>/IC<sub>100</sub> 수치의 출처(본 논문 참고문헌 8).</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다. 쥐 실험 수치는 사람 수치와 섞지 않고 구분해 적었습니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 ②/③ — 하이드로탈사이트 경구제</footer>
+
+    </main>
+  </body>
+</html>

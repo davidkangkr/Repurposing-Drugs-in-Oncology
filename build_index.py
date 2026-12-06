@@ -62,6 +62,18 @@ KIND_BADGE = {
 }
 
 CURATED = [
+    {'date': '2026-12-06', 'file': '2026-12-06-niclosamide-nanohybrid-overview.html', 'title': '니클로사마이드, 흡수율을 뚫다 — 최진호 그룹 논문 3편과 그 이후',
+     'desc': '니클로사마이드 흡수 문제를 점토 나노하이브리드로 푼 최진호 그룹 2021년 논문 3편 분석과 저자 관계, 2025년 임상시험까지의 흐름', 'kind': 'single', 'drugs': ['니클로사미드'], 'cancer': '암종 무관',
+     'tags': ['니클로사미드', '나노하이브리드', '저자 관계'], 'topics': ['niclo'], 'pair': None},
+    {'date': '2026-12-06', 'file': '2026-12-06-niclosamide-clay-oral-critical-reading.html', 'title': '니클로사마이드 점토 경구제 — 7단계 비판적 읽기 (논문 ①)',
+     "desc": "최진호 그룹 니클로사마이드 점토 경구제 논문(Polymers 2021)을 '논문 비판적 읽기 7단계 — 실험논문용 v5'로 읽은 페이지. 근거 등급 🟥 전임상.", 'kind': 'expert', 'drugs': ['니클로사미드'], 'cancer': '암종 무관',
+     'tags': ['니클로사미드', '점토', '비판적 읽기'], 'topics': ['niclo', 'evidence'], 'pair': None},
+    {'date': '2026-12-06', 'file': '2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html', 'title': '니클로사마이드 하이드로탈사이트 경구제 — 7단계 비판적 읽기',
+     "desc": "Choi et al., Pharmaceuticals 2021 하이드로탈사이트–니클로사마이드 경구 제형 논문을 '논문 비판적 읽기 7단계(실험논문용)'로 읽은 커뮤니티 브리핑. 쥐에서 혈중 농도는 올렸지만, 항바이러스 효과는 증명하지 않은 전임상 논문입니다.", 'kind': 'expert', 'drugs': ['니클로사미드'], 'cancer': '암종 무관',
+     'tags': ['니클로사미드', '하이드로탈사이트', '비판적 읽기'], 'topics': ['niclo', 'evidence'], 'pair': None},
+    {'date': '2026-12-06', 'file': '2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html', 'title': '주사형 니클로사마이드 나노하이브리드 — 7단계 비판적 읽기 (논문 ③)',
+     "desc": "Rejinold 등 2021년 주사형 니클로사마이드 나노하이브리드 논문(Colloids Surf B)을 '논문 비판적 읽기 7단계 — 실험논문용 v5' 틀로 읽은 페이지. 근거 등급 전임상.", 'kind': 'expert', 'drugs': ['니클로사미드'], 'cancer': '암종 무관',
+     'tags': ['니클로사미드', '주사형', '비판적 읽기'], 'topics': ['niclo', 'evidence'], 'pair': None},
     {'date': '2026-12-05', 'file': '2026-12-05-niclosamide-canine-osteosarcoma-community.html', 'title': '같은 약, 다른 결과 — 니클로사미드 개 골육종 논문 읽기',
      'desc': '같은 약인데 결과가 달랐던 이유를 따지는 개 골육종 니클로사미드 논문 읽기 (커뮤니티용)', 'kind': 'community', 'drugs': ['니클로사미드'], 'cancer': '개 골육종',
      'tags': ['니클로사미드', '개 골육종'], 'topics': ['niclo'], 'pair': 'niclo', 'pair_label': '짝 문서 — 니클로사미드 개 골육종 · 2026-12-05'},
