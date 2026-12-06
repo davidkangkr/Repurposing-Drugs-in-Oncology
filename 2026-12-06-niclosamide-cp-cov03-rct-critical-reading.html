@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Kim et al., Nature Communications 2025 니클로사마이드 나노하이브리드(CP-COV03) 300명 무작위 이중맹검 2상 임상을 '논문 비판적 읽기 7단계(실험논문용)'로 읽은 커뮤니티 브리핑. 프로토콜 준수군에서는 증상 호전이 빨랐지만, 전체 분석(ITT)에서는 유의하지 않았습니다." />
+    <meta name="keywords" content="니클로사마이드, CP-COV03, 제프티, Nature Communications, 임상시험, 2상, 무작위 이중맹검, 논문 비판적 읽기, 현대바이오사이언스, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>니클로사마이드 나노하이브리드 300명 임상 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      /* ---------- header ---------- */
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--green-soft); border-color:#bfe0cd; color:var(--green); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      /* ---------- summary box ---------- */
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 86px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+
+      /* ---------- steps ---------- */
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+
+      /* ---------- flow / tables & chart ---------- */
+      .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0 4px; font-size:14px; }
+      .flow .chip{ background:var(--wash2); border:1px solid var(--line); border-radius:8px; padding:6px 10px; line-height:1.45; }
+      .flow .chip b{ font-variant-numeric:tabular-nums; }
+      .flow .arr{ color:var(--ink-faint); font-weight:800; }
+      .tbl-scroll{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.chart{ margin:16px 0 6px; }
+      figure.chart figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      figure.chart .subcap{ font-weight:800; font-size:14px; color:var(--ink-soft); margin:16px 0 4px; }
+      .bar-row{ display:grid; grid-template-columns:132px 1fr 108px; gap:8px; align-items:center; margin:7px 0; font-size:13.8px; }
+      .bar-row .lbl{ color:var(--ink-soft); line-height:1.4; }
+      .bar-track{ background:var(--wash2); border-radius:6px; height:20px; position:relative; }
+      .bar-fill{ height:100%; border-radius:6px; background:#7d94b5; }
+      .bar-fill.sig{ background:var(--accent); }
+      .bar-fill.placebo{ background:#b9c4d4; }
+      .bar-fill.human{ background:#c08a3e; }
+      .bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; font-size:13.5px; }
+      .thresh{ display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--ink-soft); margin-top:8px; }
+      .thresh span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:#7d94b5; }
+      .thresh span.sig::before{ background:var(--accent); }
+      .thresh span.placebo::before{ background:#b9c4d4; }
+      .thresh span.human::before{ background:#c08a3e; }
+
+      /* ---------- conclusion / clinic ---------- */
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      /* ---------- links & footer ---------- */
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        .bar-row{ grid-template-columns:104px 1fr 92px; font-size:12.8px; }
+        th,td{ padding:8px 7px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>니클로사마이드 나노하이브리드 300명 임상 — 7단계 비판적 읽기</h1>
+      <p class="orig-title">“A randomized, double-blind, placebo-controlled trial of niclosamide nanohybrid for the treatment of patients with mild to moderate COVID-19”</p>
+      <p class="meta"><b>저자</b> 김재현(Jae Hyun Kim), 심 킴(Sym Kym), 김신우(Shin-Woo Kim), 박대원(Dae Won Park), 권기태(Ki Tae Kwon), 서준원(Joon Won Seo), 유승진(Seungjin Yu), 최고은(Goeun Choi), N. Sanoj Rejinold, 최진호(Jin-Ho Choy, 교신저자), 진근우(Geun Woo Jin), 최준용(Jun Yong Choi, 교신저자) 외</p>
+      <p class="meta"><b>연구팀</b> 단국대학교 지능형 나노하이브리드 연구실(INML, 제형) + 국내 6개 대학병원 감염내과 등 9개 병원 임상팀</p>
+      <p class="meta"><b>저널</b> Nature Communications 2025;16:7084 · 2025년 8월 1일 출판 · 동료심사 논문 · 오픈 액세스 · 2상 임상시험</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1038/s41467-025-62423-4" target="_blank" rel="noopener">doi.org/10.1038/s41467-025-62423-4</a> · PMID 40750596 · 임상시험 등록 <b>KCT0007307</b>(한국 CRIS)</p>
+      <div class="badges">
+        <span class="badge grade">🟩 임상시험 — 사람 대상 무작위 이중맹검 위약 대조 2상</span>
+        <span class="badge paper2">니클로사마이드 논문 3편 이후 · 첫 사람 임상 (2025)</span>
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">한 일</dt>
+            <dd>경증~중등증 코로나19 성인 <b>300명</b>(한국 9개 병원, 2022년 5~11월 오미크론 시기)을 저용량 CP-COV03 300 mg/일, 고용량 450 mg/일, 위약 세 군으로 무작위 배정해 5일간 먹이고, 12가지 증상이 48시간 이상 지속 호전될 때까지 걸린 시간을 비교했습니다. 니클로사마이드 나노하이브리드(NIC–MgO–HPMC)의 <b>첫 사람 무작위 임상시험</b>입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">증명한 것</dt>
+            <dd>프로토콜을 지킨 사람들(PPS)에서는 저용량군이 위약보다 빨리 나았습니다 — 증상 호전 중앙값 <b>9.0일 vs 13.0일(p=0.0083)</b>. 투여 16시간 뒤 바이러스 양은 저용량 <b>−56.7%</b> vs 위약 −4.1%. 혈중 최고 농도(C<sub>max</sub>)는 저용량 285.25 ng/mL로, 2021년 쥐 논문들이 노렸던 세포 기준선(IC<sub>50</sub> ~100 ng/mL)을 사람에서 넘었습니다. 중대한 이상반응은 전 군에서 <b>0건</b>이었습니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것</dt>
+            <dd>치료받은 <b>전체를 분석한 ITT에서는 1차 평가지표가 유의하지 않았습니다</b>(저용량 10.0일 vs 위약 12.25일). 고용량군은 유의한 증상 개선이 없었고, 중증 진행이나 입원 감소에서도 군 간 차이가 없었습니다. 대상은 오미크론 시기·백신 접종한 한국 성인·경증~중등증뿐입니다. 이 논문 하나로 “효과가 입증됐다”고 말할 수는 없습니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">세포실험인가, 동물실험인가, 사람 임상인가? 돈과 이해충돌은?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict ok">🟩 임상시험</span></p>
+          <p class="a">사람을 대상으로 한 <b>무작위 배정 · 이중맹검 · 위약 대조 2상 임상시험</b>입니다. 2021년 논문 3편(점토·하이드로탈사이트·주사제)이 모두 🟥 전임상이었던 것과 달리, 이 논문은 근거 등급이 <b>🟩 임상시험</b>으로 올라갑니다. 다만 “2상”이라는 단서가 중요합니다. 2상은 효과를 처음 확인하는 단계로, 허가와 표준치료를 결정하는 3상과는 규모와 역할이 다릅니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">시험 설계는 제대로 갖춰졌나?<span class="verdict ok">설계는 탄탄</span></p>
+          <p class="a">형식은 잘 갖춰져 있습니다. 1:1:1 무작위 배정(블록 크기 6, 전산 시스템 IWRS, 독립 통계팀이 무작위표 생성), 나이·중증도·약동학 채혈 동의 여부로 층화, 위약은 크기·색·무게·외관이 약과 동일, 복용은 하루 3회 9캡슐씩 1일차 저녁부터 6일차 정오까지 5일간(가급적 공복). 저용량군은 1회 6캡슐 약 + 3캡슐 위약으로 캡슐 수를 맞췄습니다. 참가자는 원래 입원이 필요 없는 경증~중등증이었지만, 당시 한국 격리 규정과 면밀한 관찰·채혈을 위해 최소 6일간 입원 관찰했습니다.</p>
+          <div class="flow" aria-label="참가자 흐름">
+            <span class="chip">선별 <b>317명</b></span><span class="arr">→</span>
+            <span class="chip">무작위 배정 <b>300명</b></span><span class="arr">→</span>
+            <span class="chip">치료받음(안전성·ITT) <b>293명</b></span><span class="arr">→</span>
+            <span class="chip">완료 <b>291명</b></span>
+          </div>
+          <p class="a">분석 집단은 여러 겹입니다. <b>PPS(프로토콜 준수군) 227명</b> — 주요 프로토콜 위반 등으로 66명이 빠졌습니다. <b>mITT-1 264명</b>(증상 발생 3일 이내 투여), <b>mITT-2 253명</b>(기저 PCR 유효). 어느 집단을 보느냐에 따라 결론이 달라지는 것이 이 논문 읽기의 핵심입니다(2단계).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">개발사인 <b>현대바이오사이언스</b>가 냈습니다. 교신저자 최진호는 대한민국학술원 연구비(2024) 지원도 받았습니다.</p>
+          <blockquote class="paper">
+            <p>“This work was funded by Hyundai Bioscience Co., Ltd.”</p>
+            <span class="src">— 논문 Acknowledgements(감사의 글) 항목</span>
+          </blockquote>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict warn">신고와 구조가 다름</span></p>
+          <p class="a">논문의 공식 신고는 “이해충돌 없음”입니다.</p>
+          <blockquote class="paper">
+            <p>“The authors declare no competing interests.”</p>
+            <span class="src">— 논문 Competing interests 항목</span>
+          </blockquote>
+          <p class="a">그러나 원문 자체에서 확인되는 <b>구조적 이해관계</b>는 따로 있습니다. ① 공저자 진근우가 현대바이오사이언스 R&amp;D센터 소속(소속 10)입니다. ② 통계분석계획서(SAP v2.0)를 현대바이오사이언스가 승인했습니다 — 눈가림 해제(2023년 2월 22일) 하루 전인 2023년 2월 21일입니다. ③ 환자 데이터는 후원사(현대바이오) 승인 하에만 외부에 제공할 수 있다고 적혀 있습니다. ④ 고찰에서 이 임상은 긴급사용승인(EUA)을 뒷받침하기 위해 설계됐다고 명시합니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>“이해충돌 없음”이라는 신고와 “후원사가 자금을 대고, 직원이 공저자이며, 분석계획을 승인했다”는 구조는 별개의 사실입니다. 신고가 거짓이라는 뜻은 아닙니다. 다만 이 약이 팔리면 이익을 얻는 회사가 시험의 설계·분석·데이터 제공에 관여했다는 점은, 결과를 읽을 때 등급과 함께 기억할 정보입니다. 후원사 자금 임상이라는 이유만으로 결과를 버리는 것도, 신고 문구만 보고 안심하는 것도 둘 다 정확하지 않습니다.</div>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">수치와 표현을 나눠 봅니다. 초록의 문장과 본문의 숫자가 같은 얘기를 하나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문의 핵심 지적 — 초록과 본문이 다르다<span class="verdict bad">괴리</span></p>
+          <p class="a">초록은 이렇게 단언합니다.</p>
+          <blockquote class="paper">
+            <p>“The primary endpoints demonstrated that CP-COV03 significantly alleviated all 12 FDA-recommended COVID-19 symptoms.”</p>
+            <span class="src">— 논문 초록 (“1차 평가지표는 CP-COV03가 12가지 증상을 모두 유의하게 완화했음을 보여줬다”)</span>
+          </blockquote>
+          <p class="a">그런데 본문에서 <b>치료받은 전체를 분석한 ITT 결과는 통계적으로 유의하지 않았습니다</b>(저용량 10.0일 vs 위약 12.25일). 유의한 결과(p=0.0083)는 프로토콜을 지킨 227명만 골라 본 PPS 분석에서 나왔습니다. 임상시험에서 가장 보수적이고 표준적인 분석은 “배정된 사람 전체”를 세는 ITT입니다. PPS는 약을 제대로 먹은 사람만 남기므로 효과가 부풀려지기 쉽습니다. 초록만 읽은 사람은 “유의했다”만 가져가고, 본문을 읽은 사람은 “전체 분석에서는 유의하지 않았다”를 함께 가져갑니다. 이 페이지의 결론은 본문 쪽입니다.</p>
+        </div>
+
+        <figure class="chart">
+          <figcaption>그림 1. 1차 평가지표 — 증상이 48시간 이상 지속 호전될 때까지 걸린 시간(중앙값, 일). 짧을수록 좋습니다</figcaption>
+          <div class="bar-row"><span class="lbl">PPS · 저용량 300 mg</span><div class="bar-track"><div class="bar-fill sig" style="width:69.2%"></div></div><span class="val">9.0일 · p=0.0083</span></div>
+          <div class="bar-row"><span class="lbl">PPS · 위약</span><div class="bar-track"><div class="bar-fill placebo" style="width:100%"></div></div><span class="val">13.0일</span></div>
+          <div class="bar-row"><span class="lbl">ITT · 저용량 300 mg</span><div class="bar-track"><div class="bar-fill" style="width:76.9%"></div></div><span class="val">10.0일 · 유의하지 않음</span></div>
+          <div class="bar-row"><span class="lbl">ITT · 위약</span><div class="bar-track"><div class="bar-fill placebo" style="width:94.2%"></div></div><span class="val">12.25일</span></div>
+          <div class="bar-row"><span class="lbl">PPS · 고용량 450 mg</span><div class="bar-track"><div class="bar-fill" style="width:94.2%"></div></div><span class="val">12.25일 · 유의하지 않음</span></div>
+          <div class="thresh"><span class="sig">유의한 결과 (PPS 저용량)</span><span>유의하지 않은 결과</span><span class="placebo">위약</span></div>
+          <p class="note">PPS = 프로토콜 준수군 227명, ITT = 치료받은 전체 293명. 같은 약, 같은 시험인데 “누구를 세느냐”에 따라 결론이 갈립니다. 고용량 PPS의 위약 비교값은 13.0일입니다.</p>
+        </figure>
+
+        <div class="qa">
+          <p class="q">숫자만 놓고 보면 무엇이 사실인가?</p>
+          <p class="a">1차 평가지표(12가지 증상 — 38 °C 이상 발열, 기침, 인후통, 두통, 근육통, 오한, 코막힘·콧물, 피로, 호흡곤란, 오심, 구토, 설사 — 이 48시간 이상 지속 호전될 때까지의 시간, 아침·저녁 4점 척도 평가, 14일까지) 결과는 분석 집단별로 이렇습니다.</p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 1. 1차 평가지표 — 증상 지속 호전까지의 시간(중앙값)</caption>
+              <thead><tr><th>분석 집단</th><th>저용량 300 mg/일</th><th>위약</th><th>판정</th></tr></thead>
+              <tbody>
+                <tr><td>PPS (227명)</td><td class="num">9.0일 (95% CI 7.00–10.00)</td><td class="num">13.0일 (10.50–ND)</td><td><b>p=0.0083, 유의</b></td></tr>
+                <tr><td>mITT-1 (264명, 3일 이내 투여)</td><td class="num">9.0일 (7.50–10.50)</td><td class="num">12.5일 (10.50–ND)</td><td>p=0.024, 유의</td></tr>
+                <tr><td>mITT-2 (253명, 기저 PCR 유효)</td><td class="num">중앙값 본문에 없음</td><td class="num">중앙값 본문에 없음</td><td>p=0.0275, 유의</td></tr>
+                <tr><td>ITT (293명, 전체)</td><td class="num">10.0일 (8.50–12.50)</td><td class="num">12.25일 (10.50–ND)</td><td><b>유의하지 않음</b></td></tr>
+                <tr><td>고용량 PPS</td><td class="num">12.25일 (9.50–ND)</td><td class="num">13.0일</td><td>유의하지 않음</td></tr>
+              </tbody>
+            </table>
+            <p class="note">ND = 신뢰구간 상한을 추정할 수 없음. 14일까지 호전되지 않은 참가자는 13일로 절단(censoring) 처리됐습니다. 실제로 ITT 참가자의 <b>43.7%(128/293명: 위약 46명, 저용량 39명, 고용량 43명)</b>가 14일 안에 지속 호전에 도달하지 못했습니다 — “중앙값 며칠”이라는 숫자 뒤에는 절반 가까운 미도달자가 있다는 뜻입니다.</p>
+          </div>
+          <p class="a">고위험 하위군(mITT-1 안에서 60세 이상, 비만, 당뇨·고혈압 등 만성질환, 면역저하자, 장기 면역억제제 복용자)에서는 저용량 7.5일(7.00–9.00) vs 위약 12.5일(8.00–ND), p=0.017이었습니다. 개별 증상으로는 인후통(평균 3.99일 vs 5.23일, p=0.0168), 두통(4.25일 vs 5.48일, p=0.0285), 피로(4.10일 vs 5.62일, p=0.0116)에서 저용량군이 빨랐습니다. 분석은 Cox 비례위험 모형(치료군 + 나이·중증도 층화), 바이러스 양은 ANCOVA로 했습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“바이러스가 13.5배 더 줄었다”는 표현은?</p>
+          <p class="a">원자료는 이렇습니다. 투여 16시간 뒤(2일차) 바이러스 양 변화: 저용량 <b>−56.7%</b>, 고용량 −55.2%, 위약 −4.1%. 논문 Results는 이를 “약 13.5배 더 큰 감소”라고, Discussion에서는 저용량 약 13.8배·고용량 13.5배라고 표현합니다. −4.1%처럼 작은 수를 나눗셈의 분모로 쓰면 “배수”는 쉽게 커집니다. 절대 수치(−56.7% vs −4.1%)로 읽는 것이 정확합니다. 또 이 수치는 투여 16시간 시점의 비강 면봉 qPCR(훈련된 간호사가 채취, 2·4·6·8일차 측정) 결과로, “바이러스가 빨리 줄었다”와 “환자가 빨리 나았다·덜 전염됐다”는 다른 이야기입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">시험이 끝난 뒤에 한 분석(사후 분석)은 구분했나?<span class="verdict warn">사후 분석 2건</span></p>
+          <p class="a">두 가지가 사후(ad-hoc) 분석입니다. ① <b>28일 추적 분석</b>: ITT 저용량 10.50일[9.00–18.00] vs 위약 13.50일[11.00–17.00], p=0.9305로 유의하지 않았고, PPS에서는 저용량 9.25일[7.50–12.50] vs 위약 15.00일[11.50–19.00], p=0.0275였습니다. ② <b>MgO를 뺀 3개 증상(발열·두통·인후통)만 본 분석</b>: 저용량 4.0일[3.5–4.5], 고용량 4.5일[4.0–5.0], 위약 6.0일[4.0–7.5]; p=0.011(저용량), p=0.044(고용량). 사후 분석은 “결과를 보고 나서 정한 분석”이라 가설을 만드는 용도로는 좋지만, 처음부터 계획된 분석과 같은 무게로 인용하면 안 됩니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">안전성 숫자는?</p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 2. 안전성 요약 (논문 표 2; 28일까지)</caption>
+              <thead><tr><th>항목</th><th>위약 (n=98)</th><th>저용량 (n=99)</th><th>고용량 (n=96)</th></tr></thead>
+              <tbody>
+                <tr><td>이상반응을 겪은 환자</td><td class="num">26명 (26.5%)</td><td class="num">21명 (21.2%)</td><td class="num">33명 (34.4%)</td></tr>
+                <tr><td>이상반응 총 건수</td><td class="num">37건</td><td class="num">32건</td><td class="num">47건</td></tr>
+                <tr><td>치료 관련 이상반응</td><td class="num">19건</td><td class="num">12건</td><td class="num">22건</td></tr>
+                <tr><td>중대한 이상반응 또는 사망</td><td class="num">0명</td><td class="num">0명</td><td class="num">0명</td></tr>
+                <tr><td>치료 중단 · 후유증</td><td class="num">0명 · 0명</td><td class="num">0명 · 0명</td><td class="num">0명 · 0명</td></tr>
+              </tbody>
+            </table>
+            <p class="note">가장 흔한 이상반응은 폐렴(위약/저용량/고용량 8/9/7건), 심장비대(5/2/7건), 혈당 상승(5/1/3건)이었습니다. 중증 진행(1~28일)에서는 군 간 유의한 차이가 없었습니다. 초록은 입원 위험에 대해 “유리한 결과”라고만 적고 본문에 구체적 수치가 없어, 입원이 얼마나 줄었는지는 <b>확인 불가</b>입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>실험 조건이 다른 상황으로 옮겨질 수 있는가?</h2>
+          <p class="step-q">이 논문의 핵심 단계입니다. 대상·시기·용량·교란 요인을 하나씩 봅니다.</p>
+        </div></div>
+
+        <figure class="chart">
+          <figcaption>그림 2. 바이러스 감소와 혈중 농도 — 사람 수치와 세포 기준선을 섞지 마세요</figcaption>
+          <p class="subcap">가. 투여 16시간 뒤 바이러스 양 변화 (비강 면봉 qPCR)</p>
+          <div class="bar-row"><span class="lbl">저용량 300 mg</span><div class="bar-track"><div class="bar-fill sig" style="width:100%"></div></div><span class="val">−56.7%</span></div>
+          <div class="bar-row"><span class="lbl">고용량 450 mg</span><div class="bar-track"><div class="bar-fill sig" style="width:97.4%"></div></div><span class="val">−55.2%</span></div>
+          <div class="bar-row"><span class="lbl">위약</span><div class="bar-track"><div class="bar-fill placebo" style="width:7.2%"></div></div><span class="val">−4.1%</span></div>
+          <p class="subcap">나. 혈중 최고 농도 C<sub>max</sub> (사람 실측) vs 세포실험 기준선</p>
+          <div class="bar-row"><span class="lbl">세포 IC<sub>50</sub><br>(필요한 최소선)</span><div class="bar-track"><div class="bar-fill" style="width:25.6%"></div></div><span class="val">~100 ng/mL</span></div>
+          <div class="bar-row"><span class="lbl">세포 IC<sub>100</sub><br>(완전 억제선)</span><div class="bar-track"><div class="bar-fill" style="width:76.9%"></div></div><span class="val">~300 ng/mL</span></div>
+          <div class="bar-row"><span class="lbl">사람 저용량 C<sub>max</sub></span><div class="bar-track"><div class="bar-fill human" style="width:73.1%"></div></div><span class="val">285.25 ng/mL</span></div>
+          <div class="bar-row"><span class="lbl">사람 고용량 C<sub>max</sub></span><div class="bar-track"><div class="bar-fill human" style="width:100%"></div></div><span class="val">389.90 ng/mL</span></div>
+          <div class="thresh"><span>세포 기준선 (Jeon et al. 2020)</span><span class="human">사람 실측값 (이 임상)</span></div>
+          <p class="note">IC<sub>50</sub>·IC<sub>100</sub>은 이 임상에서 잰 값이 아니라 2020년 세포실험(Jeon et al.)에서 온 기준선입니다. 저용량 C<sub>max</sub> 285 ng/mL는 IC<sub>50</sub>은 넘지만 IC<sub>100</sub>(~300)에는 살짝 못 미칩니다. 약 노출량(AUC<sub>t</sub>)은 저용량 10,562.09, 고용량 12,876.29 ng·h/mL였고, 노출량과 바이러스 감소의 상관은 저용량 r=−0.330, 고용량 r=−0.482였습니다(약동학 60명 중 상관 분석은 저용량 15명, 고용량 11명).</p>
+        </figure>
+
+        <div class="qa">
+          <p class="q">누구를 대상으로 한 결과인가?</p>
+          <p class="a">등록 기간은 2022년 5월 11일~11월 28일, <b>오미크론 시기</b>입니다. 당시 한국 성인 백신 접종률은 96.5%였고, 참가자는 경증~중등증 성인으로 증상 발생 5일 이내에 투여를 시작했습니다(mITT-1은 3일 이내). 다른 항바이러스제·항체 치료를 선별 전 28일 이내에 쓴 사람은 제외됐고, 해열제 등 구제약(아세트아미노펜, 이부프로펜, 지사제)은 허용됐으며 군 간 차이는 없었습니다. 즉 이 결과는 “백신을 맞은 한국 성인이 오미크론에 걸려 가볍게 아플 때”의 이야기입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">왜 고용량에서 효과가 사라졌나 — MgO라는 교란 요인<span class="verdict warn">핵심 교란</span></p>
+          <p class="a">보통은 용량을 올리면 효과가 커지는데, 이 시험에서는 반대였습니다(고용량 PPS 12.25일, 유의하지 않음). 논문이 스스로 드는 설명 중 하나가 제형에 함께 들어간 <b>산화마그네슘(MgO)</b>입니다. MgO 섭취량은 고용량 945 mg/일, 저용량 630 mg/일로, 권장 1일 섭취량 800 mg/일을 고용량군에서는 넘습니다. MgO는 위장 증상(특히 오심·설사 계열)에 영향을 줄 수 있는 물질이라, “증상이 나아지는 데 걸린 시간”을 재는 이 시험에서는 약효를 가릴 수 있습니다. 실제로 시험 시작 시점에 <b>고용량군에 오심 환자가 유의하게 많았다</b>(p=0.0092)는 기저 불균형도 있었습니다. 그래서 MgO를 뺀 3개 증상만 본 사후 분석이 따로 나온 것입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>고용량의 무효 결과를 “약이 안 듣는다”로 읽으면 안 되고, “MgO 교란 + 기저 오심 불균형 + 군당 약 100명 규모에서는 가려졌을 수 있다”로 읽는 것이 정확합니다. 반대로 저용량의 유의한 결과도 같은 잣대로, PPS라는 좁은 집단에서 나온 것임을 함께 기억해야 합니다. 양쪽 모두 “확인된 사실”이 아니라 다음 시험(3상)이 답할 질문입니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">복용 방식은 현실적인가?</p>
+          <p class="a">하루 3회, 1회에 9캡슐 — 하루 27캡슐을 5일간, 가급적 공복에 먹어야 했습니다. 임상시험 안에서는 입원 관찰과 관리로 가능했지만, 일상에서 이 복용 부담이 순응도에 어떤 영향을 줄지는 별개의 문제입니다. 2021년 하이드로탈사이트 논문(②)이 쥐에서 보여준 “혈중 농도가 오른다”는 이 임상의 약동학(C<sub>max</sub> 저용량 285.25 ng/mL)으로 사람에서도 확인된 셈이지만, 그 농도가 “세포 기준선을 넘었다 = 치료된다”로 곧장 이어지지는 않습니다. 기준선 자체가 세포실험 값이기 때문입니다(4단계).</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">“~로 알려져 있다”의 근거 문헌을 실제로 열어 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">“그냥 니클로사마이드는 사람에서 안 됐다”는 인용은 정확한가?<span class="verdict ok">정확</span></p>
+          <p class="a">이 논문은 이전 사람 임상 Cairns et al.(JAMA Network Open 2022)을 “증상 기간을 유의하게 줄이지 못했다”고 인용하는데, 원전을 열어 보면 정확합니다. Cairns 시험은 73명에게 그냥 니클로사마이드 2 g/일을 7일간 먹인 것으로, 1차 평가지표(3일째 인두 바이러스 제거율)는 66.7% vs 55.9%, p=0.37로 유의하지 않았고, 증상 지속 기간도 12.01일(95% CI 8.82–15.2) vs 14.61일(11.25–17.96), 평균 차이 −2.6일(95% CI −7.23~2.03)로 유의하지 않았습니다. 매사추세츠에서 코로나 진단이 급감해 계획한 표본에 못 미치고 조기 중단된 시험입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>다만 두 가지를 구분하세요. Cairns가 쓴 것은 <b>제형이 다른 그냥 니클로사마이드</b>이고 표본도 73명으로 작습니다. “차이를 발견하지 못했다”와 “효과가 없다고 증명됐다”는 다릅니다. 이 논문이 Cairns와 자기 결과를 대비시키는 것(“제형이 달랐기 때문이다”)은 가능한 해석이지만, 두 시험을 직접 비교한 실험은 아닙니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">IC<sub>50</sub> ~100, IC<sub>100</sub> ~300 ng/mL는 어디서 온 숫자인가?</p>
+          <p class="a">이 임상에서 직접 잰 값이 아닙니다. 2020년 세포실험인 Jeon et al.(참고문헌 12)에서 온 수치로, IC<sub>50</sub> 약 0.28 µM(~100 ng/mL), IC<sub>100</sub> 약 1 µM(~300 ng/mL)입니다. “사람 혈중 농도가 IC<sub>50</sub>을 넘었다”는 문장은 정확히는 “사람 혈중 농도가, 세포 배양에서 바이러스를 절반 막았던 농도를 넘었다”는 뜻입니다. 세포 접시와 사람 몸 사이에는 여전히 거리가 있습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">같은 연구팀의 이전 논문이 인용의 중심인가?</p>
+          <p class="a">이 임상의 뿌리는 같은 연구실(INML)의 2021년 논문들입니다. 참고문헌 27(하이드로탈사이트 경구제 2021), 28(점토 경구제 2021), 29(주사제 2021), 32(Small 2024)가 모두 같은 흐름입니다. 제형팀(유승진, 최고은, 레지놀드, 최진호)이 이 임상의 공저자로 그대로 들어와 있고, 임상 연구자는 6개 대학병원 감염내과 의사들입니다. 자기 팀의 전임상 결과를 사람이 먹는 약의 임상으로 연결한 것 자체는 자연스러운 연구 흐름이지만, “독립적인 여러 팀이 확인했다”가 아니라 “한 팀의 흐름이 여기까지 왔다”로 읽는 것이 정확합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">1차 평가지표가 사전에 등록된 그대로인가?<span class="verdict na">확인 불가</span></p>
+          <p class="a">이 페이지 작성 과정에서 CRIS 등록 기록(KCT0007307)을 직접 열어 사전 등록 내용과 대조하지는 못했습니다. 그래서 “등록된 평가지표가 출판된 평가지표와 같은지”는 <b>확인 불가</b>로 적습니다. 논문에서 확인되는 사실은 두 가지입니다. 등록번호 KCT0007307이 논문에 적혀 있다는 것, 그리고 통계분석계획서(SAP v2.0)가 눈가림 해제(2023년 2월 22일) 하루 전인 2023년 2월 21일에 승인됐고 눈가림 상태 자료 검토 회의가 2023년 1월 31일에 있었다는 것입니다. 분석계획이 결과를 보기 전에 확정됐다는 점은 긍정적이지만, 그 승인 주체가 후원사(현대바이오)였다는 점은 1단계에서 본 대로 함께 기억할 부분입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>효과가 없었던 실험은 어디에 있는가?</h2>
+          <p class="step-q">출판 편향 — 안 된 결과도 문헌에 남아 있는가, 다른 팀이 재현했는가.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">같은 약으로 실패한 기록이 출판돼 있나?<span class="verdict ok">남아 있음</span></p>
+          <p class="a">있습니다. ① Cairns 2022 — 그냥 니클로사마이드의 사람 임상이 유의한 결과를 내지 못했고 정식 출판됐습니다. ② 2018년 전립선암 임상(NCT02532114) — 혈중 농도 부족으로 이어진 실패 기록이 출판돼 있습니다. 이 논문은 두 기록을 모두 인용하고 출발합니다. 자기 약의 불리한 과거를 숨기지 않고 인용한 점은 공정합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">다른 연구팀이 재현했나?<span class="verdict warn">아직 없음</span></p>
+          <p class="a">CP-COV03의 사람 임상 결과를 다른 팀이 독립적으로 재현한 보고는 아직 없습니다. 이 논문이 이 제형의 <b>첫 번째 무작위 임상시험</b>이기 때문입니다. “첫 RCT에서 긍정 신호”와 “여러 팀이 반복 확인한 결과”는 무게가 다릅니다. 논문에 따르면 3상이 계획 중이며, 추적 기간을 28일로 연장할 예정입니다. 재현과 확증은 그 단계에서 나올 이야기입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문 안에서도 “안 된 결과”는 숨김없이 나와 있나?</p>
+          <p class="a">상당 부분 그렇습니다. ITT 비유의, 고용량 비유의, 중증 진행 차이 없음이 본문에 모두 적혀 있습니다. 문제는 결과가 숨겨진 것이 아니라, <b>초록이 그중 유리한 부분(PPS)만 골라 단언했다</b>는 데 있습니다(2단계). 본문을 끝까지 읽는 독자와 초록·보도만 보는 독자가 서로 다른 논문을 읽게 되는 구조입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 데이터의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“특정 조건에서 신호가 보였다”에서 “치료 옵션이다”로 건너뛰지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문이 실제로 보여준 범위는?</p>
+          <p class="a">정확히 적으면 이렇습니다. “<b>경증~중등증 코로나19</b>에 걸린, <b>오미크론 시기</b>의, <b>백신을 접종한 한국 성인</b>이, <b>증상 발생 5일 이내</b>에 시작해 <b>저용량 300 mg/일을 5일간</b> 먹었을 때, 프로토콜을 지킨 집단에서는 증상 호전이 빨랐고 16시간 시점 바이러스 양이 줄었으며, 28일 추적에서 중대한 이상반응은 없었다.” 이 문장을 벗어나는 모든 주장 — 중증 치료, 예방, 다른 변이, 미접종자, 한국 외 인구, 암, 장기 효과 — 은 이 논문의 범위 밖입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">초록의 “안전하고 효과적인 치료 옵션”은 적절한 표현인가?<span class="verdict warn">큰 말</span></p>
+          <p class="a">초록은 이 약을 “safe and effective therapeutic option(안전하고 효과적인 치료 선택지)”이라고 부릅니다. 그러나 근거는 2상 1편, 300명, 28일 추적이고, 전체 분석(ITT)에서는 1차 평가지표가 유의하지 않았습니다. 안전성도 “300명·28일에서 중대한 이상반응이 없었다”까지가 사실이며, 드문 부작용이나 장기 안전성은 이 규모로 알 수 없습니다. “가능성을 보인 후보”와 “치료 옵션” 사이에는 3상이라는 다리가 아직 놓이지 않았습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">① 담당 의사에게 “니클로사마이드 나노하이브리드의 2상 결과가 나왔고, PPS에서는 유의했지만 ITT에서는 유의하지 않았다”고 등급과 한계를 함께 알리기, ② 3상 진행 상황과 독립 재현 소식을 추적하기, ③ 커뮤니티에 공유할 때 반드시 🟩 임상시험(2상) 등급과 “ITT 비유의”를 함께 붙이기. 반대로 하지 말아야 할 일도 분명합니다. <b>이 논문으로 복용량이나 복용 일정을 정하지 않습니다.</b> 이 임상은 코로나19 경증 환자의 이야기이며, 암 치료에 대한 근거는 이 논문 어디에도 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 더 엄격하게.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 이 임상은 구제약(해열제 등) 사용을 허용했지만 군 간 차이가 없었고, 다른 항바이러스제는 제외했습니다. 통제된 시험이 이 질문에 답하는 방식입니다. 반대로 회원 개인의 복용 경험담에는 이 통제가 없습니다. 함께 쓴 약이 무엇인지 모르는 경험담을 이 임상과 같은 무게로 놓지 마세요.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 논문은 수치·조건·분석 집단이 모두 기록돼 있어, 초록의 과장을 본문으로 잡아낼 수 있었습니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 날짜와 수치가 있는 기록만이 검증 가능합니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 이 임상은 후원사가 개발사이고 그 회사 직원이 공저자입니다. 이 결과를 퍼뜨리는 채널이 회사 홍보나 제품 판매와 연결돼 있다면, 같은 질문을 공유자에게도 던지세요. 반대로 우리 커뮤니티가 이 약에 호의적이라는 것 자체도 하나의 기울어짐입니다.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — 이 시험에서는 ITT 참가자의 43.7%가 14일 안에 지속 호전에 도달하지 못했고, 그 숫자가 본문에 그대로 남아 있습니다. “빨리 나은 사람” 이야기만 모으면 이 43.7%가 사라집니다. 세는 방식이 곧 정직함입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“2상 1편이고 ITT도 유의하지 않은데 후원사 돈까지 받았다”는 지적, 맞는 부분은?</p>
+          <p class="a">사실관계로는 맞습니다. 2상 1편인 것, ITT에서 유의하지 않은 것, 현대바이오사이언스가 연구비를 낸 것 — 셋 다 원문에 있는 사실이고, 이 페이지도 같은 문장을 씁니다. 다만 거기서 “그러니 무시해도 된다”로 건너뛰는 것은 또 다른 비약입니다. PPS와 mITT-1·2에서 일관되게 같은 방향의 결과가 나왔고, 바이러스 감소와 약동학이 서로 맞물리며(노출량–바이러스 감소 상관), 중대한 이상반응이 없었다는 것도 사실이기 때문입니다. 특허가 끝난 약은 대규모 임상이 쌓이기 어렵고 느리다는 사정도 함께 기억할 가치가 있습니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>그래서 이 논문에 대한 정확한 태도는 “입증됐다”도 “무시해도 된다”도 아닙니다. <b>3상과 독립 재현을 기다리며, 등급을 정확히 붙여서 말하는 것</b> — 🟩 임상시험이지만 2상 1편, 1차 지표는 PPS에서만 유의, 후원사 자금 — 이 세 가지를 결과와 항상 함께 적는 것이 이 틀의 결론입니다.</div>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>2021년 쥐 논문 3편이 “혈중 농도라는 벽” 앞에서 멈춰 있었다면, 이 논문은 그 벽을 사람에서 처음 넘은 기록입니다. 저용량 C<sub>max</sub> 285 ng/mL, 16시간 바이러스 −56.7%, PPS 증상 호전 9.0일 vs 13.0일(p=0.0083), 중대한 이상반응 0건 — 전임상의 약속이 사람 데이터로 이어진 것은 분명한 진전입니다.</p>
+        <p>그러나 전체를 세는 ITT에서는 1차 평가지표가 유의하지 않았고, 고용량은 MgO 교란 속에 사라졌으며, 초록은 본문보다 크게 말합니다. 후원사가 자금을 대고 직원이 공저자로 참여한 구조도 결과와 함께 기억해야 합니다.</p>
+        <p><b>한 줄로:</b> 🟩 임상시험(2상)까지 올라온, 진짜 진전이자 아직 미완성인 결과입니다. 희망의 근거로 쓰되, 복용의 근거로 쓰지는 마세요. 다음 확인 지점은 3상과 독립 재현입니다.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료는 계속 받을 생각입니다. 니클로사마이드 나노하이브리드의 2상 임상 결과를 읽었는데, 프로토콜 준수군에서는 유의했지만 전체 분석에서는 유의하지 않았다는 한계까지 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “이 약의 3상이 진행 중인지, 제 현재 치료나 복용 중인 약과 상호작용할 위험은 없는지 아시나요?”</li>
+          <li><b>정하기:</b> “후속 결과(3상, 독립 재현)가 나오면 어떤 소식이 있을 때 다시 여쭤보면 좋을까요?”</li>
+        </ol>
+      </div>
+
+      <!-- ================= 함께 읽기 ================= -->
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 논문 3편과 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문 3편의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>② 하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — 쥐에서 혈중 농도를 올린 경구 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Kim JH, Kym S, Kim SW, Park DW, Kwon KT, Seo JW, Yu S, Choi G, Rejinold NS, Choy JH, Jin GW, Choi JY, et al. A randomized, double-blind, placebo-controlled trial of niclosamide nanohybrid for the treatment of patients with mild to moderate COVID-19. Nature Communications 2025;16:7084. <a href="https://doi.org/10.1038/s41467-025-62423-4" target="_blank" rel="noopener">doi.org/10.1038/s41467-025-62423-4</a> · PMID 40750596 · 임상시험 등록 KCT0007307. (이 페이지의 모든 수치는 원문에서 직접 대조했습니다. CRIS 사전 등록 기록과의 대조는 직접 열지 못해 확인 불가로 표시했습니다.)</li>
+          <li>Cairns DM et al. A Phase 2 Study of Niclosamide in Patients with Mild to Moderate COVID-19. JAMA Network Open 2022;5(2):e2144942. <a href="https://doi.org/10.1001/jamanetworkopen.2021.44942" target="_blank" rel="noopener">doi.org/10.1001/jamanetworkopen.2021.44942</a> · 임상시험 등록 NCT04399356.</li>
+          <li>Jeon S et al. Identification of Antiviral Drug Candidates against SARS-CoV-2 from FDA-Approved Drugs. Antimicrob Agents Chemother 2020;64:e00819-20 — IC<sub>50</sub>/IC<sub>100</sub> 세포 기준선의 출처(본 논문 참고문헌 12).</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다. 이 논문은 코로나19에 대한 임상시험이며, 암에 대한 근거는 포함하고 있지 않습니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — 2025년 사람 임상 (CP-COV03)</footer>
+
+    </main>
+  </body>
+</html>
