@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Rejinold, Jin, Choy, Nano Letters 2025 뼈 표적 전립선암 나노하이브리드 제안 논문(관점/제안, 새 실험 없음)을 '논문 비판적 읽기 7단계(실험논문용)'로 읽은 페이지. 근거 등급 🟥 전임상 — 가설 단계 제안입니다." />
+    <meta name="keywords" content="니클로사마이드, 전립선암, 뼈 전이, 나노하이브리드, CP-COV03, 논문 비판적 읽기, 전임상, 관점 논문, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>니클로사마이드 뼈 표적 전립선암 제안 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      /* ---------- header ---------- */
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      /* ---------- summary box ---------- */
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 10px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 8px; }
+      .summary ol{ margin:0; padding-left:22px; }
+      .summary li{ font-size:15.5px; line-height:1.65; margin:7px 0; }
+      .summary li b{ color:var(--ink); }
+
+      /* ---------- steps ---------- */
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+      .unknown{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; background:var(--amber-soft); color:var(--amber); margin-left:6px; vertical-align:2px; }
+
+      /* ---------- tables & chart ---------- */
+      .tbl-scroll{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.chart{ margin:16px 0 6px; }
+      figure.chart figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      .bar-row{ display:grid; grid-template-columns:150px 1fr 56px; gap:8px; align-items:center; margin:7px 0; font-size:13.8px; }
+      .bar-row .lbl{ color:var(--ink-soft); line-height:1.4; }
+      .bar-track{ background:var(--wash2); border-radius:6px; height:20px; position:relative; }
+      .bar-fill{ height:100%; border-radius:6px; background:#7d94b5; }
+      .bar-fill.direct{ background:var(--green); }
+      .bar-fill.bone{ background:#5b8a72; }
+      .bar-fill.other{ background:#c08a3e; }
+      .bar-fill.review{ background:#7d94b5; }
+      .bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; font-size:13.5px; }
+
+      /* ---------- logic chain diagram ---------- */
+      figure.chain{ margin:16px 0 6px; }
+      figure.chain figcaption{ font-weight:800; font-size:15px; margin-bottom:10px; }
+      .chain-flow{ display:flex; align-items:stretch; gap:0; flex-wrap:nowrap; }
+      .chain-box{ flex:1 1 0; border:1.5px solid var(--line-strong); border-radius:10px; padding:10px 10px; font-size:13.8px; line-height:1.5; background:var(--wash); }
+      .chain-box b{ display:block; font-size:14.5px; margin-bottom:3px; }
+      .chain-box.last{ border-style:dashed; border-color:var(--amber); background:var(--amber-soft); }
+      .chain-arrow{ flex:0 0 auto; align-self:center; padding:0 6px; color:var(--ink-faint); font-size:18px; font-weight:800;
+        display:flex; flex-direction:column; align-items:center; line-height:1.25; }
+      .chain-arrow .hyp{ font-size:11.5px; font-weight:800; color:var(--amber); white-space:nowrap; }
+      .chain-arrow .arr{ display:inline-block; }
+      .chain-note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:10px 0 0; }
+
+      /* ---------- conclusion / clinic ---------- */
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      /* ---------- links & footer ---------- */
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .bar-row{ grid-template-columns:118px 1fr 48px; font-size:12.8px; }
+        th,td{ padding:8px 7px; }
+        .chain-flow{ flex-direction:column; }
+        .chain-arrow{ flex-direction:row; gap:6px; padding:6px 0; }
+        .chain-arrow .arr{ transform:rotate(90deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>뼈로 가는 전립선암, 나노하이브리드로 막을 수 있을까 — 제안 논문 읽기</h1>
+      <p class="orig-title">“A Strategic Antimetastatic Solution for Bone-Targeting Prostate Cancer via Nanoengineered Niclosamide”</p>
+      <p class="meta"><b>저자</b> N. Sanoj Rejinold, 진근우(Geun-woo Jin), 최진호(Jin-Ho Choy, 교신저자)</p>
+      <p class="meta"><b>연구실</b> 단국대학교 지능형 나노하이브리드 연구실(INML) · 현대바이오사이언스 R&amp;D센터</p>
+      <p class="meta"><b>저널</b> Nano Letters 2025;25(30):11515–11519 · 2025년 7월 14일 출판 · 동료심사 논문 · 오픈 액세스(CC-BY-NC-ND 4.0) · 5쪽 · 참고문헌 35편</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1021/acs.nanolett.5c02826" target="_blank" rel="noopener">doi.org/10.1021/acs.nanolett.5c02826</a> · PMID 40657731</p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 가설 단계</span>
+        <span class="badge paper2">관점/제안 논문 — 새 실험 없음</span>
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <ol>
+          <li>이 논문은 실험 논문이 아니라 <b>제안(관점, Perspective) 논문</b>입니다. 새 실험도, 새 데이터도 없습니다.</li>
+          <li>제안: 니클로사마이드를 뼈에 달라붙는 나노입자에 실어 전립선암의 뼈 전이를 막자는 것.</li>
+          <li>근거는 니클로사마이드의 다중 경로 억제(AR-V7, Wnt, STAT3 등)와 팀의 나노제형 연구인데, 표 1의 근거 대부분은 전립선암이 아닌 다른 암·질환에서 빌려온 것입니다.</li>
+          <li>뼈 표적 설계(비스포스포네이트 결합 등)는 아직 만들어지지도, 동물에서 시험되지도 않았습니다. 검증은 앞으로 할 일이라고 논문 스스로 적고 있습니다.</li>
+          <li>사람 근거는 작은 1상 임상 9명(개량 제형+아비라테론)뿐이고, 정작 실패한 2018년 표준 니클로사마이드 전립선암 임상은 이 논문에 언급이 없습니다.</li>
+        </ol>
+      </div>
+
+      <figure class="chain">
+        <figcaption>그림 1. 이 논문이 제안하는 논리 사슬 — 마지막 단계는 아직 가설입니다</figcaption>
+        <div class="chain-flow">
+          <div class="chain-box"><b>니클로사마이드의 다중 경로 억제</b>AR-V7, Wnt, STAT3 등 여러 신호 경로를 세포 실험에서 조절 (대부분 다른 암·질환 근거)</div>
+          <div class="chain-arrow" aria-hidden="true"><span class="arr">→</span></div>
+          <div class="chain-box"><b>나노제형으로 뼈 표적</b>비스포스포네이트 등을 붙여 뼈에 달라붙게 설계 — 아직 만들어지지 않은 제형</div>
+          <div class="chain-arrow" aria-hidden="true"><span class="hyp">가설</span><span class="arr">→</span></div>
+          <div class="chain-box last"><b>뼈 전이 억제</b>동물·사람 어디에서도 시험된 적 없음</div>
+        </div>
+        <p class="chain-note">첫 상자에서 두 번째 상자로 가는 것도 설계 단계이고, 두 번째에서 세 번째로 가는 화살표는 검증되지 않은 가설입니다.</p>
+      </figure>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">세포실험인가, 동물실험인가, 사람 임상인가? 돈과 이해충돌은?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a">이 논문은 <b>관점/제안(Perspective) 논문</b>입니다. 동료심사 학술지 Nano Letters(미국화학회, ACS)에 게재됐지만, 새 실험은 없습니다. 논문의 Data Availability 항목에는 “모든 데이터는 이 원고 안에 있다”고 적혀 있는데, 이는 곧 새 데이터가 없다는 뜻입니다. 근거 등급은 <b>🟥 전임상 — 가설 단계</b>입니다.</p>
+          <p class="a">투고 일정은 2025년 5월 27일 접수, 7월 6일 수정, 7월 8일 게재 승인, 7월 14일 출판입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">저자는 누구인가?</p>
+          <p class="a">Sanoj Rejinold N(단국대학교 INML), 진근우(현대바이오사이언스 R&amp;D센터), 최진호(교신저자, 단국대학교 INML + 대한민국학술원) 세 사람입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">한국연구재단(NRF) 과제 2건(RS-2023-00245466, RS-2023-00242339)입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict warn">주의</span></p>
+          <p class="a">논문은 “The authors declare no competing financial interest(이해충돌 없음)”라고 신고했습니다.</p>
+          <p class="a">그러나 공저자 진근우는 니클로사마이드 제제 CP-COV03(제프티)의 제조사인 <b>현대바이오사이언스 소속</b>입니다. 비재무적 이해충돌도 있습니다. 이 팀 전체의 연구 프로그램이 니클로사마이드 나노하이브리드에 걸려 있고, 이 제안 논문은 그 프로그램의 다음 단계를 정당화하는 글입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>신고가 거짓이라는 뜻이 아닙니다. 다만 “이해충돌 없음”이라는 신고와 “저자 중 한 명이 관련 제조사 소속이고, 팀 전체의 연구 프로그램이 이 약에 걸려 있다”는 사실은 함께 기억할 맥락입니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">인용은 얼마나 자기 팀 것인가?</p>
+          <p class="a">참고문헌 35편 중 <b>10편이 같은 팀의 논문</b>(참고문헌 6–10, 20–23, 34)입니다. 제안의 뼈대가 자기 팀의 이전 연구 위에 서 있다는 뜻입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">철회나 정정 공지는?</p>
+          <p class="a">원문 PDF를 받은 시점(2026년 12월 6일)까지 공지 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">수치와 표현을 나눠 봅니다. “~할 수 있다”가 “~한다”로 바뀌지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문의 숫자는 어디서 왔나?</p>
+          <p class="a">이 논문에는 <b>새 실험 수치가 없습니다</b>. 나오는 숫자는 모두 다른 논문에서 빌려온 것입니다(예: 4800 mg/일, 9명 임상). “이 논문이 측정했다”고 말할 수 있는 수치는 하나도 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표현이 수치를 앞지른 곳은?<span class="verdict warn">주의</span></p>
+          <p class="a">초록의 표현은 조심스럽습니다. “we propose(제안한다)”, “hypothesizing(가정하면)”, “could(~할 수 있다)”. 그런데 결론은 “scientifically compelling and translationally viable strategy(과학적으로 설득력 있고 임상 전환이 가능한 전략)”라고 단언에 가깝습니다. 이 결론은 저자들의 <b>평가</b>이지, 실험 결과가 아닙니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 1은 어떻게 읽어야 하나?</p>
+          <p class="a">표 1의 제목은 “진행성 전립선암과 뼈 전이에서의 니클로사마이드”입니다. 그런데 각 행의 효과(“전이를 억제한다”, “뼈를 보존한다”)는 대부분 <b>다른 암·질환에서 나온 전임상 결과</b>를 옮긴 것입니다. 표만 보면 이미 전립선암 뼈 전이에서 증명된 것처럼 보이지만, 그렇지 않습니다. 자세한 감사 결과는 4단계에 있습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">사소하지만 어긋난 곳은?</p>
+          <p class="a">서론에 나오는 Notch 경로는 표 1에 행이 없습니다. 사소한 어긋남이지만 적어 둡니다. 그리고 본문의 may / expected to / could 같은 조심스러운 표현이 공유되면서 “~한다”로 바뀌지 않도록 주의하세요.</p>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>실험 조건이 사람에게 옮겨질 수 있는가?</h2>
+          <p class="step-q">이 논문에는 실험이 없습니다. 그래서 아래 질문은 논문이 인용하는 근거와, 논문이 제안하는 제형에 적용합니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">제안된 뼈 표적 제형은 존재하는가?<span class="unknown">확인 불가 — 아직 존재하지 않는 제형</span></p>
+          <p class="a">아직 <b>만들어진 적이 없습니다</b>. 논문이 제안하는 것은 비스포스포네이트·테트라사이클린 유도체·하이드록시아파타이트 결합 펩타이드를 접합하고, 산성인 종양 환경에서 약이 방출되게 하는 설계입니다. 입자 크기, 결정형, 제형, 약동학 데이터가 없습니다. 그래서 결정형·제형에 대한 질문의 답은 “확인 불가 — 아직 존재하지 않는 제형”입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">농도는 현실적인가?</p>
+          <p class="a">이 논문은 뼈 전이 기전이 사람 혈중 농도에서 일어나는지를 따지지 않습니다. 맥락이 되는 검증된 사실은 이렇습니다. CP-COV03 사람 임상에서 최고 혈중 농도는 저용량 285.25 ng/mL, 고용량 389.90 ng/mL이었고, 니클로사마이드의 시험관 내 IC<sub>50</sub>은 약 0.28 µM(약 100 ng/mL)입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>분자량 327.12로 환산하면 285–390 ng/mL은 약 0.9–1.2 µM입니다. 시험관 농도와 사람 혈중 농도가 비슷한 크기라는 점은 고무적이지만, 뼈 조직 안에서 그 농도가 나오는지, 뼈 전이 기전이 그 농도에서 일어나는지는 검증되지 않았습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">투여 경로와 몸속 여정은?</p>
+          <p class="a">니클로사마이드의 낮은 흡수율이 이 논문의 출발점인데, 뼈 표적 제형이 흡수·분포·뼈 도달을 실제로 개선한다는 데이터는 없습니다. 설계가 존재하지 않으므로 당연한 일이지만, “뼈에 잘 갈 것”이라는 기대와 “뼈에 갔다는 데이터”는 다른 이야기입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">대조군은 있는가?</p>
+          <p class="a">이 논문에는 실험이 없어 대조군도 없습니다. 인용된 Parikh 2021 임상은 단일군·공개(open-label)·9명입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>단일군·공개·9명 설계에서는 PSA 반응이 니클로사마이드 때문인지, 함께 쓴 아비라테론 때문인지 구분할 수 없습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">측정 지표는 정해져 있나?</p>
+          <p class="a">이 논문에는 평가지표가 없습니다. 제안이 성공하려면 뼈 전이 평가지표(골격 관련 사건, 뼈 병변 영상)가 필요하지만, 아직 정의·시험된 바 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">이 페이지의 핵심입니다. 제안 논문은 인용이 전부이므로, 인용이 문장을 받쳐주는지 하나씩 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">어긋난 인용 ① — CXCR4/RANKL 문장<span class="verdict bad">뒷받침 못 함</span></p>
+          <p class="a">본문에는 “니클로사마이드가 CXCR4 매개 이동과 RANKL 유도 NF-κB/MAPK 신호를 억제해 뼈 친화적 전이 틈새를 무너뜨린다”는 문장이 있고, 거기에 참고문헌 14가 붙어 있습니다.</p>
+          <p class="a">그런데 참고문헌 14(Kim et al., Cell Death &amp; Disease 2021)는 <b>비소세포폐암 세포(A549, H460)의 방사선 저항성</b>에서 CXCR4/STAT3/Slug 축을 다룬 논문으로, 니클로사마이드도, RANKL도, 전립선암도, 뼈도 나오지 않습니다. 이 인용은 그 문장의 니클로사마이드 주장을 뒷받침하지 못합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 1의 근거 12개 행은 어디서 왔나?</p>
+          <figure class="chart">
+            <figcaption>그림 2. 표 1 인용 감사 — 12개 행의 출처 분류</figcaption>
+            <div class="bar-row"><span class="lbl">전립선암 직접 근거</span><div class="bar-track"><div class="bar-fill direct" style="width:8.3%"></div></div><span class="val">1개</span></div>
+            <div class="bar-row"><span class="lbl">뼈 관련 근거</span><div class="bar-track"><div class="bar-fill bone" style="width:8.3%"></div></div><span class="val">1개</span></div>
+            <div class="bar-row"><span class="lbl">다른 암종에서 빌려옴</span><div class="bar-track"><div class="bar-fill other" style="width:41.7%"></div></div><span class="val">5개</span></div>
+            <div class="bar-row"><span class="lbl">암 아닌 질환에서 빌려옴</span><div class="bar-track"><div class="bar-fill other" style="width:16.7%"></div></div><span class="val">2개</span></div>
+            <div class="bar-row"><span class="lbl">리뷰(원자료 아님)</span><div class="bar-track"><div class="bar-fill review" style="width:25%"></div></div><span class="val">3개</span></div>
+            <p class="note">표 1의 12개 행 중 전립선암에서 직접 나온 근거는 1개뿐입니다. 나머지는 다른 암, 암이 아닌 질환, 또는 리뷰에서 가져온 것입니다.</p>
+          </figure>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 1. 표 1의 행별 출처</caption>
+              <thead><tr><th>분류</th><th>표 1의 효과</th><th>실제 출처</th></tr></thead>
+              <tbody>
+                <tr><td><b>전립선암 직접 (1)</b></td><td>AR-V7 분해</td><td>참고문헌 19, Liu et al., Clin Cancer Res 2014 — 엔잘루타마이드 내성 전립선암 세포, 시험관 내</td></tr>
+                <tr><td><b>뼈 관련 (1)</b></td><td>파골세포 생성 억제</td><td>참고문헌 31, Cheon et al., 2016 — RANKL 유도 파골세포 형성 억제(세포) + LPS 유발 골손실 생쥐 모델. 암 전이가 아니라 염증성 골손실 모델</td></tr>
+                <tr><td rowspan="5"><b>다른 암종 (5)</b></td><td>Wnt 억제</td><td>구강 편평세포암 (참고문헌 24, 2018)</td></tr>
+                <tr><td>미토콘드리아 탈커플링</td><td>신경모세포종 (참고문헌 27, 2023)</td></tr>
+                <tr><td>EMT 차단</td><td>HER2+ 유방암 (참고문헌 28, 2016)</td></tr>
+                <tr><td>CAF 조절</td><td>췌장암 나노입자 (참고문헌 29, 2025)</td></tr>
+                <tr><td>자가포식 억제</td><td>대장암 (참고문헌 32, 2019)</td></tr>
+                <tr><td rowspan="2"><b>암 아닌 질환 (2)</b></td><td>STAT3 억제</td><td>켈로이드 (참고문헌 25, 2024 — 피부 질환, 암이 아님)</td></tr>
+                <tr><td>대식세포 재프로그래밍</td><td>폐동맥 평활근세포 (참고문헌 30, 2025)</td></tr>
+                <tr><td rowspan="3"><b>리뷰 (3)</b></td><td>NF-κB 억제</td><td>리뷰 (참고문헌 26)</td></tr>
+                <tr><td>mTOR 억제</td><td>리뷰 (참고문헌 33)</td></tr>
+                <tr><td>나노 시너지</td><td>팀 자신의 롱코비드 리뷰 (참고문헌 34)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="qa">
+          <p class="q">제대로 된 인용도 있나?<span class="verdict ok">있음</span></p>
+          <p class="a">있습니다. CXCL12/CXCR4가 전립선암 뼈 전이를 이끈다는 참고문헌 13(Sun et al., 2005 — 전립선암 생체 내 연구), AR-V7이 거세저항성 전립선암 전이를 이끌고 뼈 병변을 만든다는 참고문헌 18(Han et al., J Clin Invest 2024)은 문장을 제대로 받쳐줍니다. 문제는 인용 전부가 아니라, 핵심 주장 몇 곳에서 인용이 어긋나 있다는 점입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“전이 부위로의 전달이 입증됐다”는 문장의 근거는?<span class="verdict warn">주의</span></p>
+          <p class="a">본문은 “LDH, 고분자 나노겔, 메조포러스 실리카가 전이 틈새로의 지속 전달에 효과적이다”는 취지로 쓰고 참고문헌 8, 20–23을 붙입니다. 그런데 그 근거는 <b>코로나·뎅기 제형 논문들</b>이지, 뼈 전이 연구가 아닙니다. 전달이 입증된 것은 바이러스 제형에서의 이야기입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“4800 mg/일까지 잘 견뎠다”는 수치의 출처는?<span class="verdict warn">주의</span></p>
+          <p class="a">“하루 최대 4800 mg(1600 mg 1일 3회)까지 용량 제한 독성 없이 잘 견뎠다”는 문장에는 <b>직접 인용이 없습니다</b>. 같은 단락의 참고문헌 35(Parikh 2021 정식 논문)는 권장 2상 용량을 1200 mg 1일 3회로 정했습니다(9명, 용량 제한 독성 없음). 1600 mg 1일 3회 수치는 2018년 ASCO 초록(6명)에서 나온 것입니다. 즉 “4800 mg/일까지 잘 견뎠다”는 6명짜리 학회 초록에 기대고 있고, 정식 논문의 권장 용량은 그보다 낮습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>효과가 없었던 실험은 어디에 있는가?</h2>
+          <p class="step-q">출판 편향 — 좋아진 이야기만 모이면 그림이 기울어집니다. 빠진 실패 사례를 찾습니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문에서 빠진 실패 사례는?<span class="verdict bad">언급 없음</span></p>
+          <p class="a"><b>2018년 Schweizer 임상(NCT02532114, PLoS One 2018)</b>입니다. 표준 니클로사마이드 + 엔잘루타마이드를 거세저항성 전립선암 환자에게 썼는데, 혈중 최고 농도가 35.7–182 ng/mL에 그쳐 치료 수준에 못 미쳤고, PSA 감소가 없어 조기 종료됐습니다. 이 논문이 다루는 바로 그 질병에서 나온 직접적인 실패 사례인데, 이 논문에는 언급이 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">인용된 긍정 사례 Parikh 2021은 어떻게 읽어야 하나?</p>
+          <p class="a">개량 제형 PDMX1001 + 아비라테론 + 프레드니손, 9명, 단일군 연구(Sci Rep 2021, 참고문헌 35)입니다. 8명 중 5명 PSA 반응, 2명 PSA 검출 불가 + 영상 반응이 있었습니다. 그러나 대조군이 없어 아비라테론 효과를 배제할 수 없고, 2상 확장(NCT02807805) 결과는 이 논문에서 다루지 않습니다(2상 결과 존재 여부는 <b>확인 불가</b>).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">제안 자체의 동물 데이터와 재현은?</p>
+          <p class="a">제안된 뼈 표적 설계 자체는 동물 데이터가 없습니다. 논문 스스로 “검증에는 경골 내 주사 모델과 자연 발생 뼈 전이 모델이 필요하다”고 적고 있습니다. 독립 재현도 아직 불가능합니다 — 설계가 존재하지 않으므로 재현할 대상이 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">전체 근거 등급은?</p>
+          <p class="a">🟥 전임상. 제안 자체는 가설 단계입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 데이터의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“제안”에서 “가능한 전략”으로 단계를 건너뛰지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">저자들의 결론은 범위를 지켰나?<span class="verdict warn">반반</span></p>
+          <p class="a">논문 본문은 대부분 조심스럽습니다(“제안한다”, “검증이 필요하다”). 그러나 결론의 “과학적으로 설득력 있고 임상 전환이 가능한 전략”이라는 평가와 표 1의 단정적 표현은 데이터 범위를 넘어섭니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">보여준 것과 보여주지 못한 것은?</p>
+          <p class="a"><b>보여준 것:</b> 니클로사마이드가 여러 경로를 세포·동물에서 조절한다는 것, 팀의 나노제형이 쥐·햄스터에서 혈중 농도를 올렸다는 것. <b>보여주지 못한 것:</b> 전립선암 뼈 전이에 대한 효과(동물·사람 모두), 그리고 뼈 표적 제형의 존재 자체입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">① 진행 중인 관련 임상시험(NCT02807805 등)이 있는지 확인하고 의사에게 물어볼 질문을 정리하기, ② 근거 등급(🟥 전임상·가설 단계)을 붙여 공유하기. 반대로 <b>🟥 단계 결과로 복용량이나 일정을 정하지 않습니다.</b> 논문이 제안하는 도세탁셀·라듐-223 병용도 시험된 적 없는 제안입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 더 엄격하게.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — Parikh 임상의 환자들은 아비라테론+프레드니손이라는 표준치료를 함께 받았습니다. PSA 반응을 니클로사마이드만의 효과로 읽을 수 없습니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — Parikh 임상은 출판된 기록이 있습니다. 그러나 이 제안 논문 자체에는 환자 기록이 없습니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 저자 중 한 명이 현대바이오사이언스 소속이고, 팀 전체가 니클로사마이드 나노하이브리드 프로그램을 이끌고 있습니다. 이 제안 논문은 그 프로그램을 앞으로 끌고 가는 글이기도 합니다.</p>
+          <p class="a"><b>4. 나아지지 않은 사람들도 함께 세고 있는가?</b> — 2018년 실패한 임상(PSA 감소 없음, 조기 종료)이 이 논문에는 없습니다. 좋아진 이야기(Parikh 9명)만 있습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">의료계의 “그냥 관점 논문일 뿐”이라는 지적, 맞는 부분은?</p>
+          <p class="a">맞는 부분이 있습니다. 인정합니다. 이 논문은 새 데이터가 없는 제안 글이고, 치료법이 증명됐다는 식으로 읽으면 안 됩니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>이 논문은 치료법의 증거라기보다, 이 팀의 연구 로드맵으로 읽는 것이 정확합니다. 로드맵으로 읽으면 “다음에 어떤 동물실험이 나와야 하는지”를 알려주는 유용한 문서이고, 증거로 읽으면 과대평가가 됩니다.</div>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>이 논문은 “뼈로 가는 전립선암을 나노 니클로사마이드로 막자”는 잘 짜인 제안서입니다. AR-V7이라는 전립선암 특유의 표적과, 뼈 전이의 악순환이라는 분명한 문제는 설득력이 있습니다. 그러나 표 1의 근거 대부분이 다른 암·질환에서 빌려온 것이고, 뼈 표적 제형은 아직 존재하지 않으며, 같은 질병에서의 실패 사례는 언급되지 않았습니다. 가설 단계(🟥)로 읽되, 앞으로 동물실험 결과가 나오면 그때 다시 평가하면 됩니다.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료는 계속 받을 생각입니다. 전립선암 뼈 전이에 니클로사마이드 나노입자를 쓰자는 제안 논문을 읽었는데, 아직 가설 단계라는 것은 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “니클로사마이드 관련 임상시험이 지금 진행 중인 게 있을까요? 제 현재 치료와 겹치는 부작용 위험은 없을까요?”</li>
+          <li><b>정하기:</b> “만약 동물실험 결과가 나오면, 그때 다시 여쭤봐도 될까요?”</li>
+        </ol>
+      </div>
+
+      <!-- ================= 함께 읽기 ================= -->
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 논문들과 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문 3편의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>논문 ① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>논문 ② 하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — 먹는 약으로 혈중 농도를 올릴 수 있을까</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>논문 ③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025년 300명 임상 7단계 읽기</b><span>Kim et al., Nature Communications 2025 — CP-COV03 무작위 이중맹검 임상</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Rejinold NS, Jin G-W, Choy J-H. A Strategic Antimetastatic Solution for Bone-Targeting Prostate Cancer via Nanoengineered Niclosamide. Nano Letters 2025;25(30):11515–11519. <a href="https://doi.org/10.1021/acs.nanolett.5c02826" target="_blank" rel="noopener">doi.org/10.1021/acs.nanolett.5c02826</a> · PMID 40657731 (이 페이지의 내용은 원문 PDF와 대조했습니다.)</li>
+          <li>Parikh M et al. Phase 1 trial of PDMX1001 (niclosamide) + abiraterone in castration-resistant prostate cancer. Scientific Reports 2021;11:6377. <a href="https://doi.org/10.1038/s41598-021-85969-x" target="_blank" rel="noopener">doi.org/10.1038/s41598-021-85969-x</a> — 본 논문 참고문헌 35.</li>
+          <li>Schweizer MT et al. A phase I study of niclosamide in combination with enzalutamide in men with castration-resistant prostate cancer. PLoS ONE 2018. 임상시험 등록 NCT02532114 — 이 논문에는 언급되지 않은 실패 사례.</li>
+          <li>Kim J-Y et al. Cell Death &amp; Disease 2021;12:48. <a href="https://doi.org/10.1038/s41419-020-03280-5" target="_blank" rel="noopener">doi.org/10.1038/s41419-020-03280-5</a> — 본 논문 참고문헌 14 (비소세포폐암 방사선 저항성 연구).</li>
+          <li>Liu C et al. Clinical Cancer Research 2014;20:3198–3210 — AR-V7 분해 근거, 본 논문 참고문헌 19.</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 — 니클로사마이드 뼈 표적 전립선암 제안 논문</footer>
+
+    </main>
+  </body>
+</html>
