@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Rejinold·Jin·Choy, Small Science 2026 니클로사마이드 팬데믹 대비 리뷰를 '논문 비판적 읽기 7단계(실험논문용)'로 읽은 커뮤니티 브리핑. 새 실험 없는 리뷰 논문이며, 팬데믹 대비 용도로는 전임상 수준, 사람 근거는 코로나19 2상 임상 1건뿐입니다." />
+    <meta name="keywords" content="니클로사마이드, 팬데믹 대비, 광범위 항바이러스, BSA, CP-COV03, XAFTY, 제프티, TRL 7, 32종 바이러스, 논문 비판적 읽기, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>니클로사마이드 팬데믹 대비 리뷰 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      .notice{ border:1px solid #ecd9a8; background:var(--amber-soft); border-radius:var(--radius); padding:16px 18px; margin:20px 0 4px; }
+      .notice h2{ font-size:16.5px; margin:0 0 8px; color:var(--amber); }
+      .notice p{ margin:0 0 7px; font-size:15.3px; line-height:1.68; }
+      .notice p:last-child{ margin-bottom:0; }
+
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 92px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+
+      .tbl-scroll{ margin:14px 0; overflow-x:auto; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.chart{ margin:16px 0 6px; }
+      figure.chart figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      .bar-row{ display:grid; grid-template-columns:132px 1fr 92px; gap:8px; align-items:center; margin:7px 0; font-size:13.8px; }
+      .bar-row .lbl{ color:var(--ink-soft); line-height:1.4; }
+      .bar-track{ background:var(--wash2); border-radius:6px; height:20px; position:relative; }
+      .bar-fill{ height:100%; border-radius:6px; background:#7d94b5; min-width:4px; }
+      .bar-fill.rat{ background:var(--accent); }
+      .bar-fill.human{ background:#c08a3e; }
+      .bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; font-size:13.5px; }
+      .thresh{ display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--ink-soft); margin-top:8px; }
+      .thresh span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:#7d94b5; }
+      .thresh span.rat::before{ background:var(--accent); }
+      .thresh span.human::before{ background:#c08a3e; }
+
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        .bar-row{ grid-template-columns:104px 1fr 78px; font-size:12.8px; }
+        th,td{ padding:8px 7px; }
+        .tbl-scroll th, .tbl-scroll td{ overflow-wrap:anywhere; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>한 약으로 다음 팬데믹까지 막는다? — 니클로사마이드 팬데믹 대비 리뷰 읽기</h1>
+      <p class="orig-title">“Strategic Preparedness of Broad-Spectrum Antivirals for Rapid Response Towards Next Pandemics”</p>
+      <p class="meta"><b>저자</b> N. Sanoj Rejinold, 진근우(Geun-woo Jin), 최진호(Jin-Ho Choy, 교신저자)</p>
+      <p class="meta"><b>소속</b> Rejinold — 단국대학교 지능형 나노하이브리드 연구실(INML) 초청교수 · Jin — 현대바이오사이언스 R&amp;D센터장(논문 안의 저자 소개에 직접 적혀 있음) · Choy — 단국대학교 INML, 교신저자</p>
+      <p class="meta"><b>저널</b> Small Science 2026;6(1):e202500480 · 2026년 1월호 · 접수 2025-08-28, 수정 2025-11-17 · 동료심사 리뷰 논문 · 오픈 액세스(CC BY 4.0)</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1002/smsc.202500480" target="_blank" rel="noopener">doi.org/10.1002/smsc.202500480</a> · PMID 41550857 · PMCID <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12806469/" target="_blank" rel="noopener">PMC12806469</a></p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 팬데믹 대비 용도로는 전임상 수준의 리뷰</span>
+        <span class="badge paper2">리뷰 논문 · 새 실험 없음 · 참고문헌 192편</span>
+        <span class="badge">사람 임상 근거는 코로나19 2상 1건뿐</span>
+      </div>
+
+      <div class="notice">
+        <h2>먼저 분명히 — 이 논문은 실험논문이 아니라 리뷰 논문입니다</h2>
+        <p>이 논문에는 <b>새 실험도, 새 데이터도 없습니다.</b> 기존 연구들을 모아 “나노 제형으로 만든 광범위 항바이러스제를 미리 비축해 두면 다음 팬데믹에 빠르게 쓸 수 있다”는 <b>전략과 주장을 펼치는 글</b>입니다. 전체 9개 절, 참고문헌 192편으로 이뤄져 있습니다.</p>
+        <p>그래서 이 페이지에서는 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 틀을 이렇게 적용했습니다. <b>1단계</b>는 이 글의 종류(리뷰 논문, 새 실험 없음)를 밝히는 단계로, <b>3단계</b>는 이 리뷰 자체의 새 데이터가 아니라 <b>리뷰가 인용한 바탕 근거(underlying evidence)</b>에 적용했습니다. <b>2·4·5·6·7단계</b>는 틀 그대로 적용했습니다.</p>
+        <p>근거 등급은 <b>🟥 전임상</b>입니다. 팬데믹 대비 용도로는 전임상 수준의 리뷰이며, 사람 임상 근거는 코로나19 2상 임상 1건뿐입니다.</p>
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">주장한 것</dt>
+            <dd>새 실험 없이, 나노 제형으로 만든 광범위 항바이러스(BSA)들이 다음 팬데믹에 빠르게 쓸 수 있는 <b>‘비축 가능한 플랫폼’</b>이 된다는 주장의 리뷰입니다. 니클로사마이드 나노하이브리드(NIC–MgO–HPMC, 상표명 XAFTY / CP-COV03)를 가장 성숙한 사례로 내세우며, 기술성숙도 <b>TRL 7</b>에 유일하게 도달했다고 합니다. 그 근거는 코로나19 2상 임상(KCT0007307)입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">정리한 것</dt>
+            <dd>니클로사마이드를 가장 유망한 후보로 꼽는 네 가지 이유(6절)를 정리했습니다. ① 자가포식 유도로 세포실험에서 32종 바이러스에 활성, ② 작용 기전이 여러 개라 내성이 생기기 어려움, ③ 1982년 FDA 승인 구충제로 40년 이상 사람 사용 이력 + CP-COV03 13주 동물 독성 연구에서 이상 없음(참고문헌 140), ④ 저렴하게 대량 생산 가능. 비교 대상인 다른 나노-BSA로는 니타족사나이드(NTZ), 파비피라비르, 렘데시비르, 아연 이오노포어(PBT2), 카모스타트, 조타티핀이 함께 다뤄집니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것</dt>
+            <dd>주요 한계로 꼽힌 원형 니클로사마이드의 낮은 생체이용률을 나노제형으로 극복했다는 주장은, 이 리뷰가 새로 증명한 것이 아닙니다. 인용한 2상 임상의 <b>결과 수치를 단 하나도 보고하지 않았고</b>, 코로나19가 아닌 다른 바이러스에 대한 사람 근거는 없습니다. ‘32종’과 ‘TRL 7’이라는 숫자가 어디에서 왔는지가 이 읽기의 핵심입니다(4단계).</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">리뷰인가, 실험인가? 돈과 이해충돌은?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a"><b>리뷰 논문</b>입니다. 새 실험·새 데이터가 없고, 9개 절과 참고문헌 192편으로 기존 문헌을 엮어 전략을 제안합니다. 동료심사를 거친 정식 출판 논문이며 오픈 액세스(CC BY 4.0)입니다. 팬데믹 대비 용도로 매긴 근거 등급은 <b>🟥 전임상</b>입니다. 사람 임상 근거는 코로나19 2상 임상 1건뿐이기 때문입니다.</p>
+          <p class="a">철회·정정 여부는 이 페이지 작성 시점에 별도로 확인하지 않았습니다(<b>확인 불가</b>로 표기합니다).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">별도의 Funding 항목이 없습니다. Acknowledgements(감사의 글)에 <b>대한민국 학술원 2024 연구참여 지원금</b>만 적혀 있습니다. 회사 연구비가 명시된 곳은 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict warn">주의</span></p>
+          <p class="a">논문은 이해충돌이 없다고 신고했습니다.</p>
+          <blockquote class="paper">
+            <p>“The authors declare no conflict of interest.”</p>
+            <span class="src">— 논문 이해충돌 신고 문구</span>
+          </blockquote>
+          <p class="a">그러나 <b>같은 논문 안의 저자 소개(Biographies)</b>에는 진근우가 <b>현대바이오사이언스 R&amp;D센터장</b>이라고 적혀 있고, 그 회사가 바로 XAFTY/CP-COV03를 만드는 회사입니다. 세 저자 모두 이 제형의 개발·임상과 직접 연결된 연구팀입니다. 돈으로 드러나는 이해충돌은 신고되지 않았지만, 비판적 읽기 틀에서 보는 <b>비재무적 이해충돌</b> — 오랜 공개적 입장과 제품 연계 — 은 분명히 있습니다. 자기 팀이 만든 제품을 “가장 성숙한 사례”로 평가하는 리뷰라는 점을 알고 읽어야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">인용한 임상의 수치는 실제로 보고됐나요? 표현이 데이터를 앞지르지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">2상 임상을 인용하면서 그 결과 수치를 보고했나?<span class="verdict bad">보고 없음</span></p>
+          <p class="a">아니요. 이 리뷰는 2상 임상(참고문헌 65, Kim et al., Nat Commun 2025;16:7084)을 인용하면서도 <b>그 임상의 결과 수치를 단 하나도 보고하지 않습니다.</b> 증상 호전 일수도, ITT(전체 무작위 배정군, 293명) 결과도, PPS(프로토콜 준수군, 227명) 결과도 전혀 없습니다. 있는 것은 “2상 임상이 있으니 TRL 7”이라는 말뿐입니다. 임상의 존재와 임상의 결과는 다른 얘기입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“사람에서 확인됐다”는 문장의 근거는?<span class="verdict bad">인용 어긋남</span></p>
+          <p class="a">3절의 한 문장을 보세요.</p>
+          <blockquote class="paper">
+            <p>“Nanoengineered NIC has shown antiviral efficacy in COVID-19 animal studies and has entered clinical trials involving patients with mild to moderate COVID-19, confirming its antiviral effects.”</p>
+            <span class="src">— 논문 3절 (사람 임상에서 항바이러스 효과를 “확인했다”는 문장)</span>
+          </blockquote>
+          <p class="a">이 문장이 인용하고 있는 것은 참고문헌 61, 즉 <b>Small 2024 — 햄스터 동물실험 논문</b>입니다. 사람 임상 확인이라는 말에 동물실험 논문이 붙어 있습니다. 문장의 앞부분(동물실험)과 뒷부분(사람 임상)이 한 인용으로 묶여 있어, 빠르게 읽으면 사람에서 확인된 것처럼 보입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표현이 데이터의 크기를 앞지른 곳은?</p>
+          <p class="a">초록과 결론에는 “미래 팬데믹 대비의 초석(cornerstone of future pandemic preparedness)”, “신속 배치를 위한 최전선 BSA(frontline BSA for rapid deployment)” 같은 표현이 있습니다. 새 데이터가 없는 리뷰의 표현으로는 큰 말입니다. 이 표현들은 측정된 사실이 아니라 저자들의 <b>주장과 기대</b>로 읽어야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>리뷰가 인용한 바탕 근거는 사람에게 옮겨질 수 있는가?</h2>
+          <p class="step-q">리뷰 논문이므로, 이 단계는 리뷰 자체가 아니라 리뷰가 기대고 있는 근거에 적용합니다.</p>
+        </div></div>
+
+        <figure class="chart">
+          <figcaption>그림 1. 기전 실험 농도 vs 사람이 도달하는 농도 (ng/mL)</figcaption>
+          <div class="bar-row"><span class="lbl">세포실험 IC<sub>50</sub><br>(사스-2, ~0.28 µM)</span><div class="bar-track"><div class="bar-fill" style="width:3.1%"></div></div><span class="val">~100</span></div>
+          <div class="bar-row"><span class="lbl">사람 최고 농도<br>CP-COV03 저용량</span><div class="bar-track"><div class="bar-fill human" style="width:8.7%"></div></div><span class="val">285</span></div>
+          <div class="bar-row"><span class="lbl">사람 최고 농도<br>CP-COV03 고용량</span><div class="bar-track"><div class="bar-fill human" style="width:11.9%"></div></div><span class="val">390</span></div>
+          <div class="bar-row"><span class="lbl">MERS 자가포식<br>기전 실험 농도 (10 µM)</span><div class="bar-track"><div class="bar-fill rat" style="width:100%"></div></div><span class="val">≈3,270</span></div>
+          <div class="thresh"><span>세포 기준선</span><span class="human">사람 수치</span><span class="rat">기전 실험 수치</span></div>
+          <p class="note">막대는 비례 표시입니다. 서로 다른 실험에서 나온 값들이라 직접 비교가 아니라 방향만 보여줍니다 — 대표 기전 실험에 쓴 농도가 사람이 도달하는 농도보다 한 자릿수 높다는 것입니다.</p>
+        </figure>
+
+        <div class="qa">
+          <p class="q">그림 5 — 혈중 농도 곡선과 세포실험 선을 겹친 그림, 어떻게 읽어야 하나?<span class="verdict warn">주의</span></p>
+          <p class="a">그림 5는 사람 혈중 농도 곡선(XAFTY 300/450 mg, 8시간)과 뎅기·지카·SFTSV·HIV·사스-2 변이들의 세포실험 EC<sub>50</sub>/EC<sub>90</sub> 선을 한 그래프에 겹쳐, 혈중 농도가 그 선들 위에 있다고 보여줍니다. 보기에는 설득력 있지만, <b>혈중 농도가 세포실험 기준선 위에 있다는 것은 그 바이러스에 사람에게서 효과가 있다는 뜻이 아닙니다.</b> 혈액 속 전체 약물 농도와 실제로 작용하는 유리 약물은 다르고, 약이 조직까지 도달하는지, 단백질 결합은 어떤지, EC<sub>50</sub>마다 쓰인 세포계가 서로 다른지도 따로 봐야 합니다. 게다가 그림 설명에는 각 EC<sub>50</sub> 선의 원천 문헌이 제시돼 있지 않습니다(<b>확인 불가</b>).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">자가포식 기전의 대표 수치는 사람이 도달하는 농도와 얼마나 차이 나나?</p>
+          <p class="a">기전의 대표 근거는 Gassen et al. 2019(Nat Commun 2019;10:5770, 이 리뷰의 참고문헌 57)입니다. 니클로사마이드는 <b>10 µM</b> 농도에서 MERS-CoV 복제를 48시간에 최대 <b>1,000배</b> 줄였습니다. 그런데 CP-COV03의 사람 최고 혈중 농도는 저용량 285.25 ng/mL, 고용량 389.90 ng/mL입니다(Kim 2025 임상).</p>
+          <div class="ai"><span class="tag">AI 판단</span>농도 환산 계산입니다. 10 µM은 약 3,270 ng/mL에 해당합니다. 사람이 도달하는 최고 농도(285~390 ng/mL)와 비교하면, <b>기전 실험 농도는 사람이 도달하는 농도의 약 8~11배</b>입니다. “세포에서 자가포식으로 바이러스를 줄였다”는 결과와 “사람 몸에서 같은 일이 일어난다” 사이에는 이 농도 간격이 놓여 있습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">“40년 안전성”이라는 말, 그대로 받아도 되나?<span class="verdict warn">범위 확인</span></p>
+          <p class="a">그 40년은 <b>구충제를 1회 복용</b>해 온 이력입니다. 팬데믹 대비 용도처럼 반복해서 먹는 경우의 안전성 근거는 따로 봐야 하는데, 이 리뷰가 드는 것은 CP-COV03의 <b>13주 동물 독성 연구</b>(참고문헌 140, 이상 없음)입니다. <b>사람 장기 복용 안전성 데이터는 없습니다.</b> “오래 써 온 약”과 “이 용법으로 오래 써도 안전하다”는 다른 문장입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">공정하게 봐야 할 강한 부분은?<span class="verdict ok">강점</span></p>
+          <p class="a">NIC–MgO–HPMC는 종이 위의 아이디어가 아니라 <b>실제 제품(CP-COV03)</b>이고, 사람 약동학 데이터가 존재합니다. 이 점은 다른 나노-BSA 후보들과 구별되는 실제 강점입니다. 또 논문은 스스로 한계도 밝혔습니다. <b>MgO 입자 크기를 50 nm 미만으로 엄격히 관리해야</b> 재현성과 규제 표준화가 가능하다는 것입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">바탕 근거가 닿는 범위는 어디까지인가?</p>
+          <p class="a">사람 임상은 딱 이 조건뿐입니다 — 코로나19, 경증~중등증, 오미크론 시기, 백신 접종률이 높은 한국 성인, 5일 복용. <b>뎅기·지카·엠폭스·인플루엔자에 대한 사람 근거는 없습니다.</b> 리뷰의 그림과 표가 보여주는 “여러 바이러스”는 세포실험과 동물실험의 지도이지, 사람 임상의 지도가 아닙니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">이 페이지의 핵심 단계입니다. 숫자 ‘32’와 ‘4배’, 그리고 표 2를 원천까지 따라갑니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">“32종 바이러스”라는 숫자는 어디에서 왔나?<span class="verdict bad">출처에 없음</span></p>
+          <p class="a">본문은 이렇게 씁니다.</p>
+          <blockquote class="paper">
+            <p>“NIC has demonstrated antiviral activity against 32 virus species, including influenza, dengue, Ebola, hepatitis C, Zika viruses, and SARS-CoV-2 [58]”</p>
+            <span class="src">— 논문 본문, 근거로 참고문헌 58을 인용</span>
+          </blockquote>
+          <p class="a">참고문헌 58(Xu et al., ACS Infect Dis 2020;6:909)을 열어 보면, 초록이 드는 바이러스는 SARS-CoV, MERS-CoV, ZIKV, HCV, 사람 아데노바이러스이고, 그림 1이 나열하는 것은 <b>10종</b>(SARS-CoV, MERS-CoV, ZIKV, JEV, HCV, EBOV, 사람 라이노바이러스, CHIKV, 사람 아데노바이러스, EBV)입니다. <b>‘32종’이라는 숫자는 Xu 2020 논문 안에 없습니다.</b></p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 1. ‘32종’ 주장 검증</caption>
+              <thead><tr><th>주장</th><th>인용 문헌 (Xu 2020)</th><th>확인 결과</th></tr></thead>
+              <tbody>
+                <tr><td>“니클로사마이드는 32종 바이러스에 활성을 보였다 [58]”</td><td>초록: SARS-CoV, MERS-CoV, ZIKV, HCV, 사람 아데노바이러스 언급<br>그림 1: 10종 나열</td><td>‘32’라는 숫자 없음. 이 숫자는 이 리뷰 <b>자신의 표 3 집계</b>와 일치함 (아래 AI 판단 참고). 표 3 설명문 자체도 일부는 “기전상 추론(mechanistically inferred)”이며 “포괄적 검증은 아직 진행 중”이라고 적고 있음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ai"><span class="tag">AI 판단</span>집계 방식에 대한 해석입니다. 이 리뷰의 표 3은 33행인데, 인플루엔자 A H1N1/H5N1을 한 종으로 세면 32종이 됩니다. 즉 ‘32종’은 인용 문헌의 숫자가 아니라 <b>이 리뷰가 자기 표를 세어 만든 숫자</b>로 보이며, 그 표 안에는 직접 실험이 아닌 ‘기전상 추론’ 항목도 섞여 있습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">“생체이용률 약 4배”의 실제 출처는?<span class="verdict warn">동물 논문 1편</span></p>
+          <p class="a">3절은 이 주장에 참고문헌 61(Small 2024, 햄스터 약동학)을 답니다. 5.1절은 같은 4배 주장에 참고문헌 65, 76, 80을 달고 있습니다. 하나씩 보면 — 참고문헌 65(2상 임상)는 원형 니클로사마이드 대조군이 없어 4배 주장을 뒷받침할 수 없고, 참고문헌 76은 롱코비드 리뷰이며, 참고문헌 80은 Small 2024와 <b>같은 논문</b>입니다. 결국 4배 수치의 실제 출처는 <b>동물실험 논문 1편</b>뿐입니다. 인용이 세 개 붙어 있다고 근거가 세 개인 것은 아닙니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 2는 자기 안에서 모순되지 않나?<span class="verdict bad">정면 모순</span></p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 2. 표 2의 내부 모순</caption>
+              <thead><tr><th>표 본문 표기</th><th>같은 표의 각주 (b)의 말</th><th>판단</th></tr></thead>
+              <tbody>
+                <tr><td>나노-NTZ: “Phase III (COVID-19)”<br>나노-파비피라비르: “Early Phase II”</td><td>“As of late 2025, no public information is available regarding phase II or phase III clinical trials involving nanoengineered formulations of NTZ or favipiravir for COVID-19. Only their conventional (non-nano) generic oral formulations have advanced to clinical evaluation.”<br>(2025년 말 기준, 나노 제형 NTZ·파비피라비르의 2/3상 임상 정보는 없으며, 임상 평가를 받은 것은 기존 일반 제형뿐이라는 뜻)</td><td><b>정면 모순.</b> 본문은 나노 제형이 3상·2상에 있는 것처럼 적고, 각주는 그런 임상이 없다고 적고 있음</td></tr>
+              </tbody>
+            </table>
+            <p class="note">덧붙이면, 나노-NTZ 임상의 근거로 보이는 참고문헌 88(Martins-Filho et al., Eur J Clin Pharmacol 2022;78:1813)은 나노-NTZ 임상시험이 아니라 <b>기존 NTZ의 체계적 문헌고찰</b>입니다.</p>
+          </div>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 2의 나노-NIC 행 “Phase II/III”는 맞나?<span class="verdict bad">과장</span></p>
+          <p class="a">표 2는 나노-NIC를 “Phase II/III (repurposed)”로 적지만, 유일한 임상시험 KCT0007307은 <b>2상</b>입니다. <b>3상 임상시험은 아직 없습니다.</b> “II/III”라고 쓰면 3상이 진행 중인 것처럼 읽힙니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표끼리도 서로 맞지 않는 곳이 있나?</p>
+          <p class="a">있습니다. 표 2와 표 3의 바이러스 과(family) 목록이 일치하지 않습니다. 표 2의 나노-NIC 행은 Poxviridae를 <b>두 번</b> 적고, ‘hepeviridae’를 소문자로 적었으며, 표 3에 있는 Phenuiviridae와 Hantaviridae가 빠져 있습니다. 큰 주장을 담은 표일수록 이런 편집상의 어긋남은 신뢰를 깎습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">자기 인용은 얼마나 되나?</p>
+          <p class="a">참고문헌 192편 중 <b>17건이 같은 연구팀 논문</b>(고유 논문으로는 14편)입니다. 그중 3편은 두 번씩 인용됐습니다. Small 2024(Choi et al., e2305148)가 참고문헌 61과 80으로 — 61번은 2023년, 80번은 2024년으로 <b>연도까지 다르게</b> 적혀 있습니다. Nano Lett 2024;24:14541은 참고문헌 12와 79로, Nanoscale Horiz 2025;10:460은 참고문헌 68과 78로 중복 인용됐습니다. 자기 연구를 인용하는 것 자체는 자연스럽지만, 중복 인용은 인용 총수를 부풀리고 “여러 근거가 있는 것처럼” 보이게 합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 리뷰의 근거는 무엇이 고유하고, 무엇이 빌려온 틀인가?</p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 3. 니클로사마이드 고유 근거 vs 빌려온 틀</caption>
+              <thead><tr><th>니클로사마이드 고유 근거</th><th>빌려온 틀 (일반론)</th></tr></thead>
+              <tbody>
+                <tr><td>세포실험에서 다수 바이러스에 대한 활성 보고<br>햄스터 코로나19 동물실험<br>사람 코로나19 2상 임상 1건 (KCT0007307)</td><td>BSA 일반론 — 파비피라비르·렘데시비르·NTZ 등 다른 약물들의 사례<br>나노제형의 일반 원리<br>정책·지속가능성 논의</td></tr>
+              </tbody>
+            </table>
+            <p class="note">리뷰의 분량 대부분은 오른쪽(일반론)이 채우고, 왼쪽(니클로사마이드 고유 근거)은 그보다 훨씬 얇습니다. 읽을 때 이 비율을 기억하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>없었던 실험, 언급되지 않은 실패는 어디에 있는가?</h2>
+          <p class="step-q">리뷰가 고르지 않은 문헌도 근거의 일부입니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">코로나19 말고, 다른 바이러스에 대한 사람 임상이 있나?</p>
+          <p class="a">없습니다. <b>전무합니다.</b> 뎅기·지카·엠폭스·인플루엔자 등 리뷰가 넓게 다루는 바이러스들에 대해, 니클로사마이드 나노제형의 사람 임상 결과는 하나도 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">원형 니클로사마이드의 실패 사례는 언급됐나?<span class="verdict warn">누락</span></p>
+          <p class="a">언급되지 않았습니다. Cairns et al. 2022(원형 니클로사마이드가 증상 기간을 유의하게 줄이지 못한 연구)는 인용돼 있지 않고, 2018년 Schweizer 전립선암 임상(NCT02532114)의 실패도 이 리뷰에서는 언급되지 않습니다. 유리한 문헌만 모인 지도는 실제보다 넓어 보입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 리뷰 스스로 보고하는 다른 약물의 실패가 주는 교훈은?</p>
+          <p class="a">역설적으로, 이 리뷰 안에 가장 강한 경고가 들어 있습니다. 리뷰가 함께 다루는 약물들의 사람 임상 결과입니다. <b>파비피라비르</b>는 코로나19 무작위 임상에서 임상적 이득을 보이지 못했고, 에볼라 2상에서도 바이러스 양은 줄였으나 임상적 이득이 없었습니다. <b>렘데시비르</b>는 에볼라 무작위 대조 임상에서 항체 치료보다 사망률이 높아 중단됐고, WHO SOLIDARITY(11,000명 이상)에서는 입원 사망률 차이가 없었습니다(12.5% vs 12.7%, p=0.50). “세포에서 넓게 작용한다”가 “사람에게서 효과가 있다”로 이어지지 않는다는 것을, 이 리뷰가 스스로 보여주고 있는 셈입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">다른 연구팀이 재현했나?</p>
+          <p class="a">나노-NIC 제형의 사람 임상 효과는 <b>한 연구팀의 한 번의 2상 임상</b>뿐이며, 다른 연구팀의 독립적 재현 보고는 없습니다(<b>확인 불가</b>). 한 팀의 한 번의 결과는 출발점으로는 의미가 있지만, 확립된 근거로 부르기에는 이릅니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 근거의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“대비 전략”과 “입증된 사실”을 나눠 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">가장 강한 문장들은 사실인가, 제안인가?<span class="verdict warn">제안</span></p>
+          <p class="a">제안입니다. “팬데믹 대비의 초석”, “신속 배치를 위한 최전선 BSA”, 그리고 5.7절의 “발병 감지 후 수 주 내 플러그-앤-플레이 배치”는 <b>전략 제안</b>이지 입증된 사실이 아닙니다. 어떤 나노-BSA도 실제로 발병 후 수 주 안에 배치된 전례는 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">논문 안에서도 톤이 갈리는 곳은?</p>
+          <p class="a">9절 결론은 앞부분보다 조심스럽습니다. 나노-NIC의 중요성은 “단독이 아니라 더 넓은 나노-BSA 생태계의 일부”에 있다고 적고 있습니다. 초록·6절의 강한 표현과 결론의 조심스러운 문장 사이의 <b>간극</b>이 이 리뷰를 읽는 핵심 포인트 중 하나입니다. 인용할 때는 강한 표현이 아니라 조심스러운 결론 쪽을 따라가세요.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">8절(환경·지속가능성)은 근거인가?</p>
+          <p class="a">아닙니다. 8절의 환경 지속가능성, One Health, 녹색 화학 논의는 <b>정책 옹호</b>이지 실험이나 임상 근거가 아닙니다. 좋은 취지의 논의와 입증된 효과는 구분해야 합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 리뷰를 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">뎅기 임상(베트남 2/3상), 롱코비드 연구 같은 후속 소식을 <b>근거 등급과 함께</b> 계속 추적하는 것입니다. 이 리뷰는 “팬데믹 대비 완료”가 아니라 <b>“대비 연구 의제”</b>로 읽어야 합니다. 그리고 분명히 해둘 것 — <b>🟥 단계 결과로 복용량이나 복용 일정을 정하지 않습니다.</b></p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 이 리뷰는 우리에게 유리한 글입니다. 그래서 더 엄격하게.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">왜 이 리뷰를 더 엄격하게 읽어야 하나?</p>
+          <p class="a">이 리뷰는 우리 커뮤니티가 좋아하는 약(니클로사마이드)을, 우리 쪽 연구팀(최진호 그룹)이 쓴, <b>우리에게 유리한 글</b>입니다. 유리한 글일수록 반가움이 검증을 대신하기 쉽습니다. 그래서 ‘32종’의 출처를 세고, 표의 각주를 읽고, 인용이 어긋난 곳을 찾는 일을 이 페이지에서 그대로 했습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 리뷰 논문이라 직접 해당은 없지만, 이 리뷰를 근거로 NIC 복용 경험을 나누는 글에는 반드시 이 질문을 붙이세요.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 리뷰는 인용한 2상 임상의 결과 수치를 기록하지 않았습니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 수치가 없는 “효과가 확인됐다”는 이 리뷰의 문장과 같은 약점을 가집니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 저자 소개에 제품 회사 R&amp;D센터장이 적혀 있는 논문입니다. 이 리뷰를 퍼뜨리는 채널이 제형 관련 제품이나 회사를 홍보하는 곳이라면, 1단계의 이해충돌 질문을 공유자에게도 똑같이 던지세요.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — 이 리뷰는 원형 니클로사마이드의 실패 사례(Cairns 2022, Schweizer 2018)를 세지 않았습니다. 우리도 성공 사례만 세고 있지 않은지 돌아봐야 합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">의료계의 “리뷰일 뿐, 전임상일 뿐”이라는 지적, 맞는 부분은?</p>
+          <p class="a">팬데믹 대비 용도에 대해서는 <b>맞습니다.</b> 다른 바이러스들에 대한 사람 근거가 없는 이상, “대비”는 아직 제안 단계라는 지적은 정확합니다. 다만 코로나19 2상 임상 자체는 실제 사람 데이터이므로 “근거가 전혀 없다”는 말은 틀립니다. 구분해서 말합시다 — <b>코로나19 증상 단축 근거(1건의 논쟁 있는 2상 임상)</b>와 <b>광범위 팬데믹 사용 근거(사람 근거 없음)</b>는 다릅니다. 둘을 섞으면 어느 쪽 말도 정확해지지 않습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>한 약으로 여러 바이러스를 막는다는 구상은 매력적이지만, 지금 서 있는 바닥은 세포실험들과 코로나19 2상 임상 1건입니다. 이 리뷰의 숫자들 — ‘32종’, ‘약 4배’, ‘TRL 7’, ‘Phase II/III’ — 을 하나씩 따라가 보면, 인용 문헌에 없는 숫자, 동물 논문 1편에서 온 수치, 2상 1건을 가리키는 등급, 아직 없는 3상이 섞인 표기가 나옵니다.</p>
+        <p><b>한 줄로:</b> 한 약으로 여러 바이러스를 막는다는 구상은 세포실험과 코로나19 2상 임상 1건 위에 서 있고, 팬데믹 대비용으로는 아직 제안 단계입니다. ‘32종’과 ‘TRL 7’이라는 숫자를 볼 때는 그 숫자가 어디에서 왔는지(표 3 자체 집계, 2상 임상 1건)를 함께 보세요.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료는 계속 받겠습니다. 니클로사마이드 나노제형의 팬데믹 대비 리뷰를 읽었는데, 리뷰 논문이고 사람 근거는 코로나19 2상 1건뿐이라는 것을 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “혹시 이 약이나 이 제형으로 진행 중인 임상시험(뎅기, 롱코비드 등)이 있는지, 제 치료와 상호작용 위험은 없는지 아시나요?”</li>
+          <li><b>정하기:</b> “관련 소식을 계속 추적한다면, 어떤 검사 수치나 소식이 있을 때 다시 여쭤보면 좋을까요?”</li>
+        </ol>
+      </div>
+
+      <!-- ================= 함께 읽기 ================= -->
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 연관성 문서와 7단계 읽기</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드 논문 3편 분석과 저자 지도</b><span>제형 3편의 흐름과 저자 관계, 이 리뷰가 놓이는 자리</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025년 사람 임상 7단계 읽기</b><span>Kim et al., Nat Commun 2025 — CP-COV03 코로나19 2상 임상(KCT0007307) 자체를 읽은 페이지. 이 리뷰가 수치를 보고하지 않은 바로 그 임상입니다</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — CP-COV03로 이어진 경구 제형의 바탕 논문</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Rejinold NS, Jin G-w, Choy J-H. Strategic Preparedness of Broad-Spectrum Antivirals for Rapid Response Towards Next Pandemics. Small Science 2026;6(1):e202500480. <a href="https://doi.org/10.1002/smsc.202500480" target="_blank" rel="noopener">doi.org/10.1002/smsc.202500480</a> · PMID 41550857 · PMCID PMC12806469 (이 페이지의 수치는 원문에서 직접 대조했습니다.)</li>
+          <li>Xu J et al. Broad Spectrum Antiviral Agent Niclosamide and Its Therapeutic Potential. ACS Infect Dis 2020;6:909 — ‘32종’ 주장의 인용 출처(본 논문 참고문헌 58).</li>
+          <li>Gassen NC et al. SKP2 attenuates autophagy through Beclin1-ubiquitination and its inhibition reduces MERS-Coronavirus infection. Nat Commun 2019;10:5770 — 자가포식 기전(본 논문 참고문헌 57).</li>
+          <li>Kim JH et al. Nat Commun 2025;16:7084 — CP-COV03 코로나19 2상 임상, 등록번호 KCT0007307(본 논문 참고문헌 65). 사람 최고 혈중 농도 285.25 / 389.90 ng/mL, ITT 293명·PPS 227명의 출처.</li>
+          <li>Martins-Filho PR et al. Eur J Clin Pharmacol 2022;78:1813 — 기존 NTZ의 체계적 문헌고찰(본 논문 참고문헌 88).</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다. 이 논문은 리뷰 논문으로 새 실험 데이터가 없으며, 팬데믹 대비 용도의 근거 등급은 🟥 전임상입니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — 니클로사마이드 팬데믹 대비 리뷰 (Small Science 2026)</footer>
+
+    </main>
+  </body>
+</html>

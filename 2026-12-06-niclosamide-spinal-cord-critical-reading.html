@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="나노 니클로사마이드로 척수 재생을 하자는 2026년 관점 논문(WIREs)을 7단계로 비판적으로 읽은 브리핑. 새 실험은 없고, 표 1의 근거 9개 중 척수손상 직접 연구는 심사 전 원고 1편뿐 — 🟥 전임상·가설 단계.">
+    <meta name="keywords" content="니클로사마이드, 척수 손상, 척수 재생, 나노하이브리드, LDH, WIREs, 비판적 읽기, 전임상, 가설, 뇌 이식, Choy, Rejinold, Darabniya">
+    <link rel="icon" href="data:," />
+    <title>나노 니클로사마이드로 척수 재생을 하자? — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+      .notice{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:13px 15px; margin:20px 0 4px; font-size:15px; line-height:1.7; }
+      .notice b{ color:var(--accent); }
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:18px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 86px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+      .tbl-scroll{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:14.3px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.chart{ margin:16px 0 6px; }
+      figure.chart figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      .bar-row{ display:grid; grid-template-columns:150px 1fr 92px; gap:8px; align-items:center; margin:7px 0; font-size:13.8px; }
+      .bar-row .lbl{ color:var(--ink-soft); line-height:1.4; }
+      .bar-track{ background:var(--wash2); border-radius:6px; height:20px; position:relative; }
+      .bar-fill{ height:100%; border-radius:6px; background:#7d94b5; }
+      .bar-fill.rat{ background:var(--accent); }
+      .bar-fill.human{ background:#c08a3e; }
+      .bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; font-size:13.5px; }
+      .thresh{ display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--ink-soft); margin-top:8px; }
+      .thresh span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:#7d94b5; }
+      .thresh span.rat::before{ background:var(--accent); }
+      .thresh span.human::before{ background:#c08a3e; }
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        .bar-row{ grid-template-columns:110px 1fr 78px; font-size:12.8px; }
+        th,td{ padding:8px 7px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>나노 니클로사마이드로 척수 재생을 하자? — 가설 로드맵을 7단계로 읽기</h1>
+      <p class="orig-title">Nanoengineered Niclosamide as a Microenvironment Modulator for Spinal Cord Regeneration: A Hypothetical Roadmap Toward Brain/Head Transplant Feasibility</p>
+      <p class="meta"><b>저자</b> N. Sanoj Rejinold(단국대 INML), Geun-woo Jin(현대바이오사이언스 R&amp;D 센터), Jin-Ho Choy(단국대 INML + 대한민국학술원, 교신저자)</p>
+      <p class="meta"><b>저널</b> WIREs Nanomedicine and Nanobiotechnology 2026;18(1):e70054 · 접수 2025년 12월 16일 · 수정 2026년 1월 26일 · 게재 승인 2026년 2월 6일 · 동료심사 관점(Perspective) 논문 · 오픈 액세스(CC BY-NC)</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1002/wnan.70054" target="_blank" rel="noopener">doi.org/10.1002/wnan.70054</a> · PMID 41725352 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12926724/" target="_blank" rel="noopener">PMC12926724</a></p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 가설·제안 단계</span>
+        <span class="badge paper2">관점(Perspective) 논문 — 새 실험 없음</span>
+      </div>
+
+      <div class="notice"><b>읽기 틀 적용 안내:</b> 이 논문은 실험 논문이 아니라 관점(Perspective) 논문이라, 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5를 그대로 적용할 수 없습니다. 그래서 1단계는 논문의 종류를 먼저 밝히고, 3단계는 새 데이터가 아니라 이 논문이 인용한 근거에 적용했으며, 2·4·5·6·7단계는 그대로 적용했습니다.</div>
+
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">한 일</dt>
+            <dd>척수 손상 뒤 재생을 막는 '적대적 미세환경'(염증·교세포 반흔·ECM 경화)을 나노 니클로사마이드로 바꾸자는 가설 로드맵을 정리한 관점 논문. 새 실험은 하나도 없고, 기존 문헌을 엮어 제안한 글입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">증명한 것</dt>
+            <dd>증명한 것은 없습니다. 이 논문이 새로 측정한 데이터가 하나도 없기 때문입니다. 제시한 것은 작용 경로 지도와 로드맵, 즉 "이렇게 해보면 어떨까" 하는 논리입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것</dt>
+            <dd>척수 손상 동물에서 니클로사마이드를 시험한 적이 이 논문에는 없습니다. 뇌·머리 이식도 "이론적 경계 사례"로만 언급했을 뿐, 실현 가능성을 보여준 것이 아닙니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 1단계 -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">종류와 이해충돌 — 실험 논문인지, 제안 논문인지부터 가립니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 가설 단계</span></p>
+          <p class="a">관점(Perspective) 논문입니다. WIREs(Wiley) 동료심사 학술지에 실린, 새 실험 없이 기존 연구를 엮어 방향을 제안하는 글입니다. 데이터 가용성 문장에 "no new data were created or analyzed in this study"라고 명시돼 있습니다. 참고문헌은 68개입니다.</p>
+          <blockquote class="paper">
+            <p>"no new data were created or analyzed in this study"</p>
+            <span class="src">— 논문 데이터 가용성(Data Availability) 문장</span>
+          </blockquote>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비와 이해충돌 신고는?</p>
+          <p class="a">자금: "The authors have nothing to report." 이해충돌: "The authors declare no conflicts of interest."라고 신고돼 있습니다.</p>
+          <blockquote class="paper">
+            <p>"The authors declare no conflicts of interest."</p>
+            <span class="src">— 논문 이해충돌(Conflicts of Interest) 항목</span>
+          </blockquote>
+        </div>
+
+        <div class="qa">
+          <p class="q">신고 뒤에 있는 맥락은?<span class="verdict warn">맥락 있음</span></p>
+          <p class="a">그러나 맥락이 있습니다. 저자 중 한 명(Geun-woo Jin)은 현대바이오사이언스 R&amp;D 센터 소속이고, 이 논문이 제안하는 제형에는 NIC–MgO–HPMC, 즉 같은 팀의 코로나19 약 CP-COV03과 같은 계열이 포함돼 있습니다. 참고문헌 68개 중 13개(약 19%)는 같은 팀(Choi·Rejinold·Piao·Yu·Jin·Choy, 그리고 Kim 2025 임상시험)의 자기 논문입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>이해충돌 '없음' 신고가 거짓이라는 뜻이 아닙니다. 다만 "이해충돌 없음"이라는 한 줄만 보고 읽으면 안 되고, 저자 한 명이 그 약을 개발하는 회사 소속이라는 맥락을 알고 읽어야 합니다. 이 논문은 그 팀의 제형 계열을 홍보하는 성격도 갖고 있습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">철회·정정 공지는?</p>
+          <p class="a">2026년 12월 6일 확인 시점까지 철회나 정정 공지는 없습니다(확인 불가 아님 — 확인함).</p>
+        </div>
+      </section>
+
+      <!-- 2단계 -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석이 섞이지 않았는가?</h2>
+          <p class="step-q">이 논문 자체의 숫자는 거의 없습니다. 누구의 숫자인지 나눠 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">본문에 나오는 숫자는 누구의 것인가?</p>
+          <p class="a">이 논문에는 논문 자체의 숫자가 거의 없습니다. 제안 논문이라 측정한 값이 없기 때문입니다. 4절에 나오는 숫자(BBB 점수 3배 이상, CMAP 4배 이상, 신경 분화 표지 &gt;80%, 나노섬유 직경 105 nm, 운동신경세포 운명 29.38% 등)는 전부 다른 연구팀의, 니클로사마이드 없이 다른 재료를 시험한 척수손상 연구의 숫자입니다. 이 숫자들을 니클로사마이드의 성과로 읽으면 안 됩니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">본문 표현은 조심스러운가?<span class="verdict ok">대체로 조심스러움</span></p>
+          <p class="a">본문 표현은 대체로 조심스럽습니다. "may", "could", "suggest", "hypothetical" 같은 말을 씁니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">제목과 그림 초록은?<span class="verdict warn">본문보다 세게 읽힘</span></p>
+          <p class="a">그런데 제목은 "Feasibility(실현 가능성)"이고, 그림 초록은 "뇌·머리 이식의 미래 실현 가능성에 정보를 제공한다"고 적혀 있어, 본문의 "엄밀히는 이론적 경계 사례"라는 단서보다 세게 읽힙니다. "compelling pharmacological tool(설득력 있는 약리 도구)", "profound shift(깊은 전환)" 같은 강한 형용사도 제안 단계의 글에는 큰 말입니다.</p>
+        </div>
+      </section>
+
+      <!-- 3단계 -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>근거가 우리 몸에 옮겨지는가?</h2>
+          <p class="step-q">새 데이터가 없으므로, 이 논문이 인용한 근거에 적용합니다. 농도·용량·전달을 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">척수에 필요한 농도·용량이 이 논문에 있나?<span class="verdict na">확인 불가</span></p>
+          <p class="a">이 논문에는 니클로사마이드의 농도·용량·약동학 수치가 하나도 없습니다. 척수 조직에서 어느 농도가 필요한지, 약이 혈액-척수 장벽을 얼마나 넘는지, 데이터와 함께 다룬 곳이 없습니다.</p>
+          <p class="a">같은 팀의 코로나19 임상시험(2025년 Nature Communications, 300명)에서 사람 최고 혈중 농도는 285–390 ng/mL였고, 코로나19 세포실험 기준 IC<sub>50</sub>은 ~100 ng/mL였는데, 이 논문은 그 수치를 척수 재생 맥락에서 언급조차 하지 않습니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>코로나19 세포실험 기준 IC<sub>50</sub>(~100 ng/mL)은 척수 재생의 기준이 아닙니다. 척수 조직에서 니클로사마이드가 어느 농도에서 무슨 작용을 하는지 정해진 기준 자체가 문헌에 없습니다. 그래서 이 단계의 결론은 "옮겨짐을 따질 데이터 자체가 없다"는 것입니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">전달 방식은 데이터가 있나?</p>
+          <p class="a">전달 방식은 국소 스캐폴드·주사형 저장소(데포) 같은 제안만 있고, 중추신경계 노출 데이터는 없습니다. 제형들(LDH 하이브리드, 고분자 나노겔, MgO–HPMC)은 논문 스스로 "전달 원형(delivery archetypes)"이라고 부릅니다.</p>
+          <p class="a">관련 용량이 나오는 유일한 곳은 다른 팀의 심사 전 원고(Darabniya 등, 아래 5단계)의 쥐 10 mg/kg 복강 주사 1회뿐입니다.</p>
+          <p class="a"><b>판정:</b> 확인 불가 — 옮겨짐을 따질 데이터 자체가 이 논문에 없습니다.<span class="verdict na">확인 불가</span></p>
+        </div>
+      </section>
+
+      <!-- 4단계 -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">이 페이지의 핵심입니다. 표 1의 근거 9개를 전부 열어 대조합니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">논문이 스스로 밝힌 단서는?<span class="verdict ok">솔직한 단서</span></p>
+          <p class="a">먼저 공정한 점: 논문 스스로 표 1 각주에서 "most referenced studies do not originate from SCI research directly(참고한 연구 대부분은 척수손상 연구에서 직접 나온 것이 아니다)"라고 솔직히 밝힙니다. 이 솔직함은 인정할 만합니다. 그런데 표 1의 "치료 효과" 칸은 여전히 척수손상에서의 효과를 기대치로 적고 있습니다.</p>
+          <blockquote class="paper">
+            <p>"most referenced studies do not originate from SCI research directly"</p>
+            <span class="src">— 논문 표 1 각주</span>
+          </blockquote>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 1 전수 대조 — 9개 행은 실제로 무엇을 했나?<span class="verdict bad">근거 부족</span></p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 1. 표 1의 주장과 인용 논문이 실제로 한 것</caption>
+              <thead><tr><th>표 1의 주장(경로·효과)</th><th>인용 논문</th><th>그 논문이 실제로 한 것</th><th>척수손상과의 거리</th></tr></thead>
+              <tbody>
+                <tr><td>NF-κB 억제</td><td>Omran 등 2024</td><td>니클로사마이드-이사틴 유도체의 암세포 증식 억제(시험관)</td><td>신경염증·척수손상 아님</td></tr>
+                <tr><td>STAT3 억제</td><td>Gyamfi 등 2019</td><td>유방암 세포의 IL-6/STAT3, 상피-간엽 전이(시험관)</td><td>성상세포·교세포 반흔 아님</td></tr>
+                <tr><td>Wnt/β-catenin 억제</td><td>Guo 등 2022</td><td>췌장암, 젬시타빈 병용</td><td>섬유화·척수손상 아님</td></tr>
+                <tr><td>ECM 조절(LOX/MMP)</td><td>Yu 등 2025</td><td>암 광면역치료용 광감작제 전구약물(Nat Commun 2025;16:153) — 니클로사마이드도, LOX도 안 나옴</td><td>인용 오류로 보임</td></tr>
+                <tr><td>미토콘드리아 탈공액</td><td>Kumar 등 2018</td><td>p53 결함 암세포</td><td>신경세포 아님</td></tr>
+                <tr><td>자가포식</td><td>Gassen 등 2021</td><td>코로나19 세포실험(대사·자가포식)</td><td>척수손상 아님</td></tr>
+                <tr><td>면역세포 재프로그래밍</td><td>Zhao 등 2022</td><td>자궁내막증 쥐 모델(복강 대식세포 조절)</td><td>척수손상 아님</td></tr>
+                <tr><td>줄기세포 틈새</td><td>Chu 등 2024</td><td>암 줄기세포 리뷰</td><td>신경줄기세포 아님</td></tr>
+                <tr><td>LDH 나노운반체</td><td>Darabniya 등 2025</td><td>유일하게 척수손상 직접 연구. 그런데 심사 전 원고(preprint, Research Square 2025-10-03)이고, 쓴 것은 LDH 나노입자가 아니라 그냥 니클로사마이드 복강 주사(2·5·10 mg/kg 1회). 게다가 본문은 이 연구를 언급조차 안 함</td><td>표의 행(나노운반체)과 맞지 않음</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="chart">
+            <figcaption>그림 1. 표 1의 근거 9개 중 척수손상 직접 연구</figcaption>
+            <div class="bar-row"><span class="lbl">표 1 전체 행</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">9개</span></div>
+            <div class="bar-row"><span class="lbl">척수손상 직접 연구</span><div class="bar-track"><div class="bar-fill rat" style="width:11.1%"></div></div><span class="val">1개 (심사 전 원고)</span></div>
+            <p class="note">표 1의 9개 행 중 척수손상 직접 연구: 1개(심사 전 원고) — 막대 1/9.</p>
+          </figure>
+        </div>
+
+        <div class="qa">
+          <p class="q">"Kim et al. 2025" 인용은 맞는가?</p>
+          <p class="a">"Kim et al. 2025"를 서론에서 두 번 인용해 니클로사마이드가 "섬유화·염증·ECM 조절 이상"에 작용한다고 적었는데, 참고문헌 25는 코로나19 임상시험(Nat Commun 2025;16:7084)으로 증상·바이러스량만 측정했고 섬유화·염증 지표·ECM 평가항목은 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">"Rejinold et al. 2025a" 인용은 맞는가?</p>
+          <p class="a">"Rejinold et al. 2025a"를 "종양 이종이식에서 획득 내성 역전(STAT3 경유)"의 근거로 인용했는데, 참고문헌 42는 엠폭스 관점 논문(Adv Healthcare Mater 2025)으로 이종이식 실험이 아닙니다. 관점 논문을 통한 간접 인용입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">머리 이식 문장의 인용 11개는?</p>
+          <p class="a">"초기 실험 수술에서 이식된 머리가 관류되고 유지되며 반사 활동까지 보였지만, 운동·감각 통합은 회복되지 않았다"는 문장에 2025년 척수손상 논문 11편(Ma, Khavandegar, Li, Xiang, Hocevar, Hu·Liu, Liu, Swarts·Brennan, Andriot, Wen, Asadollahi — 오가노이드, V2a 신경세포, 하이드로겔, 미세아교세포 리뷰, 슈반세포 치료 등)을 인용했는데, 그중 머리 이식에 대한 논문은 하나도 없습니다. 실제 역사적 작업(1970년 White 원숭이 머리 이식)은 인용 목록에 없습니다. 머리 이식 관련 유일한 참고문헌은 Canavero 2022("Whole Brain Transplantation in Man: Technically Feasible", Surg Neurol Int)인데, Canavero는 논란이 큰 HEAVEN 제안자이며 논문은 그 논란을 언급하지 않습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">LOX와 LOX-1, 같은 분자인가?</p>
+          <p class="a">LOX와 LOX-1 혼동 가능성: 3.2절은 니클로사마이드가 LOX(라이실 산화효소, 콜라겐 가교)를 낮춘다고 하며 Yang 등 2022를 인용하는데, Yang 2022는 LOX-1(산화 LDL 수용체)에 대한 죽상동맥경화·혈관 평활근 연구(Heart Vessels 2022;37:517–527)로, 라이실 산화효소(LOX)와는 다른 분자입니다. 6.1절도 같은 Yang 2022(미세아교세포 리뷰 Swarts 2025, 논평 Apolloni 2023과 함께)를 LDH 나노운반체의 세포적합성·혈액적합성 근거로 인용하는데, 그 논문들은 LDH 운반체의 적합성을 잰 적이 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">신용할 만한 인용도 있는가?<span class="verdict ok">공정한 인용</span></p>
+          <p class="a">신용할 만한 인용도 있습니다. Gan 등 2023(니클로사마이드 나노입자가 폐 섬유화를 생체 내·외에서 되돌림, J Adv Res), Spathakis 등 2023(사람 폐 근섬유아세포의 섬유화 반응 완화, 시험관), Zhang 등 2023(사람 테논낭 섬유아세포의 TGF-β1 섬유화 억제, 시험관), Milani 등 2021(ALS 모델에서의 니클로사마이드, J Neuroinflammation — 신경계에 가장 가까운 연구), Apolloni·D'Ambrosi 2023(신경계 질환에서의 니클로사마이드 논평). 이들은 척수손상은 아니지만, 적어도 니클로사마이드 자체의 작용을 다룬 연구입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">4.1–4.4절의 근거는?</p>
+          <p class="a">4.1–4.4절의 근거는 실제 척수손상 연구이지만 니클로사마이드가 없습니다: CYSP 칵테일 + 실크 나노섬유 스캐폴드(Hu, Zhong 등 2025, 쥐 척수손상), 덱스트랄 하이드로겔(Wu 등 2025, 쥐 척수손상, BBB 3배 이상·CMAP 4배 이상), 키토산-커큐민 나노섬유(Prabhakar·Pavani 2025, 쥐 척수손상), MgFe-LDH/GelMA-BDNF 스캐폴드(Zheng, Huang 등 2026), enTsOrg 오가노이드(Zhang 등 2026), Siddiqui 등 2021 스캐폴드 + 경막외 전기 자극(그림 1, 허락받아 재사용), 나노자임, Fe<sub>2</sub>O<sub>3</sub> 나노입자, Ca-피테이트 나노입자(Shi 등 2026), MCPAD 하이드로겔(Feng 등 2025 — 니클로사마이드가 아니라 메트포르민을 씀), Li-PDA@ZnO(Zhang 등 2026). 논문의 움직임은 "니클로사마이드를 여기에 통합할 수 있다"는 제안이지, 증거가 아닙니다.</p>
+          <p class="a"><b>판정:</b> 표 1의 근거 9개 중 척수손상 직접 연구는 1개뿐이고 그마저 심사 전 원고이며 행과 맞지 않는다.<span class="verdict bad">근거 부족</span></p>
+        </div>
+      </section>
+
+      <!-- 5단계 -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>효과가 없었던 실험은 어디에 있는가?</h2>
+          <p class="step-q">출판 편향 — 그런데 여기서는 실험 자체가 있는지를 먼저 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문 안에 척수손상 실험이 있나?</p>
+          <p class="a">이 논문 안에는 니클로사마이드를 척수손상에 시험한 실험이 없습니다. 긍정적이든 부정적이든, 아예 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">유일한 직접 연구 Darabniya 등 2025는 무엇을 했나?</p>
+          <p class="a">척수손상에서 니클로사마이드를 직접 시험한 유일한 연구는 Darabniya 등 2025 심사 전 원고(Research Square, 2025년 10월 3일, Version 1, DOI 10.21203/rs.3.rs-7609682/v1)입니다. 쥐 클립 압박 척수손상 모델에 니클로사마이드 2·5·10 mg/kg을 손상 직후 복강 주사 1회로 줬고, 10 mg/kg에서 28일간 BBB·Tail-Flick 점수가 좋아졌고, 7일째 MRI에서 병변이 작았고, 28일째 조직에서 염증·출혈·공동이 줄었고, ELISA에서 IL-6·IL-1β·TNF-α가 낮았고, 웨스턴 블롯에서 p-ERK1/2·p38 MAPK·STAT3·mTOR 인산화가 낮았다고 보고합니다. 그런데 심사 전 원고라 동료심사를 거치지 않았고, 1회 투여·급성 투여이며, 이 WIREs 논문의 본문은 이 연구를 언급조차 하지 않습니다(표 1의 잘못된 행에만 인용돼 있습니다).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">실패 연구가 숨겨진 것인가? 근거 등급은?</p>
+          <p class="a">실패한 니클로사마이드-척수손상 연구가 인용·논의되지 않은 것은, 실패 연구가 숨겨져서가 아니라 척수손상 연구 자체가 그 1편(심사 전 원고)뿐이기 때문입니다. 독립적 재현도 없습니다.</p>
+          <p class="a">근거 등급: 🟥 전임상 — 더 정확히는 가설 단계입니다. 척수손상에서 니클로사마이드 나노제형을 시험한 전임상 연구 자체가 아직 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- 6단계 -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 데이터의 범위를 넘지 않는가?</h2>
+          <p class="step-q">"경로 지도와 로드맵"에서 "실현 가능성"으로 건너뛰지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문이 실제로 보여준 범위는?</p>
+          <p class="a">이 논문이 실제로 보여준 범위: 작용 경로 지도와 로드맵. 보여주지 않은 것: 니클로사마이드가 척수손상에 통한다는 어떤 증거도.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">논문 스스로 조심스러운 대목은?<span class="verdict ok">선을 그은 대목</span></p>
+          <p class="a">논문 스스로 조심스러운 대목은 인정하세요: 5절에서 머리 이식 시나리오를 "엄밀히는 이론적 경계 사례(theoretical boundary case)일 뿐 임상 목표가 아니다", "필요하지만 결코 충분하지 않다(necessary—but by no means sufficient)"고 선을 그었습니다. 4.5절과 6절도 단계적·모듈식 통합이 필요하고(동시 적용 아님), 전기 자극과 약·스캐폴드 간 간섭 가능성, 병용 안전성은 대체로 미탐색이며, 사람 절단 손상의 복잡성(더 긴 병변, 더 느린 축삭 성장, 더 공격적인 반흔), 장기 면역원성·표적 외 재형성은 미검증이라고 솔직히 적었습니다.</p>
+          <blockquote class="paper">
+            <p>"necessary—but by no means sufficient"</p>
+            <span class="src">— 논문 5절, 머리 이식 시나리오에 대한 단서</span>
+          </blockquote>
+        </div>
+
+        <div class="qa">
+          <p class="q">그런데도 앞서 나간 곳은?<span class="verdict warn">제목이 앞섬</span></p>
+          <p class="a">그러나 제목의 "Feasibility"와 표지 framing은 데이터에 비해 앞서 나갑니다. 가설 로드맵에 "실현 가능성"이라는 말을 붙이면, 독자는 동물 실험이 이미 있는 줄 알기 쉽습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">우리가 실제로 할 수 있는 일: ① 공유할 때 반드시 🟥 가설 단계 등급을 붙이기, ② 담당 의사에게 등록된 척수손상 재생 임상시험이 있는지 묻기, ③ 동물 실험 결과 → 임상 등록 순서로 소식을 추적하기. 하지 말아야 할 일: 🟥 단계 결과로 복용량이나 복용 일정을 정하지 않습니다. 척수에 직접 넣는 제형은 먹는 약과 완전히 다른 문제입니다.</p>
+        </div>
+      </section>
+
+      <!-- 7단계 -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 더 엄격하게.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 이 논문은 환자 연구가 아니라 해당이 없지만, 회원 사례를 공유할 때는 반드시 이 질문을 붙이세요. 표준 재활치료나 다른 보충제를 함께 쓴 경우가 대부분입니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 논문은 새 기록이 없습니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 날짜와 검사 수치가 없는 "좋아졌다"는 이 논문보다 근거가 약합니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 저자 한 명이 현대바이오사이언스 R&amp;D 소속입니다. 이 논문을 퍼뜨리는 채널이 관련 제품이나 회사를 홍보하는 곳이라면, 1단계의 이해충돌 질문을 공유자에게도 똑같이 던지세요.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — 척수손상 실험 자체가 없으니 셀 결과도 없습니다. "지지하지 않는 근거가 없는 것"이 아니라 "근거 자체가 없는 단계"라는 점을 정확히 말하세요.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">의료계의 "전임상일 뿐"이라는 지적, 맞는 부분은?</p>
+          <p class="a">맞습니다. 여기서는 한 단계 더 세게, "가설 단계"가 정확합니다. 다만 "효과에 대한 근거가 아직 없다(no evidence of effect)"와 "효과가 없다는 근거가 있다(evidence of no effect)"는 다릅니다. 이 논문은 후자가 아니라 전자이며, 특허가 끝난 약은 대규모 임상이 쌓이기 어렵고 느리다는 사정도 함께 기억할 가치가 있습니다. 그래서 결론은 "가설만으로 충분하다"가 아니라 "근거 등급을 정확히 붙여서 말하자"입니다.</p>
+        </div>
+      </section>
+
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>이 논문은 "척수손상 뒤 재생을 막는 것은 약이 아니라 환경"이라는 문제 제기와, 그 환경을 바꿀 작용 경로 지도를 그럴듯하게 정리한 글입니다. 표 1 각주의 솔직한 단서, 4.5절·6절의 솔직한 한계 인정도 공정합니다.</p>
+        <p>그러나 지도는 증거가 아닙니다. 표 1의 근거 9개 중 척수손상 직접 연구는 심사 전 원고 1편뿐이고, 그 1편도 본문에서 언급되지 않았으며, 머리 이식 문장의 인용 11개는 전부 척수손상 논문이고, LOX 인용은 다른 분자(LOX-1)를 가리킵니다. 니클로사마이드가 척수손상에 통한다는 증거는 아직 없습니다.</p>
+        <p><b>한 줄로:</b> 근거 있는 가설 지도이지만, 척수손상에서 니클로사마이드가 통한다는 증거는 심사 전 원고 1편뿐인 🟥 가설 단계 논문입니다. 희망의 근거로 쓰되, 치료의 근거로 쓰지는 마세요.</p>
+      </div>
+
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> "표준 재활치료는 계속 받을 생각입니다. 니클로사마이드 나노제형으로 척수 재생을 하자는 관점 논문을 읽었는데, 아직 동물 실험도 없는 가설 단계라는 것은 알고 있습니다."</li>
+          <li><b>확인하기:</b> "혹시 척수손상 재생 관련해서 현재 모집 중인 임상시험이 있는지, 제가 복용 중인 약과 상호작용할 위험은 없는지 아시나요?"</li>
+          <li><b>정하기:</b> "관련 소식을 계속 추적한다면, 동물 실험 결과나 임상 등록 같은 어떤 단계가 나왔을 때 다시 여쭤보면 좋을까요?"</li>
+        </ol>
+      </div>
+
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 논문들과 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문 3편의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025년 사람 임상 7단계 읽기</b><span>Kim et al., Nat Commun 2025;16:7084 — CP-COV03 300명 코로나19 임상</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>② 하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids Surf B 2021</span></a></li>
+          <li><a href="2026-12-06-niclosamide-bone-prostate-critical-reading.html"><b>뼈 표적 전립선암 제안 7단계 읽기</b><span>Rejinold, Jin, Choy, Nano Lett 2025 — 같은 팀의 또 다른 가설 제안 논문</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Rejinold NS, Jin G-w, Choy J-H. Nanoengineered Niclosamide as a Microenvironment Modulator for Spinal Cord Regeneration: A Hypothetical Roadmap Toward Brain/Head Transplant Feasibility. WIREs Nanomedicine and Nanobiotechnology 2026;18(1):e70054. DOI <a href="https://doi.org/10.1002/wnan.70054" target="_blank" rel="noopener">doi.org/10.1002/wnan.70054</a> (PMID 41725352, PMC12926724 — 이 페이지의 모든 사실은 원문 전문에서 직접 대조했습니다.)</li>
+          <li>Darabniya B et al. Niclosamide as a Neuroprotective and Anti-Inflammatory Agent: A Potential Therapeutic Approach for Spinal Cord Injury. Research Square preprint, Version 1, 2025-10-03. DOI <a href="https://doi.org/10.21203/rs.3.rs-7609682/v1" target="_blank" rel="noopener">doi.org/10.21203/rs.3.rs-7609682/v1</a> (동료심사 전 원고입니다.)</li>
+          <li>Kim K et al. Niclosamide in patients with mild-to-moderate COVID-19: a randomised, placebo-controlled trial. Nat Commun 2025;16:7084 — "Kim et al. 2025" 인용의 실제 내용(본 논문 참고문헌 25).</li>
+          <li>Canavero S. Whole Brain Transplantation in Man: Technically Feasible. Surg Neurol Int 2022 — 본 논문 참고문헌 4, 머리 이식 관련 유일한 참고문헌.</li>
+          <li>Yang H et al. Niclosamide suppresses LOX-1 expression in vascular smooth muscle cells. Heart Vessels 2022;37:517–527 — 본 논문 참고문헌 67. LOX-1에 대한 연구로, 라이실 산화효소(LOX)와는 다른 분자입니다.</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2. 관점 논문에 맞게 적용 방식을 조정했습니다(페이지 상단 안내 참조).</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. "AI 판단"이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — 척수 재생 가설 로드맵</footer>
+
+    </main>
+  </body>
+</html>

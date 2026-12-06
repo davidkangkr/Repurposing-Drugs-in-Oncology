@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Rejinold, Jin, Choy의 Chemical Communications 2026 관점 논문 'ECM 가성내성'을 '논문 비판적 읽기 7단계'로 읽은 커뮤니티 브리핑. 수렴 틀은 제안 단계이며, 나노 니클로사마이드의 ECM 효과는 아직 직접 증명되지 않았습니다." />
+    <meta name="keywords" content="ECM 가성내성, 니클로사마이드, CP-COV03, 종양미세환경, 섬유화, 롱코비드, 논문 비판적 읽기, 전임상, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>ECM 가성내성 — 코로나 섬유화와 암 내성을 잇는 제안, 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      /* ---------- header ---------- */
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      /* ---------- adaptation note ---------- */
+      .adapt{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:var(--radius);
+        padding:14px 16px; margin:20px 0 4px; font-size:15px; line-height:1.7; }
+      .adapt b{ color:var(--accent); }
+
+      /* ---------- summary box ---------- */
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 86px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+
+      /* ---------- steps ---------- */
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+
+      /* ---------- tables ---------- */
+      .tbl-scroll{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      .status{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; }
+      .status.ok{ background:var(--green-soft); color:var(--green); }
+      .status.warn{ background:var(--amber-soft); color:var(--amber); }
+      .status.bad{ background:var(--red-soft); color:var(--red); }
+
+      /* ---------- conclusion / clinic ---------- */
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      /* ---------- links & footer ---------- */
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        th,td{ padding:8px 7px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5) · 관점 논문에 맞게 적용</p>
+      <h1>ECM 가성내성 — 코로나 섬유화와 암 내성을 잇는 제안</h1>
+      <p class="orig-title">“Nanochemical modulation of ECM-driven pseudo-resistance: convergent microenvironmental pathways in COVID-19 and cancer”</p>
+      <p class="meta"><b>저자</b> N. Sanoj Rejinold, 진근우(Geun-woo Jin), 최진호(Jin-Ho Choy)</p>
+      <p class="meta"><b>연구실</b> 단국대학교 지능형 나노하이브리드 연구실(INML, Intelligent Nanohybrid Materials Laboratory)</p>
+      <p class="meta"><b>저널</b> Chemical Communications 2026;62:12205–12215 · 2026년 6월 8일 출판 · 동료심사 · 오픈 액세스 · 특집 논문(Feature Article) · 참고문헌 67편</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1039/d5cc07234d" target="_blank" rel="noopener">doi.org/10.1039/d5cc07234d</a></p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 개념 제안, 새 실험 없음</span>
+        <span class="badge paper2">관점 논문 — Feature Article</span>
+      </div>
+
+      <div class="adapt">
+        <b>읽기 틀을 관점 논문에 맞게 적용했습니다.</b> 이 논문은 새 실험을 한 논문이 아니라, 기존 연구들을 엮어 하나의 제안을 내놓는 <b>관점 논문(Feature Article)</b>입니다. 그래서 7단계를 이렇게 바꿔 적용합니다. <b>1단계</b>에서는 실험 종류 대신 논문의 종류(관점 논문, 새 실험 없음)를 확인하고, <b>3단계</b>에서는 새 데이터가 없으므로 이 논문이 <b>밑바탕으로 인용한 근거들</b>이 제안을 받쳐주는지를 봅니다. <b>2·4·5·6·7단계</b>는 원래 틀 그대로 적용합니다.
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">제안한 것</dt>
+            <dd>코로나19 뒤에 남는 폐 섬유화와 고형암의 기질(스트로마) 주도 치료 내성이, 하나의 현상인 <b>“ECM 가성내성”</b>으로 수렴한다는 제안입니다. 세포가 돌연변이로 영구히 내성을 얻은 것이 아니라, 딱딱해지고 엇갈려 묶인(가교된) 세포외기질(ECM)의 구조, 섬유-염증 신호, 면역세포가 들어가지 못하는 환경이 <b>일시적으로</b> 치료 효과를 막는다는 것입니다. 그래서 되돌릴 수 있고, ECM을 뚫거나 풀어주는 나노화학 전략 — 나노공학 니클로사마이드(NIC–MgO–HPMC, 곧 CP-COV03) 포함 — 으로 이 장벽을 무너뜨릴 수 있다고 봅니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">근거가 있는 부분</dt>
+            <dd>두 질병이 공유하는 신호 경로들(TGF-β/SMAD 섬유화, YAP/TAZ 기계적 생존, IL-6/STAT3 과염증·줄기성, Wnt/β-catenin EMT, MMP 기질 교체)은 실제로 문헌의 뒷받침이 있습니다. 바이러스 감염이 잠자던(휴면) 암세포를 깨운다는 것도 <b>쥐 실험에서 확인</b>됐습니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">아직 없는 것</dt>
+            <dd>“가성내성”이라는 틀 자체를 직접 검증한 실험은 없습니다. 그리고 나노공학 니클로사마이드를 ECM 지표(기질 강성, 콜라겐 등)에 대고 직접 시험한 연구도 없습니다. 논문 스스로도 되돌림은 “조건부로 되돌릴 수 있다(conditionally reversible)”고 한정합니다 — 질병 단계, 섬유화 기간, 콜라겐 가교 정도, 기질의 다양성에 따라 달라지고, 진행됐거나 오래된 섬유화는 부분적으로만 되돌아옵니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ================= 근거 상태 표 ================= -->
+      <div class="tbl-scroll">
+        <table>
+          <caption>표. 이 논문의 핵심 주장 5가지 — 지금 어디까지 와 있나</caption>
+          <thead><tr><th>주장</th><th>상태</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>공유 경로(TGF-β · YAP/TAZ · IL-6/STAT3 · Wnt · MMP)가 두 질병 모두에 있다</td>
+              <td><span class="status ok">문헌 뒷받침</span></td>
+              <td>논문 그림 1의 다섯 개 중심축은 각각 기존 연구들로 뒷받침됩니다 (4단계).</td>
+            </tr>
+            <tr>
+              <td>바이러스 감염이 휴면 암세포를 깨운다</td>
+              <td><span class="status ok">쥐 실험에서 확인</span></td>
+              <td>Chia 등 Nature 2025, Zhang 등 PNAS 2025, Albrengues 등 Science 2018, Fane 등 Nature 2022 — 모두 동물 모델 결과입니다.</td>
+            </tr>
+            <tr>
+              <td>두 질병이 “하나의 공유 현상(가성내성)”으로 묶인다</td>
+              <td><span class="status warn">제안 단계</span></td>
+              <td>저자들이 내놓은 종합(수렴 틀)일 뿐, 그 자체를 직접 검증한 실험은 없습니다.</td>
+            </tr>
+            <tr>
+              <td>나노 니클로사마이드가 ECM 가성내성을 되돌린다</td>
+              <td><span class="status bad">직접 증거 없음</span></td>
+              <td>니클로사마이드를 ECM 지표에 대고 직접 시험한 인용 연구가 없습니다 (3단계).</td>
+            </tr>
+            <tr>
+              <td>CP-COV03의 13주 장기 안전성</td>
+              <td><span class="status ok">동물 실험에서 확인</span></td>
+              <td>13주 동물 실험에서 치료를 제한할 이상 소견이 없었습니다 (참고문헌 67).</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">상태 표시는 이 페이지의 읽기 결과입니다. “문헌 뒷받침”은 사람 임상에서 확인됐다는 뜻이 아닙니다.</p>
+      </div>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">관점 논문인가, 실험 논문인가? 돈과 이해충돌은?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a">이 논문은 실험 논문이 아니라 <b>관점 논문</b>입니다. 동료심사를 거치는 학술지 Chemical Communications의 특집 논문(Feature Article)으로 실렸지만, 저자들이 새로 한 실험은 없습니다. 논문 스스로 데이터 항목에 이렇게 적었습니다.</p>
+          <blockquote class="paper">
+            <p>“No new experimental or computational data were generated as part of this review.”</p>
+            <span class="src">— 논문 Data availability 항목 (“이 리뷰의 일부로 새로운 실험 또는 계산 데이터는 생성되지 않았다”)</span>
+          </blockquote>
+          <p class="a">내용은 기존 전임상 문헌들을 엮은 개념 제안이므로, 근거 등급은 <b>🟥 전임상</b>입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">저자들은 어떤 사람들인가?</p>
+          <p class="a">논문에 실린 저자 소개에 따르면, 제1저자 Rejinold는 단국대 화학과 초빙교수(INML 소속)로 동료심사 논문 70편 이상, H-index 36입니다. 교신저자 최진호는 단국대 석좌교수이자 INML 창립 소장으로 논문 700편 이상을 냈습니다. 나노하이브리드 분야에서는 경력이 긴 연구실입니다. 다만 경력이 길다는 것과 이 제안이 검증됐다는 것은 별개입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">한국연구재단(NRF) 과제 2건입니다 — <b>RS-2023-00245466</b>, <b>RS-2023-00242339</b>. 정부 연구비이며, 기업이 직접 댄 연구비는 신고돼 있지 않습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict bad">핵심 지적</span></p>
+          <p class="a">이 단계에서 가장 중요한 부분입니다. 논문은 이해충돌이 없다고 신고했습니다.</p>
+          <blockquote class="paper">
+            <p>“Authors have no conflicts of interest to declare.”</p>
+            <span class="src">— 논문 Conflicts of interest 항목 (“신고할 이해충돌이 없다”)</span>
+          </blockquote>
+          <p class="a">그런데 <b>같은 논문 안에 실린 저자 소개</b>에는 공저자 진근우가 현대바이오사이언스의 연구개발센터장(Director of the R&amp;D Center)이라고 적혀 있습니다. 현대바이오사이언스는 CP-COV03(제프티)을 만드는 회사입니다. 그리고 이 논문은 바로 그 CP-COV03을 “두 질병을 잇는 대표적 조절제”로 중심에 놓고, 근거로 연구팀 자신의 임상시험(참고문헌 56)과 안전성 논문(참고문헌 67)을 인용합니다.</p>
+          <p class="a">정리하면, 신고 문구와 저자 소개의 내용이 서로 어긋납니다. 회사의 연구개발 책임자가 공저자인데 그 회사 제품을 대표 사례로 드는 논문이라면, 독자는 그 사실을 알고 읽어야 합니다. “이해충돌 없음”이라는 한 줄만 보고 넘길 일이 아닙니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">철회나 정정 공지는?</p>
+          <p class="a">이 페이지를 만든 2026년 12월 6일 확인 시점까지 철회·정정 공지는 <b>발견되지 않았습니다</b>. 다만 출판이 2026년 6월로 아주 최근이라, 공지가 나올 시간이 충분했는지는 알 수 없습니다(확인 불가).</p>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">“확인됐다”와 “제안한다”를 나눠 봅니다. 동사의 시제가 바뀌지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">초록의 “하나의 현상으로 수렴한다”는 사실인가?</p>
+          <p class="a">아닙니다. 그것은 저자들의 <b>종합(synthesis), 즉 해석</b>입니다. 초록은 두 질병이 “공유된 현상으로 수렴한다(converge on a shared phenomenon)”고 단정조로 쓰지만, 본문으로 들어가면 동사가 달라집니다. “제안한다(proposes)”, “~할 것으로 기대된다(is expected to)”, “~할 수 있다(may)”가 반복됩니다. 대표 문장이 이렇습니다.</p>
+          <blockquote class="paper">
+            <p>“niclosamide is expected to destabilize ECM-driven pseudo-resistant states”</p>
+            <span class="src">— 논문 본문 (“니클로사마이드가 ECM 가성내성 상태를 불안정하게 만들 것으로 기대된다”)</span>
+          </blockquote>
+          <p class="a">“기대된다”는 증명이 아닙니다. 초록만 읽고 “수렴이 확인됐다”고 전하면, 해석이 사실로 바뀐 것입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“가성내성(pseudo-resistance)”이라는 말은 어디서 왔나?<span class="verdict warn">빌려 온 용어</span></p>
+          <p class="a">이 논문이 새로 만든 개념처럼 보이지만, 용어 자체는 <b>다른 분야에서 빌려 온 것</b>입니다. 근거로 단 참고문헌 11~16은 간질, 폐렴구균의 페니실린 내성, B형 간염, 요붕증, 옴 같은 전혀 다른 분야의 “가성내성” 사례들입니다. 그 사례들에서 공통점은 “진짜 내성이 아닌데 내성처럼 보이는 상태”라는 것뿐입니다. 이 용어를 ECM에 적용하는 것 자체가 저자들의 제안이며, 확립된 분류가 아닙니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“종양뿐 아니라 롱코비드의 섬유화 폐에서도 나타난다”는 문장의 근거는?</p>
+          <p class="a">논문은 “이런 효과는 종양뿐 아니라 바이러스로 손상된 장기, 롱코비드의 섬유화 폐에서도 나타난다”고 쓰면서 참고문헌 61을 답니다. 그런데 참고문헌 61은 <b>연구팀 자신의 Small 2025 롱코비드 리뷰</b>입니다. 임상시험도, 새 실험도 아닌 자기 리뷰를 근거로 “나타난다”고 쓴 셈입니다. 문장의 단정 수준에 비해 근거의 종류가 가볍습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>밑바탕이 된 근거는 제안을 받쳐주는가?</h2>
+          <p class="step-q">새 데이터가 없는 논문이므로, 인용된 근거 사슬에서 가장 약한 고리를 찾습니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">“니클로사마이드가 ECM·섬유화에 작용한다”는 근거 사슬은 어떻게 이어지나?<span class="verdict bad">가장 약한 고리</span></p>
+          <p class="a">사슬을 한 고리씩 풀면 이렇습니다.</p>
+          <p class="a"><b>고리 1.</b> 니클로사마이드는 살리실아닐리드 계열의 탈공역제(uncoupler)입니다. 근거는 참고문헌 62~63(Terada 1988·1990) — 오래된 화학 문헌으로, 페놀성 OH와 아닐리드 NH가 양성자 운반(protonophoric) 탈공역에 필요하다는 구조 이야기입니다.</p>
+          <p class="a"><b>고리 2.</b> “다른 탈공역제들”이 섬유화를 만드는 세포를 억제합니다. 근거는 참고문헌 64(Guimarães 등, BMC Gastroenterology 2012)로, 간 성상세포에서 본 <b>탈공역제라는 약물군 전체</b>의 효과입니다. 니클로사마이드 자체의 결과가 아닙니다.</p>
+          <p class="a"><b>고리 3.</b> 폐섬유화에서의 근거로 단 참고문헌 65(Willette 등, J Pharmacol Exp Ther 2021)가 쓴 약은 IM156 — 니클로사마이드가 아니라 <b>다른 산화적 인산화(OXPHOS) 조절제</b>입니다.</p>
+          <p class="a">즉 사슬은 “같은 부류의 약들이 그랬다”로 이어질 뿐, <b>나노공학 니클로사마이드를 ECM 지표에 대고 직접 시험한 인용 연구는 하나도 없습니다.</b> 이 제안에서 가장 약한 고리입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">가장 가까운 직접 근거는 무엇인가?</p>
+          <p class="a">연구팀의 Small 2024 햄스터 연구입니다. 바이러스 복제가 줄고 폐 손상이 줄었다는 결과는 있습니다. 그러나 그 연구가 잰 것은 <b>바이러스 양과 폐 손상</b>이지, ECM 강성이나 콜라겐 같은 기질 지표가 아닙니다. “폐가 덜 망가졌다”와 “ECM 가성내성이 풀렸다”는 다른 문장입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">농도는 맞는가? ECM 효과에 필요한 농도는 아는가?</p>
+          <div class="ai"><span class="tag">AI 판단</span>CP-COV03 사람 임상에서 보고된 최고 혈중 농도(C<sub>max</sub>)는 285.25 / 389.90 ng/mL입니다. 니클로사마이드의 분자량 327.12로 환산하면 약 <b>0.87~1.19 µM</b>입니다. 세포실험의 항바이러스 IC<sub>50</sub>(약 0.28 µM)보다는 위입니다. 그러나 이것은 항바이러스 농도와의 비교일 뿐입니다. <b>ECM 효과를 내는 데 필요한 농도는 어느 연구에서도 측정된 적이 없습니다(확인 불가).</b> “혈중에 약이 있다”와 “기질을 풀 농도가 된다”는 별개의 질문입니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">안전성 쪽 근거는?<span class="verdict ok">동물에서 확인</span></p>
+          <p class="a">참고문헌 67(Materials Today Bio 2025)의 CP-COV03 13주 생체 내 안전성 연구에서는, 임상 관련 용량에서 치료를 제한할 만한 이상 소견이 없었고, 주요 장기의 조직병리 검사에서도 조직 손상이 없었습니다. 안전성 주장은 동물 실험 범위 안에서는 뒷받침됩니다. 다만 안전하다는 것과 ECM에 효과가 있다는 것은 다른 주장입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">이 논문에서 가장 중요한 단계입니다. “수렴”의 근거 문헌과, 어긋난 인용을 나눠 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">수렴 주장 중 단단한 부분은?<span class="verdict ok">강한 인용</span></p>
+          <p class="a">공유 경로들이 두 질병에 있다는 부분과, 바이러스 감염이 휴면 암세포를 깨운다는 부분은 인용이 단단합니다. 휴면 세포 각성은 쥐 모델에서 실제로 보인 결과들입니다 — Chia 등 Nature 2025;645:496–506(참고문헌 23), Zhang 등 PNAS 2025;122:e2515009122(참고문헌 26), Albrengues 등 Science 2018;361:eaao4227(참고문헌 30), Fane 등 Nature 2022;606:396–405(참고문헌 31). 이 부분은 과장이 아니라 실제 문헌 위에 서 있습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">그런데 “하나의 공유 현상”이라는 결론은 그 인용들이 증명하나?<span class="verdict warn">제안일 뿐</span></p>
+          <p class="a">아닙니다. 인용들이 보여주는 것은 “두 질병에 비슷한 경로가 각각 있다”까지입니다. 논문은 두 질병을 <b>나란히 놓고(parallel)</b> 논증할 뿐, 둘이 같은 하나의 현상이라는 것을 직접 보여주는 증명은 없습니다. “비슷한 부품이 있다”와 “같은 현상이다” 사이에는 저자들의 종합이라는 한 단계가 끼어 있고, 그 단계는 검증된 사실이 아니라 제안입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">어긋난 인용 ① — 표 2의 기준 8<span class="verdict bad">인용 어긋남</span></p>
+          <p class="a">논문의 표 2, 기준 8은 “나노 니클로사마이드(NIC–MgO–HPMC)가 Wnt/STAT3/TGF-β를 조절한다”고 쓰면서 근거로 참고문헌 56을 답니다. 참고문헌 56은 2025년 Nature Communications의 CP-COV03 임상시험(RCT)입니다. 그런데 그 임상시험이 잰 것은 <b>증상과 바이러스 양</b>이지, Wnt·STAT3·TGF-β 경로가 아닙니다. 잰 적 없는 경로의 근거로 임상시험을 단 것입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">어긋난 인용 ② — 본문의 인테그린–FAK · YAP/TAZ 문장<span class="verdict bad">인용 어긋남</span></p>
+          <p class="a">같은 참고문헌 56이 본문에서도 또 쓰입니다. “인테그린–FAK 신호와 YAP/TAZ 활성을 함께 억제하면 힘(force)에 의존하는 전사 프로그램이 무너진다”는 문장의 근거가 바로 그 RCT입니다. 역시 그 임상시험은 그런 경로를 측정한 적이 없습니다. 같은 인용이 두 곳에서, 재지 않은 내용의 근거로 쓰인 셈입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">어긋난 인용 ③ — 표 1의 PEGPH20 행<span class="verdict warn">제목 대조까지만 확인</span></p>
+          <p class="a">표 1의 PEGPH20 행은 “HA가 높은 종양에서 약물 침투와 무진행 생존(PFS)이 좋아졌다”고 씁니다. 그런데 단 근거인 참고문헌 43(Seki 등, Neoplasia 2022;30:100793)은 쥐 이종이식 모델에서 방사선 감수성을 본 영상 연구입니다. PFS라는 사람 임상 지표는 그 논문의 내용이 아닙니다. 이 지적은 제목·초록 수준의 대조에 근거하며, 참고문헌 43의 전문을 열어 본 것은 아닙니다(전문 대조는 확인 불가).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">어긋난 인용 ④ — 표 1의 데팍티닙(defactinib) 행<span class="verdict warn">제목 대조까지만 확인</span></p>
+          <p class="a">표 1의 데팍티닙 행은 “병용 임상시험에서 기질 재형성과 면역 침윤 증가가 보였다”고 씁니다. 근거로 단 참고문헌 44(Shimizu 등, Cancer Chemother Pharmacol 2016;77:997–1003)는 일본인 진행성 고형암 환자를 대상으로 한 아시아 첫 1상 안전성·약동학 연구입니다. 기질 재형성을 보인 병용 시험이 아닙니다. 이 지적 역시 제목 수준의 대조이며, 전문 대조는 하지 못했습니다(확인 불가).</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">프리프린트와 자기 인용은?</p>
+          <p class="a">참고문헌 19(Desai 등 2025, Research Square)는 동료심사를 거치지 않은 <b>프리프린트</b>인데, “기질 매개 내성이 잔존 질병의 주요 원인”이라는 중요한 문장의 근거로 쓰였습니다. 또 전체 참고문헌 67편 중 5편(56, 60, 61, 66, 67)이 연구팀 자신의 니클로사마이드 논문입니다. 니클로사마이드 부분 전체가 사실상 연구팀 자신의 문헌 위에 서 있습니다. 그중 참고문헌 66은 Nano Letters 2025의 뼈 표적 전립선암 제안 논문으로, 그것 역시 새 실험이 없는 제안 논문입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 1 자체는 정직한가?<span class="verdict ok">한계도 적었다</span></p>
+          <p class="a">네, 이 부분은 공정하게 읽어야 합니다. 표 1은 기존 ECM 표적 약물 6가지(simtuzumab, PEGPH20, 데팍티닙, galunisertib, 항-VEGF 병용, 항-IL-6/항-TNF 상관 연구)를 정리하면서 한계도 함께 적었습니다. 예컨대 simtuzumab은 2상에서 안전성은 수용 가능했지만 진행성 질병에서 단독요법 효과는 제한적이었고, galunisertib도 단독 활성은 modest(보통 수준)하다고 적혀 있습니다. 실패의 기록을 표 안에 넣은 것은 이 논문의 정직한 부분입니다. 다만 위에서 본 대로, 일부 행의 “효과” 서술과 단 근거가 서로 어긋나는 문제는 남습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>무엇이 없는가?</h2>
+          <p class="step-q">없는 것을 셉니다. 없는 것이 이 제안의 현재 위치를 정합니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">가성내성을 겨냥한 임상시험이 있나?<span class="verdict bad">없다</span></p>
+          <p class="a">없습니다. ECM을 조절하는 나노하이브리드를 가성내성에 대고 시험한 임상은 없습니다. 표 1에 실린 임상 항목들은 전부 나노가 아닌 기존 약물들이고, 결과도 대부분 보통 수준이거나 실패한 것들입니다(simtuzumab, PEGPH20, galunisertib). “나노로 하면 다를 것”이라는 기대와, 실제로 된 것은 아직 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">ECM 바이오마커는 있나?</p>
+          <p class="a">검증된 것이 없습니다. 그리고 이것은 논문 스스로 인정한 부분입니다 — 표 2의 기준 1과 기준 9가 바로 그 지점입니다. 어떤 환자의 기질이 “가성내성 상태”인지를 재는 도구가 없으면, 틀을 임상에 대는 것 자체가 어렵습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 틀을 다른 연구팀이 받아들였나?</p>
+          <p class="a">가성내성 틀 자체를 직접 검증한 실험은 없고, 독립적인 다른 연구팀이 이 틀을 채택했다는 것도 아직 확인되지 않았습니다(확인 불가). 출판이 2026년 6월이라 너무 최근인 탓도 있습니다. 지금 단계에서는 “한 연구실이 내놓은 제안”으로 읽는 것이 정확합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">그래도 인정할 점은?<span class="verdict ok">실패 기록을 넣었다</span></p>
+          <p class="a">이 분야의 실패 기록(simtuzumab, PEGPH20, galunisertib)을 표에 그대로 실었다는 점입니다. 자기 제안에 유리한 성공 사례만 골랐다면 틀의 신뢰도는 더 떨어졌을 것입니다. 없는 것 투성이인 제안이지만, 없는 것을 일부는 스스로 밝히고 있는 논문입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 제안의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“되돌릴 수 있다”는 말에 붙은 조건을 끝까지 읽습니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">“되돌릴 수 있다”의 정확한 조건은?<span class="verdict warn">조건부</span></p>
+          <p class="a">논문 스스로의 한정이 핵심입니다. 되돌림은 <b>“조건부로 되돌릴 수 있다(conditionally reversible)”</b> — 질병 단계, 섬유화가 지속된 기간, 콜라겐 가교의 정도, 기질의 다양성에 따라 달라집니다. 진행됐거나 오래된 섬유화는 <b>부분적으로만</b> 되돌아옵니다. “가성내성은 가역적이다”라는 한 문장만 떼어 전하면, 논문이 붙인 조건이 통째로 빠지는 것입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">저자들의 큰 말과 데이터의 크기는 맞는가?</p>
+          <p class="a">논문은 이 틀을 “질병을 넘나드는 치료 패러다임(cross-disease therapeutic paradigm)” 수준의 언어로 말합니다. 그러나 아직 직접 검증이 한 번도 없는 틀에 붙이기엔 큰 말입니다. 공유 경로의 문헌 뒷받침은 진짜이지만, 패러다임이라는 단어는 다른 연구팀들의 검증과 임상이 쌓인 뒤의 말입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">① 담당 의사에게 ECM·종양미세환경 관련 임상시험이 있는지 묻기, ② 커뮤니티에 공유할 때 반드시 🟥 전임상 등급을 붙이기, ③ 후속 검증 연구가 나오는지 지켜보기. 반대로 하지 말아야 할 일도 분명합니다. <b>이 관점 논문으로 복용량이나 복용 일정을 정하지 않습니다.</b> 이 논문에는 용량 데이터 자체가 없습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 이 논문의 니클로사마이드 부분을 가장 엄격하게 읽었습니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문과 우리에게 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 이 논문은 실험이 없는 관점 논문이라 해당이 없지만, “니클로사마이드를 먹고 좋아졌다”는 회원 사례에는 반드시 이 질문을 붙이세요. 표준치료나 다른 보충제를 함께 쓴 경우가 대부분입니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 논문의 주장은 인용 번호까지 추적할 수 있게 적혀 있어, 어긋난 인용을 잡아낼 수 있었습니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 날짜와 검사 수치가 없는 “좋아졌다”는 이 논문보다 근거가 약합니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 1단계에서 본 질문을 우리에게도 던집니다. 이 논문을 커뮤니티에 가져온 쪽(우리 커뮤니티 포함)은 CP-COV03에 관심이 있는 사람들입니다. 관심이 있다는 것 자체는 잘못이 아니지만, 그래서 니클로사마이드 부분은 더 엄격하게 읽어야 합니다. 실제로 이 페이지에서 가장 긴 비판이 몰린 곳이 그 부분입니다.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — ECM 표적 약물의 실패 기록(simtuzumab, PEGPH20, galunisertib)을 이 논문이 표에 넣었듯, 우리도 안 된 사례를 함께 세야 합니다. 좋아진 이야기만 모이면 틀은 실제보다 단단해 보입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">의료계의 “제안일 뿐”이라는 지적, 맞는 부분은?</p>
+          <p class="a">맞습니다. “좋은 가설이지만 검증은 아직”이라는 지적은 정확하고, 우리도 같은 문장을 씁니다. 다만 “근거가 아직 없다”와 “효과가 없다는 근거가 있다”는 다릅니다. 이 논문은 전자입니다. 그래서 결론은 “제안이니 버리자”가 아니라 “등급을 정확히 붙여서, 검증이 나오는지 지켜보자”입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>솔직히 말하면, 이번에 읽은 니클로사마이드 관련 논문들 가운데 <b>암과 가장 직접 닿아 있는 논문</b>이 이것입니다. 종양미세환경, 치료 내성, 기질이 만드는 내성, 잠자던 암세포의 각성 — 우리 커뮤니티가 매일 부딪히는 주제를 정면으로 다룹니다. 공유 경로와 휴면 세포 각성 부분은 실제 문헌의 뒷받침도 있습니다.</p>
+        <p>그러나 관련성이 크다고 등급이 올라가지는 않습니다. 이 논문은 여전히 <b>🟥 전임상, 개념 제안</b>입니다. 수렴 틀 자체의 직접 검증은 없고, 나노 니클로사마이드의 ECM 효과는 직접 증명된 적이 없으며, 핵심 인용 두 곳이 잰 적 없는 내용의 근거로 임상시험을 달고 있습니다. 이해충돌 신고와 저자 소개의 어긋남도 함께 기억하세요.</p>
+        <p><b>한 줄로:</b> 좋은 질문을 던진 🟥 관점 논문입니다. 틀은 유용하지만, 치료의 근거로 쓰지는 마세요.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료는 계속 받을 생각입니다. 종양 주변 조직(기질)이 치료를 막을 수 있다는 ‘ECM 가성내성’ 관점 논문을 읽었는데, 아직 제안 단계라는 것은 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “혹시 종양미세환경이나 기질을 겨냥한 임상시험 중에 제가 해당될 만한 것이 있는지, 제 현재 치료와 겹치는 위험은 없는지 아시나요?”</li>
+          <li><b>정하기:</b> “이 주제는 아직 검증 중이라고 이해했습니다. 어떤 소식이 있으면 다시 여쭤봐도 될까요? 추적할 만한 검사나 지표가 있을까요?”</li>
+        </ol>
+      </div>
+
+      <!-- ================= 함께 읽기 ================= -->
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 논문들과 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문 3편의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>② 하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — 이 논문의 저자들과 같은 연구실의 경구 제형 논문</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025년 사람 임상 RCT 7단계 읽기</b><span>Kim et al., Nat Commun 2025 — 이 논문의 참고문헌 56. 증상과 바이러스 양을 잰 임상시험입니다</span></a></li>
+          <li><a href="2026-12-06-niclosamide-bone-prostate-critical-reading.html"><b>뼈 표적 전립선암 7단계 읽기</b><span>Nano Letters 2025 — 이 논문의 참고문헌 66. 같은 연구실의 또 다른 제안 논문</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Rejinold NS, Jin G-w, Choy J-H. Nanochemical modulation of ECM-driven pseudo-resistance: convergent microenvironmental pathways in COVID-19 and cancer. Chemical Communications 2026;62:12205–12215. <a href="https://doi.org/10.1039/d5cc07234d" target="_blank" rel="noopener">doi.org/10.1039/d5cc07234d</a> (이 페이지의 모든 인용과 수치는 원문에서 직접 대조했습니다.)</li>
+          <li>Chia SB et al. Nature 2025;645:496–506 — 본 논문 참고문헌 23. 바이러스 감염과 휴면 암세포 각성에 대한 쥐 모델 연구.</li>
+          <li>Kim et al. Nature Communications 2025;16:7084 — 본 논문 참고문헌 56, CP-COV03 300명 임상시험(RCT). 이 임상시험이 잰 것은 증상과 바이러스 양이며, Wnt/STAT3/TGF-β 경로는 측정하지 않았습니다.</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2. 이 페이지는 그 틀을 관점 논문에 맞게 적용했습니다(머리말의 적용 안내 참고).</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — ECM 가성내성 관점 논문</footer>
+
+    </main>
+  </body>
+</html>

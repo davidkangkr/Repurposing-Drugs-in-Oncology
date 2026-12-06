@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Rejinold, Jin, Choy, Materials Today Bio 2025 CP-COV03 13주 만성 안전성 동물 연구를 '논문 비판적 읽기 7단계(실험논문용)'로 읽은 커뮤니티 브리핑. 쥐 1200 mg/kg군 13마리 사망, 개 전 용량에서 구토·설사가 있었지만 결론은 '사망 없음'이라 적고 있습니다." />
+    <meta name="keywords" content="니클로사마이드, CP-COV03, 제프티, Materials Today Bio, 만성 안전성, NOAEL, 비글, 논문 비판적 읽기, 전임상, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>CP-COV03 13주 만성 안전성 동물 연구 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 96px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+      .tbl-scroll{ margin:14px 0; overflow-x:auto; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num, th.num{ font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.chart{ margin:16px 0 6px; }
+      figure.chart figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      .bar-row{ display:grid; grid-template-columns:150px 1fr 92px; gap:8px; align-items:center; margin:7px 0; font-size:13.8px; }
+      .bar-row .lbl{ color:var(--ink-soft); line-height:1.4; }
+      .bar-track{ background:var(--wash2); border-radius:6px; height:20px; position:relative; }
+      .bar-fill{ height:100%; border-radius:6px; background:#7d94b5; }
+      .bar-fill.dog{ background:var(--accent); }
+      .bar-fill.human{ background:#c08a3e; }
+      .bar-row .val{ font-variant-numeric:tabular-nums; font-weight:700; font-size:13.5px; }
+      .thresh{ display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--ink-soft); margin-top:8px; }
+      .thresh span::before{ content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:#7d94b5; }
+      .thresh span.dog::before{ background:var(--accent); }
+      .thresh span.human::before{ background:#c08a3e; }
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        .bar-row{ grid-template-columns:112px 1fr 78px; font-size:12.8px; }
+        table{ font-size:13.2px; }
+        th,td{ padding:7px 5px; }
+        td.num, th.num{ white-space:normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>CP-COV03 13주 만성 안전성 동물 연구 — “이상 없음”은 어디까지 사실인가</h1>
+      <p class="orig-title">“Translational potential of safe-by-design nanoengineered niclosamide in viral and cancer therapy”</p>
+      <p class="meta"><b>저자</b> Sanoj Rejinold N, 진근우(Geun-woo Jin), 최진호(Jin-Ho Choy, 교신저자)</p>
+      <p class="meta"><b>소속</b> 단국대학교 지능형 나노하이브리드 연구실(INML) · 현대바이오사이언스 R&amp;D센터(진근우) · 대한민국학술원(최진호)</p>
+      <p class="meta"><b>저널</b> Materials Today Bio 2025;35:102610 · 접수 2025년 10월 4일 · 채택 2025년 11월 24일 · 온라인 공개 2025년 11월 27일 · 동료심사 논문 · 오픈 액세스(CC BY-NC)</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1016/j.mtbio.2025.102610" target="_blank" rel="noopener">doi.org/10.1016/j.mtbio.2025.102610</a></p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 동물 안전성 연구, 사람 데이터 없음</span>
+        <span class="badge paper2">CP-COV03(제프티) · 13주 만성 안전성</span>
+      </div>
+
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">한 일</dt>
+            <dd>CP-COV03(NIC–MgO–HPMC)를 건강한 쥐(300·600·1200 mg/kg/일)와 비글 개(0·60·120·240 mg/kg/일)에게 13주 동안 매일 먹인 만성 안전성 동물 연구입니다. 간·신장·혈액 검사와 주요 장기 조직검사를 했습니다. 실험 수행 기관은 DT&CRO Co., Ltd.입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">증명한 것</dt>
+            <dd>혈액·생화학·조직검사에서 장기 손상은 없었습니다. 개 NOAEL 120 mg/kg/일(사람 환산 3,884 mg/일), 쥐 NOAEL 600 mg/kg/일. 사람 임상 용량 300–450 mg/일(2025년 RCT)의 약 9–13배까지 장기 손상 없이 견뎠습니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것 · 드러난 것</dt>
+            <dd>쥐 최고 용량군에서 13마리가 죽었고, 개는 가장 낮은 용량에서도 구토·설사가 잦았습니다. 그런데 초록은 “임상 관련 용량에서 이상 없음”, 결론은 “사망 없음(no mortality or moribundity)”이라 요약합니다. 사람 만성 안전성은 이 논문으로 알 수 없습니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 1단계 -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">세포실험인가, 동물실험인가, 사람 임상인가? 돈과 이해충돌은?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a">동물 안전성(독성) 연구입니다. 쥐와 비글 개에게 13주 동안 매일 먹이고 장기 손상이 있는지를 본 것으로, 사람을 대상으로 한 실험은 없습니다. 근거 등급은 <b>🟥 전임상</b>입니다. 동료심사 학술지 Materials Today Bio(Elsevier)에 정식 출판된 오픈 액세스(CC BY-NC) 논문입니다. 철회·정정 여부는 <b>확인 불가</b>입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">본문에 연구비 출처가 명시돼 있지 않습니다(<b>확인 불가</b>). 저자 기여(CRediT) 항목에 Jin·Choy의 “Funding acquisition(연구비 확보)”이 있으나 출처는 적혀 있지 않습니다. 실제 동물 실험은 수탁 연구기관 DT&amp;CRO Co., Ltd.에서 수행했습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict warn">주의</span></p>
+          <p class="a">논문은 “Authors have nothing to declare of interest(이해관계로 신고할 것이 없다)”고 신고했습니다. 그러나 공저자 진근우는 CP-COV03 제조사인 현대바이오사이언스 R&amp;D센터 소속입니다. 연구팀이 자기 제형의 안전성을 직접 평가한 연구라는 점은 독자가 알아둘 맥락입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>“이해충돌 없음”이라는 신고와 “읽는 사람이 알아둘 맥락이 있다”는 것은 양립합니다. 신고가 거짓이라는 뜻이 아니라, 제조사 소속 공저자가 자기 제품의 안전성 평가에 참여했다는 사실 자체가 읽을 때 기억할 정보입니다.</div>
+        </div>
+      </section>
+
+      <!-- 2단계 -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">수치와 표현을 나눠 봅니다. 초록·결론의 요약이 본문의 사실과 같은가요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">숫자만 놓고 보면 무엇이 사실인가?</p>
+          <p class="a">핵심은 세 가지입니다. 첫째, <b>쥐 1200 mg/kg/일군에서 13마리가 사망</b>했습니다(수컷 7마리 — 투여 36·57·60·65·69일, 암컷 6마리 — 50일 1마리, 68일 5마리). 둘째, <b>개는 모든 용량군에서 구토·설사가 빈발</b>했습니다(아래 표 참고). 셋째, 혈액 수치 변화가 있었습니다. 쥐 전 용량군에서 혈중 마그네슘(Mg) 상승, 1200군에서 BUN 상승, 나트륨·염화물·총콜레스테롤 감소, 중성지방 증가(용량 의존적). 개 240 mg/kg/일 암컷에서는 ALP가 상승했습니다(4주차, 13주차). 또한 쥐 1200 mg/kg/일군 수컷의 체중은 9주차에 대조군보다 12.2% 낮았고, 7주 회복기에 회복됐습니다.</p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표 1. 비글 개의 위장관 증상 — 13주(91일) 동안 마리당 관찰된 횟수</caption>
+              <thead><tr><th>용량 (mg/kg/일)</th><th class="num">설사 · 수컷</th><th class="num">설사 · 암컷</th><th class="num">구토 · 수컷</th><th class="num">구토 · 암컷</th></tr></thead>
+              <tbody>
+                <tr><td>0 (대조군)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr><td>60</td><td class="num">66</td><td class="num">28</td><td class="num">31</td><td class="num">57</td></tr>
+                <tr><td>120</td><td class="num">77</td><td class="num">64</td><td class="num">47</td><td class="num">49</td></tr>
+                <tr><td>240</td><td class="num">84</td><td class="num">71</td><td class="num">41</td><td class="num">45</td></tr>
+              </tbody>
+            </table>
+            <p class="note"><span style="color:var(--accent);font-weight:700;">AI 판단</span> — 이 표의 수치는 논문 표 4에 적힌 마리별 횟수에서 계산한 평균입니다. 대조군은 0에 가깝고, 가장 낮은 용량(60 mg/kg/일)에서도 설사·구토가 수십 회 관찰됐습니다. 논문은 이를 “일시적 위장관 자극, 독성학적 의미는 최소”라고 평가합니다.</p>
+          </div>
+        </div>
+
+        <div class="qa">
+          <p class="q">초록의 “임상 관련 용량에서 이상 없음”, 믿어도 되나?<span class="verdict bad">문제 있음</span></p>
+          <p class="a">두 가지 문제가 있습니다. (a) 시험한 최저 용량인 개 60 mg/kg/일은 사람으로 환산하면 약 1,950 mg/일로, 이미 사람 임상 용량(300–450 mg/일)의 4–6배입니다. 그런데 그 용량에서도 구토·설사가 있었습니다. (b) “임상 관련 용량”이 무엇인지 본문에 정의가 없습니다. 정의 없는 표현으로 “이상 없음”을 요약한 셈입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">가장 큰 발견 — 결론의 “사망 없음”과 본문이 어긋나지 않나?<span class="verdict bad">어긋남</span></p>
+          <p class="a">어긋납니다. 결론 문단은 이렇게 시작합니다.</p>
+          <blockquote class="paper">
+            <p>“Comprehensive 13-week in vivo toxicokinetic and biocompatibility evaluations in both Sprague-Dawley rats and beagle dogs confirm that NIC–MgO–HPMC maintains systemic exposure over time without eliciting dose-limiting toxicities.”</p>
+            <span class="src">— 논문 결론 첫 문장</span>
+          </blockquote>
+          <p class="a">그리고 같은 문단에서 이렇게 적습니다.</p>
+          <blockquote class="paper">
+            <p>“The absence of immune or metabolic disruption, along with no mortality or moribundity, supports a favorable safety profile even under prolonged exposure.”</p>
+            <span class="src">— 논문 결론 (“사망도, 빈사 상태도 없었다”는 뜻)</span>
+          </blockquote>
+          <p class="a">그런데 본문 3.3a절은 1200군 쥐 13마리의 사망을 사실로 기록하고 있습니다. 결론의 “no mortality”는 본문과 맞지 않습니다. 참고로 3.3b절의 “During the study period, no mortality was observed in any group”은 비글 개에 대한 문장으로, 개에게는 맞는 말입니다. 쥐와 개를 한 문장으로 뭉뚱그린 결론이 문제입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">안전성 논문에 “마케팅”이라는 표현이 있다는데?</p>
+          <p class="a">있습니다. 3.2절의 문장입니다.</p>
+          <blockquote class="paper">
+            <p>“The data gathered from these studies not only fulfill regulatory requirements but also enhance the credibility and trust of the product, providing a strong foundation for marketing claims about safety and effectiveness [30].”</p>
+            <span class="src">— 논문 3.2절 (“마케팅 주장(marketing claims)의 강한 토대가 된다”는 뜻)</span>
+          </blockquote>
+          <p class="a">안전성 데이터가 규제 요건을 채우는 것과 마케팅 주장의 근거가 되는 것은 다른 일입니다. 이 문장이 있다는 것 자체가, 이 논문을 읽을 때 “과학 보고”와 “제품 홍보”의 경계를 의식해야 하는 이유입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“차이 없음”을 그대로 믿을 규모인가?<span class="verdict warn">주의</span></p>
+          <p class="a">개는 군당 3마리씩으로 작은 규모이고, 회복군은 2마리씩입니다. 게다가 회복기 데이터는 통계 분석을 하지 않았다고 본문에 명시돼 있습니다. 표본이 작으면 실제 차이를 놓치기 쉽습니다. “차이가 없었다”와 “차이를 발견하지 못했다”를 구분해서 읽어야 합니다.</p>
+        </div>
+      </section>
+
+      <!-- 3단계 -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>실험 조건이 사람에게 옮겨질 수 있는가?</h2>
+          <p class="step-q">용량 환산·투여 경로·제형·대조군을 하나씩 봅니다. 동물 수치를 사람 수치와 섞지 마세요.</p>
+        </div></div>
+
+        <figure class="chart">
+          <figcaption>그림 1. 사람 임상 용량과 동물 NOAEL의 사람 환산량 비교 (mg/일)</figcaption>
+          <div class="bar-row"><span class="lbl">사람 임상 저용량<br>(2025년 RCT)</span><div class="bar-track"><div class="bar-fill human" style="width:5.2%"></div></div><span class="val">300</span></div>
+          <div class="bar-row"><span class="lbl">사람 임상 고용량<br>(2025년 RCT)</span><div class="bar-track"><div class="bar-fill human" style="width:7.8%"></div></div><span class="val">450</span></div>
+          <div class="bar-row"><span class="lbl">개 NOAEL 사람 환산<br>(120 mg/kg/일)</span><div class="bar-track"><div class="bar-fill dog" style="width:67%"></div></div><span class="val">3,884</span></div>
+          <div class="bar-row"><span class="lbl">쥐 NOAEL 사람 환산<br>(600 mg/kg/일, 표준 환산)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="val">약 5,800</span></div>
+          <div class="thresh"><span class="human">사람 임상 용량</span><span class="dog">개 환산</span><span>쥐 환산</span></div>
+          <p class="note"><span style="color:var(--accent);font-weight:700;">AI 판단</span> — 논문은 쥐 NOAEL 환산량을 9,588 mg/일로 적고 있으나 표준 환산(약 5,800 mg/일)과 맞지 않아, 이 그림에서는 표준 환산값을 썼습니다. 자세한 계산은 아래 문답을 보세요.</p>
+        </figure>
+
+        <div class="qa">
+          <p class="q">동물 용량을 사람으로 바꾸면 얼마인가?</p>
+          <div class="ai"><span class="tag">AI 판단</span>표준 체표면적 환산으로 직접 계산했습니다. 개 NOAEL 120 mg/kg/일 → 개 Km 20, 사람 Km 37로 환산하면 약 65 mg/kg → 60 kg 성인 기준 약 3,900 mg/일로, 논문 표기 3,884 mg/일과 <b>일치합니다</b>. 반면 쥐 NOAEL 600 mg/kg/일 → 쥐 Km 6으로 환산하면 약 97 mg/kg → 60 kg 성인 기준 <b>약 5,800 mg/일</b>인데, 논문(Fig. 2)은 9,588 mg/일로 적고 있습니다. 환산 방법이 본문에 설명돼 있지 않아, 쥐 환산값 9,588 mg/일은 표준 환산과 맞지 않는 값으로 <b>확인 불가</b> 취급합니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">안전 여유는 얼마나 되나?</p>
+          <p class="a">개 NOAEL 환산 3,884 mg/일은 사람 임상 고용량 450 mg/일의 약 8.6배, 저용량 300 mg/일의 약 13배입니다. 쥐 NOAEL 표준 환산 약 5,800 mg/일은 임상 용량의 약 13–19배입니다. 장기 손상 기준으로는 여유가 넓습니다. 그러나 위장관 증상은 최저 용량에서도 나타났다는 점을 함께 기억해야 합니다. “장기 손상 여유”와 “속이 편한 여유”는 다릅니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">투여 경로와 제형은 사람과 같은가?<span class="verdict ok">경로는 강점</span></p>
+          <p class="a">경구 위관 투여로, 사람이 먹는 약과 같은 경로라는 점은 강점입니다. 다만 실제로 준 형태는 0.5% 메틸셀룰로오스 현탁액을 위관으로 넣은 것(용량 부피 10 mL/kg)으로, 사람이 삼키는 캡슐과는 다릅니다.</p>
+          <p class="a">제형 설명은 상세합니다. MgO 코어 약 100 nm, 제타 전위 +36.62 mV, NIC pKa 약 6.8, HPMC 코팅, core–shell 구조를 TEM으로 확인했습니다. 반면 <b>NIC 자체의 결정형은 밝히지 않았습니다</b>(확인 불가). 그리고 결과 해석의 핵심이 하나 있습니다. MgO 자체가 완하제(설사를 일으키는 약)라는 점입니다. 구토·설사·혈중 Mg 상승·맹장 팽창이 모두 MgO의 약리작용으로 설명된다고 논문이 적고 있어, “제형 성분 때문에 생긴 증상”과 “약 자체의 독성”을 나눠 읽어야 합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">대조군, 단독/병용, 재지 않은 것은?</p>
+          <p class="a"><b>대조군:</b> 개는 대조군(0 mg/kg/일)이 있습니다. 쥐 대조군은 결과 서술에 등장하지만, 쥐 실험의 방법(군당 마리 수, 투여 방식)이 본문에 없어 <b>확인 불가</b>입니다. <b>단독/병용:</b> CP-COV03 단독 투여만 봤고, 건강한 동물만 썼으며 질병 모델은 없습니다. <b>측정 지표:</b> 안전성만 봤고 효능 지표는 없습니다. <b>재지 않은 것:</b> 소변·대변 배설 정량, 조직 분포 분석, 초미세구조·면역조직화학 분석은 하지 않았다고 논문 스스로 인정합니다.</p>
+        </div>
+      </section>
+
+      <!-- 4단계 -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">“~로 알려져 있다”의 근거 문헌을 실제로 열어 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">“생체이용률 4배”의 근거는?<span class="verdict warn">미검증</span></p>
+          <p class="a">참고문헌 [20], Small 2024입니다. 이 논문이 4배를 직접 잰 것이 아니라 인용한 것입니다. Small 2024는 유료 논문으로 원문을 읽지 못했으므로, 4배 주장은 <b>미검증(확인 불가)</b>입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“2상에서 용량 의존적 생체이용률”이라는 표현은?</p>
+          <div class="ai"><span class="tag">AI 판단</span>RCT 원문 수치로는 노출량이 용량에 비례하지 않습니다. 고용량 Cmax 390 vs 저용량 285 ng/mL(용량 1.5배에 1.37배), AUCt 12,876 vs 10,562(1.22배)입니다. “용량 의존적”이라는 표현과 RCT 수치가 어긋날 수 있습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">같은 연구팀의 이전 논문이 인용의 중심인가?</p>
+          <p class="a">상당 부분 그렇습니다. 참고문헌 중 같은 팀 논문이 다수입니다(refs 3, 4, 5, 6, 14, 15, 27, 28, 29 등). 자기 연구 흐름 안에서의 인용이 나쁜 것은 아니지만, “남들도 확인했다”가 아니라 “우리 연구팀이 쌓아 온 결과”로 읽는 것이 정확합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">편집상의 작은 흠도 있었나?</p>
+          <p class="a">몇 가지 있습니다. 참고문헌 [1]과 [2]는 같은 Al-Kuraishy 2021 논문을 두 번, [12]와 [24]는 같은 Cairns 2022 논문을 두 번 적었습니다. 보충자료 링크가 “https://xxxx”라는 자리 표시자로 남아 있고, Elsevier 논문인데 “Supporting Information is available from the Wiley Online Library”라는 문구가 있습니다. 표 5·6은 십이지장 결절을 “Jejunum(공장)”이라 적고 본문 3.6b절은 “duodenum(십이지장)”이라 적습니다. 난소 낭종을 본문이 “one female rat(암컷 쥐)”라 적는데, 해당 ID 2405는 비글 암컷입니다. 결론을 뒤집는 오류는 아니지만, 꼼꼼히 읽으면 보이는 흠들입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">정확한 인용도 있었나?<span class="verdict ok">정확</span></p>
+          <p class="a">네. Cairns 2022 인용은 정확합니다(2025년 RCT 읽기 페이지에서도 확인됐습니다). 흠만 세는 것이 아니라 맞는 인용은 맞다고 적는 것이 이 틀의 방식입니다.</p>
+        </div>
+      </section>
+
+      <!-- 5단계 -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>효과가 없었던 실험은 어디에 있는가?</h2>
+          <p class="step-q">출판 편향 — 안 좋은 결과가 서랍에 남지 않고 논문에 실렸나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">실패·부정적 기록이 이 논문 안에 있나?</p>
+          <p class="a">있습니다. 쥐 1200군 사망 13마리라는 부정적 결과가 본문에 출판됐다는 점 자체는 긍정적입니다. 문제는 그 사실이 초록과 결론에서 가려진다는 것입니다(2단계 참고). “기록은 됐지만 요약에서 사라진” 경우입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">다른 연구팀이 재현했나?</p>
+          <p class="a">없습니다(<b>확인 불가</b>). 이 제형의 만성 안전성은 이 팀의 이 논문 한 편뿐입니다. 실험 실행은 외부 수탁 기관 DT&amp;CRO가 맡아 실행의 독립성은 있으나, 의뢰는 연구팀이 했습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">전체 근거 등급은?</p>
+          <p class="a">안전성 근거는 <b>🟥 전임상</b>입니다. 그리고 롱코비드·종양학 적용에 대해서는 효능 근거가 없습니다. 이 논문은 안전성 연구라 효능을 보지 않았기 때문입니다. “안전성 동물 데이터가 있다”와 “암에 효과가 있다”는 전혀 다른 문장입니다.</p>
+        </div>
+      </section>
+
+      <!-- 6단계 -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 데이터의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“동물 13주 안전성”에서 “사람 만성 안전”으로 단계를 건너뛰지 않았나요?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문이 실제로 보여준 범위는?</p>
+          <p class="a">정확히 적으면 이렇습니다. “<b>건강한 쥐와 개</b>에게, <b>이 제형</b>으로, <b>13주</b> 동안, <b>이 용량</b>으로 먹였을 때, 혈액·조직에서 장기 손상이 없었다(단, 위장관 증상과 쥐 고용량 사망은 별개로 기록됨).” 사람에서의 만성 안전성은 이 범위 밖입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">결론이 범위를 넘는 부분은?<span class="verdict bad">넘음</span></p>
+          <p class="a">두 곳입니다. 첫째, 롱코비드·에볼라·지카·엠폭스·“종양-면역-신경 질환”까지 적용 가능성을 넓힌 부분 — 이 논문에는 그 어떤 질병의 효능 데이터도 없습니다. 둘째, 2단계에서 본 “no mortality” 문장 자체가 본문 사실을 넘습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">① 담당 의사에게 알릴 때 “동물 13주 안전성 논문이고, 사람 만성 안전성은 모른다”고 근거 등급과 함께 말하기, ② 이 제형의 등록된 임상시험이 있는지 확인하기, ③ 커뮤니티에 공유할 때 반드시 🟥 전임상 등급을 붙이기. 반대로 <b>🟥 단계 결과로 복용량이나 복용 일정을 정하지 않습니다.</b></p>
+        </div>
+      </section>
+
+      <!-- 7단계 -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 더 엄격하게.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 논문에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 이 논문은 동물 실험이라 해당이 없지만, CP-COV03 복용 경험을 공유하는 회원 사례에는 반드시 이 질문을 붙이세요. 표준치료나 다른 보충제를 함께 쓴 경우가 대부분입니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 논문은 기록이 상세한 편입니다(표 4의 마리별 증상 횟수까지). 우리 쪽 공유 글에도 같은 잣대를 대세요.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 이 논문을 퍼뜨리는 채널이 제형이나 회사와 연결돼 있는지 물으세요. 1단계의 이해충돌 질문은 공유자에게도 똑같이 적용됩니다.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — 13마리 사망과 구토·설사는 “좋은 소식”만 퍼지는 와중에 함께 세야 할 기록입니다. 사람 쪽 경험담에서도 좋아지지 않은 이야기를 같은 비중으로 세는 것이 이 틀의 핵심입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">의료계의 “전임상일 뿐”이라는 지적, 맞는 부분은?</p>
+          <p class="a">맞는 부분을 인정합니다. 사람 만성 안전성은 이 논문으로 알 수 없습니다. 다만 “효과에 대한 근거가 아직 없다”와 “효과가 없다는 근거가 있다”는 다릅니다. 이 논문은 전자에 해당합니다. 그래서 결론은 “동물 결과만으로 충분하다”가 아니라 “근거 등급을 정확히 붙여서 말하자”입니다.</p>
+        </div>
+      </section>
+
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>이 논문은 CP-COV03의 13주 동물 안전성을 본 첫 체계적 연구로, 혈액·조직에서 장기 손상이 없었다는 점은 사실입니다. 그러나 “이상 없음”이라는 요약은 세 가지를 가립니다. 쥐 최고 용량 13마리 사망, 개 전 용량에서 잦은 구토·설사, 그리고 결론의 “사망 없음” 문장입니다.</p>
+        <p>안전 여유는 사람 임상 용량보다 넓지만, 만성 사용의 위장관 부담은 이 논문이 이미 보여준 사실입니다.</p>
+        <p><b>한 줄로:</b> 🟥 전임상 안전성 논문 — “안전하다”의 범위를 정확히 붙여서 읽어야 합니다.</p>
+      </div>
+
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료는 계속 받을 생각입니다. 니클로사마이드 제형의 13주 동물 안전성 논문을 읽었는데, 전임상 단계라는 것은 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “사람에게서 오래 쓸 때의 안전성 자료나 관련 임상시험이 있는지, 제 현재 치료와 겹치는 부작용은 없는지 아시나요?”</li>
+          <li><b>정하기:</b> “만약 관련 소식을 계속 추적한다면, 어떤 검사 수치나 소식이 있을 때 다시 여쭤보면 좋을까요?”</li>
+        </ol>
+      </div>
+
+      <div class="related">
+        <h2>함께 읽기 — 니클로사마이드 논문들과 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문들의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>② 하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — CP-COV03으로 이어진 경구 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025년 사람 임상 300명 7단계 읽기</b><span>Kim et al., Nat Commun 2025 — CP-COV03 300명 무작위 임상</span></a></li>
+          <li><a href="2026-12-06-niclosamide-bone-prostate-critical-reading.html"><b>뼈 표적 전립선암 제안 7단계 읽기</b><span>Rejinold et al., Nano Lett 2025 — 뼈 전이 표적 설계 제안</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Rejinold NS, Jin G-w, Choy J-H. Translational potential of safe-by-design nanoengineered niclosamide in viral and cancer therapy. Materials Today Bio 2025;35:102610. <a href="https://doi.org/10.1016/j.mtbio.2025.102610" target="_blank" rel="noopener">doi.org/10.1016/j.mtbio.2025.102610</a> (이 페이지의 모든 수치는 David가 보내준 원문 PDF에서 직접 대조했습니다.)</li>
+          <li>Kim et al., Nat Commun 2025;16:7084 — 사람 임상 용량(300·450 mg/일) 및 노출량 수치의 출처.</li>
+          <li>Choi et al., Small 2024;20:e2305148 — “생체이용률 4배” 주장의 출처(본 논문 참고문헌 20). 유료 논문으로 원문을 읽지 못해 미검증.</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2.</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다. 동물 실험 수치는 사람 수치와 섞지 않고 구분해 적었습니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — Materials Today Bio 2025 만성 안전성</footer>
+
+    </main>
+  </body>
+</html>

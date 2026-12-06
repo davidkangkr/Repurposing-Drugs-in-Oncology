@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Rejinold et al., Small 2025 니클로사마이드 롱코비드 리뷰 논문을 '논문 비판적 읽기 7단계'로 읽은 커뮤니티 브리핑. 새 실험이 없는 리뷰이며, 롱코비드에서의 직접 근거는 0건 — 근거는 전부 세포·동물·다른 질병에서의 외삽입니다." />
+    <meta name="keywords" content="니클로사마이드, 롱코비드, 나노 니클로사마이드, NIC-MgO-HPMC, CP-COV03, 논문 비판적 읽기, 전임상, 리뷰 논문, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>니클로사마이드 롱코비드 리뷰 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      /* ---------- header ---------- */
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      /* ---------- frame box ---------- */
+      .frame{ border:2px solid var(--ink); border-radius:var(--radius); padding:16px 18px; margin:22px 0 4px; }
+      .frame h2{ font-size:16.5px; margin:0 0 8px; }
+      .frame p{ margin:0 0 7px; font-size:15.3px; line-height:1.68; }
+      .frame p:last-child{ margin-bottom:0; }
+      .frame ul{ margin:4px 0 8px; padding-left:20px; font-size:15.3px; line-height:1.68; }
+      .frame li{ margin:3px 0; }
+
+      /* ---------- summary box ---------- */
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 86px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+
+      /* ---------- steps ---------- */
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .step-ai{ display:inline-block; font-size:11.5px; font-weight:800; color:var(--accent); background:var(--accent-soft); border:1px solid #bcd6ef; border-radius:5px; padding:0 6px; margin-left:6px; vertical-align:2px; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+
+      /* ---------- tables ---------- */
+      .tbl-scroll{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      caption{ text-align:left; font-weight:800; font-size:15px; padding:0 0 8px; }
+      th,td{ border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+      thead th{ background:var(--wash2); font-size:14px; }
+      td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+      tr.zero td{ background:var(--red-soft); }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+
+      /* ---------- conclusion / clinic ---------- */
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion .ai-tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-left:8px; vertical-align:3px; }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      /* ---------- links & footer ---------- */
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        th,td{ padding:8px 7px; }
+        table{ font-size:13.8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — 리뷰 논문 적용</p>
+      <h1>니클로사마이드를 롱코비드 치료제로 제안한 리뷰 — 근거는 어디까지 왔나</h1>
+      <p class="orig-title">“Transforming Niclosamide through Nanotechnology: A Promising Approach for Long COVID Management”</p>
+      <p class="meta"><b>저자</b> N. Sanoj Rejinold, 최고은(Goeun Choi), 진근우(Geun-woo Jin), 최진호(Jin-Ho Choy, 교신저자)</p>
+      <p class="meta"><b>소속</b> 단국대학교 지능형 나노하이브리드 연구실(INML) · 진근우는 현대바이오사이언스 R&amp;D센터</p>
+      <p class="meta"><b>저널</b> Small 2025;21(27):2410345 · 접수 2024년 11월 3일 · 수정 2025년 4월 20일 · 온라인 출판 2025년 5월 19일 · 2025년 7월호 · 동료심사 학술지(Wiley) · 오픈 액세스(CC-BY)</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1002/smll.202410345" target="_blank" rel="noopener">doi.org/10.1002/smll.202410345</a> · PMID 40384184 · PMCID PMC12243710</p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상 — 롱코비드 임상 근거 없음</span>
+        <span class="badge paper2">리뷰 논문 · 새 실험 없음</span>
+      </div>
+
+      <!-- ================= 틀 적용 방식 ================= -->
+      <div class="frame">
+        <h2>먼저 — 틀 적용 방식 (이 페이지를 읽기 전에)</h2>
+        <p>이 논문은 <b>리뷰 논문</b>입니다. 새 실험이 하나도 없습니다. 참고문헌 128개를 종합해 롱코비드의 원인을 정리하고, 나노 니클로사마이드를 임상시험 후보로 <b>제안</b>하는 글입니다. 그래서 「논문 비판적 읽기 7단계 — ② 실험논문용 v5」를 그대로 적용할 수 없어, 아래처럼 조정했습니다.</p>
+        <ul>
+          <li><b>1단계</b> — 논문 종류를 “리뷰 논문, 새 실험 없음”으로 적습니다.</li>
+          <li><b>3단계</b> — 이 논문의 새 데이터가 아니라, 이 논문이 <b>인용하는 밑바탕 근거</b>(세포·동물·다른 질병 연구)에 “사람에게 옮겨질 수 있는가”를 적용합니다.</li>
+          <li><b>2·4·5·6·7단계</b> — 그대로 적용합니다. 특히 4단계(인용 사슬)가 이 페이지의 핵심입니다.</li>
+        </ul>
+        <p>근거 등급은 <b>🟥 전임상</b>입니다. 이 리뷰가 기대는 근거가 전임상·세포·동물 수준이고, 롱코비드 임상 근거가 없기 때문입니다.</p>
+        <p>이 페이지에서 원문의 사실이 아닌 판정·해석 — 각 단계의 판정 라벨, 단계별 평가, 결론 — 은 모두 <b>AI 판단</b>이며, 대표적인 곳에는 “AI 판단” 라벨을 붙였습니다.</p>
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">정리한 것</dt>
+            <dd>롱코비드는 감염자의 약 10–20%에서 나타나고, 전 세계 약 6,500만 명(2022년 추정치로 사회적 비용 3.7조 달러)이 겪고 있으며, 승인된 치료법이 없습니다. 논문은 원인으로 바이러스 지속·저장소, 면역조절 이상, 내피 기능장애·미세혈전, 미토콘드리아 기능장애, 자율신경 기능장애를 제시하고, 니클로사마이드의 기전(항바이러스 IC<sub>50</sub> 0.28 µM, 자가포식 조절, 미토콘드리아 조절, 항염증·면역조절, 신경보호, 항응고)이 여기에 맞먹는다고 정리합니다(표 1). 결론은 나노 니클로사마이드가 “롱코비드 임상시험의 실행 가능한 후보”라는 <b>제안</b>입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">직접 근거</dt>
+            <dd><b>없습니다. 0건입니다.</b> 롱코비드 임상시험 없음, 롱코비드 동물 모델 없음, 롱코비드 환자 데이터 없음. 논문이 스스로 정리한 “진행 중 임상시험 16건”(표 3)에 니클로사마이드가 없는 것이 그 증거입니다. 논문도 표 2에서 “확립된 항바이러스 성질”과 “제안된(또는 초기 보고) 나노 니클로사마이드의 이점”을 구분하고, 14절에서 “롱코비드에서의 효능을 뒷받침하는 임상 근거는 제한적”이라고 스스로 밝힙니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것</dt>
+            <dd>이 리뷰는 효능을 <b>입증한 것이 아닙니다</b>. 인용된 근거는 전부 급성 감염의 세포실험, 동물 모델, 다른 질병(ALS·파킨슨병·천식 등) 연구에서 온 외삽입니다. 롱코비드용 용량·기간도 정해지지 않았고, 장기 복용 안전성 데이터도 없습니다. 이 리뷰로는 “롱코비드에 효과가 있다”고 말할 수 없습니다.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">리뷰인가, 실험인가? 돈과 이해충돌은?<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">연구의 종류와 근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a"><b>리뷰 논문</b>입니다. 새 실험이 하나도 없습니다. 참고문헌 128개를 종합해 롱코비드의 원인을 정리하고, 나노 니클로사마이드를 임상시험 후보로 제안하는 글입니다. 리뷰의 근거 등급은 그 리뷰가 기대는 근거의 등급을 따릅니다. 이 리뷰가 기대는 근거는 세포·동물·다른 질병 수준이고 롱코비드 임상 근거가 없으므로, 등급은 <b>🟥 전임상</b>입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">동료심사를 거친 논문인가? 출판 경위는?</p>
+          <p class="a">네. 동료심사 학술지 Small(Wiley)에 정식 출판된 오픈 액세스(CC-BY) 논문입니다. 2024년 11월 3일 접수, 2025년 4월 20일 수정, 2025년 5월 19일 온라인 출판, 2025년 7월호에 실렸습니다. 출판 뒤 철회·정정 공지는 2026년 12월 6일 확인 시점까지 PMC 페이지에 <b>표시된 것이 없습니다</b>.</p>
+          <p class="a">시간 순서도 기억해 두세요. 이 리뷰는 2025년 4월에 수정이 끝났기 때문에, 2025년 8월에 출판된 Nature Communications의 CP-COV03 300명 임상시험(Kim et al. 2025;16:7084)은 <b>인용되지 않았습니다</b>. 이 리뷰의 사람 근거는 Small 2024(참고문헌 128)의 1상 약동학과 2상 초기 약동학까지입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">연구비는 누가 냈나?</p>
+          <p class="a">논문에 따르면 대한민국학술원 2024 연구참여지원금입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이해충돌은 무엇인가?<span class="verdict warn">주의</span></p>
+          <p class="a">논문은 “이해충돌 없음”이라고 신고했습니다.</p>
+          <blockquote class="paper">
+            <p>“The authors declare no conflict of interest.”</p>
+            <span class="src">— 논문 이해충돌 신고 항목</span>
+          </blockquote>
+          <p class="a">그런데 논문 본문에 실린 공저자 진근우의 약력은 다르게 읽힙니다. 그는 <b>현대바이오사이언스 사장 겸 R&amp;D센터 전무이사</b>이며, 약력에는 “롱코비드 임상시험에 집중해 왔다”고 적혀 있습니다. 그리고 이 논문이 앞세우는 제형 NIC-MgO-HPMC는 바로 현대바이오사이언스의 CP-COV03(제프티) 제형입니다. 즉, 롱코비드 치료 후보로 제안된 약의 개발사 임원이 공저자이면서 이해충돌은 “없음”으로 신고된 셈입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>신고 문구와 약력의 대비 자체가 독자가 알아둘 정보입니다. 신고가 학술지 기준을 위반했는지는 이 페이지에서 판단하지 않습니다. 다만 “이 제형이 롱코비드 후보로 좋겠다”는 제안을 읽을 때, 제안자 중 한 명이 그 제형의 개발사 임원이라는 사실은 함께 기억할 가치가 있습니다.</div>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 분리했는가?</h2>
+          <p class="step-q">초록의 표현과 본문의 선 긋기가 같은 말을 하고 있나요?<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">초록의 표현은 사실과 같은가?<span class="verdict warn">주의</span></p>
+          <p class="a">초록에는 “나노공학 니클로사마이드의 효능을 뒷받침하는 근거가 제시된다(evidence supporting the efficacy of nanoengineered niclosamide is presented)”는 표현이 있습니다. 이 문장만 읽으면 롱코비드에서의 직접 근거가 있는 것처럼 읽힙니다. 그러나 본문은 스스로 선을 긋습니다. 표 2는 “확립된 항바이러스 성질”과 “제안된(또는 초기 보고) 이점”을 나눴고, 14절은 “임상 근거는 제한적”이라고 밝혔습니다. <b>초록의 “evidence”와 본문의 “제안됨”은 같은 무게가 아닙니다.</b> 인용할 때는 본문의 선 긋기를 따라가세요.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">표 1의 “기전 매핑”은 증거인가?</p>
+          <p class="a">아닙니다. 표 1은 니클로사마이드의 기전들 — 항바이러스(IC<sub>50</sub> 0.28 µM), 자가포식 조절(SKP2/BECN1), 미토콘드리아 조절, 항염증·면역조절(STAT3 억제, T세포 조절), 신경보호(혈액-뇌 장벽 통과, 미세아교세포 억제, 도파민 신경돌기 성장), 항응고(TMEM16F 억제를 통한 스파이크 유발 혈소판 활성화 방지) — 을 롱코비드의 추정 원인들과 나란히 놓은 표입니다. “이 기전이 롱코비드 증상에 맞는다”는 <b>그림 맞추기</b>이지, “이 약이 그 증상을 낫게 한다”는 증거가 아닙니다. 기전이 맞아 보이는 것과 환자에게 효과가 있는 것 사이에는 임상시험이라는 다리가 필요합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“2,560개 약물 중 최고”라는 표현은?</p>
+          <p class="a">항염증 근거로 드는 de Almeida 등(2022, Science Advances)의 결과입니다. 2,560개 약물을 NLRP3 인플라마솜 기준으로 스크리닝해 니클로사마이드를 후보로 꼽은 것은 사실이지만, 그 무대는 <b>급성 코로나19 단핵구 세포 모델</b>입니다. 세포 모델에서의 스크린 1위가 롱코비드 환자에게서의 효과를 뜻하지 않습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">롱코비드의 규모 수치는 사실인가?</p>
+          <p class="a">감염자의 약 10–20%, 전 세계 약 6,500만 명, 2022년 추정치로 사회적 비용 3.7조 달러, 승인된 치료법 없음 — 이 수치들은 논문이 배경으로 제시한 것으로, 이 페이지에서는 논문의 제시값으로 인용합니다. 이 수치들은 “롱코비드가 큰 문제다”를 보여줄 뿐, “이 약이 답이다”를 보여주지는 않습니다. 문제의 크기와 해법의 근거는 별개입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>인용된 근거가 사람에게 옮겨질 수 있는가?</h2>
+          <p class="step-q">리뷰에는 새 데이터가 없으므로, 이 단계는 이 논문이 인용하는 밑바탕 근거에 적용합니다.<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">농도는 현실적인가?</p>
+          <p class="a">항바이러스 근거의 중심 수치는 세포실험 IC<sub>50</sub> 0.28 µM입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>단위 환산: 니클로사마이드 분자량으로 계산하면 0.28 µM ≈ <b>약 92 ng/mL</b>입니다. 이 환산은 원문의 표기가 아니라 AI의 계산입니다.</div>
+          <p class="a">사람 혈중 농도에 대해 이 리뷰가 가진 것은, 인용한 Small 2024의 1상 약동학 데이터까지입니다. 참고로 2025년 임상시험에서 보고된 최고 농도 285–390 ng/mL는 <b>이 리뷰 이후의 숫자라 이 리뷰에는 없습니다</b>. 그리고 롱코비드에서 문제가 되는 부위 — 특히 뇌 — 에서의 농도를 잰 데이터는 없습니다. “혈액-뇌 장벽을 통과한다”는 주장의 밑바탕은 4단계에서 보듯 신경퇴행성 질환 모델들입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">용량과 기간은 정해졌나?<span class="verdict bad">미정</span></p>
+          <p class="a">아닙니다. 사람에서 확인된 복용은 급성 코로나19의 5일 복용이 전부입니다. 롱코비드는 수주에서 수개월의 복용이 필요할 텐데, 용량도 기간도 정해지지 않았습니다. 논문 8절이 스스로 밝힌 허들도 큽니다. 용해도 0.23 µg/mL, 경구 생체이용률 약 10%, 빠른 대사(글루쿠론산 결합). 그리고 8.2절은 장기 사용에는 <b>GLP 독성 연구가 필요하다</b>고 스스로 밝힙니다. “얼마나, 얼마나 오래 먹어야 하나”에 이 리뷰는 답을 갖고 있지 않습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">다른 나노제형들은 어디까지 갔나?</p>
+          <p class="a">논문 11절이 스스로 밝힙니다. 전해분무 나노-NIC(105 nm), 무정형 PVP-VA/TPGS 제형(쥐 경구 생체이용률 2.6배), PCEC/SDS 나노입자(약 172 nm) 등은 “<b>전임상 단계에만 머물렀고 임상시험으로 나아가지 못했다</b>”고 적혀 있습니다. 사람 데이터가 있는 것은 NIC-MgO-HPMC뿐인데, 그 데이터도 햄스터 <b>급성</b> 모델(폐 바이러스량·염증 감소)과 1상 약동학입니다. 급성 감염 모델의 결과를 만성 증상인 롱코비드로 옮기는 것은 또 한 번의 외삽입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">이 페이지의 핵심 단계입니다. “롱코비드에 좋다”의 근거를 하나씩 열어 봅니다.<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">직접 근거와 외삽 근거를 나누면?</p>
+          <div class="tbl-scroll">
+            <table>
+              <caption>표. 직접 근거 vs 외삽 근거 — 롱코비드에서 니클로사마이드</caption>
+              <thead><tr><th>구분</th><th>내용</th><th>실제 무대</th></tr></thead>
+              <tbody>
+                <tr class="zero"><td><b>직접 근거</b></td><td><b>없음 — 0건.</b> 롱코비드 임상시험 없음, 롱코비드 동물 모델 없음, 롱코비드 환자 데이터 없음. 논문 표 3(진행 중 임상시험 16건)에 니클로사마이드가 없는 것이 그 증거</td><td>—</td></tr>
+                <tr><td>외삽 ① 항바이러스</td><td>Jeon 등 2020(48개 약물 스크린, IC<sub>50</sub> 0.28 µM), Gassen 등 2019(MERS-CoV, 자가포식 SKP2/BECN1), Gassen 등 2021(SARS-CoV-2), Weiss 등 2021(변이 무관 IC<sub>50</sub>), Jurgeit 등 2012(인플루엔자·리노바이러스, 내포체 pH), Wang 등 2016(치쿤구니야), Xu 등 2016(지카)</td><td>전부 급성 감염·세포실험. 롱코비드 아님</td></tr>
+                <tr><td>외삽 ② 항염증</td><td>de Almeida 등 2022(Sci Adv, 2,560개 약물 NLRP3 인플라마솜 스크린에서 후보로 지목). STAT3 억제 근거인 Liang 등 2015는 참고문헌 10과 17에 <b>중복 인용</b></td><td>급성 코로나19 단핵구 세포 모델</td></tr>
+                <tr><td>외삽 ③ 신경보호</td><td>Milani 등 2024(Neurotherapeutics — ALS 쥐 모델 SOD1-G93A·FUS에 <b>복강주사</b> 20 mg/kg, 병 진행 늦춤), Goulding 등 2021(Mol Neurobiol — 파킨슨병 세포 모델 SH-SY5Y·쥐 중뇌 도파민 신경세포에서 신경돌기 성장, MPP+·6-OHDA·α-시뉴클레인 손상에서 보호)</td><td>신경퇴행성 질환 모델. 코로나·롱코비드 아님. “혈액-뇌 장벽 통과” 주장의 밑바탕도 이 모델들이며, 롱코비드 환자 뇌 농도 데이터는 없음</td></tr>
+                <tr><td>외삽 ④ 항응고</td><td>Braga 등 2021(Nature, 스파이크 단백질–TMEM16F), Miner 등 2019(기도 TMEM16A)</td><td>급성 감염 세포 모델 / 천식·COPD 모델</td></tr>
+                <tr><td>외삽 ⑤ 사람 근거</td><td>Small 2024(참고문헌 128) — 햄스터 급성 모델 + 1상 약동학 + 2상 초기 약동학. 같은 논문이 참고문헌 23에도 <b>중복 인용</b></td><td>급성 감염. 롱코비드 아님</td></tr>
+              </tbody>
+            </table>
+            <p class="note">표 3의 진행 중 임상시험 16건: 니르마트렐비르/리토나비르, 렘데시비르, 엔시트렐비르, RSLV-132, N115, 몬테루카스트, 듀피르페니돈, 시롤리무스, S-1226, 이바브라딘, 아토르바스타틴, TNX-102 SL, 저용량 날트렉손, AXA1125, 테멜리맙, 보티옥세틴. 니클로사마이드는 이 목록에 없습니다.</p>
+          </div>
+        </div>
+
+        <div class="qa">
+          <p class="q">인용 자체의 품질 신호는?<span class="verdict warn">주의</span></p>
+          <p class="a"><b>중복 인용 3건:</b> 참고문헌 128개 중 3건이 중복입니다 — Gassen 2019(참고문헌 9와 14), Liang 2015(참고문헌 10과 17), Choi Small 2024(참고문헌 23과 128). 실제 서로 다른 문헌은 <b>125편</b>입니다. “128편을 종합했다”는 인상이 실제보다 부풀려져 있습니다.</p>
+          <p class="a"><b>자기 연구팀 논문 4편:</b> 서로 다른 문헌 기준으로, 저자팀 자신의 논문이 4편 인용돼 있습니다 — Mpox 2025(참고문헌 22), Small 2024, 점토 2021(참고문헌 29), Nano Letters 뎅기 2024(참고문헌 31). 자기 흐름 안의 인용이 나쁜 것은 아니지만, “남들도 확인했다”가 아니라 “우리 연구실이 쌓아 온 결과”로 읽는 것이 정확합니다.</p>
+          <p class="a"><b>프리프린트 4건:</b> 동료심사를 거치지 않은 원고 4건이 인용됐습니다(참고문헌 64, 99, 113, 115 — medRxiv/bioRxiv, 2022–2024). 참고문헌 113은 팍스로비드 15일 롱코비드 시험(NCT05823896)의 근거입니다. 또 5절의 항염증 전략 문장에는 2001년 문헌(참고문헌 84, Jacobs)이 인용돼 있습니다.</p>
+          <p class="a"><b>표 3의 표현:</b> 표 3의 장단점 표현이 정형화돼 있고, RECOVER-VITAL 행은 “대조군 없음”을 단점으로 적었습니다. 그런데 RECOVER-VITAL은 무작위 배정 플랫폼 임상시험으로 알려져 있어, 이 지적이 맞는지는 <b>확인 불가</b>입니다. 표의 한 줄 요약을 그대로 믿기보다 원전 확인이 필요한 대목입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>빠진 것은 무엇인가?</h2>
+          <p class="step-q">리뷰에서는 “무엇을 다루지 않았는가”가 곧 편향의 지도입니다.<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">근거 자체가 빠져 있는 것은?</p>
+          <p class="a">롱코비드 임상 데이터 없음, 롱코비드 동물 모델 없음, 장기 복용 안전성 데이터 없음 — 세 가지가 통째로 비어 있습니다. 참고로 13주 만성 안전성 연구(Materials Today Bio 2025)는 이 리뷰 <b>이후에</b> 출판됐기 때문에 인용될 수 없었습니다. 이건 저자들의 잘못이 아니라 시간 순서의 문제입니다. 다만 지금 읽는 독자에게는 “장기 안전성 근거는 이 리뷰 밖에 있다”는 뜻이 됩니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">실패 기록은 다루는가?<span class="verdict bad">논의 없음</span></p>
+          <p class="a">다루지 않습니다. 같은 약의 사람 실패 기록이 둘 다 빠져 있습니다. Cairns 등 2022 — 순수 니클로사마이드 2 g/일 7일, 73명, 1차 지표 p=0.37로 유의하지 않아 조기 종료. Schweizer 등 2018 — 전립선암, 사람 최고 혈중 농도 35.7–182 ng/mL, PSA 감소 없이 조기 종료. 이 리뷰는 니클로사마이드의 <b>어떤 부정적 결과도 다루지 않습니다</b>. 제안 논문에서 유리한 근거만 모이면 그림이 실제보다 밝아집니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">재현된 결과는 있나? 전체 근거 등급은?</p>
+          <p class="a">나노제형의 롱코비드 효과는 재현할 대상 자체가 없습니다 — 롱코비드에서 잰 결과가 애초에 없기 때문입니다. 전체 근거 등급은 <b>🟥 전임상</b>입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>결론이 데이터의 범위를 넘지 않는가?</h2>
+          <p class="step-q">“임상시험 후보”라는 결론은 제안인가, 입증인가?<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">저자들의 결론은 범위를 지켰나?<span class="verdict warn">반반</span></p>
+          <p class="a">결론 자체는 지켰습니다. “롱코비드 임상시험의 실행 가능한 후보(viable candidate for clinical trials)”는 <b>제안이지 치료 입증이 아닙니다</b>. 14절에서 “새로운/보완적 선택지로 보는 것이 최선이며 단독 치료제는 아니다”라고 스스로 선을 그은 점, “대부분의 임상시험은 바이러스 후 증후군이 아니라 급성 감염에 초점을 맞췄다”고 밝힌 점은 공정합니다.</p>
+          <p class="a">다만 제목의 “A Promising Approach(유망한 접근)”와 초록의 “evidence(근거)”라는 단어는, 직접 근거가 없는 주장을 근거 있는 것처럼 보이게 합니다. 이 논문을 인용할 때는 저자들의 결론 문장(“임상시험이 필요하다”)을 따라가고, 제목과 초록의 단어를 따라가지 마세요.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 우리가 실제로 할 수 있는 일은?</p>
+          <p class="a">① 담당 의사에게 “롱코비드 치료제로 제안된 리뷰가 있으나 근거는 전임상 외삽”이라고 등급과 함께 알리기, ② 니클로사마이드 롱코비드 임상시험이 등록돼 있는지 확인하기, ③ 커뮤니티에 공유할 때 반드시 🟥 전임상 등급 붙이기. 반대로 하지 말아야 할 일도 분명합니다. <b>🟥 단계 결과로 복용량이나 복용 기간을 정하지 않습니다.</b> 표준치료와 재활이 먼저입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>같은 질문을 우리 쪽 해석에도 던졌는가?</h2>
+          <p class="step-q">거울 점검 — 우리 커뮤니티는 니클로사마이드를 좋아합니다. 그래서 더 엄격하게.<span class="step-ai">이 단계의 판정은 AI 판단</span></p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">거울 점검 4가지, 이 리뷰에 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 롱코비드에서 니클로사마이드 복용 경험을 공유하는 사례에는 반드시 이 질문을 붙이세요. 롱코비드는 시간에 따라 저절로 호전되기도 하고, 재활·다른 약을 함께 쓰는 경우가 대부분입니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 리뷰는 인용의 출처가 분명한 편입니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 날짜와 검사 수치가 없는 “좋아졌다”는 이 리뷰보다도 근거가 약합니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 1단계에서 본 질문을 공유자에게도 똑같이 던지세요. 이 논문 자체도 공저자의 회사 이해관계가 얽혀 있었습니다. 제형 관련 제품이나 회사를 홍보하는 채널이 이 리뷰를 퍼뜨린다면 그 맥락도 함께 전하세요.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — 롱코비드는 증상 변동이 커서 “좋아진 시기”만 골라 전하기 쉽습니다. 나아지지 않은 이야기도 함께 세는 것이 이 틀의 핵심입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">리뷰라는 종류 자체에 대한 거울은?</p>
+          <p class="a"><b>리뷰는 원전의 질을 넘을 수 없습니다.</b> 인용된 근거가 세포·동물·다른 질병이면, 아무리 잘 정리된 리뷰라도 결론은 그 천장을 넘지 못합니다. 이 리뷰의 결론이 “임상시험 후보”에서 멈춘 것은 그 천장을 지킨 것이고, 제목과 초록의 강한 단어는 그 천장을 흐리는 부분입니다.</p>
+          <p class="a">의료계의 “전임상일 뿐”이라는 지적은 이 리뷰에 대해서는 맞습니다. 다만 “효과에 대한 근거가 아직 없다”와 “효과가 없다는 근거가 있다”는 다릅니다. 이 리뷰는 전자입니다. 그래서 결론은 “롱코비드에 듣는 약이 나왔다”가 아니라, “시험해 볼 가치가 있다고 제안된 약이며, 아직 시험되지 않았다”입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론<span class="ai-tag">AI 판단</span></h2>
+        <p>이 리뷰는 롱코비드의 원인을 잘 정리하고, 니클로사마이드의 기전이 그 원인들과 어떻게 맞물리는지를 한 장의 지도로 보여줍니다. 본문 곳곳에서 스스로 선을 긋는 부분(표 2의 구분, 14절의 “임상 근거 제한적”, 단독 치료제가 아니라는 명시)은 공정합니다.</p>
+        <p>그러나 지도는 지형이 아닙니다. 롱코비드에서의 직접 근거는 <b>0건</b>이고, 모든 근거는 급성 감염·세포·동물·다른 질병에서의 외삽입니다. 이해충돌 신고와 공저자 약력의 대비, 중복 인용 3건, 실패 기록의 누락도 함께 기억하세요.</p>
+        <p><b>한 줄로:</b> “시험해 보자”는 제안으로는 읽을 가치가 있는 🟥 전임상 리뷰입니다. 희망의 근거로 쓰되, 복용의 근거로 쓰지는 마세요.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li><b>알리기:</b> “표준치료와 재활은 계속할 생각입니다. 니클로사마이드를 롱코비드 치료 후보로 제안한 리뷰 논문을 읽었는데, 롱코비드에서의 직접 근거는 아직 없고 전임상 외삽 단계라는 것은 알고 있습니다.”</li>
+          <li><b>확인하기:</b> “혹시 니클로사마이드로 진행 중이거나 모집 중인 롱코비드 임상시험이 있는지, 제 현재 치료와 상호작용할 위험은 없는지 아시나요?”</li>
+          <li><b>정하기:</b> “관련 임상시험 결과가 나오면 다시 여쭤보려는데, 어떤 소식이나 검사 변화가 있을 때 다시 상담하면 좋을까요?”</li>
+        </ol>
+      </div>
+
+      <!-- ================= 함께 읽기 ================= -->
+      <div class="related">
+        <h2>함께 읽기 — 연관성 문서와 다른 니클로사마이드 7단계 페이지</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드, 흡수율을 뚫다</b><span>논문 3편의 흐름과 저자 관계 그림, 2025년 사람 임상까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — 이 리뷰의 밑바탕이 된 경구 제형 흐름</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025 임상시험 7단계 읽기</b><span>Kim et al., Nature Communications 2025 — CP-COV03 300명 임상시험 (이 리뷰 출판 이후)</span></a></li>
+          <li><a href="2026-12-06-niclosamide-bone-prostate-critical-reading.html"><b>뼈 표적 전립선암 제안 7단계 읽기</b><span>Rejinold et al., Nano Letters 2025 — 같은 저자팀의 제안 논문</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>Rejinold NS, Choi G, Jin G, Choy J-H. Transforming Niclosamide through Nanotechnology: A Promising Approach for Long COVID Management. Small 2025;21(27):2410345. <a href="https://doi.org/10.1002/smll.202410345" target="_blank" rel="noopener">doi.org/10.1002/smll.202410345</a> · PMID 40384184 · PMCID PMC12243710 (이 페이지의 수치는 원문 대조 수치입니다. 표 3의 RECOVER-VITAL “대조군 없음” 지적의 정확성은 확인 불가로 표시했습니다.)</li>
+          <li>Choi G et al. (Small 2024) — 이 리뷰의 참고문헌 128이자 23(중복 인용). 햄스터 급성 모델 + 1상 약동학 + 2상 초기 약동학이 이 리뷰의 사람 근거 범위입니다.</li>
+          <li>Kim et al. Nature Communications 2025;16:7084 — CP-COV03 300명 임상시험. 이 리뷰(2025년 4월 수정 완료) 이후 출판이라 인용되지 않았습니다.</li>
+          <li>Cairns et al. 2022, Schweizer et al. 2018 — 니클로사마이드의 사람 실패 기록으로, 이 리뷰에서는 언급되지 않은 문헌입니다(5단계).</li>
+          <li>읽기 틀: 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04), 꿈많은사람2 — 리뷰 논문에 맞게 조정해 적용했습니다(틀 적용 방식 참조).</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 우리의 기본 틀은 <b>표준치료 + 보완적 시도</b>입니다. 의사가 권하는 표준치료가 먼저이고, 보완적 시도는 담당 의사와 상의해서 표준치료를 방해하지 않는 범위에서만 합니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 계산·해석입니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — 니클로사마이드 롱코비드 리뷰</footer>
+
+    </main>
+  </body>
+</html>

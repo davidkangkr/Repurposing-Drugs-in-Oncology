@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Rejinold, Jin, Choy, Adv Healthcare Mater 2025 엠폭스 관점 논문을 '논문 비판적 읽기 7단계'로 읽은 커뮤니티 브리핑. 엠폭스 특이 근거는 사실상 없고, 제안 단계의 전임상 논문입니다." />
+    <meta name="keywords" content="니클로사마이드, 엠폭스, Mpox, CP-COV03, 제프티, 논문 비판적 읽기, 전임상, 관점 논문, 히포크라테스의 친구들" />
+    <link rel="icon" href="data:," />
+    <title>엠폭스 치료제라는데, 엠폭스 실험은 어디에 있나 — 7단계 비판적 읽기</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --ink:#1c2430; --ink-soft:#45536a; --ink-faint:#6b7a90;
+        --paper:#ffffff; --wash:#f5f7fa; --wash2:#eef2f7;
+        --line:#dde4ec; --line-strong:#c3cedd;
+        --accent:#0f5fa8; --accent-soft:#e8f1fa;
+        --red:#b3352c; --red-soft:#fbecea;
+        --amber:#96660a; --amber-soft:#fdf3dd;
+        --green:#1e7a46; --green-soft:#e7f4ec;
+        --radius:14px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--paper); color:var(--ink);
+        font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+        font-size:17px; line-height:1.75; word-break:keep-all;
+      }
+      .wrap{ max-width:760px; margin:0 auto; padding:20px 18px 64px; }
+      a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+      a:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+      /* ---------- header ---------- */
+      .series{ font-size:13.5px; font-weight:700; letter-spacing:.02em; color:var(--accent); margin:6px 0 10px; }
+      h1{ font-size:27px; line-height:1.35; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; }
+      .subtitle{ font-size:17px; font-weight:700; color:var(--ink-soft); margin:0 0 10px; line-height:1.5; }
+      .orig-title{ font-size:15.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 14px; font-style:italic; }
+      .meta{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin:0 0 4px; }
+      .meta b{ color:var(--ink); }
+      .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+      .badge{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700;
+        padding:6px 12px; border-radius:999px; border:1px solid var(--line-strong); background:var(--wash); }
+      .badge.grade{ background:var(--red-soft); border-color:#efc4c0; color:var(--red); }
+      .badge.paper2{ background:var(--accent-soft); border-color:#bcd6ef; color:var(--accent); }
+
+      /* ---------- framework note ---------- */
+      .framework-note{ border:1px solid #ecd9a8; background:var(--amber-soft); border-radius:10px;
+        padding:13px 15px; margin:18px 0 4px; font-size:14.8px; line-height:1.7; }
+      .framework-note b{ color:var(--amber); }
+
+      /* ---------- summary box ---------- */
+      .summary{ background:var(--wash); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px 18px 8px; margin:22px 0 8px; }
+      .summary h2{ font-size:17px; margin:0 0 10px; }
+      .summary dl{ margin:0; }
+      .summary .row{ display:flex; gap:10px; padding:7px 0; border-top:1px dashed var(--line-strong); }
+      .summary .row:first-of-type{ border-top:none; }
+      .summary dt{ flex:0 0 86px; font-weight:800; font-size:14.5px; padding-top:2px; }
+      .summary dt.did{ color:var(--accent); }
+      .summary dt.proved{ color:var(--green); }
+      .summary dt.not{ color:var(--red); }
+      .summary dd{ margin:0; font-size:15.5px; line-height:1.65; }
+
+      /* ---------- steps ---------- */
+      section.step{ margin-top:38px; }
+      .step-head{ display:flex; align-items:baseline; gap:10px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:6px; }
+      .step-num{ flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--ink); color:#fff;
+        font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; align-self:center; }
+      .step-head h2{ font-size:20.5px; margin:0; line-height:1.4; }
+      .step-q{ font-size:14.5px; color:var(--ink-faint); margin:2px 0 0; }
+      .qa{ padding:13px 0 13px; border-bottom:1px solid var(--line); }
+      .qa:last-child{ border-bottom:none; }
+      .qa .q{ font-weight:700; font-size:16px; margin:0 0 5px; }
+      .qa .q::before{ content:"Q. "; color:var(--accent); font-weight:800; }
+      .qa .a{ margin:0; font-size:15.8px; color:#26303f; }
+      .qa .a + .a{ margin-top:6px; }
+      .verdict{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px; margin-left:6px; vertical-align:2px; }
+      .verdict.ok{ background:var(--green-soft); color:var(--green); }
+      .verdict.warn{ background:var(--amber-soft); color:var(--amber); }
+      .verdict.bad{ background:var(--red-soft); color:var(--red); }
+      .verdict.na{ background:var(--wash2); color:var(--ink-soft); }
+      blockquote.paper{ margin:10px 0; padding:12px 14px; background:var(--wash); border-radius:10px;
+        font-size:14.8px; line-height:1.65; color:var(--ink-soft); }
+      blockquote.paper p{ margin:0; }
+      blockquote.paper .src{ display:block; margin-top:6px; font-size:13px; color:var(--ink-faint); }
+      .ai{ border:1px solid #bcd6ef; background:var(--accent-soft); border-radius:10px; padding:12px 14px; margin:12px 0; font-size:15px; line-height:1.65; }
+      .ai .tag{ display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--accent); border-radius:5px; padding:1px 7px; margin-right:7px; vertical-align:2px; }
+      .unverified{ display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:999px;
+        background:var(--wash2); color:var(--ink-soft); margin-left:6px; vertical-align:2px; }
+
+      /* ---------- tables & ladder ---------- */
+      table{ width:100%; border-collapse:collapse; font-size:14.8px; line-height:1.55; }
+      .note{ font-size:13.5px; color:var(--ink-faint); line-height:1.6; margin:6px 0 0; }
+      figure.ladder{ margin:18px 0 6px; }
+      figure.ladder figcaption{ font-weight:800; font-size:15px; margin-bottom:8px; }
+      .ladder-grid{ display:grid; grid-template-columns:64px 1fr 1fr; gap:8px; }
+      .ladder-grid .cell{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:14.3px; line-height:1.55; }
+      .ladder-grid .cell.head{ background:var(--wash2); font-weight:800; text-align:center; font-size:14px; }
+      .ladder-grid .cell.rung{ background:var(--wash); font-weight:800; text-align:center; display:flex; align-items:center; justify-content:center; }
+      .ladder-grid .cell.have{ background:var(--green-soft); border-color:#bfe0cd; }
+      .ladder-grid .cell.empty{ background:var(--paper); color:var(--ink-faint); border-style:dashed; }
+      .ladder-grid .cell.weak{ background:var(--amber-soft); border-color:#ecd9a8; }
+
+      /* ---------- conclusion / clinic ---------- */
+      .conclusion{ background:var(--green-soft); border:1px solid #bfe0cd; border-radius:var(--radius); padding:18px; margin-top:40px; }
+      .conclusion h2{ font-size:18.5px; margin:0 0 10px; color:var(--green); }
+      .conclusion p{ margin:0 0 8px; font-size:15.8px; }
+      .conclusion p:last-child{ margin-bottom:0; }
+      .clinic{ margin-top:34px; }
+      .clinic h2{ font-size:18.5px; margin:0 0 6px; }
+      .clinic ol{ margin:8px 0 0; padding-left:22px; }
+      .clinic li{ margin:9px 0; font-size:15.8px; }
+      .clinic li b{ color:var(--accent); }
+
+      /* ---------- links & footer ---------- */
+      .related{ margin-top:38px; border-top:2px solid var(--ink); padding-top:16px; }
+      .related h2{ font-size:17px; margin:0 0 10px; }
+      .related ul{ list-style:none; margin:0; padding:0; }
+      .related li{ border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+      .related a{ display:block; padding:12px 14px; text-decoration:none; color:var(--ink); min-height:48px; }
+      .related a b{ color:var(--accent); display:block; font-size:15.5px; }
+      .related a span{ font-size:13.8px; color:var(--ink-soft); }
+      .sources{ margin-top:30px; font-size:14px; color:var(--ink-soft); line-height:1.7; }
+      .sources h2{ font-size:15.5px; color:var(--ink); margin:0 0 6px; }
+      .sources ul{ margin:0; padding-left:18px; }
+      .disclaimer{ margin-top:26px; background:var(--amber-soft); border:1px solid #ecd9a8; border-radius:10px;
+        padding:14px 16px; font-size:14.5px; line-height:1.7; }
+      .disclaimer b{ color:var(--amber); }
+      footer{ margin-top:26px; font-size:13px; color:var(--ink-faint); text-align:center; }
+
+      @media (max-width:520px){
+        body{ font-size:16px; }
+        h1{ font-size:23.5px; }
+        .summary .row{ flex-direction:column; gap:2px; }
+        .summary dt{ flex:none; }
+        .ladder-grid{ grid-template-columns:52px 1fr 1fr; gap:6px; }
+        .ladder-grid .cell{ padding:8px 9px; font-size:13.3px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= 머리말 ================= -->
+      <p class="series">히포크라테스의 친구들 · 논문 비판적 읽기 7단계 — ② 실험논문용 (v5)</p>
+      <h1>엠폭스 치료제라는데, 엠폭스 실험은 어디에 있나</h1>
+      <p class="subtitle">나노하이브리드 니클로사마이드 관점 논문 7단계 읽기</p>
+      <p class="orig-title">“Harnessing Nanohybridized Niclosamide for Precision Mpox Therapeutics”</p>
+      <p class="meta"><b>저자</b> N. Sanoj Rejinold(단국대학교 INML), Geun-woo Jin(진근우, 현대바이오사이언스 R&amp;D센터), Jin-Ho Choy(최진호, 단국대학교 INML · 대한민국학술원 · 도쿄공대 WRHI, 교신저자)</p>
+      <p class="meta"><b>저널</b> Advanced Healthcare Materials 2025;14(14):2404818 · 접수 2024-11-30 · 수정 2025-01-28 · 온라인 게재 2025-02-23 · 권호 2025-05-28 · 동료심사 관점 논문(Perspective) · 오픈 액세스(CC-BY) · 참고문헌 128개</p>
+      <p class="meta"><b>원문</b> <a href="https://doi.org/10.1002/adhm.202404818" target="_blank" rel="noopener">doi.org/10.1002/adhm.202404818</a> · PMID 39988865 · PMCID PMC12118342</p>
+      <div class="badges">
+        <span class="badge grade">🟥 전임상</span>
+        <span class="badge">관점 논문 — 새 실험 없음</span>
+        <span class="badge paper2">니클로사마이드 논문 2025–2026 목록 중</span>
+        <span class="badge">엠폭스</span>
+      </div>
+
+      <div class="framework-note">
+        <b>읽기 전에 — 이 페이지의 틀에 대해:</b> 이 논문은 새 실험이 없는 <b>관점 논문(Perspective)</b>입니다. 그런데도 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 틀을 그대로 적용했습니다. 그래서 1단계에서 먼저 “관점 논문임”을 밝히고, 3단계의 질문(농도·경로·대조군 등)은 이 논문의 새 데이터가 아니라, 이 논문이 <b>밑바탕으로 인용한 근거들</b>에 적용한 것임을 분명히 해 둡니다.
+      </div>
+
+      <!-- ================= 30초 요약 ================= -->
+      <div class="summary">
+        <h2>⏱ 30초 요약</h2>
+        <dl>
+          <div class="row">
+            <dt class="did">한 일</dt>
+            <dd>엠폭스 치료제로 나노하이브리드 니클로사마이드 — 연구팀의 제형 NIC–MgO–HPMC, 즉 CP-COV03 — 를 써보자고 <b>제안</b>하는 관점 논문입니다. 새 실험은 없습니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="proved">증명한 것</dt>
+            <dd>실험적으로 증명한 것은 <b>없습니다</b>. 코로나19·뎅기 등 다른 바이러스에 대한 세포·동물·임상(1상) 근거와, 엠폭스에 대한 컴퓨터 예측 연구 1건이 전부입니다.</dd>
+          </div>
+          <div class="row">
+            <dt class="not">못 한 것</dt>
+            <dd>엠폭스에 대한 세포 실험, 동물 실험, 임상시험이 <b>모두 없습니다</b>. 논문 스스로 인정합니다 — §2.5.1 “specific results on Mpox or smallpox are limited”, §2.5.2 “no widely reported studies … in animal models for Mpox”, §2.7.3 “none of any current trials focus on Mpox”.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- ================= 1단계 ================= -->
+      <section class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><div>
+          <h2>이 논문은 어떤 종류인가?</h2>
+          <p class="step-q">실험 논문인가, 제안하는 글인가? 누가 썼고, 이해관계는?</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문은 실험 논문인가?<span class="verdict bad">아니다</span></p>
+          <p class="a">아닙니다. 동료심사를 거친 <b>관점 논문(Perspective)</b>입니다. 새 실험도, 새 데이터도 없습니다. 기존 문헌을 모아 “이렇게 해보자”고 제안하는 글입니다. 이 페이지의 나머지 단계들은 이 전제 위에서 읽어야 합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">근거 등급은?<span class="verdict na">🟥 전임상</span></p>
+          <p class="a">🟥 전임상입니다. 그것도 엠폭스 특이 근거는 사실상 없는, <b>가설 단계에 가까운 전임상</b>입니다. 4단계 뒤의 근거 사다리에서 엠폭스와 코로나19의 근거를 나란히 놓고 비교합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">누가 썼고, 이해관계는?<span class="verdict warn">주의</span></p>
+          <p class="a">단국대학교 INML(최진호 교수팀)과 현대바이오사이언스 R&amp;D센터장 진근우가 함께 썼습니다. 논문은 “저자들은 이해관계가 없음을 선언합니다”라고 밝혔고, 연구비는 대한민국학술원 2024 국제학술단체 연구참여사업 연구비입니다.</p>
+          <p class="a">다만 독자가 알아야 할 점이 있습니다. 진근우는 논문 안의 저자 소개에 현대바이오사이언스 R&amp;D센터장(Director)으로 명시돼 있고, 이 논문의 중심 제형은 그 회사의 CP-COV03/제프티 계열입니다. “이해관계 없음”이라는 선언과 이 사실은 나란히 놓고 읽어야 합니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>선언이 거짓이라는 뜻이 아닙니다. 다만 제안을 하는 사람과, 그 제안이 채택되면 이득을 보는 회사가 연결돼 있다는 사실 자체가, 비판적 읽기의 1단계에서 확인해 둘 정보입니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">철회·정정 공지는?</p>
+          <p class="a">2026년 12월 6일 확인 시점, 원문 페이지에 철회·정정 공지는 없었습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 2단계 ================= -->
+      <section class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><div>
+          <h2>사실과 해석을 구분했는가?</h2>
+          <p class="step-q">초록의 강한 말과 본문의 솔직한 인정이 어긋나는 곳을 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">초록과 본문이 서로 어긋나는가?<span class="verdict warn">어긋남</span></p>
+          <p class="a">초록은 이렇게 말합니다.</p>
+          <blockquote class="paper">
+            <p>“Early preclinical studies reveal that niclosamide disrupts Mpox replication and entry processes”</p>
+            <span class="src">— 논문 초록. ‘reveal(밝혀냈다)’은 강한 표현입니다</span>
+          </blockquote>
+          <p class="a">그러나 본문 §2.5.1은 “specific results on Mpox or smallpox are limited(엠폭스나 천연두에 대한 구체적 결과는 제한적이다)”라고 스스로 인정합니다. 초록의 단정적 어조와 본문의 솔직한 인정이 어긋납니다. 초록만 읽고 공유하면 사실보다 훨씬 강한 이야기가 됩니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“여러 바이러스 감염 치료에 성공을 입증했다”는 말은?<span class="verdict bad">과장</span></p>
+          <p class="a">§2.8의 “demonstrated success in treating different viral infections(다양한 바이러스 감염 치료에서 성공을 입증)”는 과장입니다. 유일한 인체 성공 사례는 코로나19 2상인데, 그마저도 per-protocol 분석에서만 유의했고 ITT 분석에서는 유의하지 않았습니다(김 등, Nat Commun 2025). 게다가 이 논문이 나온 2025년 2월 시점에는 그 2상 결과도 아직 발표 전이었습니다(2025년 8월 게재). 즉 <b>논문 작성 시점의 인체 근거는 1상 안전성 수준</b>이었습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">인용 방식에서 보이는 문제는?</p>
+          <p class="a">표 3의 mTOR 행 하나가 참고문헌 47–88번, 무려 <b>42개</b>를 한꺼번에 인용합니다. 어떤 문헌이 어떤 주장을 받치는지 추적할 수 없는, 사실상 ‘인용 덤핑’입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">논문 안에서 서로 모순되는 곳은?<span class="verdict bad">모순</span></p>
+          <p class="a">표 3은 자가포식을 ‘억제(Inhibition)’라고 적고[96,97,98], 표 4는 자가포식을 ‘유도(Induction)’라고 적습니다[61]. 같은 논문 안에서 정반대인데, 어느 쪽인지 조정하는 설명이 없습니다. 표 4에는 “Inhibition of NF-κB Signaling Inhibition of NF-κB Signaling”이라는 중복된 행 표기도 있고, §2.2.1에는 “3Sustained Release”라는 오타도 있습니다. 편집이 허술합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">기전 설명에 과학적 오류는?</p>
+          <p class="a">§2.4.2는 니클로사마이드가 “viral RNA synthesis(바이러스 RNA 합성)”를 막는다고 설명합니다. 그런데 엠폭스는 <b>이중가닥 DNA 바이러스</b>입니다 — 논문 서론 스스로 그렇게 밝히고 있습니다. RNA 바이러스에 대한 설명을 DNA 바이러스인 엠폭스에 구분 없이 적용한 것입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">결론의 “임상시험에서 안전성이 확인됐다”는 말은?</p>
+          <p class="a">결론의 “recent formulations … have shown safety in clinical trials”는 사실이지만, 뜻하는 것은 <b>1상 안전성</b>뿐입니다. 독자가 2·3상 수준의 안전성이 확인된 것으로 오해할 수 있는 표현입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 3단계 ================= -->
+      <section class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><div>
+          <h2>밑바탕이 된 근거가 엠폭스로 옮겨질 수 있는가?</h2>
+          <p class="step-q">새 데이터가 없으므로, 이 단계는 논문이 인용한 근거들에 적용한 것입니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">엠폭스에 필요한 농도는 제시됐나?<span class="verdict bad">없음</span></p>
+          <p class="a">엠폭스·백시니아에 대한 IC<sub>50</sub>/EC<sub>50</sub>이 논문 어디에도 단 한 곳도 제시되지 않았습니다. 그래서 “그 농도가 인체에서 도달 가능한가”라는 3단계의 핵심 질문 자체를, 엠폭스에 대해서는 물을 수 없습니다. 기준 숫자가 없기 때문입니다.</p>
+          <p class="a">참고로 비교용 숫자만 적어 둡니다 — <b>코로나19 얘기이지 엠폭스 얘기가 아닙니다</b>: 코로나19 IC<sub>50</sub> ~0.28 µM ≈ 100 ng/mL, CP-COV03 인체 C<sub>max</sub> 285–390 ng/mL.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">제형의 근거는 어디서 왔나?</p>
+          <p class="a">NIC–MgO–HPMC 제형의 근거는 전부 코로나19에서 온 것입니다 — 햄스터 실험과 1상 임상. 엠폭스 특이 제형 데이터는 없습니다. 코로나19에서 통했던 제형이 엠폭스에서도 통한다는 보장은 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">먹는 약이 엠폭스 병변까지 닿는가?</p>
+          <p class="a">제형은 경구제입니다. 논문 §2.4.4는 약이 “감염된 조직에 국소화”된다고 주장하지만, 엠폭스 병변(피부·점막)에 경구 투여한 약이 도달한다는 근거는 제시하지 않았습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">대조군과 종말점은?</p>
+          <p class="a">새 실험이 없으니 대조군도 종말점도 없습니다. 엠폭스+니클로사마이드 조합에서 무엇을 재서 “효과 있다”고 할지, 그 종말점 자체가 아직 정의된 바 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">다른 투여 경로 대안은?</p>
+          <p class="a">논문 §2.7.2는 흡입·비강 제형도 대안으로 언급합니다. 그러나 역시 데이터는 없습니다. 언급과 근거는 다른 것입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4단계 ================= -->
+      <section class="step" id="step4">
+        <div class="step-head"><span class="step-num">4</span><div>
+          <h2>인용 사슬을 따라가 봤는가?</h2>
+          <p class="step-q">이 논문에서 가장 중요한 단계입니다. 엠폭스 근거로 든 인용을 실제로 열어 봅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">핵심 인용 ① — “시험관 연구가 엠폭스 가능성을 보여준다”의 근거는?<span class="unverified">확인 불가</span></p>
+          <p class="a">논문은 “In-vitro studies suggest that pristine niclosamide holds potential as a therapeutic candidate against Mpox by inhibiting viral entry and replication”이라고 주장하며 참고문헌 54번(Ezat 등, Expert Opin Drug Discov 2023;18:551)을 근거로 듭니다. 그런데 이 문헌은 출판사 페이지에서 본문을 읽을 수 없어, 내용을 직접 확인할 수 없었습니다 — <b>확인 불가</b>로 표시합니다.</p>
+          <p class="a">또 하나. 이 문헌은 1차 실험 논문이 아니라 의견/리뷰(Expert Opinion)입니다. 설령 내용을 확인한다 해도, 그것은 ‘실험 데이터’가 아니라 ‘리뷰의 주장’입니다. 엠폭스 세포실험이 실제로 존재하는지는 이 인용만으로는 알 수 없습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">핵심 인용 ② — 컴퓨터 예측 연구는 직접 확인했나?<span class="verdict ok">확인함</span></p>
+          <p class="a">참고문헌 61번(Imani 등, Sci Rep 2024;14:29436)은 직접 열어 확인했습니다. 순수 컴퓨터 분석(in silico)입니다 — 엠폭스 환자 24명 대 대조군 24명의 유전자 발현 데이터에 WGCNA와 숙주-병원체 상호작용 네트워크 분석을 적용한 연구로, 314개 인간 단백질 + 76개 엠폭스 단백질, 1,120개의 고신뢰 상호작용을 다뤘습니다. 니클로사마이드는 NF-κB/인터페론/세포사멸, PI3K/AKT, Wnt, STAT3 경로를 조절할 ‘후보’로 제시됐습니다. 습식 실험(wet-lab) 검증은 없습니다. 논문이 스스로 “in silico”라고 밝힌 점은 정직합니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>이 연구가 보여주는 것은 “니클로사마이드가 엠폭스 관련 경로에 닿을 수 있다”는 컴퓨터 예측까지입니다. 바이러스를 실제로 죽이는지, 환자에서 듣는지는 그다음 단계의 일이고, 아직 아무도 하지 않았습니다.</div>
+        </div>
+
+        <div class="qa">
+          <p class="q">참고문헌 목록 자체의 상태는?<span class="verdict warn">허술</span></p>
+          <p class="a">중복 인용이 있습니다. 뎅기 논문(Nano Lett 2024;24:14541)이 28번·58번·83번으로 <b>세 번</b> 등장하고, Small 2024(Choi 등, e2305148)가 42번과 59번으로 두 번 등장합니다 — 한 번은 2023년으로, 한 번은 2024년으로 표기까지 다릅니다. 참고문헌 관리가 허술하고, 인용 수가 실제보다 부풀려집니다.</p>
+          <p class="a">자기 인용도 적지 않습니다. 28·42·44·58·59·83번이 연구팀 자신의 논문으로, 6개 항목(서로 다른 논문 4편)입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">정직하게 인용된 실패 사례는?<span class="verdict ok">신용할 만함</span></p>
+          <p class="a">참고문헌 116번(Cairns 등, JAMA Netw Open 2022) — 순수 니클로사마이드 코로나19 임상(73명, 2g/일 7일)인데 구인두 바이러스 제거에 차이가 없었던, 즉 실패한 임상입니다. 논문은 §2.6에서 이를 정확히 인용했습니다. 자기 약에 불리한 결과를 빼지 않고 인용한 점은 신용할 만합니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">엠폭스와 직접 관련 없는 인용, 확인 못 한 인용은?</p>
+          <p class="a">93번(Hatamipour 등, 2020)은 나노리포솜에 대한 일반 문헌으로, 니클로사마이드+폭스바이러스 데이터가 아닙니다. 107번(Chang 등, 2009)은 백시니아가 ATP를 필요로 한다는 논문인데, 논문의 논리는 “코로나바이러스에도 비슷한 기전이 적용된다면”이라는 가설의 사슬입니다. 85번(Born 등, 2000)은 이번에 직접 열지 않았습니다 — <b>확인 불가</b>.</p>
+          <p class="a">또 표 2의 “phase-3 application is in progress”(NIC–MgO–HPMC, SARS-CoV-2)라는 표기는 2025년 초 논문 작성 시점의 주장으로, 여기서 독립적으로 확인하지 않았습니다 — <b>확인 불가</b>.</p>
+        </div>
+
+        <figure class="ladder">
+          <figcaption>그림 1. 근거 사다리 — 엠폭스는 비어 있고, 코로나19는 올라가 있다</figcaption>
+          <div class="ladder-grid">
+            <div class="cell head">단계</div>
+            <div class="cell head">엠폭스 + 니클로사마이드</div>
+            <div class="cell head">코로나19 + 니클로사마이드 (비교)</div>
+            <div class="cell rung">사람</div>
+            <div class="cell empty">없음 — 임상시험 자체가 없음 (§2.7.3)</div>
+            <div class="cell have">있음 — 1상 안전성 + 2상 RCT</div>
+            <div class="cell rung">동물</div>
+            <div class="cell empty">없음 — 동물 모델 연구 없음 (§2.5.2)</div>
+            <div class="cell have">있음 — 햄스터 실험</div>
+            <div class="cell rung">세포</div>
+            <div class="cell weak">리뷰 인용 1건(확인 불가) + 컴퓨터 예측 1건</div>
+            <div class="cell have">있음 — 세포실험 근거</div>
+          </div>
+          <p class="note">엠폭스 쪽 사다리는 맨 아래 칸조차 실험이 아니라 인용과 예측으로 채워져 있습니다. 이 그림이 이 논문의 근거 상태를 가장 정확히 보여줍니다.</p>
+        </figure>
+      </section>
+
+      <!-- ================= 5단계 ================= -->
+      <section class="step" id="step5">
+        <div class="step-head"><span class="step-num">5</span><div>
+          <h2>빠진 것은 무엇인가?</h2>
+          <p class="step-q">없는 것을 셉니다. “근거가 없다”와 “효과가 없다는 근거”는 다릅니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">엠폭스 실험은 무엇이 빠져 있나?</p>
+          <p class="a">엠폭스 동물 실험이 없습니다(논문 인정, §2.5.2). 엠폭스 임상시험도 없습니다(논문 인정, §2.7.3). 세포 실험은 위 4단계에서 본 대로, 확인 불가한 리뷰 인용 1건이 전부입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">독립적인 팀의 연구는?</p>
+          <p class="a">논문 시점 기준으로, 엠폭스에 대해 니클로사마이드를 시험한 독립 팀은 없습니다. 엠폭스 특이 근거는 다른 팀의 컴퓨터 예측 연구 1건과 확인 불가한 리뷰 인용 1건이 전부입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">부정적 근거는 어떻게 다뤄졌나?</p>
+          <p class="a">순수 니클로사마이드의 코로나19 임상이 실패했다는 점은 §2.6에서 정직하게 보고됐습니다. 엠폭스에 대해서는 실패 근거도 성공 근거도 없습니다. 즉 지금 상태는 “효과가 없다는 근거”가 아니라 “<b>근거가 없다</b>”입니다. 둘은 완전히 다른 상태입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">그래서 등급은?<span class="verdict na">🟥 전임상 · 가설 단계</span></p>
+          <p class="a">🟥 전임상, 그중에서도 엠폭스에 대해서는 가설 단계입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 6단계 ================= -->
+      <section class="step" id="step6">
+        <div class="step-head"><span class="step-num">6</span><div>
+          <h2>제안의 범위를 넘지 않았는가?</h2>
+          <p class="step-q">“제안서”를 “치료 근거”로 읽지 않기 위한 단계입니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문이 실제로 보여준 것은?</p>
+          <p class="a">새 실험 결과는 없습니다. 있는 것은 (a) 다른 바이러스에 대한 세포 수준 활성, (b) 연구팀의 코로나19 제형 데이터, (c) 컴퓨터 예측 연구 1건 — 이 셋을 엮은 <b>제안서</b>입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">과장된 표현은 어디인가?<span class="verdict warn">과장</span></p>
+          <p class="a">§2.8의 “demonstrated success in treating different viral infections”, “could become a critical tool” 같은 표현이 그렇습니다. HIV 동시감염 주장도 마찬가지입니다 — §2.8은 니클로사마이드의 항HIV 활성이 동시감염자 치료 옵션이 될 수 있다고 하는데, 항HIV 활성은 시험관 내 수준입니다. 시험관 결과를 치료 옵션으로 제시하는 것은 큰 비약입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“엠폭스 치료제가 없다”는 뉘앙스는 정확한가?</p>
+          <p class="a">§2.8의 “no treatment available to curb the global spread of Mpox”는 오해하기 쉬운 문장입니다. 테코비리맵의 PALM007 임상(콩고민주공화국)이 1차 종말점에 실패한 것은 맞지만, 테코비리맵은 천연두 치료제로 FDA 승인을 받았고 엠폭스에도 사용되며, 백신(JYNNEOS 등)도 존재합니다 — 논문 스스로 백신을 나열하고 있습니다. “치료제가 전혀 없다”로 읽으면 안 됩니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">이 논문을 읽고 커뮤니티가 할 수 있는 일은?</p>
+          <p class="a">니클로사마이드 엠폭스 임상이 실제로 열리는지 지켜보고, 궁금하면 의사에게 물어보는 것입니다. 반대로 하지 말아야 할 일도 분명합니다. <b>이 논문에서 용량이나 복용 일정을 정하지 마세요.</b> 엠폭스 용량은 존재하지 않습니다(코로나19 경구 1–2g/일은 이 논문의 얘기가 아닙니다). 표준 치료 — 백신, 테코비리맵, 지지요법 — 가 먼저입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= 7단계 ================= -->
+      <section class="step" id="step7">
+        <div class="step-head"><span class="step-num">7</span><div>
+          <h2>거울 — 우리에게도 같은 질문을 던졌는가?</h2>
+          <p class="step-q">우리는 이 팀과 이 약을 좋아합니다. 그래서 같은 질문을 우리에게도 적용합니다.</p>
+        </div></div>
+
+        <div class="qa">
+          <p class="q">이 논문의 이해관계를 거울로 보면?</p>
+          <p class="a">논문은 이해관계 “없음”을 선언했지만, 진근우는 현대바이오사이언스 R&amp;D센터장(논문 내 저자 소개에 명시)이고, 논문의 중심 제형은 그 회사의 CP-COV03 계열입니다. 여기에 팀의 10년 넘은 나노하이브리드 프로그램이라는 비금전적 이해관계도 있습니다. 자기 인용이 많고(128개 중 6개 항목이 팀 논문, 중복 포함), 참고문헌 관리가 허술하다는 점도 2·4단계에서 확인했습니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">거울 체크리스트 4항목, 이 논문과 우리에게 대입하면?</p>
+          <p class="a"><b>1. 다른 치료를 함께 받고 있지 않았나?</b> — 이 논문은 실험이 없어 해당이 없지만, 엠폭스 관련 경험담을 커뮤니티에서 공유할 때는 반드시 이 질문을 붙이세요. 표준 치료(테코비리맵, 지지요법)를 함께 받은 경우가 대부분입니다.</p>
+          <p class="a"><b>2. 기록이 있는가?</b> — 이 논문은 “없다”는 것까지 포함해 근거의 상태를 비교적 솔직하게 기록했습니다. 우리 쪽 공유 글에도 같은 잣대를 대세요. 날짜와 검사 수치가 없는 “좋아졌다”는 이 제안서보다도 근거가 약합니다.</p>
+          <p class="a"><b>3. 공유한 사람에게 이해관계가 있는가?</b> — 이 논문을 퍼뜨리는 채널이 제프티·CP-COV03 관련 홍보와 연결돼 있다면, 1단계의 이해관계 질문을 공유자에게도 똑같이 던지세요. 우리 자신에게도 마찬가지입니다 — 이 약이 잘되기를 바라는 마음이 판단을 기울게 할 수 있습니다.</p>
+          <p class="a"><b>4. 나아지지 않은 사람도 세고 있는가?</b> — 엠폭스에 대해서는 나아진 사람도, 나아지지 않은 사람도 아직 없습니다. 임상 데이터 자체가 없기 때문입니다. 없는 데이터를 있는 것처럼 세지 않는 것이 이 항목의 핵심입니다.</p>
+        </div>
+
+        <div class="qa">
+          <p class="q">“전임상일 뿐”이라는 비판, 여기서는 맞는가?</p>
+          <p class="a">맞습니다. 이 논문에 대해서는 “전임상일 뿐”이라는 비판이 정확합니다 — 논문 스스로 근거가 초기 단계임을 여러 곳에서 인정하고 있습니다. 다만 “근거가 아직 없다”와 “효과가 없다는 근거가 있다”는 여전히 다릅니다. 지금은 전자이고, 그래서 결론은 “버릴 논문”이 아니라 “등급을 정확히 붙여서 읽을 제안서”입니다.</p>
+          <div class="ai"><span class="tag">AI 판단</span>이 논문을 커뮤니티에 소개할 때는 제목의 “Precision Mpox Therapeutics(정밀 엠폭스 치료)”라는 약속이 아니라, 본문이 인정한 “엠폭스 실험은 아직 없다”를 함께 전해야 공정합니다.</div>
+        </div>
+      </section>
+
+      <!-- ================= 결론 ================= -->
+      <div class="conclusion">
+        <h2>커뮤니티가 가져갈 결론</h2>
+        <p>잘 쓰인 제안서이고, 솔직한 부분도 있습니다 — 엠폭스 동물·임상 데이터가 없음을 본문에서 인정했고, Cairns 등의 실패한 임상도 빼지 않고 보고했습니다.</p>
+        <p>그러나 표제의 약속(“Precision Mpox Therapeutics”)은 근거를 앞지릅니다. 엠폭스 특이 근거는 확인 불가한 리뷰 인용 1건과 컴퓨터 예측 연구 1건이 전부입니다.</p>
+        <p><b>한 줄로:</b> 등급 🟥 전임상, 가설 단계. 읽을 가치는 있는 제안서이지만, 복용의 근거로 쓸 수 있는 문서는 아닙니다.</p>
+      </div>
+
+      <!-- ================= 진료실 세 문장 ================= -->
+      <div class="clinic">
+        <h2>진료실에서 쓸 수 있는 세 문장</h2>
+        <ol>
+          <li>이 논문은 엠폭스에 니클로사마이드를 써보자는 <b>제안서</b>이지, 엠폭스 환자를 치료한 연구가 아닙니다.</li>
+          <li>엠폭스에 대한 세포·동물·사람 실험 데이터는 아직 <b>하나도 없습니다</b>.</li>
+          <li>엠폭스에는 백신과 테코비리맵 등 이미 있는 치료가 먼저이고, 니클로사마이드는 임상시험이 열릴 때 의사와 상의할 문제입니다.</li>
+        </ol>
+      </div>
+
+      <!-- ================= 관련 문서 ================= -->
+      <div class="related">
+        <h2>관련 문서 — 니클로사마이드 논문 읽기와 연관성 문서</h2>
+        <ul>
+          <li><a href="2026-12-06-niclosamide-nanohybrid-overview.html"><b>연관성 문서 — 니클로사마이드 논문 3편 분석과 저자 지도</b><span>논문 3편의 흐름, 저자 관계, 2025–2026 목록까지</span></a></li>
+          <li><a href="2026-12-06-niclosamide-clay-oral-critical-reading.html"><b>① 점토 경구제 7단계 읽기</b><span>Yu et al., Polymers 2021 — 몬모릴로나이트에 끼워 넣은 니클로사마이드</span></a></li>
+          <li><a href="2026-12-06-niclosamide-hydrotalcite-oral-critical-reading.html"><b>② 하이드로탈사이트 경구제 7단계 읽기</b><span>Choi et al., Pharmaceuticals 2021 — CP-COV03으로 이어지는 경구 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-injectable-nanohybrid-critical-reading.html"><b>③ 주사형 나노하이브리드 7단계 읽기</b><span>Rejinold et al., Colloids and Surfaces B 2021 — BSA-PEG 주사 제형</span></a></li>
+          <li><a href="2026-12-06-niclosamide-cp-cov03-rct-critical-reading.html"><b>2025 인체 임상시험 7단계 읽기</b><span>김 등, Nat Commun 2025 — CP-COV03 코로나19 2상 RCT</span></a></li>
+          <li><a href="2026-12-06-niclosamide-bone-prostate-critical-reading.html"><b>뼈 표적 전립선암 제안 7단계 읽기</b><span>Rejinold, Jin, Choy, Nano Lett 2025 — 같은 팀의 또 다른 제안 논문</span></a></li>
+        </ul>
+      </div>
+
+      <!-- ================= 출처 ================= -->
+      <div class="sources">
+        <h2>출처</h2>
+        <ul>
+          <li>원문: Rejinold NS, Jin G-w, Choy J-H. Harnessing Nanohybridized Niclosamide for Precision Mpox Therapeutics. Advanced Healthcare Materials 2025;14(14):2404818. <a href="https://doi.org/10.1002/adhm.202404818" target="_blank" rel="noopener">doi.org/10.1002/adhm.202404818</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12118342/" target="_blank" rel="noopener">PMC12118342</a> · PMID 39988865</li>
+          <li>Imani S et al. Sci Rep 2024;14:29436. DOI 10.1038/s41598-024-79897-9 — 엠폭스 컴퓨터 예측(in silico) 연구, 본 논문 참고문헌 61.</li>
+          <li>Cairns DM et al. JAMA Netw Open 2022 — 순수 니클로사마이드 코로나19 임상(73명), 본 논문 참고문헌 116.</li>
+          <li>김 등, Nat Commun 2025;16:7084 — CP-COV03 코로나19 2상 RCT (비교용).</li>
+          <li>읽기 틀: 꿈많은사람2, 「논문 비판적 읽기 7단계 — ② 실험논문용」 v5 (2026-12-04).</li>
+        </ul>
+      </div>
+
+      <div class="disclaimer">
+        <b>안내:</b> 이 문서는 치료 결정을 대신하지 않습니다. 표준치료 + 보완적 시도. 의사가 권하는 표준치료가 먼저입니다. “AI 판단”이라고 표시된 부분은 원문의 사실이 아니라 이 페이지를 만든 AI의 해석입니다. “확인 불가”라고 표시된 항목은 이번 읽기에서 원문·원전을 직접 확인하지 못한 것입니다.
+      </div>
+
+      <footer>히포크라테스의 친구들 · 논문 비판적 읽기 7단계 적용 브리핑 — 엠폭스 관점 논문</footer>
+
+    </main>
+  </body>
+</html>
