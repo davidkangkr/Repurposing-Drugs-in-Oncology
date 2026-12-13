@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>약은 있는데 몸에 안 들어간다 — 용도 변경 약물 '제형' 특허를 조사한 이유와 결과</title>
+<meta name="description" content="메벤다졸·니클로사마이드 등 용도 변경 약물 8종의 제형 특허를 조사했다. 특허는 효능의 증거가 아니라 누가 어디에 돈을 걸었는지의 지도다. 흡수 병목, 약물별 지형, 출원인들이 다양한 제형을 시도한 이유를 일반 독자용으로 풀어 설명한다.">
+<meta name="keywords" content="용도 변경 약물, 제형 특허, 메벤다졸, 니클로사마이드, 이버멕틴, 이트라코나졸, 디설피람, 메트포르민, 독시사이클린, 시메티딘, 생체이용률, 종양 내 세균, 꿈많은사람2">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: #ffffff; color: #1c1c1e;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px; line-height: 1.78; word-break: keep-all; overflow-wrap: break-word;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 27px; line-height: 1.4; margin: 8px 0 10px; letter-spacing: -0.02em; }
+  h2 { font-size: 21px; line-height: 1.45; margin: 52px 0 14px; padding-top: 22px; border-top: 2px solid #1c1c1e; letter-spacing: -0.01em; }
+  h2 .no { color: #6b4fa1; margin-right: 6px; }
+  h3 { font-size: 18px; margin: 30px 0 8px; }
+  p { margin: 0 0 15px; }
+  ul, ol { margin: 0 0 15px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  a { color: #5a3d99; text-decoration: underline; text-underline-offset: 3px; }
+  .byline { color: #666; font-size: 14.5px; margin-bottom: 6px; }
+  .lead { font-size: 18px; line-height: 1.75; }
+  .toc { background: #f7f5fc; border: 1px solid #e3dcf2; border-radius: 12px; padding: 16px 20px; margin: 24px 0 8px; }
+  .toc p { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 15.5px; }
+  .toc li { margin-bottom: 4px; }
+  .callout { border-radius: 12px; padding: 16px 18px; margin: 20px 0; font-size: 16px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout.key { background: #f7f5fc; border-left: 5px solid #6b4fa1; }
+  .callout.warn { background: #fdf6ec; border-left: 5px solid #d98a1f; }
+  .callout.plain { background: #f4f4f5; border-left: 5px solid #9a9aa0; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 700; line-height: 1.5;
+    padding: 1px 9px; border-radius: 999px; vertical-align: 2px; margin-right: 5px; white-space: nowrap; }
+  .badge.ai { background: #6b4fa1; color: #fff; }
+  .badge.human { background: #1d7a4f; color: #fff; }
+  .badge.animal { background: #b56a12; color: #fff; }
+  .badge.patent { background: #e8e8ec; color: #444; border: 1px solid #c9c9d1; }
+  figure { margin: 24px 0; text-align: center; }
+  figure svg { max-width: 100%; height: auto; }
+  figcaption { font-size: 14px; color: #555; line-height: 1.65; margin-top: 10px; text-align: left; }
+  .twobox { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 20px 0; }
+  @media (min-width: 560px) { .twobox { grid-template-columns: 1fr 1fr; } }
+  .twobox .box { border: 1.5px solid #d9d2ea; border-radius: 12px; padding: 16px 18px; background: #fdfcff; }
+  .twobox .box h4 { margin: 0 0 8px; font-size: 16.5px; color: #5a3d99; }
+  .twobox .box p, .twobox .box li { font-size: 15.5px; }
+  .twobox .box ul { margin-bottom: 0; }
+  .drugcard { border: 1px solid #e2e2e8; border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .drugcard h4 { margin: 0 0 8px; font-size: 17.5px; }
+  .drugcard p:last-child { margin-bottom: 0; }
+  .drugcard.thin { background: #fafafa; }
+  #liposome-wrap { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 1 / 1; }
+  #liposome-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  #liposome-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 14.5px; margin-top: 6px; }
+  .legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 14.5px; color: #555; line-height: 1.7; }
+  .small { font-size: 14.5px; color: #555; }
+</style>
+
+<style id="pro-theme">
+:root{--ink:#191924;--muted:#5b5b6b;--accent:#6b4fa1;--accent-dark:#4a3577;--line:#e6e1f2;--soft:#f8f7fc}
+body{font-family:'Pretendard',-apple-system,'Segoe UI','Malgun Gothic',sans-serif;color:var(--ink);letter-spacing:-.01em}
+h1{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+h2{font-size:1.28rem;font-weight:800;letter-spacing:-.015em;border-bottom:2px solid var(--accent);padding-bottom:7px}
+h3{font-weight:750}
+p,li{color:#262633}
+a{color:var(--accent-dark);text-decoration-color:#c9bce8;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+.card,.pat,.drugcard{border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(74,53,119,.06),0 8px 24px rgba(74,53,119,.05);background:#fff}
+.callout{border-radius:14px}
+figure{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 12px}
+figcaption{color:var(--muted)}
+footer{color:var(--muted)}
+.badge{letter-spacing:.01em}
+header{box-shadow:0 10px 30px rgba(74,53,119,.22)}
+nav a{background:#fff;box-shadow:0 1px 3px rgba(74,53,119,.08)}
+nav a:hover{background:var(--soft)}
+dt{color:var(--muted)} .pno a{text-decoration:none} .pno a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+
+<p class="byline">꿈많은사람2 · 2026년 12월 12일 · 해설</p>
+
+<header style="background:linear-gradient(135deg,#4a3577,#6b4fa1);color:#fff;border-radius:16px;padding:20px 18px;margin:0 0 24px">
+  <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+    <svg viewBox="0 0 90 130" width="72" height="104" role="img" aria-label="설명하는 스틱맨" style="flex:0 0 auto">
+      <g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
+        <circle cx="45" cy="22" r="14" fill="#fff" stroke="none"/>
+        <line x1="45" y1="36" x2="45" y2="78"/>
+        <line x1="45" y1="50" x2="78" y2="34"/>
+        <line x1="45" y1="50" x2="18" y2="66"/>
+        <line x1="45" y1="78" x2="26" y2="112"/>
+        <line x1="45" y1="78" x2="64" y2="112"/>
+      </g>
+      <circle cx="40" cy="20" r="2.2" fill="#4a3577"/>
+      <circle cx="50" cy="20" r="2.2" fill="#4a3577"/>
+      <path d="M39 27 Q45 31 51 27" stroke="#4a3577" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div style="flex:1 1 260px;min-width:240px">
+      <div style="background:#fff;color:#1c1c1e;border-radius:14px;padding:14px 16px;position:relative">
+        <p style="margin:0;font-weight:700;font-size:1.05rem;line-height:1.55">잠깐, 먼저 이것만 알고 읽어 주세요.</p>
+        <p style="margin:.5em 0 0;line-height:1.65">아래 여덟 약은 모두 <strong>이미 사람용으로 허가된 약</strong>입니다. 암 치료제로 허가된 것은 하나도 없습니다. 사람에게 써 온 약이라 안전성 자료는 어느 정도 있는데, 암에 쓰려면 원래 용도보다 <strong>높은 혈중농도</strong>가 필요해서 제형 문제가 생깁니다. 그래서 이 조사는 약효가 아니라, <strong>몸에 들어가게 만들려는 제형 특허</strong>를 모았습니다.</p>
+      </div>
+      <p style="margin:14px 0 6px;font-size:.92rem;opacity:.92">조사 대상 여덟 가지 약과 원래 용도</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:.88rem">
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">메벤다졸 · 구충제</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">니클로사마이드 · 구충제</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">이버멕틴 · 항기생충제</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">이트라코나졸 · 항진균제</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">디설피람 · 알코올 의존증</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">메트포르민 · 당뇨병</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">독시사이클린 · 항생제</span>
+        <span style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:3px 11px">시메티딘 · 위산 억제제</span>
+      </div>
+    </div>
+  </div>
+</header>
+<h1>약은 있는데 몸에 안 들어간다<br>— 용도 변경 약물 '제형' 특허를 조사한 이유와 결과</h1>
+
+
+<p class="lead">구충제, 항진균제, 당뇨약, 금주약. 원래 다른 병에 쓰던 약들을 암에 써보려는 시도를 '용도 변경'이라고 합니다. 그런데 이 약들 상당수는 공통된 벽에 부딪힙니다. 약 자체는 있는데, 몸속으로 잘 들어가지 않는다는 것입니다.</p>
+<p>그래서 세계 곳곳의 대학과 회사가 같은 질문에 매달려 왔습니다. <strong>어떻게 하면 이 약을 몸에 제대로 넣을 수 있을까?</strong> 그 시도들의 기록이 바로 '제형' 특허입니다. 이 글은 용도 변경 약물 8종의 제형 특허를 조사한 이유와, 조사에서 본 지형을 차근차근 설명합니다.</p>
+
+<div class="toc">
+  <p>이 글의 순서</p>
+  <ol>
+    <li><a href="#s1">출발점 — 특허가 있으면 효과가 있다는 뜻일까</a></li>
+    <li><a href="#s2">왜 제형인가 — 약은 있는데 몸에 안 들어간다</a></li>
+    <li><a href="#s3">왜 특허를 조사했나 — 특허는 돈의 지도다</a></li>
+    <li><a href="#s4">어떻게 조사했나</a></li>
+    <li><a href="#s5">결과 지형 — 확신이 있는 약과 비어 있는 약</a></li>
+    <li><a href="#s6">핵심 질문 — 왜 이렇게 다양한 제형을 시도했을까</a></li>
+    <li><a href="#s7">두 가지 눈으로 다시 보기</a></li>
+    <li><a href="#s8">독자가 가져갈 것</a></li>
+  </ol>
+</div>
+
+<h2 id="s1"><span class="no">1</span>출발점 — 특허가 있으면 효과가 있다는 뜻일까</h2>
+
+<p>시작은 인터넷에 퍼진 글 하나였습니다. 요지는 이랬습니다. "미국 존스홉킨스 대학교가 메벤다졸(구충제)의 항암 특허를 냈다. 대학이 특허까지 냈으니 효과가 있다는 것 아니냐. 그런데 왜 알려지지 않았느냐."</p>
+
+<p>확인해 보니 핵심 사실은 대체로 맞았습니다. 존스홉킨스는 실제로 메벤다졸 제형 특허를 갖고 있고(<a href="https://patents.google.com/patent/US11110079B2/en">US11110079B2</a>), 뇌종양 환자를 대상으로 한 초기 임상시험도 공개적으로 진행됐습니다. 숨겨진 이야기가 아니라, 논문과 특허와 임상이 모두 공개된 기록이었습니다.</p>
+
+<p>그런데 이 확인 과정에서 더 중요한 질문이 남았습니다.</p>
+
+<div class="callout key">
+  <p><strong>특허가 있다는 것은 효과가 증명됐다는 뜻일까요?</strong></p>
+  <p>아닙니다. 특허 심사는 "새로운가, 그럴듯하게 쓸모가 있는가"를 보지, "환자에게 실제로 듣는가"를 보지 않습니다. 특허는 효능의 증거가 아니라, <strong>누군가 이 방향에 돈과 시간을 걸었다는 신호</strong>입니다.</p>
+</div>
+
+<p>그렇다면 거꾸로 읽을 수 있습니다. 용도 변경 약물들의 제형 특허를 한꺼번에 모아 보면, <strong>누가, 어떤 약의, 어떤 병목을 풀려고, 어디까지 돈을 걸었는지</strong>가 보입니다. 그 지도를 그려 보자는 것이 이번 조사의 출발이었습니다.</p>
+
+<figure>
+<svg viewBox="0 0 360 200" role="img" aria-label="특허 문서를 보며 고개를 갸웃하는 스틱맨">
+  <rect x="205" y="25" width="105" height="140" rx="6" fill="#fff" stroke="#1c1c1e" stroke-width="2.5"/>
+  <text x="257" y="52" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1c1e">특허</text>
+  <line x1="222" y1="68" x2="293" y2="68" stroke="#bbb" stroke-width="3"/>
+  <line x1="222" y1="86" x2="293" y2="86" stroke="#bbb" stroke-width="3"/>
+  <line x1="222" y1="104" x2="275" y2="104" stroke="#bbb" stroke-width="3"/>
+  <circle cx="257" cy="138" r="15" fill="none" stroke="#6b4fa1" stroke-width="2.5"/>
+  <text x="257" y="145" text-anchor="middle" font-size="19" font-weight="700" fill="#6b4fa1">?</text>
+  <g stroke="#1c1c1e" stroke-width="4" stroke-linecap="round" fill="none">
+    <circle cx="105" cy="48" r="17" fill="#fff"/>
+    <line x1="105" y1="65" x2="105" y2="118"/>
+    <line x1="105" y1="82" x2="168" y2="62"/>
+    <line x1="105" y1="82" x2="72" y2="108"/>
+    <line x1="105" y1="118" x2="80" y2="165"/>
+    <line x1="105" y1="118" x2="132" y2="165"/>
+  </g>
+  <text x="180" y="192" text-anchor="middle" font-size="14" fill="#555">특허가 있으면, 효과가 있다는 뜻?</text>
+</svg>
+</figure>
+
+<h2 id="s2"><span class="no">2</span>왜 제형인가 — 약은 있는데 몸에 안 들어간다</h2>
+
+<p>'제형'은 약을 어떤 형태로 만들어 몸에 넣는지를 말합니다. 같은 성분이라도 알약으로 삼키는지, 주사로 맞는지, 입자를 얼마나 곱게 갈았는지에 따라 몸에 들어가는 양이 크게 달라집니다.</p>
+
+<p>메벤다졸을 예로 들어 보겠습니다. 이 약은 물에 거의 녹지 않습니다. 비유하면 <strong>모래를 삼키는 것</strong>과 비슷합니다. 장을 지나가는 동안 녹지 않은 대부분은 그대로 빠져나가고, 혈액으로 들어가는 것은 일부뿐입니다. 게다가 들어간 것마저 간에서 상당 부분 분해됩니다.</p>
+
+<figure>
+<svg viewBox="0 0 360 205" role="img" aria-label="알약을 삼켰지만 녹지 않고 그대로 빠져나가는 스틱맨">
+  <g stroke="#1c1c1e" stroke-width="4" stroke-linecap="round" fill="none">
+    <circle cx="70" cy="45" r="17" fill="#fff"/>
+    <line x1="70" y1="62" x2="70" y2="115"/>
+    <line x1="70" y1="78" x2="38" y2="102"/>
+    <line x1="70" y1="78" x2="104" y2="96"/>
+    <line x1="70" y1="115" x2="46" y2="162"/>
+    <line x1="70" y1="115" x2="96" y2="162"/>
+  </g>
+  <circle cx="112" cy="52" r="9" fill="#d98a1f"/>
+  <path d="M128 60 Q 185 78 215 105" fill="none" stroke="#999" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <circle cx="222" cy="110" r="9" fill="#d98a1f"/>
+  <path d="M238 116 Q 285 130 318 152" fill="none" stroke="#999" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <circle cx="326" cy="157" r="9" fill="#d98a1f"/>
+  <text x="112" y="32" text-anchor="middle" font-size="14" fill="#555">삼킨 약</text>
+  <text x="222" y="92" text-anchor="middle" font-size="14" fill="#555">녹지 않음</text>
+  <text x="306" y="192" text-anchor="middle" font-size="14" fill="#555">그대로 배출</text>
+</svg>
+<figcaption>물에 녹지 않는 약은 장을 통과하는 동안 녹지 못해 대부분 그대로 빠져나갑니다. 혈액으로 들어가는 양이 적고, 사람마다 들쭉날쭉합니다.</figcaption>
+</figure>
+
+<p>여기에 역설이 있습니다. 구충제로 쓸 때는 이 성질이 <strong>장점</strong>이었습니다. 기생충은 장 안에 사니, 약이 장에 머물고 몸으로 적게 들어가는 편이 안전합니다. 그런데 암 치료에 쓰려면 약이 혈액을 타고 종양까지 가야 합니다. <strong>장점이었던 성질이 그대로 약점이 됩니다.</strong></p>
+
+<p>세부 사정은 약마다 다릅니다.</p>
+<ul>
+  <li><strong>메벤다졸</strong>은 결정 모양이 세 가지(A·B·C형)인데, 모양마다 녹는 정도가 다릅니다. B형이 가장 잘 녹지만 독성이 더 있고, C형이 절충안인데 시간이 지나면 덜 녹는 A형으로 바뀌어 버립니다. 존스홉킨스 특허의 핵심은 "C형이 90% 이상인 과립"을 안정적으로 만드는 것이었습니다.</li>
+  <li><strong>니클로사마이드</strong>는 메벤다졸보다도 훨씬 덜 녹습니다. 어렵게 녹여 놔도 위산에 닿으면 다시 결정으로 굳어 버리는(재결정화) 문제가 겹칩니다.</li>
+  <li><strong>디설피람</strong>(금주약)은 반대입니다. 녹는 것보다, 혈액에 들어가자마자 몇 분 안에 분해되어 버리는 것이 병목입니다.</li>
+  <li><strong>메트포르민</strong>(당뇨약)은 잘 녹지만 세포 안으로 잘 들어가지 못해, 실험실에서는 아주 높은 농도가 필요합니다.</li>
+</ul>
+
+<p>그래서 제형 연구는 크게 두 갈래로 나뉩니다.</p>
+
+<div class="twobox">
+  <div class="box">
+    <h4>갈래 1 — 더 빨리 녹게 만들기</h4>
+    <ul>
+      <li>결정 모양 고르기 (다형체)</li>
+      <li>입자를 곱게 갈기, 나노 입자</li>
+      <li>고분자와 섞어 굳힌 고체분산체</li>
+      <li>기름에 녹여 넣기 (지질 제형)</li>
+      <li>염·공결정으로 바꾸기</li>
+      <li>위산을 피해 장에서 풀리게 코팅하기</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h4>갈래 2 — 쫓겨나거나 분해되지 않게 하기</h4>
+    <ul>
+      <li>몸이 약을 밖으로 밀어내는 펌프 막기</li>
+      <li>간에서 분해되는 속도 늦추기</li>
+      <li>변장시켜 흡수시킨 뒤 풀어주기 (프로드럭)</li>
+      <li>리포좀 같은 껍질에 싸서 보호하기</li>
+      <li>경구를 우회하기 (흡입, 주사, 국소)</li>
+    </ul>
+  </div>
+</div>
+
+<p>이 두 갈래의 시도들이 특허 문서에 빼곡히 적혀 있습니다. 다음 절에서는 왜 하필 특허를 들여다봤는지 설명합니다.</p>
+
+<h2 id="s3"><span class="no">3</span>왜 특허를 조사했나 — 특허는 돈의 지도다</h2>
+
+<p>논문은 성공한 이야기만 남기기 쉽습니다. 반면 특허는 다릅니다. 특허를 내고 유지하는 데는 나라마다 돈이 들고, 심사 과정을 통과해야 하며, 포기하면 그 기록도 남습니다. 그래서 특허 지형은 <strong>누가 어디까지 진심이었는지</strong>를 비교적 솔직하게 보여 줍니다.</p>
+
+<p>읽기 전에 용어 세 가지만 정리하겠습니다.</p>
+
+<div class="twobox">
+  <div class="box">
+    <h4>등록 특허</h4>
+    <p>심사를 통과해 권리가 된 것입니다. 유지하려면 매년 연차료를 내야 합니다. 등록까지 갔다는 것은 그만큼 돈과 시간을 썼다는 뜻입니다.</p>
+  </div>
+  <div class="box">
+    <h4>출원공개</h4>
+    <p>신청서가 공개된 단계입니다. 아직 권리가 아닙니다. 심사에서 떨어질 수도, 신청자가 스스로 접을 수도 있습니다.</p>
+  </div>
+</div>
+<div class="twobox">
+  <div class="box">
+    <h4>포기·소멸</h4>
+    <p>중간에 그만둔 경우입니다. 국제출원(PCT)은 나라를 고를 시간을 버는 예약 같은 것이라, 기한 안에 각국으로 진입하지 않으면 그대로 사라집니다(Ceased).</p>
+  </div>
+  <div class="box">
+    <h4>만료</h4>
+    <p>보호 기간이 끝난 것입니다. 만료된 제형 기술은 누구나 쓸 수 있습니다. 한때 권리였던 기술이 공공 영역으로 넘어오는 것입니다.</p>
+  </div>
+</div>
+
+<p>그렇다면 포기한 특허는 "효과가 없어서" 접은 것일까요? 꼭 그렇지는 않습니다. 이유는 크게 세 가지로 갈립니다.</p>
+<ol>
+  <li><strong>기술이 안 됐을 때</strong> — 녹여도 다시 굳거나, 동물에서 기대만큼 오르지 않았을 때.</li>
+  <li><strong>특허가 안 될 때</strong> — 제형 기술은 "뻔한 조합"으로 보이기 쉬워, 심사 문턱(진보성)을 넘기 어렵습니다.</li>
+  <li><strong>계산이 안 맞을 때</strong> — 원래 약은 이미 싸게 팔리는 제네릭입니다. 비싼 새 제형을 만들어도, 싼 기존 약을 그냥 쓰는 사람들과 경쟁해야 합니다. 권리를 지킬 돈이 회수될지 불투명하면 접는 쪽이 합리적입니다.</li>
+</ol>
+
+<p><span class="badge ai">AI 판단</span> 그래서 특허 지도는 이렇게 읽어야 합니다. <strong>등록까지 가서 유지되고 있는 곳은 누군가 상업적 가치를 봤다는 신호이고, 비어 있는 곳은 효과가 없어서가 아니라 돈을 걸 이유가 없었을 수도 있는 자리입니다.</strong> 이 구분이 이 글 전체를 관통합니다.</p>
+
+<figure>
+<svg viewBox="0 0 360 430" role="img" aria-label="약 존재에서 임상까지 단계마다 줄어드는 흐름도">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b4fa1"/>
+    </marker>
+  </defs>
+  <g font-size="15.5" text-anchor="middle">
+    <rect x="70" y="8" width="220" height="46" rx="10" fill="#f7f5fc" stroke="#6b4fa1" stroke-width="2"/>
+    <text x="180" y="37" font-weight="700" fill="#1c1c1e">약은 이미 존재한다</text>
+    <line x1="180" y1="54" x2="180" y2="82" stroke="#6b4fa1" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="70" y="86" width="220" height="46" rx="10" fill="#fdf6ec" stroke="#d98a1f" stroke-width="2"/>
+    <text x="180" y="115" font-weight="700" fill="#1c1c1e">흡수 병목에 막힌다</text>
+    <line x1="180" y1="132" x2="180" y2="160" stroke="#6b4fa1" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="70" y="164" width="220" height="46" rx="10" fill="#f7f5fc" stroke="#6b4fa1" stroke-width="2"/>
+    <text x="180" y="193" font-weight="700" fill="#1c1c1e">제형 시도가 쏟아진다</text>
+    <line x1="180" y1="210" x2="180" y2="238" stroke="#6b4fa1" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text x="262" y="228" font-size="13" fill="#888" text-anchor="start">여기서 많이 탈락</text>
+    <rect x="70" y="242" width="220" height="46" rx="10" fill="#f7f5fc" stroke="#6b4fa1" stroke-width="2"/>
+    <text x="180" y="271" font-weight="700" fill="#1c1c1e">특허 출원 · 일부 등록</text>
+    <line x1="180" y1="288" x2="180" y2="316" stroke="#6b4fa1" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text x="262" y="306" font-size="13" fill="#888" text-anchor="start">또 많이 탈락</text>
+    <rect x="95" y="320" width="170" height="46" rx="10" fill="#eef7f1" stroke="#1d7a4f" stroke-width="2"/>
+    <text x="180" y="349" font-weight="700" fill="#1c1c1e">임상 (드물게)</text>
+    <text x="180" y="398" font-size="13.5" fill="#555">아래로 갈수록 좁아지는 깔때기.</text>
+    <text x="180" y="418" font-size="13.5" fill="#555">특허는 이 깔때기의 중간을 비추는 지도입니다.</text>
+  </g>
+</svg>
+</figure>
+
+<h2 id="s4"><span class="no">4</span>어떻게 조사했나</h2>
+
+<p>대상은 커뮤니티에서 자주 거론되는 용도 변경 약물 8종입니다. 메벤다졸, 니클로사마이드, 이버멕틴, 이트라코나졸, 디설피람, 메트포르민, 독시사이클린, 시메티딘.</p>
+
+<p>포함 기준은 두 가지였습니다.</p>
+<ul>
+  <li><strong>제형 기술일 것</strong> — 용해도·생체이용률·전달을 개선하려는 시도(다형체, 고체분산체, 나노 입자, 지질 제형, 사이클로덱스트린, 염, 프로드럭, 서방형 등).</li>
+  <li><strong>항암 용도이거나 전신 노출 개선이 목적일 것.</strong></li>
+</ul>
+<p>치료 방법만 청구한 특허, 새 화합물 자체의 특허, 원래 적응증 전용 제형(구충용, 당뇨용 등)은 제외했습니다. 후보 특허는 검색 결과의 요약만 보지 않고 특허 페이지를 직접 열어 확인하는 것을 원칙으로 했습니다.</p>
+
+<div class="callout warn">
+  <p><strong>솔직한 한계</strong></p>
+  <p>조사 도중 Google Patents가 일정 건수(약 25~30건)를 연 뒤 접속을 차단했습니다. 열어보지 못한 후보 약 45건은 다음 날(12월 13일) 간격을 두고 한 건씩 열어 대부분 확인했고, 남은 미확인은 3건입니다. 중국 대학 나노 제형은 검색어에 걸린 것 위주라 완전한 목록은 아닙니다. 법적 상태(유효·소멸)와 만료 예정일은 Google Patents의 추정값으로, 법적 판단이 아닙니다. 전수 조사가 아니라 지형 파악을 위한 조사로 읽어 주세요.</p>
+</div>
+
+<h2 id="s5"><span class="no">5</span>결과 지형 — 확신이 있는 약과 비어 있는 약</h2>
+
+<p>먼저 전체 그림입니다. 약물별로 이번 조사에서 확인한 제형 특허 패밀리(같은 발명의 나라별 묶음을 하나로 셈)의 수입니다.</p>
+
+<figure>
+<svg viewBox="0 0 640 345" role="img" aria-label="약물별 제형 특허 패밀리 수 막대그래프">
+  <g font-size="15">
+    <rect x="112" y="6" width="16" height="16" fill="#6b4fa1"/>
+    <text x="134" y="19" fill="#1c1c1e">등록까지 간 패밀리</text>
+    <rect x="300" y="6" width="16" height="16" fill="#cfc4e8"/>
+    <text x="322" y="19" fill="#1c1c1e">출원공개 단계</text>
+  </g>
+  <g font-size="15.5">
+    <text x="100" y="59" text-anchor="end" fill="#1c1c1e">니클로사마이드</text>
+    <rect x="112" y="42" width="204" height="22" fill="#6b4fa1"/>
+    <rect x="316" y="42" width="240" height="22" fill="#cfc4e8"/>
+    <text x="214" y="58" text-anchor="middle" fill="#fff" font-weight="700">11</text>
+    <text x="436" y="58" text-anchor="middle" fill="#4a3577" font-weight="700">13</text>
+    <text x="568" y="58" fill="#555">24</text>
+
+    <text x="100" y="95" text-anchor="end" fill="#1c1c1e">디설피람</text>
+    <rect x="112" y="78" width="333" height="22" fill="#6b4fa1"/>
+    <rect x="445" y="78" width="56" height="22" fill="#cfc4e8"/>
+    <text x="278" y="94" text-anchor="middle" fill="#fff" font-weight="700">18</text>
+    <text x="473" y="94" text-anchor="middle" fill="#4a3577" font-weight="700">3</text>
+    <text x="513" y="94" fill="#555">21</text>
+
+    <text x="100" y="131" text-anchor="end" fill="#1c1c1e">메트포르민</text>
+    <rect x="112" y="114" width="259" height="22" fill="#6b4fa1"/>
+    <rect x="371" y="114" width="111" height="22" fill="#cfc4e8"/>
+    <text x="241" y="130" text-anchor="middle" fill="#fff" font-weight="700">14</text>
+    <text x="426" y="130" text-anchor="middle" fill="#4a3577" font-weight="700">6</text>
+    <text x="494" y="130" fill="#555">20</text>
+
+    <text x="100" y="167" text-anchor="end" fill="#1c1c1e">메벤다졸</text>
+    <rect x="112" y="150" width="92" height="22" fill="#6b4fa1"/>
+    <rect x="204" y="150" width="111" height="22" fill="#cfc4e8"/>
+    <text x="158" y="166" text-anchor="middle" fill="#fff" font-weight="700">5</text>
+    <text x="259" y="166" text-anchor="middle" fill="#4a3577" font-weight="700">6</text>
+    <text x="327" y="166" fill="#555">11</text>
+
+    <text x="100" y="203" text-anchor="end" fill="#1c1c1e">이트라코나졸</text>
+    <rect x="112" y="186" width="130" height="22" fill="#6b4fa1"/>
+    <rect x="242" y="186" width="37" height="22" fill="#cfc4e8"/>
+    <text x="177" y="202" text-anchor="middle" fill="#fff" font-weight="700">7</text>
+    <text x="260" y="202" text-anchor="middle" fill="#4a3577" font-weight="700">2</text>
+    <text x="291" y="202" fill="#555">9</text>
+
+    <text x="100" y="239" text-anchor="end" fill="#1c1c1e">이버멕틴</text>
+    <rect x="112" y="222" width="37" height="22" fill="#6b4fa1"/>
+    <rect x="149" y="222" width="111" height="22" fill="#cfc4e8"/>
+    <text x="130" y="238" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+    <text x="204" y="238" text-anchor="middle" fill="#4a3577" font-weight="700">6</text>
+    <text x="272" y="238" fill="#555">8</text>
+
+    <text x="100" y="275" text-anchor="end" fill="#1c1c1e">시메티딘</text>
+    <rect x="112" y="258" width="18" height="22" fill="#6b4fa1"/>
+    <rect x="130" y="258" width="74" height="22" fill="#cfc4e8"/>
+    <text x="121" y="274" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+    <text x="167" y="274" text-anchor="middle" fill="#4a3577" font-weight="700">4</text>
+    <text x="216" y="274" fill="#555">5</text>
+
+    <text x="100" y="311" text-anchor="end" fill="#1c1c1e">독시사이클린</text>
+    <rect x="112" y="294" width="37" height="22" fill="#6b4fa1"/>
+    <rect x="149" y="294" width="18" height="22" fill="#cfc4e8"/>
+    <text x="130" y="310" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+    <text x="158" y="310" text-anchor="middle" fill="#4a3577" font-weight="700">1</text>
+    <text x="179" y="310" fill="#555">3</text>
+  </g>
+</svg>
+<figcaption>세는 방법: 조사 표의 행 하나를 패밀리 하나로 세었고, 경계 사례로 표시된 행도 포함했습니다. '등록까지 간 패밀리'에는 이미 만료·소멸한 것도 들어 있습니다. 2026년 12월 13일 추가 확인분을 반영했고, 니클로사마이드는 조사 표에 빠졌던 한국 등록 1건(씨앤팜·위바이오트리)을 포함했습니다. 이 그래프는 치료 효과가 아니라 <strong>조사에서 확인한 특허의 양</strong>만 보여 줍니다. 건수가 많다고 효과가 크다는 뜻이 아닙니다.</figcaption>
+</figure>
+
+<p>숫자보다 중요한 것은 내용입니다. 약물마다 사정이 다릅니다.</p>
+
+<h3>상업적 확신이 실재하는 약물</h3>
+
+<div class="drugcard">
+  <h4>메벤다졸 — 대학 특허가 회사로 넘어간 경우</h4>
+  <p><span class="badge animal">동물 데이터</span><span class="badge human">사람 데이터</span> 존스홉킨스의 다형체 C 패밀리는 미국·유럽·일본·중국에 모두 등록됐고(만료 예정 2036년), 체코 IOCB와 공동으로 낸 프로드럭 특허도 미국·호주에 등록됐습니다. 두 권리 모두 BullFrog AI라는 회사가 라이선스를 받아 갔습니다. 국내에서는 충남대학교 고체분산체가 랫드에서 생체이용률 약 4배를 보였습니다. 한편 휴스턴대학교의 오래된 지질 제형 특허들은 2024년에 만료돼, 이제 누구나 쓸 수 있는 기술이 됐습니다.</p>
+</div>
+
+<div class="drugcard">
+  <h4>이트라코나졸 — 사람 데이터가 있는 제형</h4>
+  <p><span class="badge human">사람 데이터</span> Mayne Pharma의 SUBA 고체분산체는 사람에서 혈중농도를 확인한 제형입니다. HedgePath의 특허는 한 걸음 더 나아가, 이 제형으로 혈중 최저농도 1,000 ng/mL 이상을 유지하는 것까지 청구 범위에 묶었습니다. 희귀질환인 기저세포암 증후군(BCCNS) 개발이 2026년 미국 FDA 협의까지 진행 중이라고 합니다.</p>
+</div>
+
+<div class="drugcard">
+  <h4>니클로사마이드 — 한국 회사가 중심에 있는 경우</h4>
+  <p><span class="badge animal">동물 데이터</span><span class="badge human">사람 데이터</span> 씨앤팜·위바이오트리의 등록 특허(<a href="https://patents.google.com/patent/KR102790143B1/en">KR102790143B1</a>)는 PVP와 MgO를 섞은 고체분산체로, CP-COV03/Xafty의 핵심 제형으로 보입니다. 항바이러스와 항암 청구가 나란히 들어 있습니다. 미국 UT Austin의 무정형 고체분산체는 미국에 등록됐고(<a href="https://patents.google.com/patent/US12076328B2/en">US12076328B2</a>), 명세서에 전립선암 등 전신 농도가 필요한 질환을 명시하며 마우스에서 용량 절반으로 혈중 노출(AUC) 약 4.4배를 보였습니다. 국내 영남대학교도 고체분산체와 자가나노유화 제형을 등록했습니다. 사람 혈중농도 데이터는 대웅제약 근육주사 데포 1상과 NeuroBo 경구 정제 시험 두 건인데, 둘 다 코로나19 프로그램이었고 개발이 멈췄습니다.</p>
+</div>
+
+<div class="drugcard">
+  <h4>디설피람 — 병목이 다른 약</h4>
+  <p><span class="badge animal">동물 데이터</span> 영국 Wolverhampton대학교 스핀아웃 Disulfican의 PLGA 나노입자 특허가 미국·유럽·중국에 등록됐습니다(<a href="https://patents.google.com/patent/US10695299B2/en">US10695299B2</a>). 이 약의 병목은 용해도가 아니라 혈액에서 몇 분 만에 분해되는 것이라, 껍질에 싸서 보호하는 방향으로 제형이 발달했습니다. 중피종·교모세포종 희귀질환 지정을 받았다고 소개됩니다. 중국 산둥대학교는 코를 통해 뇌로 보내는 비강 겔 제형을 등록했고, 랫드 교모종 모델에서 생존기간 연장이 보고됐습니다.</p>
+</div>
+
+<h3>얇거나 비어 있는 약물</h3>
+
+<div class="drugcard thin">
+  <h4>이버멕틴 — 항암 목적 등록은 한 회사뿐</h4>
+  <p><span class="badge patent">특허만</span> 항암 목적으로 등록까지 간 것은 Mountain Valley MD의 사이클로덱스트린 주사액뿐인데, 특허 안에 동물·사람 데이터가 없습니다. 나머지는 코로나19나 신경계 질환을 겨냥한 노출 개선 작업입니다. 사람 데이터는 Substipharm의 건강인 13명 혈중농도 시험이 유일합니다.</p>
+</div>
+
+<div class="drugcard thin">
+  <h4>메트포르민 — 대학 출원만 있고 기업이 없다</h4>
+  <p><span class="badge animal">동물 데이터</span> 확인한 20건 중 등록까지 간 것이 14건이지만, 출원인이 대학·병원뿐이고 상당수가 연차료 미납으로 소멸했습니다. 병목이 세포 흡수라 제형으로 풀기 어렵고, 기업 개발 사례는 사실상 없습니다.</p>
+</div>
+
+<div class="drugcard thin">
+  <h4>독시사이클린 — 중국 대학 3건뿐</h4>
+  <p><span class="badge animal">동물 데이터</span> 미국·유럽 제형 특허가 없습니다. 다만 이 중 한 건이 뒤에서 다룰 중요한 사례입니다(7절).</p>
+</div>
+
+<div class="drugcard thin">
+  <h4>시메티딘 — 유지 중인 등록이 없다</h4>
+  <p><span class="badge patent">특허만</span> 단독 효과가 약하다는 평가가 그대로 투자 부재로 이어진 모습입니다.</p>
+</div>
+
+<div class="callout plain">
+  <p><span class="badge ai">AI 판단</span> 지형 전체에서 사람 데이터는 극히 드뭅니다. Substipharm 혈중농도 시험, SUBA 혈중농도, 존스홉킨스 메벤다졸 1상, CanTex 디설피람 2상(일반 캡슐 사용), 그리고 코로나19용으로 진행되다 멈춘 대웅제약·NeuroBo 니클로사마이드 시험이 전부입니다. 나머지는 동물·세포 수준에서 멈춰 있습니다.</p>
+</div>
+
+<h2 id="s6"><span class="no">6</span>핵심 질문 — 왜 이렇게 다양한 제형을 시도했을까</h2>
+
+<p>이제 처음 질문으로 돌아갑니다. 출원인들은 왜 이렇게 많은 제형을 시도했을까요? <strong>항암 효과를 예상하고 하는 것이 맞습니다. 다만 그것이 답의 절반입니다.</strong></p>
+
+<h3>절반 1 — 효과에 대한 기대</h3>
+<p>출발점에는 세포와 동물 실험에서 본 신호가 있습니다. 종양이 줄거나, 동물이 더 오래 살거나. 그런데 그 신호를 사람에게서 확인하려면, 먼저 약이 몸에 들어가야 합니다. 흡수가 들쭉날쭉하면 효과가 있어도 보이지 않고, 없어도 구분이 안 됩니다.</p>
+<p><span class="badge ai">AI 판단</span> 제형 연구는 이렇게 읽을 수 있습니다. <strong>흡수 문제를 푸는 것은 효능 질문에 답하는 것이 아니라, 효능 질문을 제대로 물을 자격을 얻는 일입니다.</strong> 존스홉킨스가 결정 모양을 골라 특허를 내고 1상을 한 것도, "효과가 있다"가 아니라 "이제 제대로 시험할 수 있다"에 가깝습니다.</p>
+
+<h3>절반 2 — 권리를 잡을 수 있는 유일한 층</h3>
+<p>다른 절반은 상업 논리입니다. 이 약들의 분자 자체는 수십 년 된 제네릭이라 누구도 소유할 수 없습니다. 소유할 수 있는 것은 <strong>새 제형과 새 적응증의 묶음</strong>뿐입니다. 그래서 돈은 정해진 방향으로 흐릅니다.</p>
+<ul>
+  <li><strong>희귀질환으로 몰립니다.</strong> 교모세포종, 기저세포암 증후군, 중피종처럼 환자 수는 적지만 기존 약과 경쟁하지 않고, 승인받으면 독점 기간과 보험 적용을 기대할 수 있는 자리입니다.</li>
+  <li><strong>이미 널리 쓰이는 약에서는 멀어집니다.</strong> 시메티딘·독시사이클린·메트포르민처럼 싼 기존 약을 그냥 쓰는 흐름이 이미 있는 약물은, 비싼 새 제형을 만들어도 회수가 어렵습니다. 특허 지형이 비어 있는 이유 중 하나입니다.</li>
+  <li><strong>플랫폼 회사가 보입니다.</strong> 씨앤팜은 니클로사마이드 등록 특허에 이어, 같은 HPMC+무기물 플랫폼을 메벤다졸에도 적용한 국제출원을 냈습니다(<a href="https://patents.google.com/patent/WO2026240450A1/en">WO2026240450A1</a>). 약 하나가 아니라 "안 녹는 약 전반"을 노리는 그림입니다.</li>
+</ul>
+
+<h3>그리고, 병목이 약마다 다르다</h3>
+<p>제형이 다양한 마지막 이유는 단순합니다. 문제가 다르니 답도 다릅니다. 메벤다졸은 결정 모양, 니클로사마이드는 위산 재결정화, 디설피람은 혈중 분해, 메트포르민은 세포 흡수. 같은 "제형 특허"라는 이름 아래 전혀 다른 싸움이 들어 있습니다.</p>
+
+<div class="callout warn">
+  <p><strong>숫자를 읽을 때 주의할 것</strong></p>
+  <p>중국 대학 출원은 건수가 많지만 연차료 미납으로 소멸하는 경우가 반복됩니다. 논문 실적과 비슷한 성격이라, 상업적 확신의 신호로 읽으면 안 됩니다. 반대로 등록 후에도 유지되고, 라이선스가 붙고, 임상으로 이어지는 소수가 진짜 신호입니다.</p>
+</div>
+
+<h2 id="s7"><span class="no">7</span>두 가지 눈으로 다시 보기</h2>
+
+<p>여기서 꿈많은사람2의 개인 가설을 하나 얹어 보겠습니다. <span class="badge ai">AI 판단 · 개인 가설</span> 용도 변경 약물의 항암 사례는 두 가지 눈으로 볼 수 있다는 것입니다.</p>
+
+<figure>
+<svg viewBox="0 0 360 215" role="img" aria-label="두 갈래 길 앞에 선 스틱맨">
+  <g stroke="#1c1c1e" stroke-width="4" stroke-linecap="round" fill="none">
+    <circle cx="180" cy="42" r="17" fill="#fff"/>
+    <line x1="180" y1="59" x2="180" y2="112"/>
+    <line x1="180" y1="76" x2="138" y2="58"/>
+    <line x1="180" y1="76" x2="222" y2="58"/>
+    <line x1="180" y1="112" x2="156" y2="158"/>
+    <line x1="180" y1="112" x2="204" y2="158"/>
+  </g>
+  <circle cx="72" cy="52" r="30" fill="none" stroke="#6b4fa1" stroke-width="3"/>
+  <circle cx="72" cy="52" r="13" fill="#cfc4e8"/>
+  <text x="72" y="102" text-anchor="middle" font-size="14.5" font-weight="700" fill="#5a3d99">렌즈 1</text>
+  <text x="72" y="122" text-anchor="middle" font-size="13.5" fill="#555">종양을 직접 치는가</text>
+  <circle cx="288" cy="52" r="30" fill="none" stroke="#1d7a4f" stroke-width="3"/>
+  <circle cx="276" cy="44" r="6" fill="#7fc79b"/>
+  <circle cx="298" cy="58" r="6" fill="#7fc79b"/>
+  <circle cx="290" cy="40" r="5" fill="#7fc79b"/>
+  <text x="288" y="102" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d7a4f">렌즈 2</text>
+  <text x="288" y="122" text-anchor="middle" font-size="13.5" fill="#555">돕는 이웃을 끊는가</text>
+  <text x="180" y="196" text-anchor="middle" font-size="14" fill="#555">같은 약, 두 가지 눈</text>
+</svg>
+</figure>
+
+<ul>
+  <li><strong>렌즈 1</strong> — 약이 종양을 직접 치는가. 그리고 그 전에, 종양까지 도달하는가. 이 글에서 본 제형 특허는 전부 이 렌즈의 작업입니다. 돈과 권리는 이 층에 집중됩니다.</li>
+  <li><strong>렌즈 2</strong> — 약이 종양을 돕는 이웃, 즉 종양 안팎의 미생물과의 관계를 끊는가. 최근 연구들은 종양이 무균이 아니며, 종양 내 세균이 전이와 내성에 관여할 수 있다고 보고합니다.</li>
+</ul>
+
+<p>특허 지형에서 렌즈 2는 거의 보이지 않습니다. 예외가 한 건 있습니다.</p>
+
+<div class="drugcard">
+  <h4>독시사이클린 리포좀 — 이웃을 끊는 약과 종양을 치는 약의 분업</h4>
+  <p><span class="badge animal">동물 데이터</span> 중국약과대학교 연구진은 리포좀 하나에 약 두 개를 넣었습니다. 독소루비신은 암세포를 죽이고, 독시사이클린은 암세포가 아니라 <strong>종양 안에 사는 세균</strong>을 조절해 전이를 막는 역할입니다. 마우스 삼중음성 유방암 모델에서 원발 종양 성장이 늦춰지고 폐 전이가 줄었다고 보고됐습니다(Gao 등, <em>Nano Letters</em> 2025, <a href="https://doi.org/10.1021/acs.nanolett.5c00298">doi:10.1021/acs.nanolett.5c00298</a>). 이 제형은 특허로도 등록됐습니다(<a href="https://patents.google.com/patent/CN118319859B/en">CN118319859B</a>).</p>
+</div>
+
+<figure>
+  <div id="liposome-wrap">
+    <div id="liposome-fallback" aria-hidden="true">
+      <svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="두 종류의 약을 품은 리포좀 그림">
+        <circle cx="150" cy="150" r="118" fill="#f7f5fc" stroke="#6b4fa1" stroke-width="3"/>
+        <circle cx="150" cy="150" r="98" fill="none" stroke="#cfc4e8" stroke-width="2" stroke-dasharray="4 6"/>
+        <circle cx="112" cy="112" r="15" fill="#d98a1f"/>
+        <circle cx="188" cy="104" r="15" fill="#d98a1f"/>
+        <circle cx="150" cy="168" r="15" fill="#d98a1f"/>
+        <circle cx="104" cy="186" r="15" fill="#3a6fd8"/>
+        <circle cx="196" cy="182" r="15" fill="#3a6fd8"/>
+        <circle cx="150" cy="96" r="15" fill="#3a6fd8"/>
+      </svg>
+    </div>
+    <canvas id="liposome-canvas"></canvas>
+  </div>
+  <div class="legend">
+    <span><span class="dot" style="background:#d98a1f"></span>독시사이클린 — 종양 내 세균 조절</span>
+    <span><span class="dot" style="background:#3a6fd8"></span>독소루비신 — 암세포 사멸</span>
+  </div>
+  <figcaption>리포좀 껍질 안에 두 약이 함께 들어간 모습의 개념도입니다. 실제 제형은 엽산 표적 리포좀에 에르고스테롤 막을 쓴 구조입니다.</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 360 205" role="img" aria-label="미생물과 종양 사이의 연결을 가위로 끊는 스틱맨">
+  <circle cx="285" cy="95" r="42" fill="#cfc4e8" stroke="#6b4fa1" stroke-width="2.5"/>
+  <text x="285" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3577">종양</text>
+  <circle cx="88" cy="70" r="11" fill="#7fc79b" stroke="#1d7a4f" stroke-width="2"/>
+  <circle cx="66" cy="98" r="9" fill="#7fc79b" stroke="#1d7a4f" stroke-width="2"/>
+  <circle cx="96" cy="112" r="8" fill="#7fc79b" stroke="#1d7a4f" stroke-width="2"/>
+  <text x="82" y="140" text-anchor="middle" font-size="14" fill="#1d7a4f">종양 내 세균</text>
+  <line x1="104" y1="88" x2="238" y2="92" stroke="#999" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <g stroke="#1c1c1e" stroke-width="4" stroke-linecap="round" fill="none">
+    <circle cx="172" cy="128" r="15" fill="#fff"/>
+    <line x1="172" y1="143" x2="172" y2="182"/>
+    <line x1="172" y1="155" x2="196" y2="108"/>
+    <line x1="172" y1="155" x2="148" y2="172"/>
+    <line x1="172" y1="182" x2="154" y2="200" stroke-width="0"/>
+  </g>
+  <g stroke="#1c1c1e" stroke-width="3" stroke-linecap="round">
+    <line x1="196" y1="108" x2="214" y2="84"/>
+    <line x1="196" y1="108" x2="220" y2="100"/>
+    <circle cx="192" cy="112" r="5" fill="none"/>
+  </g>
+  <text x="180" y="200" text-anchor="middle" font-size="14" fill="#555">돕는 이웃과의 연결을 끊는다</text>
+</svg>
+</figure>
+
+<div class="callout warn">
+  <p><strong>여기서 선을 정확히 그어야 합니다.</strong> 이 사례는 마우스 모델 하나이고 사람 데이터는 없습니다. 특허 등록은 효능 증명이 아닙니다. 그리고 이것은 종양에 표적 전달되는 정맥주사 리포좀이라, 경구 독시사이클린 복용과는 종양 도달 농도가 다릅니다. "종양 내 세균을 건드리면 전이가 달라진다"는 가설이 동물에서 지지됐다 — 거기까지가 정확한 선입니다.</p>
+  <p><span class="badge ai">AI 판단 · 개인 가설</span> 그럼에도 이 한 건이 눈에 띄는 이유는, 렌즈 2가 제품 설계에 명시적으로 들어간 드문 사례이기 때문입니다. 제형 특허 지형에서 렌즈 2는 아직 백지에 가깝고, 그 백지가 앞으로 채워지는지를 지켜보는 것이 이 가설의 관전 포인트입니다.</p>
+</div>
+
+<h2 id="s8"><span class="no">8</span>독자가 가져갈 것</h2>
+
+<p>긴 이야기를 세 줄로 줄이면 이렇습니다.</p>
+
+<div class="callout key">
+  <p><strong>1. 특허는 효능의 증거가 아니라 돈의 지도입니다.</strong> 등록·유지·라이선스·임상으로 이어지는 곳이 진짜 신호이고, 비어 있는 곳은 효과가 없어서가 아니라 돈을 걸 이유가 없었을 수 있습니다.</p>
+  <p><strong>2. 제형 시도가 다양한 이유는 세 겹입니다.</strong> 효과에 대한 기대, 권리를 잡을 수 있는 유일한 층이라는 상업 논리, 그리고 약마다 다른 병목.</p>
+  <p><strong>3. 사람 데이터는 아직 드뭅니다.</strong> 지형의 대부분은 동물·세포 수준입니다. 흡수를 푸는 일은 효능 질문을 제대로 묻기 위한 준비이지, 답 그 자체가 아닙니다.</p>
+</div>
+
+<p>커뮤니티 복용과의 거리도 짚어 두겠습니다. 특허 속 제형은 혈중농도를 맞추기 위해 설계된 제품이고, 기존 제네릭을 그대로 복용하는 것과는 도달 농도와 일관성이 다를 수 있습니다. 반대로, 제형 특허가 비어 있는 약이라고 해서 복용 사례의 의미가 사라지는 것도 아닙니다. 특허 지도는 상업적 확신의 지도일 뿐, 환자 경험의 지도가 아닙니다.</p>
+
+<p>앞으로 지켜볼 지점은 두 가지입니다. 하나는 남은 미확인 3건의 확정, 다른 하나는 유럽특허청 데이터로 법적 상태를 다시 대조하는 일입니다. 지형이 바뀌면 이 글도 고쳐 쓰겠습니다.</p>
+
+<footer>
+  <p>이 글은 교육·정보 제공 목적이며 의학적 조언이 아닙니다. 치료 결정은 담당 의료진과 상의하시기 바랍니다. 특정 약물의 복용을 권하지 않습니다.</p>
+  <p>조사 자료: 용도 변경 약물 8종 제형 특허 조사(2026-12-12~13, Google Patents·Espacenet 페이지 직접 확인, 미확인 후보 약 45건 추가 확인 완료), 니클로사마이드 시범 조사. 법적 상태와 만료 예정일은 Google Patents 추정값입니다. 'AI 판단' 배지가 붙은 문단은 사실 보고가 아니라 해석입니다. 두 가지 눈(렌즈 1·2) framing은 꿈많은사람2의 개인 가설입니다.</p>
+  <p>원문 링크: <a href="https://patents.google.com/patent/US11110079B2/en">존스홉킨스 메벤다졸 특허</a> · <a href="https://patents.google.com/patent/KR102790143B1/en">씨앤팜 니클로사마이드 특허</a> · <a href="https://patents.google.com/patent/CN118319859B/en">독시사이클린 리포좀 특허</a> · <a href="https://doi.org/10.1021/acs.nanolett.5c00298">Gao 등 Nano Letters 2025</a></p>
+  <p>— 꿈많은사람2</p>
+</footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+(function () {
+  var wrap = document.getElementById('liposome-wrap');
+  var canvas = document.getElementById('liposome-canvas');
+  var fallback = document.getElementById('liposome-fallback');
+  if (!wrap || !canvas || typeof THREE === 'undefined') return;
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  } catch (e) { return; }
+  if (!renderer || !renderer.getContext()) return;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.z = 7.2;
+
+  var group = new THREE.Group();
+  scene.add(group);
+
+  // Liposome shell: translucent sphere + wireframe hint
+  var shell = new THREE.Mesh(
+    new THREE.SphereGeometry(2.15, 40, 28),
+    new THREE.MeshPhongMaterial({ color: 0xcfc4e8, transparent: true, opacity: 0.28, shininess: 60 })
+  );
+  group.add(shell);
+  var wire = new THREE.Mesh(
+    new THREE.SphereGeometry(2.16, 18, 12),
+    new THREE.MeshBasicMaterial({ color: 0x6b4fa1, wireframe: true, transparent: true, opacity: 0.18 })
+  );
+  group.add(wire);
+
+  // Two drug types inside
+  function addDrugs(color, positions) {
+    var geo = new THREE.SphereGeometry(0.34, 20, 14);
+    var mat = new THREE.MeshPhongMaterial({ color: color, shininess: 80 });
+    positions.forEach(function (p) {
+      var m = new THREE.Mesh(geo, mat);
+      m.position.set(p[0], p[1], p[2]);
+      group.add(m);
+    });
+  }
+  addDrugs(0xd98a1f, [[-0.85, 0.75, 0.3], [0.8, 0.9, -0.4], [0.1, -0.55, 0.75], [-0.6, -0.95, -0.55]]);
+  addDrugs(0x3a6fd8, [[0.95, -0.7, 0.45], [-1.0, -0.35, 0.65], [0.15, 0.25, -1.0], [-0.25, 1.05, -0.7]]);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  var light = new THREE.DirectionalLight(0xffffff, 0.9);
+  light.position.set(4, 5, 6);
+  scene.add(light);
+
+  function resize() {
+    var w = wrap.clientWidth, h = wrap.clientHeight;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Swap fallback for canvas only once WebGL is confirmed working
+  fallback.style.display = 'none';
+  canvas.style.display = 'block';
+
+  var visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+    }, { threshold: 0.05 }).observe(wrap);
+  }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    if (!reduceMotion) {
+      group.rotation.y += 0.006;
+      group.rotation.x = Math.sin(Date.now() * 0.0004) * 0.18;
+    }
+    renderer.render(scene, camera);
+  }
+  tick();
+})();
+</script>
+<p style="max-width:760px;margin:20px auto;padding:0 16px">이어지는 글: <a href="2026-12-13-repurposed-drug-formulation-patents-member.html">약은 있는데 몸에 안 들어간다 2 — 약마다 어떤 제형을 시도했을까</a> · <a href="2026-12-13-repurposed-drug-formulation-patents-detail.html">특허 101건 상세 자료</a></p>
+</body>
+</html>
