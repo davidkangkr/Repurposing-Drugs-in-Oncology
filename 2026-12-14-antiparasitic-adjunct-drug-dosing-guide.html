@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구충제·보조 약물 복용 안내</title>
+<meta name="claude:search" content="구충제 10종과 보조 약물 14종의 용법, 용량, 식사 타이밍, 부작용, 주의사항을 한 페이지에 모은 한국어 안내서입니다. 식사 타이밍 지도, 복용 일정 흐름도, 하루 알약 수 막대그래프, 함께 먹으면 위험한 조합 표, 나이 기준 그래프와 약물별 카드로 읽습니다. 첫 화면에는 떠다니는 캡슐 3D 그림이 있습니다. 약 복용 가이드, 약물 정리표, 복약 안내문과 비슷합니다.">
+<meta name="description" content="하늘의별 님의 구충제·보조 약물 정리를 그림과 표로 읽기 쉽게 다시 엮은 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d27);--ink:light-dark(#12242e,#e9f3f6);--mut:light-dark(#4d6470,#a9c0ca);
+--deep:light-dark(#0b3a53,#07283a);--soft:light-dark(#eef6f8,#11303f);--soft2:light-dark(#f7fbfc,#0f2633);--line:light-dark(#d3e3e9,#24495a);
+--o:light-dark(#0f7c7c,#5fd3cf);--oS:light-dark(#e1f4f2,#0f3b3c);--r:light-dark(#c8432b,#ff9a83);--rS:light-dark(#fdebe6,#43221b);
+--warn:light-dark(#fff4d6,#3a2f10);--warnB:light-dark(#e9a91c,#d7a43a);--acc:light-dark(#e8553d,#ff8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--o)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,h4{line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.6vw,52px);font-weight:900;letter-spacing:-.02em;line-height:1.12}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;letter-spacing:-.01em}
+h2 .e{margin-right:.25em}
+h3{font-size:21px;font-weight:900}
+h4{font-size:17px;font-weight:700}
+p{margin:.55em 0}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--mut);max-width:46em;margin-top:10px}
+.small{font-size:14px;color:var(--mut)}
+b.n{font-weight:700;color:var(--ink);background:light-dark(#fff1b8,#4a3d10);padding:0 .2em;border-radius:4px;white-space:nowrap}
+/* hero */
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:center}
+.hero p{color:#cfe6ee}
+.hero .kick{font-size:15px;color:#9fd8e0;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 16px;min-width:96px}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:#fff}
+.stats span{font-size:14px;color:#cfe6ee}
+.by{font-size:15px;margin-top:16px}
+.stage{position:relative;height:clamp(240px,42vw,420px)}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{opacity:0;transition:opacity .8s}.stage.live canvas{opacity:1}.stage.live svg{display:none}
+@media(min-width:880px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+/* warn */
+.warnb{background:var(--warn);border-block:4px solid var(--warnB)}
+.warnb h2{font-size:clamp(22px,3vw,30px)}
+.warnb p{max-width:52em}
+.quote{border-left:4px solid var(--warnB);padding:4px 0 4px 14px;margin:10px 0;color:var(--mut);font-size:15px}
+/* nav */
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+nav.scroll a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.alt{background:var(--soft2)}
+/* legend */
+.legend{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:760px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lg{border-radius:16px;padding:16px 18px}
+.lg.o{background:var(--oS)}.lg.r{background:var(--rS)}
+.lg h4{color:var(--o)}.lg.r h4{color:var(--r)}
+.seven{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.seven li{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:15px}
+/* food map */
+.fmap{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:22px}
+.fcol{border-radius:18px;padding:16px;background:var(--soft)}
+.fcol h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:19px}
+.fcol h4 span{font-size:26px}
+.fcol h4 small{width:100%;font-size:14px;color:var(--mut);font-weight:500}
+.fcol ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.fcol li a{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;text-decoration:none;color:var(--ink);font-weight:500}
+.fcol li em{font-style:normal;font-size:13px;margin-left:4px;color:var(--mut)}
+.f-empty{border-top:5px solid #6aa7d8}.f-meal{border-top:5px solid #e9a91c}.f-fat{border-top:5px solid #7fb24a}.f-any{border-top:5px solid #9aa9b2}.f-bed{border-top:5px solid #7a6bd1}
+/* flow */
+.flow{display:grid;gap:0;justify-items:center;margin-top:24px}
+.fb{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 16px;text-align:center;max-width:520px;width:100%}
+.fb.q{background:var(--deep);color:#fff;border:0;border-radius:999px;font-weight:700}
+.arw{width:2px;height:26px;background:var(--mut);position:relative}
+.arw::after{content:"";position:absolute;left:-6px;bottom:-2px;border:7px solid transparent;border-top:9px solid var(--mut);border-bottom:0}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:820px}
+.fork>div{display:grid;justify-items:center;align-content:start}
+.fb.o{border-color:var(--o);background:var(--oS)}.fb.r{border-color:var(--r);background:var(--rS)}
+.fb b{display:block;font-size:17px}
+.fb.o b{color:var(--o)}.fb.r b{color:var(--r)}
+.fb small{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.motto{margin:26px auto 0;max-width:760px;text-align:center;font-size:clamp(19px,2.4vw,24px);font-weight:900;line-height:1.5}
+.motto .o{color:var(--o)}.motto .r{color:var(--r)}
+.weeks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:24px}
+.wk{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px}
+.wk svg{width:100%;height:auto;display:block;margin-top:8px}
+/* steps */
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:22px}
+.st{background:var(--soft);border-radius:18px;padding:14px 16px}
+.st .sn{font-weight:900;font-size:18px;text-decoration:none;color:var(--ink)}
+.st ol{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.st li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:15px}
+.st li+li::before{content:"→";margin-right:8px;color:var(--acc);font-weight:900}
+.st li b.n{background:none;padding:0}
+/* bars */
+.bars{display:grid;gap:8px;margin-top:18px}
+.br{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;align-items:center}
+.br>a{font-weight:700;text-decoration:none;color:var(--ink);font-size:15px}
+.bt{display:grid;gap:2px}
+.track{position:relative;height:16px;background:var(--soft);border-radius:999px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px}
+.track .bar{background:var(--o)}
+.track .bar.fade{background:linear-gradient(90deg,var(--oS),var(--o))}
+.track .lo{background:var(--o);opacity:.35;z-index:1}
+.bars.b .track .bar{background:var(--acc)}.bars.b .track .lo{background:var(--acc)}
+.tx{font-size:14px;color:var(--mut)}.tx b.n{background:none;padding:0;color:var(--mut)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-left:calc(7.5em + 10px)}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:24px}
+@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--soft2);border:1px solid var(--line);border-radius:20px;padding:18px}
+.wl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.wl li{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.wl a{font-weight:700;min-width:7em}
+.fx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fx a{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:15px;text-decoration:none;color:var(--ink)}
+/* gaps */
+.gap{margin-top:22px;display:grid;gap:18px}
+.gr h4 a{color:var(--ink);text-decoration:none}
+.gt{position:relative;height:46px;margin-top:8px;background:var(--soft);border-radius:12px}
+.gt .band2{position:absolute;top:8px;bottom:8px;background:var(--rS);border:2px dashed var(--r);border-radius:10px}
+.gt .pill{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--o);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.gax{position:relative;height:20px;font-size:13px;color:var(--mut)}
+.gax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gnote{font-size:15px;margin-top:4px}
+.tips{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:16px;padding:0;list-style:none}
+.tips li{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.tips li strong{display:block;font-size:16px}
+/* matrix */
+.scrollx{overflow-x:auto;margin-top:20px}
+table.dm{border-collapse:collapse;min-width:560px;width:100%;font-size:15px}
+.dm th,.dm td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+.dm thead th{font-size:13px;color:var(--mut);font-weight:700;vertical-align:bottom}
+.dm thead th span{display:block;font-size:22px}
+.dm tbody th{text-align:left;white-space:nowrap;font-weight:700}
+.dm tbody th a{color:var(--ink);text-decoration:none}
+.dm td{font-size:20px}
+.m-x{color:var(--r)}.m-gap{color:#c98a00}.m-c{color:var(--mut)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin-top:10px}
+/* split */
+.sgs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+.sg{border-radius:18px;padding:14px 16px;background:var(--soft)}
+.sg ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.sg li{font-size:15px}
+.sg li a{font-weight:700;margin-right:6px}
+.sg li span{color:var(--mut)}
+.s-no{background:var(--rS)}.s-ok{background:var(--oS)}
+/* ages */
+.ages{margin-top:16px;display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;align-items:center}
+.ar>a{font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}
+.at{position:relative;height:30px;background:linear-gradient(90deg,var(--rS),var(--rS)) no-repeat;background-size:0 100%;border-radius:8px}
+.at{background:var(--soft)}
+.at i{position:absolute;top:0;bottom:0;right:0;background:var(--oS);border-left:4px solid var(--o);border-radius:0 8px 8px 0}
+.at span{position:absolute;left:6px;right:6px;top:50%;transform:translateY(-50%);font-size:13px;line-height:1.2;text-align:right;color:var(--ink)}
+.aax{position:relative;height:22px;margin-left:calc(7.5em + 10px);font-size:13px;color:var(--mut)}
+.aax span{position:absolute;transform:translateX(-50%)}
+.pgs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
+.pg{background:var(--soft);border-radius:18px;padding:14px 16px}
+.pg ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:15px}
+.pg li a{font-weight:700;margin-right:6px}.pg li span{color:var(--mut)}
+/* cards */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.tools button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tools input{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px}
+.ph{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));margin-top:14px}
+.dc{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px;scroll-margin-top:70px}
+.dc:target{outline:3px solid var(--acc)}
+.dc header{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.dc .no{font-size:13px;font-weight:700;color:var(--mut);width:100%}
+.dc h3 .em{margin-right:6px}
+.dc h3 small{font-size:14px;color:var(--mut);font-weight:500}
+.chip{background:var(--oS);color:var(--o);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.tagline{font-size:15px;color:var(--mut);margin:.3em 0 0}
+.qf{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);margin:14px 0 0}
+@media(min-width:560px){.qf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qf div{background:var(--soft2);border-radius:12px;padding:10px 12px}
+.qf dt{font-size:13px;font-weight:700;color:var(--mut)}
+.qf dd{margin:2px 0 0;font-size:15px;line-height:1.55}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--o);min-height:44px;display:flex;align-items:center}
+.full section{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.full h4{display:flex;gap:6px;font-size:16px}
+.full p{font-size:15.5px;line-height:1.75}
+.lab{font-weight:700;background:var(--soft);padding:1px 8px;border-radius:6px}
+.lab.o{background:var(--oS);color:var(--o)}.lab.r{background:var(--rS);color:var(--r)}
+.sub{font-weight:700;margin-bottom:0}.sub.o{color:var(--o)}.sub.r{color:var(--r)}
+.cap{font-size:14px;color:var(--mut)}
+.notice{background:var(--warn);border-left:5px solid var(--warnB);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15px}
+.essay{background:var(--soft);border-radius:18px;padding:16px 20px;margin-top:16px;font-size:16px}
+.memo ol{padding-left:1.3em}.memo li{margin:.4em 0}
+footer{background:var(--deep);color:#cfe6ee;font-size:15px}
+footer a{color:#9fe0e0}
+.empty{display:none;color:var(--mut)}
+.src{margin:10px 0 0;font-size:15px}.src a{font-weight:700;text-decoration:none;display:inline-flex;min-height:40px;align-items:center}
+.srcs{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.srcs li{background:var(--soft);border-radius:16px;padding:14px 16px}
+.srcs a{font-weight:700;font-size:17px}.srcs small{display:block;color:var(--mut);font-size:14px;margin-top:2px;word-break:break-all}
+</style>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap">
+<div>
+<p class="kick">히포크라테스의 친구들 · 회원 정리 자료</p>
+<h1>💊 구충제·보조 약물<br>한눈에 보는 복용 안내</h1>
+<p class="lead" style="color:#cfe6ee">하늘의별 님이 정리한 약 24가지의 용도, 용량, 식사 타이밍, 부작용과 주의사항을 그림과 표로 다시 엮었어요. 내용은 원문 그대로이고, 보기 쉽게 모양만 바꿨어요.</p>
+<div class="stats"><div><b>10</b><span>🪱 구충제</span></div><div><b>14</b><span>🧪 보조 약물</span></div><div><b>7</b><span>📋 약마다 항목</span></div></div>
+<p class="by">✍️ 원문 정리: <b>하늘의별</b> 님 · 카페 자유게시판, 2026.07.05. · <a href="#sources" style="color:#9fe0e0">원문 글 바로가기</a></p>
+</div>
+<div class="stage" id="stage" aria-hidden="true">
+<svg viewBox="0 0 400 300" role="img"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff8a72"/><stop offset="1" stop-color="#e8553d"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#7fe0d9"/><stop offset="1" stop-color="#1aa3a0"/></linearGradient></defs>
+<g transform="translate(120 110) rotate(-30)"><rect x="-60" y="-22" width="120" height="44" rx="22" fill="#f4fbfc"/><path d="M0 -22H38a22 22 0 0 1 0 44H0Z" fill="url(#g1)"/></g>
+<g transform="translate(270 90) rotate(25)"><rect x="-50" y="-18" width="100" height="36" rx="18" fill="#f4fbfc"/><path d="M0 -18H32a18 18 0 0 1 0 36H0Z" fill="url(#g2)"/></g>
+<g transform="translate(230 210) rotate(-10)"><rect x="-70" y="-24" width="140" height="48" rx="24" fill="#f4fbfc"/><path d="M0 -24H46a24 24 0 0 1 0 48H0Z" fill="#f2c14e"/></g>
+<circle cx="90" cy="230" r="26" fill="#f4fbfc"/><path d="M68 230h44" stroke="#c9dde3" stroke-width="3"/>
+<circle cx="340" cy="190" r="18" fill="#ff8a72"/><circle cx="60" cy="60" r="12" fill="#7fe0d9"/>
+</svg>
+</div>
+</div>
+</header>
+
+<section class="warnb band" id="warn">
+<div class="wrap">
+<h2>⚠️ 꼭 먼저 읽어 주세요</h2>
+<p><b>이 페이지는 치료 권고나 처방이 아니에요.</b> 히포크라테스의 친구들 회원 하늘의별 님이 AI와 PubMed 자료를 바탕으로 개인적으로 정리한 글 두 편을 읽기 쉽게 다시 엮은 것이에요.</p>
+<p>여기 나온 약은 대부분 <b>의사 처방이 필요한 전문의약품</b>이고, 용량은 원문의 <b>60kg 성인 예시</b>일 뿐이에요. 복용 전에는 반드시 담당 의사·약사와 상의하세요.</p>
+<p class="quote">원문 안내 ① ※ 본 내용은 학술 및 연구 데이터(PubMed 등)를 기반으로 한 정보 제공이며, 실제 복용 시에는 반드시 전문가와 상의하셔야 합니다.</p>
+<p class="quote">원문 안내 ② 제시한 약물들은 모두 의사의 정확한 진단과 처방이 필요한 전문의약품입니다. 특히 기전이 매우 강하거나 오프라벨로 사용되는 약물들이 포함되어 있으므로, 복용 목적과 병용 가능 여부에 대해서는 반드시 처방 의사 또는 약사와 직접 상의하셔야 합니다.</p>
+<p class="quote">원문 안내 ③ AI와 Pubmed 기반으로 작성 한 글입니다. 복용 시 전문가와 상의하세요</p>
+</div>
+</section>
+
+<nav class="scroll" aria-label="바로가기">
+<a href="#how">🧭 읽는 법</a><a href="#food">🍽️ 식사 타이밍</a><a href="#benz">🔁 벤즈이미다졸 원칙</a><a href="#steps">📅 복용 일정</a><a href="#dose">📊 하루 용량</a><a href="#gaps">⏱️ 시간 간격</a><a href="#danger">🚫 위험 조합</a><a href="#split">✂️ 쪼개기</a><a href="#kids">🤰 임신·아이</a><a href="#cards">💊 약물 카드 24</a><a href="#memo">📝 원문 메모</a><a href="#sources">📚 출처</a>
+</nav>
+
+<section class="band" id="how">
+<div class="wrap">
+<h2><span class="e">🧭</span>먼저, 두 가지 색만 기억하세요</h2>
+<p class="lead">원문은 약마다 ‘원래 쓰임’과 ‘용도변경(연구) 쓰임’을 함께 적었어요. 둘이 섞이면 헷갈리니, 이 페이지는 두 맥락을 색으로 나눴어요.</p>
+<div class="legend">
+<div class="lg o"><h4>🟢 청록 = 원래 용도 기준</h4><p>허가된 본래 쓰임(예: 장내 기생충 구충)에 맞춘 지침이에요. 구충 목적이면 대개 <b>짧게, 공복에</b> 먹어요.</p></div>
+<div class="lg r"><h4>🔴 산호 = 용도변경·연구 맥락</h4><p>PubMed 연구나 비공식 프로토콜에서 나온 내용이에요. 전신 흡수가 목적이라 <b>지방식과 함께, 휴지기를 두며</b> 먹는다고 적혀 있어요.</p></div>
+</div>
+<p style="margin-top:18px"><b>약마다 원문은 같은 7가지 항목으로 되어 있어요.</b> 아래 약물 카드에서 ‘📖 원문 7개 항목 모두 보기’를 누르면 전부 볼 수 있어요.</p>
+<ul class="seven"><li>🎯 원래 용도 · 용도변경</li><li>⚖️ 체중별? 한 알? 60kg 용량</li><li>💊 서방형 · 먹는 법</li><li>🍽️ 지용성 · 식사 타이밍</li><li>🤰 임산부 · 유아</li><li>🚫 위험한 약 · 음식</li><li>🛡️ 부작용 줄이기</li></ul>
+</div>
+</section>
+
+<section class="band alt" id="food">
+<div class="wrap">
+<h2><span class="e">🍽️</span>언제 먹나요? 식사 타이밍 지도</h2>
+<p class="lead">같은 약이라도 목적에 따라 다르게 적힌 경우가 있어요. 작은 글씨(구충·전신 등)가 그 목적이에요. 약 이름을 누르면 카드로 이동해요.</p>
+<div class="fmap"><div class="fcol f-empty"><h4><span>🌅</span>공복<small>식전·식간</small></h4><ul><li><a href="#a1">이버멕틴</a><em>구충</em></li><li><a href="#a2">알벤다졸</a><em>구충</em></li><li><a href="#a3">메벤다졸</a><em>구충</em></li><li><a href="#a6">니클로사마이드</a><em>구충</em></li><li><a href="#b1">보리코나졸</a></li><li><a href="#b11">NAC</a><em>위가 약하면 식후</em></li></ul></div><div class="fcol f-meal"><h4><span>🍚</span>식사와 함께<small>식사 중·직후</small></h4><ul><li><a href="#a5">프라지콴텔</a></li><li><a href="#a7">니타조사나이드</a></li><li><a href="#a9">하이드록시클로로퀸</a></li><li><a href="#a10">아르테수네이트</a></li><li><a href="#b5">독시사이클린</a><em>가벼운 식사</em></li><li><a href="#b6">타미플루</a></li><li><a href="#b14">메트포르민</a><em>가장 무거운 식사</em></li></ul></div><div class="fcol f-fat"><h4><span>🥑</span>기름진 식사 직후<small>지방과 함께 흡수</small></h4><ul><li><a href="#a1">이버멕틴</a><em>전신</em></li><li><a href="#a2">알벤다졸</a><em>전신</em></li><li><a href="#a3">메벤다졸</a><em>전신</em></li><li><a href="#a4">펜벤다졸</a><em>전신</em></li><li><a href="#a6">니클로사마이드</a><em>연구</em></li><li><a href="#a8">트리클라벤다졸</a></li><li><a href="#b2">이트라코나졸</a></li></ul></div><div class="fcol f-any"><h4><span>⏰</span>상관없음<small>식사 무관</small></h4><ul><li><a href="#b3">플루코나졸</a></li><li><a href="#b4">아지트로마이신</a><em>식후 권장</em></li><li><a href="#b7">피라세탐</a><em>아침·낮</em></li><li><a href="#b9">쎄레브렉스</a><em>식후 즉시가 안전</em></li><li><a href="#b12">레보플록사신</a><em>미네랄 간격</em></li></ul></div><div class="fcol f-bed"><h4><span>😴</span>취침 전<small>잠들기 전</small></h4><ul><li><a href="#b8">저용량 날트렉손</a></li><li><a href="#b10">탈리도마이드</a></li><li><a href="#b13">멜라토닌</a></li></ul></div></div>
+</div>
+</section>
+
+<section class="band" id="benz">
+<div class="wrap">
+<h2><span class="e">🔁</span>벤즈이미다졸 3형제의 공통 원칙</h2>
+<p class="lead">알벤다졸, 메벤다졸, 펜벤다졸은 모두 화학적으로 벤즈이미다졸(Benzimidazole) 계열에 속하는 형제 약물들이기 때문에, 약물이 작용하는 원리와 그에 따른 복용법이 거의 흡사합니다.</p>
+<div class="flow">
+<div class="fb"><b>🪱 알벤다졸 · 메벤다졸 · 펜벤다졸</b><small>물에 잘 안 녹고 기름에 잘 녹는 강한 지용성</small></div>
+<div class="arw"></div>
+<div class="fb q">무엇을 위해 먹나요?</div>
+<div class="fork">
+<div><div class="arw"></div><div class="fb o"><b>장내 기생충 구충</b><small>약이 장에만 머물러야 해요</small></div><div class="arw"></div><div class="fb o"><b>🌅 공복</b><small>식간 또는 취침 전, 맹물과</small></div><div class="arw"></div><div class="fb o"><b>⏱️ 짧게</b><small>구충 일정대로</small></div></div>
+<div><div class="arw"></div><div class="fb r"><b>용도변경 (전신·항암 등)</b><small>약을 혈액으로 흡수시켜야 해요</small></div><div class="arw"></div><div class="fb r"><b>🥑 기름진 식사 직후</b><small>올리브유, 고기, 버터 등</small></div><div class="arw"></div><div class="fb r"><b>🧪 휴지기 + 간 수치</b><small>간 독성이 가장 주의할 공통 부작용</small></div></div>
+</div>
+</div>
+<p class="motto">“<span class="o">구충은 공복에 짧게</span>, <span class="r">전신 목적은 지방식과 함께 휴지기를 지키며</span>”</p>
+<p class="small" style="text-align:center">원문의 대원칙 문장이에요. 세 약은 전신 흡수율만 조금 달라요 (메벤다졸이 가장 낮고, 알벤다졸이 상대적으로 높음).</p>
+<div class="weeks">
+<div class="wk"><h4>📅 ‘3일 복용 후 4일 휴식’</h4>
+<svg viewBox="0 0 350 80" role="img" aria-label="일주일 중 3일 복용, 4일 휴식"><g font-size="13" text-anchor="middle" font-family="inherit">
+<g fill="var(--o)"><rect x="5" y="10" width="42" height="42" rx="10"/><rect x="54" y="10" width="42" height="42" rx="10"/><rect x="103" y="10" width="42" height="42" rx="10"/></g>
+<g fill="var(--soft)" stroke="var(--line)"><rect x="152" y="10" width="42" height="42" rx="10"/><rect x="201" y="10" width="42" height="42" rx="10"/><rect x="250" y="10" width="42" height="42" rx="10"/><rect x="299" y="10" width="42" height="42" rx="10"/></g>
+<g fill="#fff" font-size="18"><text x="26" y="38">💊</text><text x="75" y="38">💊</text><text x="124" y="38">💊</text></g>
+<g font-size="18"><text x="173" y="38">💤</text><text x="222" y="38">💤</text><text x="271" y="38">💤</text><text x="320" y="38">💤</text></g>
+<g fill="var(--mut)"><text x="75" y="72">복용 3일</text><text x="246" y="72">휴식 4일</text></g></g></svg></div>
+<div class="wk"><h4>📅 ‘5일 복용 후 2일 휴식’</h4>
+<svg viewBox="0 0 350 80" role="img" aria-label="일주일 중 5일 복용, 2일 휴식"><g font-size="13" text-anchor="middle" font-family="inherit">
+<g fill="var(--o)"><rect x="5" y="10" width="42" height="42" rx="10"/><rect x="54" y="10" width="42" height="42" rx="10"/><rect x="103" y="10" width="42" height="42" rx="10"/><rect x="152" y="10" width="42" height="42" rx="10"/><rect x="201" y="10" width="42" height="42" rx="10"/></g>
+<g fill="var(--soft)" stroke="var(--line)"><rect x="250" y="10" width="42" height="42" rx="10"/><rect x="299" y="10" width="42" height="42" rx="10"/></g>
+<g font-size="18"><text x="26" y="38">💊</text><text x="75" y="38">💊</text><text x="124" y="38">💊</text><text x="173" y="38">💊</text><text x="222" y="38">💊</text><text x="271" y="38">💤</text><text x="320" y="38">💤</text></g>
+<g fill="var(--mut)"><text x="124" y="72">복용 5일</text><text x="295" y="72">휴식 2일</text></g></g></svg></div>
+<div class="wk"><h4>🗓️ 이버멕틴: ‘주 1~2회 등 간격을 넓게’</h4>
+<svg viewBox="0 0 350 80" role="img" aria-label="일주일 중 하루 이틀 복용"><g font-size="13" text-anchor="middle" font-family="inherit">
+<g fill="var(--soft)" stroke="var(--line)"><rect x="5" y="10" width="42" height="42" rx="10"/><rect x="54" y="10" width="42" height="42" rx="10"/><rect x="103" y="10" width="42" height="42" rx="10"/><rect x="152" y="10" width="42" height="42" rx="10"/><rect x="201" y="10" width="42" height="42" rx="10"/><rect x="250" y="10" width="42" height="42" rx="10"/><rect x="299" y="10" width="42" height="42" rx="10"/></g>
+<rect x="5" y="10" width="42" height="42" rx="10" fill="var(--o)"/><rect x="152" y="10" width="42" height="42" rx="10" fill="var(--o)" opacity=".45"/>
+<g font-size="18"><text x="26" y="38">💊</text><text x="173" y="38">💊</text></g>
+<g fill="var(--mut)"><text x="175" y="72">전신 목적 장기 복용 시, 간과 신경계에 휴식</text></g></g></svg></div>
+</div>
+<p class="small" style="margin-top:10px">3일/4일, 5일/2일 주기는 원문에서 알벤다졸(둘 다)과 펜벤다졸(3일/4일), 그리고 벤즈이미다졸 공통 정리에 나와요. 연한 칸은 ‘주 2회’일 때의 예시 자리예요.</p>
+<div class="notice">📝 원문 표기 그대로: “벤즈이미다졸 계열을 전신 목적으로 장기·고용량 복용할 때 가장 주의해야 할 공통 부작용은 간 독성입니다. 위 나열한 구충제 중 간흡수가 가장 낮으면서 간 독성이 가장 높은 약물입니다 .” 둘째 문장에는 어떤 약을 말하는지 주어가 빠져 있어요.</div>
+</div>
+</section>
+
+<section class="band alt" id="steps">
+<div class="wrap">
+<h2><span class="e">📅</span>복용 일정이 따로 적힌 약</h2>
+<p class="lead">한 번에 먹는 양, 간격, 며칠 먹는지가 정해진 약들을 순서대로 그렸어요.</p>
+<div class="steps"><div class="st"><a href="#a6" class="sn">🎗️ 니클로사마이드</a><ol><li>아침 <b class="n">2정</b></li><li><b class="n">1시간</b> 뒤 <b class="n">2정</b></li><li>하루 총 <b class="n">4정</b> (<b class="n">2,000mg</b>)</li></ol></div><div class="st"><a href="#a5" class="sn">🐟 프라지콴텔</a><ol><li><b class="n">1회</b> <b class="n">2.5정</b></li><li>하루 <b class="n">3회</b> (총 <b class="n">7.5정</b>)</li><li>2주 뒤 1사이클 더 (선택)</li></ol></div><div class="st"><a href="#a2" class="sn">🪱 알벤다졸</a><ol><li><b class="n">1정</b></li><li>일주일 뒤 <b class="n">1정</b> 추가 (요충)</li></ol></div><div class="st"><a href="#a8" class="sn">🫁 트리클라벤다졸</a><ol><li><b class="n">2.5정</b> 한 번</li><li>심하면 12~<b class="n">24시간</b> 간격으로 <b class="n">1회</b> 더</li></ol></div><div class="st"><a href="#a7" class="sn">💧 니타조사나이드</a><ol><li><b class="n">1정</b></li><li><b class="n">12시간</b> 뒤 <b class="n">1정</b></li><li>하루 <b class="n">2회</b>씩 <b class="n">3일간</b></li></ol></div><div class="st"><a href="#b6" class="sn">🤧 타미플루</a><ol><li>아침 <b class="n">1정</b></li><li>저녁 <b class="n">1정</b></li><li><b class="n">5일</b>치를 끝까지</li></ol></div><div class="st"><a href="#b1" class="sn">🍄 보리코나졸</a><ol><li>첫날 <b class="n">360mg</b> × <b class="n">2회</b></li><li>둘째 날부터 <b class="n">240mg</b> × <b class="n">2회</b></li></ol></div><div class="st"><a href="#b4" class="sn">🦠 아지트로마이신</a><ol><li><b class="n">500mg</b> × <b class="n">3일</b> (총 <b class="n">1.5g</b>)</li><li>또는 첫날 <b class="n">500mg</b> → <b class="n">250mg</b> × <b class="n">4일</b></li></ol></div><div class="st"><a href="#b5" class="sn">🦠 독시사이클린</a><ol><li>첫날 <b class="n">100mg</b>씩 <b class="n">12시간</b> 간격</li><li>이후 하루 <b class="n">100mg~200mg</b></li></ol></div><div class="st"><a href="#b8" class="sn">🌙 저용량 날트렉손</a><ol><li><b class="n">1.5mg</b> 또는 <b class="n">3mg</b>으로 시작</li><li>점진적으로 증량</li><li>하루 <b class="n">1회</b> <b class="n">4.5mg</b> 유지</li></ol></div><div class="st"><a href="#a10" class="sn">🌿 아르테수네이트</a><ol><li><b class="n">50mg</b>으로 시작</li><li>점진적으로 증량</li><li>하루 최대 <b class="n">200mg</b> (<b class="n">1정</b>)</li></ol></div><div class="st"><a href="#b14" class="sn">🍬 메트포르민</a><ol><li>하루 <b class="n">500mg</b>으로 시작</li><li>위장 적응을 보며 증량</li><li>하루 최대 <b class="n">2,000mg~2,550mg</b></li></ol></div></div>
+</div>
+</section>
+
+<section class="band" id="dose">
+<div class="wrap">
+<h2><span class="e">📊</span>60kg 성인, 하루 몇 알?</h2>
+<p class="lead">원문의 60kg 성인 예시를 하루 알약 수로 나란히 놓았어요. 약마다 알약 한 개의 함량이 다르니 <b>알약 수끼리만</b> 비교해 주세요. 연한 부분은 범위의 아래쪽이에요.</p>
+<div class="two">
+<div class="panel"><h3>🪱 구충제 10종</h3><div class="bars a"><div class="br"><a href="#a1">이버멕틴</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (<b class="n">12mg</b>)</span></div></div><div class="br"><a href="#a2">알벤다졸</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (<b class="n">400mg</b>)</span></div></div><div class="br"><a href="#a3">메벤다졸</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (<b class="n">500mg</b>) 단회</span></div></div><div class="br"><a href="#a4">펜벤다졸</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:6.67%"></i><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx">1/2~<b class="n">1정</b> (222~<b class="n">500mg</b>)</span></div></div><div class="br"><a href="#a5">프라지콴텔</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:100.00%"></i></span><span class="tx"><b class="n">7.5정</b> (<b class="n">1회</b> <b class="n">2.5정</b> × <b class="n">3회</b>)</span></div></div><div class="br"><a href="#a6">니클로사마이드</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:53.33%"></i></span><span class="tx"><b class="n">4정</b> (<b class="n">2정</b> → <b class="n">1시간</b> 뒤 <b class="n">2정</b>)</span></div></div><div class="br"><a href="#a7">니타조사나이드</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx"><b class="n">1정</b> × <b class="n">2회</b>, <b class="n">3일간</b></span></div></div><div class="br"><a href="#a8">트리클라벤다졸</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:33.33%"></i></span><span class="tx"><b class="n">2.5정</b> 단회</span></div></div><div class="br"><a href="#a9">하이드록시클로로퀸</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:6.67%"></i></span><span class="tx">반 정 (<b class="n">200mg</b>)</span></div></div><div class="br"><a href="#a10">아르테수네이트</a><div class="bt"><span class="track"><i class="bar fade" style="left:0.00%;width:13.33%"></i></span><span class="tx">최대 <b class="n">1정</b> (<b class="n">50mg</b>부터 시작)</span></div></div></div><div class="axis"><span>0</span><span>2.5정</span><span>5정</span><span>7.5정</span></div></div>
+<div class="panel"><h3>🧪 보조 약물 14종</h3><div class="bars b"><div class="br"><a href="#b1">보리코나졸</a><div class="bt"><span class="tx"><b class="n">1회</b> 1~<b class="n">1.5정</b>, 하루 <b class="n">2회</b></span></div></div><div class="br"><a href="#b2">이트라코나졸</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:13.33%"></i><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx">1~<b class="n">2정</b></span></div></div><div class="br"><a href="#b3">플루코나졸</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:4.00%"></i><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx">0.3~<b class="n">1정</b></span></div></div><div class="br"><a href="#b4">아지트로마이신</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:6.67%"></i><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx">0.5~<b class="n">1정</b></span></div></div><div class="br"><a href="#b5">독시사이클린</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:13.33%"></i><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx">1~<b class="n">2정</b></span></div></div><div class="br"><a href="#b6">타미플루</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx"><b class="n">1정</b> × <b class="n">2회</b>, <b class="n">5일간</b></span></div></div><div class="br"><a href="#b7">피라세탐</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:40.00%"></i></span><span class="tx"><b class="n">3정</b></span></div></div><div class="br"><a href="#b8">저용량 날트렉손</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (<b class="n">4.5mg</b>)</span></div></div><div class="br"><a href="#b9">쎄레브렉스</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (<b class="n">200mg</b>)</span></div></div><div class="br"><a href="#b10">탈리도마이드</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:13.33%"></i><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx">1~<b class="n">2정</b></span></div></div><div class="br"><a href="#b11">NAC</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:13.33%"></i><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx">1~<b class="n">2정</b></span></div></div><div class="br"><a href="#b12">레보플록사신</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (<b class="n">500mg</b>)</span></div></div><div class="br"><a href="#b13">멜라토닌</a><div class="bt"><span class="track"><i class="bar" style="left:0.00%;width:13.33%"></i></span><span class="tx"><b class="n">1정</b> (2~<b class="n">5mg</b>)</span></div></div><div class="br"><a href="#b14">메트포르민</a><div class="bt"><span class="track"><i class="lo" style="left:0;width:13.33%"></i><i class="bar" style="left:0.00%;width:26.67%"></i></span><span class="tx">1~<b class="n">2정</b></span></div></div></div><div class="axis"><span>0</span><span>2.5정</span><span>5정</span><span>7.5정</span></div></div>
+</div>
+<div class="two">
+<div class="panel"><h3>⚖️ 체중으로 계산하는 약</h3><p class="small">원문이 체중 1kg당 용량을 적은 약이에요.</p><ul class="wl"><li><a href="#a1">이버멕틴</a><b class="n">1kg당 0.2mg</b></li><li><a href="#a5">프라지콴텔</a><b class="n">1kg당 25mg~40mg</b></li><li><a href="#a8">트리클라벤다졸</a><b class="n">1kg당 10mg</b></li><li><a href="#a9">하이드록시클로로퀸</a><b class="n">하루 1kg당 5mg 이하</b></li><li><a href="#b1">보리코나졸</a><b class="n">첫날 1kg당 6mg, 이후 4mg (12시간마다)</b></li></ul></div>
+<div class="panel"><h3>1️⃣ 정해진 알 수로 먹는 약</h3><p class="small">원문이 체중과 상관없이 한 알(또는 정해진 양) 기준이라고 적은 약이에요.</p><div class="fx"><a href="#a2">알벤다졸</a><a href="#a3">메벤다졸</a><a href="#a4">펜벤다졸</a><a href="#a6">니클로사마이드</a><a href="#a7">니타조사나이드</a><a href="#a10">아르테수네이트</a><a href="#b2">이트라코나졸</a><a href="#b3">플루코나졸</a><a href="#b4">아지트로마이신</a><a href="#b5">독시사이클린</a><a href="#b6">타미플루</a><a href="#b7">피라세탐</a><a href="#b8">저용량 날트렉손</a><a href="#b9">쎄레브렉스</a><a href="#b10">탈리도마이드</a><a href="#b11">NAC</a><a href="#b12">레보플록사신</a><a href="#b13">멜라토닌</a><a href="#b14">메트포르민</a></div></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="gaps">
+<div class="wrap">
+<h2><span class="e">⏱️</span>시간 간격을 지켜야 하는 조합</h2>
+<p class="lead">함께 먹으면 흡수가 막히거나 위험해져서, 원문이 시간 간격을 적어 둔 경우예요.</p>
+<div class="gap">
+<div class="gr"><h4><a href="#b5">🦠 독시사이클린</a> ↔ 🥛 우유·치즈·요거트, 미네랄 영양제, 제산제</h4>
+<div class="gt"><span class="band2" style="left:25%;width:50%"></span><span class="pill" style="left:50%">💊 독시</span></div>
+<div class="gax"><span style="left:0%">-6시간</span><span style="left:25%">-3</span><span style="left:50%">0</span><span style="left:75%">+3</span><span style="left:100%">+6</span></div>
+<p class="gnote">칼슘·마그네슘·철분·알루미늄이 든 것과는 <b class="n">최소 2~3시간</b> 이상 간격을 두고 독시사이클린만 따로 먹어요.</p></div>
+<div class="gr"><h4><a href="#b4">🦠 아지트로마이신</a> ↔ 🧴 알루미늄·마그네슘 제산제</h4>
+<div class="gt"><span class="band2" style="left:33.33%;width:33.33%"></span><span class="pill" style="left:50%">💊 아지트로</span></div>
+<div class="gax"><span style="left:0%">-6시간</span><span style="left:33.33%">-2</span><span style="left:50%">0</span><span style="left:66.67%">+2</span><span style="left:100%">+6</span></div>
+<p class="gnote">동시에 먹으면 흡수 속도가 느려져 <b class="n">2시간</b> 간격을 둬요. 유산균(프로바이오틱스)도 <b class="n">2시간</b> 이상 띄워요.</p></div>
+<div class="gr"><h4><a href="#b14">🍬 메트포르민</a> ↔ 🩻 CT 요오드 조영제</h4>
+<div class="gt"><span class="band2" style="left:25%;width:50%"></span><span class="pill" style="left:50%">🩻 조영제 검사</span></div>
+<div class="gax"><span style="left:0%">-96시간</span><span style="left:25%">-48</span><span style="left:50%">0</span><span style="left:75%">+48</span><span style="left:100%">+96</span></div>
+<p class="gnote">조영제 검사 전후 <b class="n">48시간</b> 동안은 메트포르민 복용을 반드시 중단한다고 적혀 있어요.</p></div>
+</div>
+<ul class="tips">
+<li><strong><a href="#b12">🦠 레보플록사신</a> ↔ 🥛 칼슘·마그네슘·철분·알루미늄·아연 제품</strong>원문 그대로: “반드시 이들과는 최소 <b class="n">2시간</b> 전 또는 <b class="n">6시간</b> 후의 간격을 두어야 합니다.”</li>
+<li><strong><a href="#b5">🦠 독시사이클린</a> 먹은 뒤</strong>물 한 컵 가득(<b class="n">200ml</b> 이상)과 함께, 복용 후 <b class="n">30분~1시간</b>은 눕지 않기.</li>
+<li><strong><a href="#a10">🌿 아르테수네이트</a> ↔ 철분 영양제·고용량 항산화제</strong>보통 몇 시간의 시차를 둔다고 적혀 있어요.</li>
+<li><strong><a href="#a5">🐟 프라지콴텔</a> 먹은 날</strong>당일과 다음 날까지 운전 금지. 수유부는 복용 후 최소 <b class="n">72시간</b> 수유 중단.</li>
+<li><strong><a href="#a6">🎗️ 니클로사마이드</a></strong>아침 2정 → <b class="n">1시간</b> 뒤 2정. 복용 중에는 술을 마시지 않기.</li>
+<li><strong><a href="#b13">😴 멜라토닌</a></strong>식후 <b class="n">2시간</b> 이상 지나서, 취침 <b class="n">30분~2시간</b> 전. 저녁 이후 카페인은 피하기.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="danger">
+<div class="wrap">
+<h2><span class="e">🚫</span>함께 먹으면 안 된다고 자주 나온 것</h2>
+<p class="lead">원문에서 여러 약에 반복해서 나온 여섯 가지만 표로 모았어요. 약마다 다른 위험 조합(와파린, 수면제, 진통제 등)은 카드의 🚫 항목에 모두 있어요.</p>
+<div class="key"><span><b style="color:var(--r)">●</b> 피하라고(금기) 적힘</span><span><b style="color:#c98a00">◐</b> 시간 간격을 두라고 적힘</span><span><b style="color:var(--mut)">○</b> 주의하면 좋다고 적힘</span></div>
+<div class="scrollx"><table class="dm"><thead><tr><th>약</th><th><span>🍊</span>자몽</th><th><span>🍺</span>술</th><th><span>💊</span>타이레놀</th><th><span>🧪</span>시메티딘</th><th><span>🥛</span>유제품·미네랄</th><th><span>🧴</span>제산제·위산억제제</th></tr></thead><tbody><tr><th><a href="#a1">이버멕틴</a></th><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td></tr><tr><th><a href="#a2">알벤다졸</a></th><td class="m-x" title="피하라고 적힘">●</td><td></td><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td></tr><tr><th><a href="#a3">메벤다졸</a></th><td class="m-x" title="피하라고 적힘">●</td><td></td><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td></tr><tr><th><a href="#a4">펜벤다졸</a></th><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td></tr><tr><th><a href="#a5">프라지콴텔</a></th><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td></tr><tr><th><a href="#a6">니클로사마이드</a></th><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#a8">트리클라벤다졸</a></th><td class="m-x" title="피하라고 적힘">●</td><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td></tr><tr><th><a href="#a10">아르테수네이트</a></th><td class="m-x" title="피하라고 적힘">●</td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b1">보리코나졸</a></th><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b2">이트라코나졸</a></th><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td><td class="m-x" title="피하라고 적힘">●</td></tr><tr><th><a href="#b3">플루코나졸</a></th><td class="m-c" title="주의">○</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b4">아지트로마이신</a></th><td></td><td></td><td></td><td></td><td></td><td class="m-gap" title="시간 간격">◐</td></tr><tr><th><a href="#b5">독시사이클린</a></th><td></td><td></td><td></td><td></td><td class="m-gap" title="시간 간격">◐</td><td class="m-gap" title="시간 간격">◐</td></tr><tr><th><a href="#b8">저용량 날트렉손</a></th><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b9">쎄레브렉스</a></th><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b10">탈리도마이드</a></th><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b12">레보플록사신</a></th><td></td><td></td><td></td><td></td><td class="m-gap" title="시간 간격">◐</td><td class="m-gap" title="시간 간격">◐</td></tr><tr><th><a href="#b13">멜라토닌</a></th><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td><td></td><td></td></tr><tr><th><a href="#b14">메트포르민</a></th><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td class="m-x" title="피하라고 적힘">●</td><td></td><td></td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="split">
+<div class="wrap">
+<h2><span class="e">✂️</span>쪼개거나 씹어도 되나요?</h2>
+<p class="lead">알약을 삼키기 힘들 때 가장 먼저 궁금한 것. 원문에 적힌 대로 나눴어요.</p>
+<div class="sgs"><div class="sg s-ok"><h4>✅ 쪼개도 됨</h4><ul><li><a href="#a1">이버멕틴</a><span>쪼개거나 가루로 먹어도 괜찮음</span></li><li><a href="#a2">알벤다졸</a><span>씹거나 부수어 먹어도 무방</span></li><li><a href="#a3">메벤다졸</a><span>씹거나 쪼개어 복용 가능</span></li><li><a href="#a4">펜벤다졸</a><span>가루를 음료·오일에 타서 먹는 방식이 많음</span></li><li><a href="#a8">트리클라벤다졸</a><span>분할선이 있어 쪼개기 쉬움</span></li><li><a href="#b1">보리코나졸</a><span>반으로 쪼개어 복용 가능</span></li><li><a href="#b3">플루코나졸</a><span>씹거나 부수어도 무방</span></li><li><a href="#b4">아지트로마이신</a><span>쪼개어도 성분 변화 없음</span></li><li><a href="#b6">타미플루</a><span>삼키기 어려우면 캡슐을 열어 섞어 먹기 가능</span></li><li><a href="#b7">피라세탐</a><span>부수거나 쪼개어 물에 타도 무방</span></li><li><a href="#b9">쎄레브렉스</a><span>캡슐을 열어 사과소스 등에 섞어 먹기 가능</span></li><li><a href="#b12">레보플록사신</a><span>쪼개어도 흡수에 문제없음</span></li></ul></div><div class="sg s-no"><h4>⛔ 통째로</h4><ul><li><a href="#a5">프라지콴텔</a><span>쓴맛 때문에 쪼개거나 씹지 말고 그대로</span></li><li><a href="#a7">니타조사나이드</a><span>알약은 그대로 물과 함께</span></li><li><a href="#a9">하이드록시클로로퀸</a><span>가루보다 알약 그대로 삼키는 것이 좋음</span></li><li><a href="#b2">이트라코나졸</a><span>캡슐을 열지 말고 통째로</span></li><li><a href="#b5">독시사이클린</a><span>절대 쪼개거나 캡슐을 열지 말 것</span></li><li><a href="#b10">탈리도마이드</a><span>절대 캡슐을 열거나 부수지 말 것</span></li></ul></div><div class="sg s-chew"><h4>🦷 꼭 씹어서</h4><ul><li><a href="#a6">니클로사마이드</a><span>반드시 완전히 잘게 씹어서</span></li></ul></div><div class="sg s-mix"><h4>🔀 제형 따라</h4><ul><li><a href="#b13">멜라토닌</a><span>서방형은 통째로, 속방형은 쪼개기 가능</span></li><li><a href="#b14">메트포르민</a><span>서방정(XR·GR)은 통째로, 속방정은 쪼갤 수 있음</span></li></ul></div><div class="sg s-info"><h4>📦 보관 주의</h4><ul><li><a href="#a10">아르테수네이트</a><span>포장째 보관하다 먹기 직전에 꺼내기</span></li><li><a href="#b8">저용량 날트렉손</a><span>약국 맞춤 조제(컴파운딩) 캡슐·정제가 많음</span></li><li><a href="#b11">NAC</a><span>공기에 산화되니 먹기 직전에 개봉</span></li></ul></div></div>
+</div>
+</section>
+
+<section class="band" id="kids">
+<div class="wrap">
+<h2><span class="e">🤰</span>임산부와 아이는 특히 조심</h2>
+<p class="lead">원문은 거의 모든 약에 임신·수유 주의를 적었어요. 표현에 따라 세 묶음으로 나눴어요.</p>
+<div class="pgs"><div class="pg"><h4>🚫 원문에 ‘금기’로 적힌 약</h4><ul><li><a href="#a1">이버멕틴</a><span>임산부·수유부 금기</span></li><li><a href="#a2">알벤다졸</a><span>임산부·임신 가능 여성 절대 금기</span></li><li><a href="#a3">메벤다졸</a><span>임산부 금기</span></li><li><a href="#a4">펜벤다졸</a><span>임산부·수유부·영유아 절대 복용 금지</span></li><li><a href="#b1">보리코나졸</a><span>임산부·임신 가능 여성 절대 금기</span></li><li><a href="#b2">이트라코나졸</a><span>절대 금기</span></li><li><a href="#b5">독시사이클린</a><span>임산부 절대 금기</span></li><li><a href="#b7">피라세탐</a><span>임산부·수유부 원칙적 금기</span></li><li><a href="#b10">탈리도마이드</a><span>임산부·가임기 여성 절대 금기, 남성은 파트너 피임 필수</span></li><li><a href="#b12">레보플록사신</a><span>임산부·수유부 절대 금기</span></li></ul></div><div class="pg"><h4>⏳ 시기·기간에 따라 다르게 적힌 약</h4><ul><li><a href="#a5">프라지콴텔</a><span>임신 첫 3개월 금지 · 수유는 72시간 중단</span></li><li><a href="#a10">아르테수네이트</a><span>임신 초기(1분기) 금기</span></li><li><a href="#b3">플루코나졸</a><span>단회는 비교적 안전, 장기 복용은 금기</span></li><li><a href="#b9">쎄레브렉스</a><span>임신 후기·수유부 절대 금기</span></li><li><a href="#a9">하이드록시클로로퀸</a><span>임의 복용 금물</span></li></ul></div><div class="pg"><h4>🩺 ‘꼭 필요할 때 의사 판단’으로 적힌 약</h4><ul><li><a href="#a6">니클로사마이드</a><span>꼭 필요한 경우가 아니면 피함</span></li><li><a href="#a7">니타조사나이드</a><span>Category B, 꼭 필요할 때만</span></li><li><a href="#a8">트리클라벤다졸</a><span>이득이 위험보다 클 때만 의사 지도하에</span></li><li><a href="#b4">아지트로마이신</a><span>카테고리 B, 필요시 의사 판단하에</span></li><li><a href="#b6">타미플루</a><span>의사 처방하에 복용 가능</span></li><li><a href="#b8">저용량 날트렉손</a><span>극히 제한적으로만 고려</span></li><li><a href="#b11">NAC</a><span>카테고리 B, 임의 장기 복용은 권장 안 함</span></li><li><a href="#b13">멜라토닌</a><span>복용을 권장하지 않음</span></li><li><a href="#b14">메트포르민</a><span>의사의 엄격한 판단 필요</span></li></ul></div></div>
+<h3 style="margin-top:34px">👶 몇 살부터? 원문에 나온 나이 기준</h3>
+<p class="small">청록 막대가 시작하는 곳이 원문에 적힌 기준 나이예요. 기준 전에는 쓰지 않거나 권장하지 않는다는 뜻이에요.</p>
+<div class="ages"><div class="ar"><a href="#b6">타미플루</a><div class="at"><i style="left:0.33%"></i><span>생후 2주 이상, 체중별 시럽</span></div></div><div class="ar"><a href="#b3">플루코나졸</a><div class="at"><i style="left:4.17%"></i><span>생후 6개월 이상, 체중당 용량</span></div></div><div class="ar"><a href="#a3">메벤다졸</a><div class="at"><i style="left:8.33%"></i><span>12개월(1세) 미만 투여 안 함</span></div></div><div class="ar"><a href="#a7">니타조사나이드</a><div class="at"><i style="left:8.33%"></i><span>12개월(1세) 미만 투여 안 함</span></div></div><div class="ar"><a href="#a2">알벤다졸</a><div class="at"><i style="left:16.67%"></i><span>24개월(2세) 미만 투여 안 함</span></div></div><div class="ar"><a href="#a6">니클로사마이드</a><div class="at"><i style="left:16.67%"></i><span>2세(24개월) 미만 권장 안 함</span></div></div><div class="ar"><a href="#b1">보리코나졸</a><div class="at"><i style="left:16.67%"></i><span>만 2세 이상, 엄격한 의사 감독</span></div></div><div class="ar"><a href="#b9">쎄레브렉스</a><div class="at"><i style="left:16.67%"></i><span>만 2세 이상 소아 류마티스에 제한적</span></div></div><div class="ar"><a href="#a5">프라지콴텔</a><div class="at"><i style="left:33.33%"></i><span>만 4세 미만 권장 안 함</span></div></div><div class="ar"><a href="#a1">이버멕틴</a><div class="at"><i style="left:41.67%"></i><span>만 5세 미만 또는 15kg 미만 금기</span></div></div><div class="ar"><a href="#a8">트리클라벤다졸</a><div class="at"><i style="left:50.00%"></i><span>만 6세 미만 권장 안 함</span></div></div><div class="ar"><a href="#b5">독시사이클린</a><div class="at"><i style="left:66.67%"></i><span>만 8세 미만 원칙적 금기</span></div></div><div class="ar"><a href="#b7">피라세탐</a><div class="at"><i style="left:66.67%"></i><span>만 8세 이상, 의사 감독하</span></div></div><div class="ar"><a href="#b14">메트포르민</a><div class="at"><i style="left:83.33%"></i><span>만 10세 이상 소아 당뇨에 허가</span></div></div></div>
+<div class="aax"><span style="left:0%">0세</span><span style="left:16.67%">2세</span><span style="left:33.33%">4세</span><span style="left:50%">6세</span><span style="left:66.67%">8세</span><span style="left:83.33%">10세</span><span style="left:100%">12세</span></div>
+<div class="panel" style="margin-top:16px"><h4>나이 대신 이렇게 적힌 약</h4><ul class="wl"><li><a href="#a4">펜벤다졸</a> 영유아 절대 복용 금지</li><li><a href="#a9">하이드록시클로로퀸</a> 소아 체중별 정밀 처방 없이 임의 투여 절대 금기</li><li><a href="#a10">아르테수네이트</a> 성인용 알약을 쪼개어 영유아에게 먹이는 것 절대 금지</li><li><a href="#b10">탈리도마이드</a> 소아 안전성 미확립, 원칙적으로 사용 안 함</li><li><a href="#b12">레보플록사신</a> 소아·청소년 원칙적 금기</li></ul></div>
+</div>
+</section>
+
+<section class="band alt" id="cards">
+<div class="wrap">
+<h2><span class="e">💊</span>약물 카드 24장</h2>
+<p class="lead">카드마다 요점 네 가지를 먼저 보여주고, 아래에 원문 7개 항목을 그대로 담았어요. 노란 표시는 숫자예요.</p>
+<div class="tools" role="group" aria-label="약물 걸러 보기">
+<button type="button" id="fAll" aria-pressed="true" data-f="">전체 24</button>
+<button type="button" id="fA" aria-pressed="false" data-f="A">🪱 구충제 10</button>
+<button type="button" id="fB" aria-pressed="false" data-f="B">🧪 보조 약물 14</button>
+<input type="search" id="q" placeholder="🔍 약 이름 찾기 (예: 이버, NAC)" aria-label="약 이름 찾기">
+</div>
+<div class="ph" data-part="A"><h3>🪱 1부 · 구충제 10종</h3><span class="small">원문: 구충제 용법 용량 먹는 법</span></div>
+<div class="cards" data-part="A"><article class="dc" id="a1" data-part="A" data-q="이베르멕틴/이버맥틴 ivermectin 이버멕틴 특수 기생충·옴 구충제">
+<header><span class="no">구충제 1</span><h3><span class="em">🪱</span>이베르멕틴/이버맥틴 <small>Ivermectin · 12mg</small></h3><span class="chip">특수 기생충·옴</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">60kg</b> 하루 <b class="n">1정</b> · <b class="n">80kg</b> 약 1.3~<b class="n">1.5정</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>구충 목적은 공복(식전 <b class="n">1시간</b>·식후 <b class="n">2시간</b>), 전신 목적은 지방이 든 식사 직후</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 쪼개거나 가루로 먹어도 괜찮음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·수유부 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 뱀모양선충증, 장선충증, 회선사상충증 등 특수 기생충 감염 치료 및 모낭충(옴) 제거를 위한 전문의약품.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 바이러스 복제 억제(RNA 바이러스 등), 면역 조절 및 만성 염증 완화, 특정 암세포의 신호 전달 경로(Wnt/β-catenin 등) 차단 및 세포 사멸 유도 보조제로 연구됨.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 체중당 정밀 계산이 필수적인 약물입니다.</p><p><b class="n">60kg</b> 성인 하루 용량</p><p>이버멕틴의 표준 권장량은 체중 <b class="n">1kg</b>당 <b class="n">0.2mg</b>(<b class="n">200μg</b>)입니다. 체중에 따른 하루 적정 복용량은 다음과 같습니다.</p><p><span class="lab ">60kg 성인</span> (하루 <b class="n">1정</b>이 정량)</p><p><span class="lab ">80kg 성인</span> (하루 약 <b class="n">1.3정 ~ 1.5정</b> 필요)</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 서방형(천천히 방출되는 정제)이 아닌 일반 속방정입니다. 쪼개어 먹거나 가루로 내어 먹어도 제형상의 문제는 없습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 매우 높은 지용성 물질입니다.</p><p class="sub ">식사 타이밍</p><p><span class="lab o">장내 기생충/사상충 타격 시</span> 약물이 전신으로 흡수되지 않고 장관 내에 머물러야 하므로 물과 함께 공복(식전 <b class="n">1시간</b> 또는 식후 <b class="n">2시간</b>)에 복용합니다.</p><p><span class="lab r">용도변경(전신 작용) 시</span> 전신 세포로 흡수되어야 하므로 지방이 포함된 식사 직후에 복용하여 흡수율을 높입니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 태아 유해성 가능성으로 인해 절대 금기입니다. 수유부 또한 모유로 이행되므로 금기입니다.</p><p><span class="lab ">유아</span> 체중 <b class="n">15kg</b> 미만 또는 만 <b class="n">5세</b> 미만 영유아는 금기입니다. 영유아는 혈액-뇌 장벽(BBB)이 불완전하여 약물이 뇌로 유입될 경우 심각한 신경독성을 유발할 수 있습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽 및 자몽주스 (간의 CYP3A4 대사 효소를 억제하여 이베르멕틴의 혈중 농도를 위험하게 높임).</p><p><span class="lab ">약물</span> 간에 독성을 유발할 수 있는 아세트아미노펜(타이레놀), 알코올(술), 그리고 대사 경로가 겹치는 일부 칼슘채널차단제(고혈압약), 항진균제.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">신경계 모니터링</span> 어지러움, 피로감이 나타날 수 있으므로 복용 초기에는 운전이나 위험한 기계 조작을 피합니다.</p><p><span class="lab ">적절한 휴지기</span> 전신 목적으로 장기 복용 시 주 1~<b class="n">2회</b> 등 간격을 넓게 두고 복용하여 간과 신경계에 휴식기를 줍니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a2" data-part="A" data-q="알벤다졸 albendazole 알벤다졸 장내 기생충 구충제">
+<header><span class="no">구충제 2</span><h3><span class="em">🪱</span>알벤다졸 <small>Albendazole · 400mg</small></h3><span class="chip">장내 기생충</span></header><p class="tagline">“약국에서 가장 쉽게 접하는 천 원짜리 구충제!”</p>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">400mg</b> (<b class="n">1정</b>) · 요충은 일주일 뒤 <b class="n">1정</b> 추가 · 용도변경 200~<b class="n">400mg</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>구충 목적은 공복(취침 전·식간), 전신 목적은 지방식 직후</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 씹거나 부수어 먹어도 무방</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·임신 가능 여성 절대 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 회충, 요충, 십이지장충, 편충, 아메리카구충 등 광범위한 장내 기생충 사멸을 위한 일반의약품.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 암세포의 미세소관(Microtubule) 중합을 방해하여 암세포의 분열을 억제하는 기전, 신생혈관 억제 효과 및 대사 차단 보조제로 다수 연구됨.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 체중과 상관없이 성인 및 소아 모두 <b class="n">1회</b> <b class="n">1정</b>(원사이즈) 복용하도록 표준화되어 있습니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 하루 <b class="n">400mg</b> (<b class="n">1정</b>). 요충 구충 시에는 일주일 뒤 <b class="n">1정</b> 추가 복용. 용도변경 목적인 경우 프로토콜에 따라 하루 200~<b class="n">400mg</b>을 조절합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 정제입니다. 알약이 다소 크기 때문에 씹어서 삼키거나 부수어 물과 함께 복용해도 무방합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 지용성 물질입니다.</p><p class="sub ">식사 타이밍</p><p><span class="lab o">장내 기생충 타격 시</span> 장관 내에만 약이 머물러야 하므로 공복(취침 전이나 식간)에 복용합니다. (흡수율 <b class="n">5%</b> 미만 유지)</p><p><span class="lab r">용도변경(전신 작용) 시</span> 오일, 버터, 고기 등 지방식 직후에 복용하여 체내 흡수율을 최대 5~<b class="n">10배</b>까지 끌어올립니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 동물실험에서 최기형성(태아 기형)이 보고되었으므로 임산부 및 임신 가능성이 있는 여성은 절대 금기입니다.</p><p><span class="lab ">유아</span> <b class="n">24개월</b>(<b class="n">2세</b>) 미만의 영유아에게는 투여하지 않습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽 및 자몽주스 (대사 차단으로 인한 간 수치 급상승 위험).</p><p><span class="lab ">약물</span> 타이레놀(간독성 중첩), 시메티딘(위산분비억제제, 알벤다졸의 혈중 농도를 높임), dexamethasone(스테로이드약).</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">정기적 피검사</span> 전신 흡수 목적으로 장기 복용 시 간 수치(AST/ALT)와 백혈구 수치를 반드시 한 달 주기로 체크해야 합니다.</p><p><span class="lab ">주기적 휴지기</span> &#x27;<b class="n">3일</b> 복용 후 <b class="n">4일</b> 휴식&#x27; 또는 &#x27;<b class="n">5일</b> 복용 후 <b class="n">2일</b> 휴식&#x27; 등 간세포가 회복할 루틴을 반드시 지킵니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a3" data-part="A" data-q="메벤다졸 mebendazole 메벤다졸 장내 구충 구충제">
+<header><span class="no">구충제 3</span><h3><span class="em">🪱</span>메벤다졸 <small>Mebendazole · 500mg</small></h3><span class="chip">장내 구충</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">500mg</b> (<b class="n">1정</b>) 단회 · <b class="n">100mg</b> 제형은 하루 <b class="n">2회</b>씩 <b class="n">3일</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>구충 목적은 공복, 전신 목적은 고지방식·오일과 함께</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 씹거나 쪼개어 복용 가능</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 회충, 편충, 요충 등의 장내 구충. 알벤다졸과 기전은 유사하나 전신 흡수율이 더 낮아 장관 내 작용에 탁월함.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 알벤다졸과 마찬가지로 벤즈이미다졸 계열로서 암세포의 미세소관 형성을 억제하며, 특히 뇌종양(교모세포종) 세포의 성장을 저해하고 대사를 교란하는 보조적 효과로 연구가 활발함.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 일반적으로 체중과 무관하게 <b class="n">1정</b> 고정 복용으로 표준화되어 있습니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 일반 구충 시 <b class="n">500mg</b> (<b class="n">1정</b>) 단회 복용. (일부 <b class="n">100mg</b> 제형의 경우 하루 <b class="n">2회</b>씩 <b class="n">3일간</b> 복용하기도 함).</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 정제입니다. 필요 시 씹어먹거나 쪼개어 복용 가능합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 지용성 물질입니다. (네 성분 중 기본 전신 흡수율이 가장 낮음)</p><p class="sub ">식사 타이밍</p><p><span class="lab o">장내 기생충 타격 시</span> 흡수를 막아야 하므로 공복에 복용합니다.</p><p><span class="lab r">용도변경(전신 작용) 시</span> 원래 전신 흡수가 잘 안 되는 성분이므로, 전신 효과를 내려면 반드시 고지방식이나 오일과 함께 복용해야 혈중 농도가 유지됩니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 벤즈이미다졸 계열 공통으로 태아 유해성이 있으므로 임산부 금기입니다.</p><p><span class="lab ">유아</span> <b class="n">12개월</b>(<b class="n">1세</b>) 미만의 영아에게는 투여하지 않습니다. (알벤다졸의 <b class="n">24개월</b>보다 기준이 조금 더 낮아 상대적으로 유아 안전성이 높음)</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽류.</p><p><span class="lab ">약물</span> 시메티딘(위장약, 메벤다졸의 대사를 억제해 혈중 농도를 높임), 카바마제핀/페니토인(항경련제, 메벤다졸의 농도를 떨어뜨림), 타이레놀(간 부담).</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">소화기 관리</span> 전신 흡수율이 낮아 장에 오래 머무르기 때문에 복통이나 설사가 유발될 수 있으므로 유산균 등을 병용하면 도움이 됩니다. 장기 복용 시 역시 간 수치 모니터링이 필요합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a4" data-part="A" data-q="펜벤다졸 fenbendazole 펜벤다졸 동물용 구충제 구충제">
+<header><span class="no">구충제 4</span><h3><span class="em">🐾</span>펜벤다졸 <small>Fenbendazole · 500mg</small></h3><span class="chip">동물용 구충제</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>비공식 프로토콜 하루 222~<b class="n">500mg</b> (<b class="n">500mg</b> 제품 1/2~<b class="n">1정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>올리브유·비타민 E 등 지용성 물질이나 지방이 풍부한 식사 직후</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 가루를 음료·오일에 타서 먹는 방식이 많음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·수유부·영유아 절대 복용 금지</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 개, 고양이, 소, 말 등 동물용 광범위 구충제 (사람용 의약품으로 허가되지 않음).</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> &#x27;조 티펜스&#x27; 사례로 유명해진 성분으로, 암세포의 미세소관 중합 억제, p53(암억제유전자) 활성화, 암세포의포도당 흡수 차단(대사 억제) 효과에 대한 세포/동물 실험 연구 데이터가 존재함.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 본래 동물용이므로 동물 체중별 파우더/알약으로 나오지만, 사람이 용도변경으로 응용할 때는 성인 기준 하루<b class="n">250mg~500mg</b>을 선택 복용하는 편입니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 비공식 프로토콜 기준 하루 <b class="n">222mg ~ 500mg</b> (<b class="n">1정</b>)을 복용합니다. (동물용 <b class="n">500mg</b> 제품인 경우 하루 1/<b class="n">2정~1정</b> 가량에 해당).</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 제형(가루 또는 정제)입니다. 가루 형태가 많아 음료나 오일에 타서 먹는 방식이 자주 쓰입니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 강한 지용성 물질입니다.</p><p class="sub ">식사 타이밍</p><p><span class="lab o">장내 기생충 타격 시</span> (사람이 장내 구충 목적으로 펜벤다졸을 먹을 이유는 없으므로 제외)</p><p><span class="lab r">용도변경(전신 작용) 시</span> 흡수율 극대화를 위해 올리브유, 비타민 E(토코페롤) 등 지용성 물질이나 지방이 풍부한 식사 직후에 함께 섭취합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부 및 유아</span> 사람은 물론 동물에게도 임신 초기 투여 시 기형 발생 위험이 큽니다. 사람의 임산부, 수유부, 영유아는 절대 복용해서는 안 됩니다. 임상 데이터가 인간 대상으로 검증되지 않았기 때문에 극도로 신중해야 합니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽 및 간에 부담을 주는 알코올.</p><p><span class="lab ">약물</span> 다른 벤즈이미다졸계 구충제와 마찬가지로 간 대사 약물(타이레놀 등)과 동시 복용 시 간 독성이 위험 수준으로 증폭될 수 있습니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">엄격한 간 수치 모니터링</span> 인간용으로 정제된 약이 아니기 때문에 대사 과정에서 간 독성(급성 간염 등)을 유발할 확률이 가장 높습니다. 반드시 복용 전후 정기적인 혈액 검사로 간 수치를 확인해야 합니다.</p><p><span class="lab ">다이오프와 독성 구분</span> 복용 후 소화불량, 황달, 극심한 피로가 온다면 명현반응으로 치부하지 말고 즉시 복용을 중단해야 합니다. <b class="n">3일</b> 복용 후 <b class="n">4일</b> 휴식 같은 휴지기를 철저히 지켜야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a5" data-part="A" data-q="프라지콴텔 praziquantel 프라지콴텔 흡충·조충 (디스토마) 구충제">
+<header><span class="no">구충제 5</span><h3><span class="em">🐟</span>프라지콴텔 <small>Praziquantel · 600mg</small></h3><span class="chip">흡충·조충 (디스토마)</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">1kg</b>당 25~<b class="n">40mg</b>, 하루 1~<b class="n">3회</b> · <b class="n">60kg</b> 디스토마: <b class="n">1회</b> <b class="n">2.5정</b> × <b class="n">3회</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사 중 또는 식사 직후 (공복이면 위장 장애가 심해짐)</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>⛔ 쓴맛 때문에 쪼개거나 씹지 말고 그대로</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임신 첫 3개월 금지 · 수유는 72시간 중단</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 간디스토마(간흡충), 폐디스토마, 조충(촌충) 등 흡충류 및 조충류 감염을 치료하는 전문의약품. 기생충의 세포막 투과성을 변화시켜 칼슘 유입을 유도하고, 근육을 수축·마비시켜 사멸시킵니다. 신풍제약에서 제조하는 약품명:디스토시드 정.</p><p><span class="lab r">용도변경 용도</span> 암세포의 칼슘 채널 및 신호 전달 체계를 교란하여 암세포 성장을 억제하거나, 종양 주위의 미세환경을 조절하는 보조적 효과로 일부 연구됨.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 체중당 계산이 매우 엄격하고 철저한 약물입니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 질환에 따라 <b class="n">1kg</b>당 <b class="n">25mg~40mg</b>을 하루 1~<b class="n">3회</b>로 나누어 복용합니다.</p><p><span class="lab ">60kg 성인 디스토마 치료 기준 (1kg당 25mg씩 하루 3회 환산 시)</span> <b class="n">1회</b>당 <b class="n">1,500mg</b>이 필요하므로, <b class="n">600mg</b>짜리 알약을 <b class="n">1회</b>에<b class="n">2.5정</b>씩, 하루 총 <b class="n">3회</b>(총 <b class="n">7.5정</b>)를 의사 처방에 따라 정밀하게 복용해야 합니다.</p><p>알제거를 위해 2주 뒤 1사이클 더 복용. 추가 1사이클은 선택입니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 정제입니다. 다만 약이 매우 쓰고 맛이 불쾌하므로, 맛을 숨기기 위해 쪼개거나 씹지 말고 알약 그대로 신속하게물과 함께 삼키는 것을 권장합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 지용성 물질입니다.</p><p><span class="lab ">식사 타이밍</span> 디스토마 약은 흡수되어 간문맥이나 혈관 내의 기생충을 잡아야 하므로, 식사 중 또는 식사 직후에 복용하여 전신 흡수율을 높입니다. (공복에 먹으면 위장 장애가 심해집니다.)</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 임신 첫 <b class="n">3개월</b>(<b class="n">1분</b>기) 동안은 투여하지 않는 것이 원칙이며, 치료가 꼭 필요한 경우 의사의 엄격한 판단하에 사용합니다. 수유부는 복용 후 최소 <b class="n">72시간</b> 동안 수유를 중단해야 합니다.</p><p><span class="lab ">유아</span> 만 <b class="n">4세</b> 미만의 소아에게는 안전성이 확립되어 있지 않아 투여를 권장하지 않습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽 및 자몽주스 (프라지콴텔의 혈중 농도를 위험하게 높여 부작용 유발).</p><p><span class="lab ">약물</span> 시메티딘(농도 상승 유발), 반대로 리팜핀(결핵약)이나 에리스로마이신(항생제)은 프라지콴텔의 효과를 급격히 떨어뜨리므로 병용 금기입니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">휴식 및 안정</span> 복용 후 어지러움, 두통, 졸음, 권태감이 흔하게 발생하므로 복용 당일과 다음 날까지는 운전을 절대 금하고 충분한휴식을 취해야 합니다.</p></section><p class="cap">📷 원문 사진 설명: 한국에서 &#x27;디스토시드 정&#x27;으로 통하는 프라지콴텔 입니다.</p></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a6" data-part="A" data-q="니클로사마이드 niclosamide 니클로사마이드 조충(촌충) 구충제">
+<header><span class="no">구충제 6</span><h3><span class="em">🎗️</span>니클로사마이드 <small>Niclosamide · 500mg</small></h3><span class="chip">조충(촌충)</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">2,000mg</b> (<b class="n">4정</b>): <b class="n">2정</b> 먹고 <b class="n">1시간</b> 뒤 <b class="n">2정</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>구충 목적은 가벼운 식사 후 또는 공복·식간, 전신 연구는 지방식과 함께</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>🦷 반드시 완전히 잘게 씹어서</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>꼭 필요한 경우가 아니면 피함</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 무구조충, 유구조충, 광절열두조충 등 &#x27;조충(촌충)류&#x27; 감염을 치료하는 전문의약품. 기생충의 미토콘드리아 내 산화적 인산화를 차단하여 에너지(ATP) 생산을 막아 굶겨 죽입니다.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 미토콘드리아 대사 억제 기전을 바탕으로 Wnt/β-catenin, STAT3, mTOR 등 암 유발 신호 경로를 다중 차단하는 강력한 광범위 항암 후보 물질로 주목받음. 또한 바이러스의 세포 내 침투 및 복제를 억제하는 효능(코로나, 인플루엔자 등)으로도 대량 연구됨.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 성인 기준 용량이 표준화되어 있으나, 소아는 체중별로 조절합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 조충 구충 기준 하루 총 <b class="n">2,000mg</b> (<b class="n">4정</b>)을 복용합니다. (보통 아침에 <b class="n">2정</b> 복용 후 <b class="n">1시간</b> 뒤 나머지 <b class="n">2정</b>을 복용하는 식의 프로토콜을 씁니다.)</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 정제입니다. 약물이 장관 내 고르게 퍼져 촌충의 몸통과 머리에 직접 닿아야 하므로, 반드시 이로 완전히 잘게 씹어서(저작) 소량의 물과 함께 삼켜야 효과가 나타납니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 물에 거의 녹지 않는 난용성이자 지용성 경향을 띱니다.</p><p class="sub ">식사 타이밍</p><p><span class="lab o">장내 기생충(촌충) 타격 시</span> 약물이 장에 고농도로 머물러야 하므로 가벼운 식사 후 혹은 공복/식간에 복용하며, 전신 흡수를 피해야 안전합니다.</p><p><span class="lab r">용도변경(전신 작용) 시</span> 니클로사마이드는 원래 장 흡수율이 <b class="n">10%</b> 미만으로 매우 낮습니다. 전신 효과를 노리는 PubMed 연구들에서는 지방식과 함께 먹어 흡수율을 높이거나, 흡수율을 개선한 유도체 제형을 연구 중입니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 명확한 태아 독성은 보고되지 않았으나, 예방적 차원에서 임산부에게는 꼭 필요한 경우가 아니면 투여를 피합니다.</p><p><span class="lab ">유아</span> <b class="n">2세</b>(<b class="n">24개월</b>) 미만의 영유아에게는 권장되지 않습니다. (씹어서 복용해야 하므로 질식 위험도 존재함)</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 알코올(술). 술과 함께 먹으면 니클로사마이드의 장관 흡수율이 비정상적으로 높아져 전신 독성(어지러움, 구토 등)이 심해지므로 복용 중 절대 금주해야 합니다.</p><p><span class="lab ">약물</span> 완하제(설사약)를 임의로 과도하게 병용하면 기생충이 녹아 분해되기 전에 배출되어 오히려 유구조충의 경우 알이 터져 낭충증을 유발할 수 있어 주의해야 합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">철저한 저작(씹기)</span> 대충 삼키면 장내 구충 효과가 떨어지고 위장 장애만 심해지므로 완전히 가루가 될 때까지 씹어 먹습니다. 장기 복용 시 소화불량과 메스꺼움을 다스리기 위해 음식 관리가 필요합니다.</p></section><p class="cap">📌 원문에는 니클로사마이드에 관한 설금홍 님 블로그 글을 꼭 둘러보시라는 추천이 함께 있어요. <a href="https://blog.naver.com/grsanga/223911521595" target="_blank" rel="noopener noreferrer">설금홍 님 블로그 글 보기 ↗</a></p></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a7" data-part="A" data-q="니타조사나이드 nitazoxanide 니타조사나이드 원충 (수인성 설사) 구충제">
+<header><span class="no">구충제 7</span><h3><span class="em">💧</span>니타조사나이드 <small>Nitazoxanide · 500mg</small></h3><span class="chip">원충 (수인성 설사)</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">500mg</b> (<b class="n">1정</b>) 하루 <b class="n">2회</b>, <b class="n">12시간</b> 간격, <b class="n">3일간</b> (하루 <b class="n">1,000mg</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>반드시 식사와 함께 (공복이면 흡수가 떨어지고 위통)</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>⛔ 알약은 그대로 물과 함께</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>Category B, 꼭 필요할 때만</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 크립토스포리디움, 지아르디아(람블편모충) 등 주로 수인성 설사를 유발하는 &#x27;원충류&#x27; 및 와포자충 감염을 치료하는 광범위 항원충/항기생충제. 기생충 대사에 필수적인 효소(PFOR)를 억제합니다.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 니클로사마이드와 유사하게 세포 내 대사 경로를 차단하여 다양한 고형암의 증식을 억제하는 항암 효과, 대장 염 및 자가면역 질환의 염증성 사이토카인(IL-6, TNF-alpha) 억제, 그리고 광범위한 항바이러스(C형 간염, 로타바이러스 등) 효능으로 연구가 활발합니다. 특히 소장크론, 대장 자가면역질환 치료제로 주목받고 있습니다.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 만 <b class="n">12세</b> 이상 성인은 체중과 무관하게 고정 용량을 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 표준 치료 기준 <b class="n">500mg</b>(<b class="n">1정</b>)을 하루 <b class="n">2회</b>(<b class="n">12시간</b> 간격), 총 <b class="n">3일간</b> 복용합니다. (하루 총 <b class="n">1,000mg</b>)</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 정제입니다. 가루약(현탁액) 제형도 존재하며, 알약은 그대로 물과 함께 삼켜 복용합니다. 니타조사나이드(Nitazoxanide)는 몸에 흡수되자마자 혈액과 소장 벽(상피세포)에 있는 효소에 의해 순식간에 활성 성분인 티조사나이드(Tizoxanide)로 쪼개집니다.</p><p>즉, 다른 약들처럼 간(Liver)으로 이동해 대사될 때까지 기다리지 않고, 장과 혈액에서 즉각적으로 효소 분해가 일어나는 특성을가지고 있습니다.</p><p><span class="lab ">소장 및 혈액 (핵심 대사 처)</span> 흡수 직후 장벽과 혈장 내 효소(탈아세틸화 효소)에 의해 즉시 활성 상태로 바뀝니다.</p><p><span class="lab ">간 대사 비중</span> 간을 거쳐서 대사되는 일반적인 약물들과 달리, 간 대사에 의존하지 않고 장과 혈액에서 빠르게 대사(가수분해)됩니다.</p><p>이러한 독특한 대사 과정 덕분에 소장 내에서 강력하고 빠른 항균·항기생충 효과를 발휘할 수 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 지용성 성질을 가집니다.</p><p><span class="lab ">식사 타이밍</span> 니타조사나이드의 대사산물(티조사나이드)이 체내에 잘 흡수되어 원충을 효과적으로 억제해야 하므로, 반드시 음식물(식사)과 함께 복용해야 합니다. 공복에 먹으면 흡수율이 떨어지고 심한 위통을 유발합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> FDA 기준 Category B로 구충제 중에서는 상대적으로 안전한 편에 속하나, 여전히 임산부에게는 꼭 필요한 경우가 아니면 투여하지 않는 것이 원칙입니다.</p><p><span class="lab ">유아</span> <b class="n">12개월</b>(<b class="n">1세</b>) 미만의 영아에게는 안전성과 유효성이 확립되어 있지 않아 투여하지 않습니다. (소아에게는 알약 대신 액상 현탁액 제형을 씁니다.)</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 특별히 치명적인 음식 상호작용은 적으나, 지용성이므로 과도한 고지방식은 흡수율을 급격히 변화시킬 수 있습니다.</p><p><span class="lab ">약물</span> 혈장 단백질 결합률이 <b class="n">99%</b> 이상으로 매우 높은 약물입니다. 따라서 와파린(혈액응고저지제) 같은 다른 단백질 결합 약물과 함께 먹으면 상대 약물의 농도를 높여 출혈 위험 등을 유발할 수 있으므로 병용 시 의사 상의가 필수적입니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">소변 색 변화 인지</span> 복용 후 소변이나 눈의 공막(흰자위)이 노랗거나 연두색 빛으로 변할 수 있습니다. 이는 약물 성분 자체의 색상때문에 일어나는 일시적이고 안전한 현상이므로-&gt; 약이 전신으로 잘 돌고 있다는 것!</p><p>황달로 오인해 패닉에 빠지지 않도록 사전에 인지하는 것이 중요합니다. 위장 장애를 줄이기 위해 늘 식사 한가운데나 식후 직후에 먹는 습관을 들여야 합니다.</p></section><p class="cap">📷 원문 사진 설명: 니타조사나이드- 약은 형광 연초록색을 띄고 있는 것이 특징입니다.</p></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a8" data-part="A" data-q="트리클라벤다졸 triclabendazole 트리클라벤다졸 대형 간흡충·폐흡충 구충제">
+<header><span class="no">구충제 8</span><h3><span class="em">🫁</span>트리클라벤다졸 <small>Triclabendazole · 250mg</small></h3><span class="chip">대형 간흡충·폐흡충</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">1kg</b>당 <b class="n">10mg</b> 단회 · <b class="n">60kg</b>은 <b class="n">250mg</b> 알약 <b class="n">2.5정</b> (원문: <b class="n">600mg</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>지방이 풍부한 식사 중 또는 직후 (공복 복용 금지)</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 분할선이 있어 쪼개기 쉬움</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>이득이 위험보다 클 때만 의사 지도하에</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 간디스토마(간흡충)가 아닌, 소나 양 등 가축과 사람에게 감염되는 &#x27;대형 간흡충(Fascioliasis, 간질)&#x27; 및 &#x27;폐흡충(Paragonimiasis, 폐디스토마)&#x27;을 전문적으로 치료하는 전문의약품. 기생충의 미세소관 형성을 억제하여 사멸시킵니다.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 다른 벤즈이미다졸 계열(알벤다졸 등)과 마찬가지로 암세포의 골격(미세소관)을 무너뜨려 세포 분열을 막는항암 메커니즘, 종양의 혈관 신생을 억제하는 효과 등이 세포 실험 단계에서 연구됨.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 체중당 정밀 계산을 요구하는 약물입니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 표준 권장량은 체중 <b class="n">1kg</b>당 <b class="n">10mg</b> 단회 복용입니다.</p><p><span class="lab ">60kg 성인 기준</span> 60 × <b class="n">10mg</b> = <b class="n">600mg</b>이 필요하므로, <b class="n">250mg</b>짜리 알약을 <b class="n">2정</b> 반(<b class="n">2.5정</b>) 복용하는 것이 하루 정량입니다. 증상이 심할 경우 12~<b class="n">24시간</b> 간격으로 <b class="n">1회</b> 더 복용하기도 합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 정제입니다. 알약에 분할선이 있어 체중별 용량(반 정 등)을 맞추기 위해 쪼개어 복용하기 수월하게 되어 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 매우 강한 지용성 물질입니다.</p><p><span class="lab ">식사 타이밍</span> 이 약은 간과 폐로 가는 흡충을 타격하기 위해 반드시 체내로 흡수되어야 하므로 공복 복용을 금합니다. 지방이 풍부한 식사 중 또는 식사 직후에 복용해야 약물의 체내 흡수율(생체이용률)이 극대화되어 효과를 발휘합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 명확한 인간 데이터는 부족하나 동물 실험에서 고용량 투여 시 유해성이 관찰되므로, 치료의 실익이 위험성을 상회할 때만 의사 지도하에 제한적으로 사용합니다.</p><p><span class="lab ">유아</span> 만 <b class="n">6세</b> 미만의 소아에게는 안전성 및 유효성 데이터가 확립되어 있지 않아 투여를 권장하지 않습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽 및 자몽주스 (간 대사 방해로 인한 독성 위험).</p><p><span class="lab ">약물</span> 간에서 대사되는 다른 약물(타이레놀 등)과의 병용은 간독성 위험을 높이며, 다른 벤즈이미다졸계 구충제와 중복 투여 시 간에 과부하가 걸릴 수 있습니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">담도계 통증 인지</span> 약을 먹고 기생충이 사멸하면서 간담도를 빠져나갈 때 우상복부 통증(담도 산통)이나 황달이 일시적으로 올 수 있습니다. 장기 복용 시에는 주기적인 간 기능 검사(AST/ALT)가 절대적입니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a9" data-part="A" data-q="하이드록시클로로퀸 hydroxychloroquine 하이드록시클로로퀸 말라리아·자가면역 구충제">
+<header><span class="no">구충제 9</span><h3><span class="em">🛡️</span>하이드록시클로로퀸 <small>Hydroxychloroquine · 400mg</small></h3><span class="chip">말라리아·자가면역</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">1kg</b>당 <b class="n">5mg</b> 이하 · <b class="n">60kg</b>은 하루 최대 <b class="n">300mg</b>, <b class="n">400mg</b> 제형은 반 정(<b class="n">200mg</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사 직후 또는 우유 한 잔과 함께</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>⛔ 가루보다 알약 그대로 삼키는 것이 좋음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임의 복용 금물</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 말라리아의 예방 및 치료, 그리고 류마티스 관절염, 루푸스(SLE) 등 자가면역질환의 증상을 조절하는 전문의약품. 세포 내 리소좀의 pH를 높여 면역 세포의 과반응을 억제합니다.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 암세포가 생존을 위해 스스로를 재활용하는 에너지 대사 과정인 &#x27;자가포식(Autophagy)&#x27;을 차단하는 대표적인 약물로 연구됨. 구충제(알벤다졸 등)나 항암제와 병용 시 암세포의 굶어 죽는 효과를 증폭시키는 보조제로 수많은 논문이 존재함.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 만성 질환(자가면역 등) 치료 시 체중당 하루 최대 용량 제한이 엄격합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 류마티스/루푸스 기준 하루 체중 <b class="n">1kg</b>당 <b class="n">5mg</b> 이하 복용이 원칙입니다.</p><p><span class="lab ">60kg 성인 기준</span> 하루 최대 <b class="n">300mg</b>을 넘지 않는 것이 안전하므로, <b class="n">400mg</b> 제형인 경우 매일 <b class="n">1정</b>을 다 먹기보다는 프로토콜에 따라 하루 반 정(<b class="n">200mg</b>)을 복용하거나 쪼개어 조절해야 장기 복용 시 안전합니다. (말라리아 급성 치료 시에는 단기적으로 고용량을 씁니다.)</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 수입약이나 일부 제형에 따라 &#x27;황산하이드록시클로로퀸 서방정&#x27;이 존재할 수 있으나, 통상적인 <b class="n">400mg</b> 제품은 일반 속방정입니다. 단, 이 약은 위장 장애가 매우 심하므로 쪼개어 가루로 먹기보다 알약 형태 그대로 삼키는 것이 좋습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 지용성 경향을 띠며 조직 침투력이 매우 강합니다.</p><p><span class="lab ">식사 타이밍</span> 공복에 먹으면 극심한 메스꺼움, 구토, 위통을 유발하므로 반드시 식사 직후 또는 우유 한 잔과 함께 복용해야 소화기 부작용을 줄일 수 있습니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 류마티스/루푸스 환자의 경우 의사 판단하에 임신 중에도 유지하는 경우가 있으나, 고용량 투여 시 태아의 귀(이독성) 및눈에 영향을 줄 수 있어 임의 복용은 금물입니다.</p><p><span class="lab ">유아</span> 영유아는 이 약의 독성에 매우 민감하여 소량으로도 치명적일 수 있습니다. 소아 체중별 정밀 처방 없이 임의 투여는 절대 금기입니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 특별한 제한은 없으나 위장을 자극하는 자극적 음식은 피합니다.</p><p><span class="lab ">약물</span> 부정맥을 유발할 수 있는 약물(일부 항생제, 항우울제)과 함께 먹으면 심장의 QT 간격 연장이라는 치명적인 부정맥 위험이 생깁니다. 또한 당뇨약과 병용 시 저혈당 쇼크 위험이 증가합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">정기적인 안과 검사 (가장 중요)</span> 이 약을 연간 누적 고용량으로 장기 복용할 경우 약물이 망막에 축적되어 시력을 잃는 &#x27;망막병증(Retinopathy)&#x27; 부작용이 생길 수 있습니다. <b class="n">6개월~1</b>년 주기로 반드시 안과에서 망막 정밀 검사를 받아야 합니다.</p></section><p class="cap">📷 원문 사진 설명: 듀록정-하이드록시클로로퀸황산염400mg 전문의약품으로 항말라리아제 이면서 동시에 류마티스 관절염 치료제로 쓰입니다.</p><p class="cap">📌 ※ 본래 구충제가 아닌 항말라리아 및 면역조절제이나, 대중적 프로토콜에서 병용되므로 포함합니다.</p></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="a10" data-part="A" data-q="아르테수네이트 artesunate 아르테수네이트 중증 말라리아 구충제">
+<header><span class="no">구충제 10</span><h3><span class="em">🌿</span>아르테수네이트 <small>Artesunate · 200mg</small></h3><span class="chip">중증 말라리아</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 50~<b class="n">200mg</b>: <b class="n">50mg</b>으로 시작해 최대 <b class="n">200mg</b> (<b class="n">1정</b>)까지</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식후 즉시, 또는 오일류와 함께 · 철분 영양제와는 몇 시간 시차</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>📦 포장째 보관하다 먹기 직전에 꺼내기</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임신 초기(1분기) 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 열대열 말라리아(중증 말라리아)의 특효약으로 사용되는 전문의약품. 개똥쑥에서 유래한 아르테미시닌(Artemisinin) 의 유도체로, 말라리아 기생충 내의 철분과 반응해 활성산소(Free Radical)를 뿜어내어 기생충을 파괴합니다. 개똥쑥의 아르테미시닌의 화학 구조와 동일.</p><p class="sub r">용도변경 용도</p><p><span class="lab r">PubMed 중심 연구</span> 암세포가 일반 세포보다 철분(Ferritin)을 과도하게 많이 저장하고 있다는 점을 저격(개똥쑥의 기전과 동일) 하는 대표적인 항암 보조제 연구 성분임. 암세포 내로 들어가 철분과 결합한 뒤 강력한 활성산소 폭탄을 터뜨려 암세포만 선택적으로 사멸(철분 의존성 세포사멸, Ferroptosis)시키는 기전으로 종양학계에서 활발히 연구 중입니다.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab ">복용 방식</span> 초기 말라리아 치료 시에는 체중당 계산을 하지만, 경구용 성인 알약은 용량이 규격화되어 나오는 편입니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 항암 보조 등 용도변경 프로토콜 기준, 보통 하루 <b class="n">50mg~200mg</b>(<b class="n">1정</b>) 범위 내에서 몸의 적응도를 보며 조절합니다. 초기에는 저용량(<b class="n">50mg</b>)으로 시작해 체중 <b class="n">60kg</b> 기준 하루 최대 <b class="n">200mg</b>(<b class="n">1정</b>)까지 점진적으로 늘려가는 방식을 씁니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형 여부</span> 일반 제형(속방정)입니다. 습기에 취약하므로 원래 포장(블리스터) 상태로 보관하다가 복용 직전에 꺼내 물과 함께 삼켜야 합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p><span class="lab ">지용성 유무</span> 지용성 유도체입니다.</p><p><span class="lab ">식사 타이밍</span> 전신 흡수 및 암세포 타격을 목적으로 하므로 식후 즉시 복용하거나, 지용성 흡수를 돕는 오일류와 함께 섭취합니다. 단, 철분과의 반응성을 이용하는 약이므로 철분 영양제와 복용 타이밍을 어떻게 맞출지에 대해서는 프로토콜마다 견해 차이가 있어 보통 몇 시간의 시차를 둡니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 임신 초기(<b class="n">1분</b>기)에는 태아 손상 위험이 있어 말라리아 치료 등 생명이 위급한 상황이 아니라면 투여를 제한(금기)하는 것이 원칙입니다.</p><p><span class="lab ">유아</span> 소아용 용량(체중당 계산)이 따로 존재하나, 성인용 <b class="n">200mg</b> 알약을 임의로 쪼개어 영유아에게 먹이는 것은 독성 조절이 불가능하므로 절대 금지합니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">음식</span> 자몽류 및 간 대사를 방해하는 술.</p><p><span class="lab ">약물</span> 간에 강한 부담을 주는 약물들과 병용을 피해야 하며, 산화 환원 반응을 억제하는 고용량의 항산화제(예: 비타민 C 고용량 주 사 등)와 동시에 먹으면 아르테수네이트가 암세포를 공격하는 활성산소 기전을 상쇄시킬 수 있어 동시 복용을 피하고 시차를 두는편입니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p><span class="lab ">간 기능 및 혈액 수치 모니터링</span> 장기 혹은 과량 복용 시 일시적인 간 수치 상승과 혈액 내 백혈구/적혈구 감소증(골수 억제)이 일어날 수 있습니다. 따라서 정기적인 피검사(CBC 및 간 기능 검사)가 필수적이며, 일정 기간 복용 후 반드시 쉬어가는 휴지기 프로토콜을 철저히 고수해야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article></div>
+<div class="essay" data-part="A"><b>💬 하늘의별 님의 말</b><p>눈치 빠르신 분들은 제가 왜 원래 용도와 용도변경(오프라벨) 기준을 나누어 설명해 드렸는지 아실 겁니다. 우리가 잘 아는 하이드록시클로로퀸만 해도 처음에는 &#x27;말라리아 치료제&#x27;로 개발되었지만, 임상과 연구를 거쳐 지금은 &#x27;류마티스 관절염&#x27; 치료제로 더 자주 쓰이는 전문의약품이 되었습니다. 이처럼 본래 목적 외에 새로운 효능을 발견해 처방하는 것을 &#x27;용도변경(약물 재창출)&#x27; 또는 &#x27;오프라벨&#x27; 약물이라고 부릅니다. 이러한 의학적 흐름을 대입해 본다면, 구충제 또한 단순히 기생충만 잡는 것이 아니라 또 다른 질환을 치료하는 강력한 오프라벨 약물로 쓰일 가능성이 열려 있습니다.</p></div>
+<div class="ph" data-part="B"><h3>🧪 2부 · 구충제 외 항암·항균 보조 약물 14종</h3><span class="small">원문: 구충제 외 항암, 항균 보조 약물 복용법, 용량, 부작용 정리</span></div>
+<div class="cards" data-part="B"><article class="dc" id="b1" data-part="B" data-q="보리코나졸 voriconazole 보리코나졸 심부 곰팡이 감염 보조 약물">
+<header><span class="no">보조 약물 1</span><h3><span class="em">🍄</span>보리코나졸 <small>Voriconazole · 200mg</small></h3><span class="chip">심부 곰팡이 감염</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>첫날 <b class="n">360mg</b> × 하루 <b class="n">2회</b>, 둘째 날부터 <b class="n">240mg</b> × 하루 <b class="n">2회</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사 <b class="n">1시간</b> 전 또는 식후 <b class="n">2시간</b> 공복 (기름진 음식과 먹으면 흡수 <b class="n">22%</b> 이상 감소)</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 반으로 쪼개어 복용 가능</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·임신 가능 여성 절대 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 침습성 아스페르길루스증, 중증 칸디다증 등 생명을 위협하는 심부성 진균(곰팡이) 감염 치료.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 특정 고형암 및 혈액암 세포의 증식·이주 억제, 항암제 내성 유전자(P-gp 등) 차단을 통한 항암 시너지 효과 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 부하 용량(첫날 체중 <b class="n">1kg</b>당 <b class="n">6mg</b>씩 <b class="n">12시간</b>마다) 후, 유지 용량으로 체중 <b class="n">1kg</b>당 <b class="n">4mg</b>씩 <b class="n">12시간</b>마다 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 첫날은 <b class="n">360mg</b>씩 하루 <b class="n">2회</b>(총 <b class="n">720mg</b>), 둘째 날부터는 <b class="n">240mg</b>씩 하루 <b class="n">2회</b>(총 <b class="n">480mg</b>) 복용합니다. (약 <b class="n">1.2정</b>이 정량이므로 보통 임상 상황이나 프로토콜에 따라 <b class="n">1정~1.5정</b>으로 조절합니다.)</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 정제입니다. 알약이 큰 편이며, 반으로 쪼개어 복용할 수 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>지용성이지만 반드시 식전(최소 식사 <b class="n">1시간</b> 전) 또는 식후 <b class="n">2시간</b> 뒤 공복에 복용해야 합니다. 기름진 음식과 함께 먹으면 약물 흡수율(생체이용률)이 <b class="n">22%</b> 이상 대폭 감소하기 때문입니다. (장내 타격이 아닌 전신 흡수를 위해서도 공복이 필수입니다.)</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> FDA 기준 뼈 기형 및 태아 독성 위험이 있어 임산부 및 임신 가능성이 있는 여성은 절대 금기입니다.</p><p><span class="lab ">유아</span> 만 <b class="n">2세</b> 이상 소아의 경우 성인보다 대사가 빨라 체중당 더 높은 용량이 처방되며, 엄격한 의사 감독하에 액제나 정제를 사용합니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 리팜핀, 카르바마제핀, 에르곳 알칼로이드(편두통약) 등과 병용 금기입니다. 간의 분해 효소를 강력히 막으므로 정량 이상의 다른 구충제나 고지혈증 약(스타틴 계열)과 섞이면 독성이 폭발합니다.</p><p><span class="lab ">음식</span> 자몽 (또는 자몽주스)은 보리코나졸의 혈중 농도를 위험한 수준으로 올리므로 절대 피해야 합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>복용 초기 환자의 <b class="n">30%</b>가량에서 일시적인 시각 장애(빛 번짐, 흐려짐)가 나타나므로 복용 후 운전이나 정밀 작업은 피해야 합니다. 간 독성이 매우 강하므로 정기적인 간 수치 검사가 필수적이며, 피부가 빛에 민감해지므로 자외선 차단제를 철저히 발라야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b2" data-part="B" data-q="이트라코나졸 itraconazole 이트라코나졸 곰팡이(진균) 감염 보조 약물">
+<header><span class="no">보조 약물 2</span><h3><span class="em">🍄</span>이트라코나졸 <small>Itraconazole · 200mg</small></h3><span class="chip">곰팡이(진균) 감염</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 200~<b class="n">400mg</b> (1~<b class="n">2정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>기름진 식사 직후 (공복이면 흡수가 거의 안 됨) · 오렌지 주스 같은 산성 음료가 도움</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>⛔ 캡슐을 열지 말고 통째로</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>절대 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 무좀, 어루러기, 질 칸디다증, 아스페르길루스증 등 광범위 진균 감염 치료.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 고형암(전립선암, 폐암, 기저세포암 등)에서 암세포의 성장 신호 전달 경로(Hedgehog 경로) 를 차단하고, 종양 내 신생혈관 형성을 억제하는 항암 보조 기전 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 체중과 상관없이 질환에 따라 하루 <b class="n">100mg~200mg</b>을 <b class="n">1회</b> 또는 <b class="n">2회</b> 나누어 정량(한 알 기준) 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 전신 목적이나 중증 감염 시 하루 <b class="n">200mg~400mg</b> (<b class="n">1정~2정</b>)을 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 캡슐 형태가 많습니다. 캡슐을 열어 가루만 먹으면 흡수율이 크게 떨어지므로 캡슐 통째로 삼켜야 합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>극지용성 약물입니다. 위산이 풍부하고 기름기가 있어야 녹아 흡수되므로 반드시 기름진 식사 직후에 복용해야 전신으로 흡수됩니다. 공복에 먹으면 흡수가 거의 되지 않습니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 태아 독성 위험이 매우 높아 절대 금기입니다.</p><p><span class="lab ">유아</span> 소아에 대한 안전성 데이터가 부족하므로 치료 이득이 위험성을 상회할 때만 극히 제한적으로 사용합니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 제산제, 위산분비억제제(H2블로커, PPI 등)와 함께 먹으면 위산이 중화되어 약이 전혀 흡수되지 않습니다. 고지혈증약(시바스타틴 등), 유로키나제 등과 병용 금기입니다.</p><p><span class="lab ">음식</span> 위산 환경을 돕기 위해 복용 시 오렌지 주스나 콜라 같은 산성 음료와 함께 먹으면 흡수에 도움이 됩니다. 자몽은 금기입니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>심장 근육의 수축력을 떨어뜨릴 수 있어 울혈성 심부전 환자는 피해야 합니다. 간 독성이 있으므로 장기 복용 시 밀크씨슬 같은 간 보호제를 병용하거나 반드시 휴지기 프로토콜을 지켜야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b3" data-part="B" data-q="플루코나졸 fluconazole 플루코나졸 칸디다 등 진균 보조 약물">
+<header><span class="no">보조 약물 3</span><h3><span class="em">🍄</span>플루코나졸 <small>Fluconazole · 150mg</small></h3><span class="chip">칸디다 등 진균</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 50~<b class="n">150mg</b> (약 0.3~<b class="n">1정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사와 상관없이 (공복·식후 모두 가능)</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 씹거나 부수어도 무방</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>단회는 비교적 안전, 장기 복용은 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 질 칸디다증(<b class="n">1회</b> 요법), 구강 칸디다증, 은닉균성 수막염 등 진균 감염 치료.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 특정 암세포의 대사 경로를 교란하고 타 항암제에 대한 감수성을 증진하는 연구, 만성 염증성질환에서 진균성 과증식 억제 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 질 칸디다증은 <b class="n">150mg</b> 단회(1알) 복용하며, 만성·심부성일 경우 첫날 200~<b class="n">400mg</b> 복용 후 하루 100~<b class="n">200mg</b>씩 한 알 기준으로 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 일반적인 전신 유지 용량으로 하루 <b class="n">50mg~150mg</b> (약 <b class="n">0.3정~1정</b>)을 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 캡슐 또는 정제입니다. 씹거나 부수어 먹어도 무방합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>수용성(물에 잘 녹음) 약물입니다. 식사 여부, 위산의 양, 지방식에 영향을 거의 받지 않으므로 식사와 상관없이(공복/식후 모두 가능) 편하게 복용해도 전신에 <b class="n">90%</b> 이상 흡수됩니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 단회(<b class="n">1회</b>) 복용은 비교적 안전한 것으로 알려져 있으나, 고용량 장기 복용 시 태아 기형 우려가 있어 장기 복용은 금기입니다.</p><p><span class="lab ">유아</span> 신장 기능에 맞추어 생후 <b class="n">6개월</b> 이상 영유아에게도 체중당 용량(3~<b class="n">12mg</b>/kg)으로 안전하게 처방되는 편입니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 에리스로마이신(항생제), 시사프라이드(위장관운동제) 등 심장 부정맥을 유발할 수 있는 약물과 병용 금기입니다.</p><p><span class="lab ">음식</span> 다른 항진균제에 비해 음식물 상호작용은 적으나 자몽은 주의하는 것이 좋습니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>대부분 신장으로 원형 배출되므로 물을 충분히 섭취하여 신장 부담을 줄여주는 것이 좋습니다. 다른 항진균제에 비해 간 독성은 덜하지만, 장기 복용 시에는 간 수치를 주기적으로 점검해야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b4" data-part="B" data-q="아지트로마이신 azithromycin 아지트로마이신 세균 감염 보조 약물">
+<header><span class="no">보조 약물 4</span><h3><span class="em">🦠</span>아지트로마이신 <small>Azithromycin · 500mg</small></h3><span class="chip">세균 감염</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">1회</b> 250~<b class="n">500mg</b> (0.5~<b class="n">1정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사와 상관없지만 위장 장애를 줄이려면 식후</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 쪼개어도 성분 변화 없음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>카테고리 B, 필요시 의사 판단하에</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 기관지염, 폐렴, 부비동염, 피부 감염, 요도염 등 세균성 감염 치료.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 강력한 항염증 및 면역 조절 효과를 활용한 만성 부비동염·COPD 치료, 암세포의 미토콘드리아기능을 억제하여 암 줄기세포를 타격하는 항암 프로토콜 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 반감기가 길어 보통 하루 <b class="n">1회</b> <b class="n">500mg</b>씩 <b class="n">3일간</b> 복용하거나(총 <b class="n">1.5g</b>), 첫날 <b class="n">500mg</b> 복용 후 둘째 날부터 <b class="n">250mg</b> 씩 <b class="n">4일간</b> 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 하루 <b class="n">1회</b> <b class="n">250mg~500mg</b> (<b class="n">0.5정~1정</b>)을 한 알 기준으로 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 정제입니다. 알약을 쪼개어 복용해도 성분 변화가 없습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>지용성 경향이 있으나 현재 쓰이는 <b class="n">500mg</b> 정제는 식사가 흡수율에 큰 영향을 주지 않으므로 식사 상관없이 복용 가능합니다. 다만 위장 장애(메스꺼움, 설사)가 흔하므로 이를 줄이기 위해 식후 복용이 권장됩니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 호주/미국 기준 임산부에게 비교적 안전하게 쓸 수 있는 카테고리 B에 속하여, 필 요시 의사 판단하에 사용 가능합니다.</p><p><span class="lab ">유아</span> 소아용 시럽(현탁액)이 따로 나와 있으며, 성인보다 체중당 용량을 정밀하게 계산하여 널리 사용됩니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 심장의 QT 간격을 연장할 수 있는 부정맥 약물이나 항히스타민제(테르페나딘 등)와 병용 시 위험합니다. 디곡신(강심제)의 농도를 올릴 수 있습니다.</p><p><span class="lab ">음식</span> 미네랄의 영향을 크게 받지 않으나, 알루미늄이나 마그네슘이 든 제산제와 동시에 먹으면 흡수 속도가 느려지므로 <b class="n">2시간</b> 간격을 둡니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>장내 유익균을 죽여 설사를 유발하기 쉬우므로, 복용 간격을 <b class="n">2시간</b> 이상 띄우고 고품질 프로바이오틱스(유산균)를 섭취하면 위장 부작용을 크게 줄일 수 있습니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b5" data-part="B" data-q="독시사이클린 doxycycline 독시사이클린 세균 감염·말라리아 예방 보조 약물">
+<header><span class="no">보조 약물 5</span><h3><span class="em">🦠</span>독시사이클린 <small>Doxycycline · 100mg</small></h3><span class="chip">세균 감염·말라리아 예방</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 100~<b class="n">200mg</b> (1~<b class="n">2정</b>) 나누어</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>가벼운 식사 직후 · 유제품·미네랄과는 2~<b class="n">3시간</b> 이상 간격</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>⛔ 절대 쪼개거나 캡슐을 열지 말 것</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부 절대 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 라임병, 쯔쯔가무시병, 여드름, 호흡기 및 비뇨기 세균 감염 치료, 말라리아 예방.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 암세포가 주변 조직을 뚫고 나가는 효소(MMP)를 차단하여 암 전이를 억제하는 연구, 아지트로마이신과 병용하여 암 줄기세포의 에너지 대사를 차단하는 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 보통 첫날 <b class="n">200mg</b>(<b class="n">100mg</b>씩 <b class="n">12시간</b> 간격) 복용 후, 유지 용량으로 하루 <b class="n">100mg~200mg</b>을 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 하루 <b class="n">100mg~200mg</b> (<b class="n">1정~2정</b>)을 나누어 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 정제 또는 캡슐입니다. 제형을 부수거나 캡슐을 열어 먹으면 식도 점막에 심한 자극을 주므로 절대 쪼개거나 열지 말고 그대로 삼켜야 합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>지용성이며 위장 장애가 매우 심한 약입니다. 원칙적으로는 공복 흡수가 좋으나, 위장 자극을 줄이기 위해 가벼운 식사 직후에 복용하는 것이 일반적입니다. (단, 아래 미네랄 음식 주의)</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 태아의 뼈 성장을 억제하고 치아를 영구적으로 황갈색으로 변색시키므로 임산부는 절대 금기입니다.</p><p><span class="lab ">유아</span> 만 <b class="n">8세</b> 미만의 소아에게도 동일한 치아 변색 및 뼈 성장 저해 부작용이 있어 원칙적 금기입니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물/음식 공통</span> 칼슘, 마그네슘, 철분, 알루미늄이 들어간 모든 것 (우유, 치즈, 요거트 등 유제품, 미네랄 영양제, 제산제) 과 섞이면 장내에서 돌처럼 뭉쳐 흡수가 전혀 안 됩니다. 반드시 이들과는 최소 2~<b class="n">3시간</b> 이상 철저한 시간 간격을 두고 독시사이클린을 단독 복용해야 합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>식도궤양 예방이 최우선입니다. 약이 식도에 달라붙으면 구멍이 날 수 있으므로, 물 한 컵 가득(<b class="n">200ml</b> 이상)과 함께 복용하고, 복용 후 최소 <b class="n">30분~1시간</b> 동안은 절대 눕지 말고 바른 자세를 유지해야 합니다. 피부 광과민증이 있으므로 햇빛 노출을 피해야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b6" data-part="B" data-q="타미플루 oseltamivir 타미플루 독감 (a형·b형) 보조 약물">
+<header><span class="no">보조 약물 6</span><h3><span class="em">🤧</span>타미플루 <small>Oseltamivir · 75mg</small></h3><span class="chip">독감 (A형·B형)</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">75mg</b> (<b class="n">1정</b>)씩 아침·저녁 하루 <b class="n">2회</b>, <b class="n">5일간</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사 직후 또는 간식과 함께 (공복이면 메스꺼움·구토)</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 삼키기 어려우면 캡슐을 열어 섞어 먹기 가능</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>의사 처방하에 복용 가능</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 인플루엔자 A형 및 B형 독감 바이러스의 증식 및 확산 억제.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 일부 암세포 표면의 시알산 분해 효소(Neu1)를 억제하여 종양의 성장 및 전이를 막고 항암제 내성을 극복하려는 종양학적 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 성인 기준 체중과 상관없이 <b class="n">75mg</b>씩 하루 <b class="n">2회</b>, 총 <b class="n">5일간</b> 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> <b class="n">75mg</b>(<b class="n">1정</b>)씩 아침/저녁으로 하루 <b class="n">2회</b> (총 <b class="n">150mg</b>) 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 캡슐입니다. 삼키기 어려운 경우 캡슐을 열어 물이나 단 시럽에 섞어 먹을 수 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>수용성에 가까운 프로드러그 형태로, 공복에 먹으면 메스꺼움과 구토 유발률이 매우 높습니다. 식사 상태가 약효 흡수를 방해하지 않으므로 위장 보호를 위해 반드시 식사 직후 또는 간식과 함께 복용해야 합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 독감 감염 자체가 임산부에게 더 위험하므로 치료 이득이 크다고 판단되어 의사 처방하에 임산부도 복용 가능합니다.</p><p><span class="lab ">유아</span> 생후 2주 이상 신생아부터 체중별로 용량을 정밀하게 조절한 현탁액(시럽) 형태로 안전하게 사용됩니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p>간의 CYP 효소계를 쓰지 않아 다른 구충제, 항생제, 항진균제 및 일반 음식물과의 화학적 충돌이나 위험한 상호작용이 거의 없는 매우 안전한 축에 속합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>소아·청소년에게서 간혹 환각, 섬망 등의 이상 행동이 보고되므로 복용 초기 이틀 동안은 보호자의 면밀한 관찰이 필요합니다. 또한 중간에 증상이 좋아지더라도 바이러스 내성을 막기 위해 <b class="n">5일</b>치 분량을 임의 중단 없이 끝까지 복용하는 규칙을지켜야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b7" data-part="B" data-q="피라세탐 piracetam 피라세탐 인지 기능 개선 보조 약물">
+<header><span class="no">보조 약물 7</span><h3><span class="em">🧠</span>피라세탐 <small>Piracetam · 800mg</small></h3><span class="chip">인지 기능 개선</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">2,400mg</b> (총 <b class="n">3정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사와 상관없음 · 잠을 방해할 수 있어 아침·낮 복용</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 부수거나 쪼개어 물에 타도 무방</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·수유부 원칙적 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 뇌혈관 질환 후유증으로 인한 인지 기능 저하, 기억력 감퇴, 집중력 장애 개선 및 피질성 마이오클로누스(근간대성 경련) 치료.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 신경 세포막 유동성을 개선하여 알츠하이머병, 난독증, 다운증후군 환자의 인지 기능 보조 및허혈성 뇌졸중 후 신경 보호 시너지 효과 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 질환에 따라 성인 하루 <b class="n">2.4g ~ 4.8g</b>을 2~<b class="n">3회</b> 나누어 한 알 기준으로 복용합니다. (경련 치료 시에는 초기 고용량 필요)</p><p><span class="lab ">60kg 성인 하루 용량</span> 일반적인 인지 기능 개선 목적 시 하루 <b class="n">2,400mg</b> (아침/점녁 또는 아침/점심/저녁 나누어 총 <b class="n">3정</b>)을복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 정제입니다. 수용성 가루라 삼키기 어려우면 부수거나 쪼개어 물에 타 먹어도 무방합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>수용성(물에 매우 잘 녹음) 약물입니다. 식사 여부나 지방 성분에 영항을 받지 않으므로 식사와 상관없이(공복/식후 모두 가능) 복용해도 체내에 거의 <b class="n">100%</b> 흡수됩니다. 다만, 뇌를 각성시키는 효과가 있어 잠을 방해할 수 있으므로 늦은 저녁보다는 아침과 낮 복용이 권장됩니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 태반을 통과하므로 임산부 및 수유부는 원칙적 금기입니다.</p><p><span class="lab ">유아</span> 난독증 치료 등의 목적으로 만 <b class="n">8세</b> 이상 소아에게는 의사 감독하에 처방되나, 영유아에게는 안전성이 확립되지 않았습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 혈액을 묽게 만드는 항응고제(와파린 등)나 갑상선 호르몬제(치록신 등)와 병용 시 출혈 위험이나 흥분, 불면 등의 부작용이 커질 수 있습니다.</p><p><span class="lab ">음식</span> 특별히 금기되는 음식은 없으나 중추신경 자극을 줄이기 위해 과도한 카페인 섭취는 피하는 것이 좋습니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>간 대사를 거치지 않고 <b class="n">100%</b> 신장으로 배출되므로, 평소 충분을 물을 섭취해 주는 것이 신장 부담을 줄이는 길입니다. 복용 후 불안, 불면, 흥분 증상이 나타나면 복용 타이밍을 오전으로 앞당겨야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b8" data-part="B" data-q="저용량 날트렉손 low-dose naltrexone, ldn 저용량 날트렉손 면역 조절 (ldn) 보조 약물">
+<header><span class="no">보조 약물 8</span><h3><span class="em">🌙</span>저용량 날트렉손 <small>Low-Dose Naltrexone, LDN · 4.5mg</small></h3><span class="chip">면역 조절 (LDN)</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd><b class="n">1.5mg</b> 또는 <b class="n">3mg</b>으로 시작해 하루 <b class="n">1회</b> <b class="n">4.5mg</b> (<b class="n">1정</b>) 유지</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>취침 전 · 악몽·불면이 있으면 아침으로</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>📦 약국 맞춤 조제(컴파운딩) 캡슐·정제가 많음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>극히 제한적으로만 고려</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 고용량(<b class="n">50mg</b> 이상)일 때 알코올 의존증 및 마약(오피오이드) 중독 치료.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> <b class="n">4.5mg</b> 이하의 저용량(LDN)일 때, 체내 엔도르핀 생성을 촉진(리바운드 효과)하고 미세아교세포의 과활성화를 막아 섬유근통, 만성 피로 증후군, 자가면역 질환(크론병, 다발성 경화증 등)의 통증 및 면역 조절 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 체중과 상관없이 한 알 기준으로 처방되나, 부작용을 줄이기 위해 보통 <b class="n">1.5mg</b> 또는 <b class="n">3mg</b>부터 시작해 점진적으로 증량합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 표적 유지 용량은 하루 <b class="n">1회</b> <b class="n">4.5mg</b> (<b class="n">1정</b>)입니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반적으로 국내외에서 LDN 목적을 위해 약국에서 맞춤 조제(컴파운딩)하는 일반 방출형 캡슐 또는 정제 형태가 많습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>물과 알코올에 잘 녹는 성질을 지니고 있습니다. 엔도르핀 수용체 차단 및 리바운드 효과를 극대화하기 위해 보통 취침 전 (식사 상관없이 공복 또는 가벼운 상태) 복용하는 것이 표준적입니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 임산부에 대한 대규모 임상 데이터가 부족하므로 치료 이득이 위험을 상회할 때만 극히 제한적으로 고려됩니다.</p><p><span class="lab ">유아</span> 소아 자폐증이나 면역 질환에 제한적인 연구가 있으나 일반적인 사용은 권장되지 않으며 엄격한 전문가 감독이 필요합니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 마약성 진통제(트라마돌, 코데인, 옥시코돈 등) 및 마약 성분이 포함된 기침약(한방 진통제 등)과 함께 먹으면 진통 효과를 완전히 차단하거나 급성 금단 증상을 유발하므로 절대 병용 금기입니다.</p><p><span class="lab ">음식</span> 알코올 의존증 치료제 기전이 있으므로 술(알코올)과의 병용은 피해야 합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>초기에 악몽, 생생한 꿈(Vivid dreams), 불면증이 나타날 수 있습니다. 이 부작용을 줄이려면 복용 시간을 취침 전에서 아침 복용으로 변경하는 것이 가장 효과적입니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b9" data-part="B" data-q="쎄레브렉스 celecoxib 쎄레브렉스 관절염 소염진통 보조 약물">
+<header><span class="no">보조 약물 9</span><h3><span class="em">🦴</span>쎄레브렉스 <small>Celecoxib · 200mg</small></h3><span class="chip">관절염 소염진통</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">200mg</b> (<b class="n">1정</b>) <b class="n">1회</b>, 또는 <b class="n">100mg</b>씩 <b class="n">2회</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사와 상관없지만 식후 즉시가 안전 · 고지방식이면 흡수↑</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 캡슐을 열어 사과소스 등에 섞어 먹기 가능</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임신 후기·수유부 절대 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 골관절염, 류마티스 관절염, 강직성 척추염의 소염 진통 및 수술 후 급성 통증 완화.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 암세포의 증식과 신생혈관 형성에 관여하는 COX-2 효소를 차단하여 가족성 선종성 용종증(FAP)의 용종 감소 및 다양한 고형암의 항암 보조·병용 요법 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 질환에 따라 하루 <b class="n">200mg ~ 400mg</b>을 <b class="n">1회</b> 또는 <b class="n">2회</b> 나누어 한 알 기준으로 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 일반적인 염증·통증 조절 시 하루 <b class="n">200mg</b> (<b class="n">1정</b>) 단회 또는 <b class="n">100mg</b>씩 <b class="n">2회</b> 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 캡슐입니다. 캡슐을 삼키기 어려운 경우 캡슐을 열어 사과소스 등 부드러운 음식에 가루를 섞어 바로 삼킬 수 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>지용성 약물입니다. 식사 여부와 상관없이 복용할 수 있으나, 고지방식과 함께 복용하면 흡수율이 높아지는 특성이 있습니다. 위장 장애가 다른 NSAID에 비해 적은 편이지만, 여전히 위 점막 자극 가능성이 있으므로 식후 즉시 복용하는 것이 안전합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 임신 후기(장기 복용 시 태아의 동맥관 조기 폐쇄 위험) 및 수유부는 절대 금기입니다.</p><p><span class="lab ">유아</span> 만 <b class="n">2세</b> 이상의 소아기 류마티스 관절염에는 체중별 용량으로 제한적 사용이 가능하나, 일반 영유아는 금기입니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 다른 소염진통제(아스피린, 이부프로펜 등)와 중복 복용 시 위장관 출혈 위험이 급증합니다. 혈압약(ACE 억제제 등) 의 효과를 떨어뜨릴 수 있으며, 리튬(신경과 약)의 농도를 위험하게 올릴 수 있습니다.</p><p><span class="lab ">음식</span> 위장관 출혈 리스크를 높이는 술(알코올)은 절대 피해야 합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>심혈관계 위험성(혈전, 심근경색)과 신장 부담이 있을 수 있으므로, 복용 중 충분한 수분을 섭취하고 심장 질환이나 고혈압이 있다면 혈압과 몸의 붓기(부종)를 정기적으로 체크해야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b10" data-part="B" data-q="탈리도마이드 thalidomide 탈리도마이드 다발성 골수종 보조 약물">
+<header><span class="no">보조 약물 10</span><h3><span class="em">🩸</span>탈리도마이드 <small>Thalidomide · 100mg</small></h3><span class="chip">다발성 골수종</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">1회</b> 100~<b class="n">200mg</b> (1~<b class="n">2정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>취침 전, 식후 최소 1~<b class="n">2시간</b> 이상 지나서</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>⛔ 절대 캡슐을 열거나 부수지 말 것</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·가임기 여성 절대 금기, 남성은 파트너 피임 필수</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 1950년대 임산부 입덧 치료제로 개발되었으나 심각한 해표지증(사지 기형) 유발로 퇴출됨.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 강력한 신생혈관 생성 억제 및 면역 조절(TNF-alpha 억제) 기전이 재발견되어, 현대 의학에서는 다발성 골수종(혈액암) 환자의 필수 표준 치료제 및 한센병성 결절성 홍반 치료제로 대전환.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 질환 및 병용하는 항암 프로토콜에 따라 하루 <b class="n">100mg ~ 400mg</b>을 한 알 기준으로 복용합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 일반적인 다발성 골수종 병용 요법 시 하루 <b class="n">1회</b> <b class="n">100mg~200mg</b> (<b class="n">1정~2정</b>)을 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 캡슐입니다. 가루가 피부에 닿거나 흡입되면 최기형성 위험이 있으므로 절대 캡슐을 열거나 부수지 말고 통째로 삼켜야 합니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>물에는 잘 녹지 않는 지용성 성향을 띱니다. 심한 졸음과 어지러움을 유발하는 특성이 있어 전신 흡수 및 부작용 관리를 위해 반드시 취침 전(식후 최소 1~<b class="n">2시간</b> 이상 지난 상태)에 물과 함께 복용합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 단 <b class="n">1회</b> 복용만으로도 태아의 사지 결손 등 치명적인 기형을 유발하므로 임산부 및 가임기 여성은 절대 엄격 금기입니다. 복용하는 남성 환자의 정액을 통해서도 전달될 수 있으므로 파트너의 피임도 필수입니다.</p><p><span class="lab ">유아</span> 소아에 대한 안전성과 유효성이 확립되어 있지 않아 원칙적으로 사용하지 않습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 졸음을 유발하는 수면제, 항히스타민제, 알코올 성분과 병용 시 중추신경 억제 작용이 극대화되어 위험합니다. 또한 혈전 위험을 높이므로 에리스로포이에틴(조혈제) 등과 병용 시 각별한 주의가 필요합니다.</p><p><span class="lab ">음식</span> 복용 전후로 술(알코올)을 마시면 어지러움과 진정 작용이 치명적일 수 있으므로 금주해야 합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>말초신경병증(손발 저림, 감각 이상)과 심부정맥 혈전증이 대표적인 중증 부작용입니다. 손발이 저리기 시작하면 즉시 용량 조절을 논의해야 하며, 혈전 예방을 위해 의사 처방하에 아스피린 같은 항혈전제를 병용하는 경우가 많습니다. 또한, 다음 날 오전까지 졸음이 이어질 수 있으므로 운전이나 기계 조작을 피해야 합니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b11" data-part="B" data-q="nac n-아세틸시스테인, n-acetylcysteine nac 가래 배출·해독 보조 약물">
+<header><span class="no">보조 약물 11</span><h3><span class="em">🫧</span>NAC <small>N-아세틸시스테인, N-Acetylcysteine · 600mg</small></h3><span class="chip">가래 배출·해독</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">600mg</b> (<b class="n">1정</b>), 또는 아침·저녁 <b class="n">1정</b>씩 총 <b class="n">1,200mg</b></dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식전 공복이나 식간 · 속 쓰리면 식후 · 물 1컵 이상</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>📦 공기에 산화되니 먹기 직전에 개봉</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>카테고리 B, 임의 장기 복용은 권장 안 함</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 만성 기관지염이나 점액 비후증의 객담(가래) 배출을 돕는 점액용해제, 그리고 아세트아미노펜(타이레놀) 과량 복용 시 간 독성을 해독하는 해독제.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 체내 강력한 항산화 물질인 &#x27;글루타치온&#x27;의 전구체로서 세포 내 산화 스트레스 감소, 만성 염증 억제, 뇌세포 보호 및 신경 전달 물질 조절(정신과적 질환 및 중독 제어), 세균의 바이오필름(보호막)을 뚫고 들어가 파괴하는 시너지 효과 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 가래 배출 목적 시 성인 하루 <b class="n">400mg~600mg</b>을 2~<b class="n">3회</b> 나누어 한 알 기준으로 복용합니다. (항산화 및 바이오필름 파괴 목적의 연구에서는 하루 <b class="n">1,200mg~1,800mg</b>의 고용량이 쓰이기도 합니다.)</p><p><span class="lab ">60kg 성인 하루 용량</span> 일반적인 점액 용해 및 일반적 목적 시 하루 <b class="n">600mg</b> (<b class="n">1정</b>) 또는 아침/저녁 <b class="n">1정</b>씩 총 <b class="n">2정</b>(<b class="n">1200mg</b>) 을 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>국내외 대부분의 <b class="n">600mg</b> 제품은 일반 방출형 정제, 캡슐 또는 물에 녹여 마시는 발포정 형태입니다. 공기(산소)에 노출되면 쉽게 산화되므로 포장을 미리 까두지 말고 복용 직전에 개봉해야 하며, 특유의 황(달걀 썩은 듯한) 냄새가 날 수 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>수용성(물에 잘 녹음) 물질입니다. 식사 여부가 흡수율에 큰 영향을 주지 않으므로 전신 흡수를 위해서는 식전 공복이나 식간에 복용하는 것이 가장 효율적입니다. 다만 위산 분비를 자극하여 속 쓰림을 유발할 수 있으므로 위가 약하다면 식후에복용하는 것이 좋습니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 아세트아미노펜 해독제로 임산부에게도 사용될 만큼 비교적 안전성이 높은 편(카테고리 B)이나, 영양제 목적으로 임의 장기 복용은 권장되지 않습니다.</p><p><span class="lab ">유아</span> 소아용 시럽이나 캡슐이 따로 존재하며, 급성 기관지염 등에 체중과 연령에 맞추어 임상에서 안전하게 다빈도로 처방 됩니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 니트로글리세린(협심증 약)과 병용 시 혈관 확장 작용이 과도해져 심한 두통과 저혈압을 유발할 수 있습니다. 활성탄(숯가루)과 함께 먹으면 NAC가 흡착되어 효과가 사라집니다. 기침을 억제하는 진해제와 함께 먹으면 가래는 녹는데 기침이 안 나와 기관지가 막힐 수 있으므로 병용을 피합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>가장 흔한 부작용은 메스꺼움, 구토, 속 쓰림 같은 위장 장애입니다. 이를 줄이기 위해 충분한 양의 물(최소 1컵 이상)과 함께 복용해야 합니다. 아연이나 구리 같은 일부 미네랄의 배출을 촉진할 수 있으므로, 장기 복용 시 균형 잡힌 미네랄 섭취에 신경 쓰는 것이 좋습니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b12" data-part="B" data-q="레보플록사신 levofloxacin 레보플록사신 광범위 세균 감염 보조 약물">
+<header><span class="no">보조 약물 12</span><h3><span class="em">🦠</span>레보플록사신 <small>Levofloxacin · 500mg</small></h3><span class="chip">광범위 세균 감염</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">1회</b> <b class="n">500mg</b> (<b class="n">1정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식사와 상관없음 · 칼슘·마그네슘·철분·알루미늄·아연 제품과 간격이 가장 중요</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>✅ 쪼개어도 흡수에 문제없음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>임산부·수유부 절대 금기</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 호흡기 감염(폐렴, 만성기관지염 급성 악화), 비뇨기계 감염(부고환염, 전립선염), 피부 및 연조직 감염 치료에쓰이는 광범위 플루오로퀴놀론계 항생제.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 세균의 DNA 복제 효소를 차단하는 기전을 바탕으로 다제내성 결핵(MDR-TB)의 2차 치료제 활용 연구, 특정 암세포 계열에서 토포이소머라제 효소를 교란해 암세포 사멸을 유도하는 항암 병용 가능성 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 성인 기준 체중과 무관하게 질환의 중증도에 따라 하루 <b class="n">250mg~750mg</b>을 <b class="n">1회</b> 한 알 기준으로 복용합니다. 신장 기능(크레아티닌 청소율)이 떨어진 환자는 정밀한 용량 감소가 필요합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 가장 표준적인 성인 용량은 하루 <b class="n">1회</b> <b class="n">500mg</b> (<b class="n">1정</b>)입니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>일반 방출형 정제입니다. 반감기가 길어 하루 한 번만 먹어도 효과가 유지되며, 정제를 쪼개어 복용해도 성분 흡수에는 문제가 없습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>수용성과 지용성의 중간적 성질을 가지며 전신 흡수율이 <b class="n">99%</b>에 달합니다. 식사가 약효 흡수 자체를 막지는 않으므로 식사 상관없이 복용 가능합니다. 단, 위장 자극이 있을 수 있어 평소에는 식후 복용이 무난하지만, 아래 설명할 미네랄 성분과 의 충돌을 피하는 타이밍이 가장 중요합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 동물실험에서 태아의 미성숙한 관절 연골 손상이 보고되어 임산부 및 수유부는 절대 금기입니다.</p><p><span class="lab ">유아</span> 소아의 연골 발육 부전 및 관절 병증 유발 리스크가 있어, 탄저균 노출 등 생명이 위급한 특수한 대안이 없는 상황을제외하고는 소아·청소년에게 원칙적 금기입니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물/음식 공통</span> 독시사이클린과 마찬가지로 칼슘, 마그네슘, 철분, 알루미늄, 아연이 함유된 모든 제제 (우유, 요거트 등 유제품, 미네랄 영양제, 제산제, 종합비타민)와 만나면 장내에서 킬레이트(결합물)를 형성해 약이 몸 안으로 한 방울도 흡수되지 못합니다. 반드시 이들과는 최소 <b class="n">2시간</b> 전 또는 <b class="n">6시간</b> 후의 간격을 두어야 합니다. 또한 비스테로이드성 소염진통제(NSAIDs)와 병용 시 중추신경계 자극으로 인한 경련 위험이 증가합니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>아킬레스건염 및 건파열의 치명적인 위험이 있습니다. 복용 중 발목이나 관절 부위에 통증이나 부종이 생기면 즉시 복용을중단하고 운동을 멈추어야 합니다. 또한 피부가 빛에 타들어 가는 듯한 광과민증이 생기므로 복용 중에는 자외선 차단과긴 소매 옷 착용이 필수적이며, 장내 유익균 파괴로 인한 설사를 막기 위해 시차를 두고 프로바이오틱스를 복용하는 것이 좋습니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b13" data-part="B" data-q="멜라토닌 melatonin 멜라토닌 수면 호르몬 보조 약물">
+<header><span class="no">보조 약물 13</span><h3><span class="em">😴</span>멜라토닌 <small>Melatonin</small></h3><span class="chip">수면 호르몬</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 <b class="n">1회</b> 2~<b class="n">5mg</b> (<b class="n">1정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>식후 <b class="n">2시간</b> 이상 지난 공복에, 취침 <b class="n">30분~2시간</b> 전</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>🔀 서방형은 통째로, 속방형은 쪼개기 가능</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>복용을 권장하지 않음</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 수면-각성 주기 조절, 불면증 완화, 시차 적응(교대 근무 및 해외여행)을 위한 호르몬 보충제.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 솔방울샘에서 분비되는 강력한 천연 항산화제로서 미토콘드리아 보호, 세포 자가포식(Autophagy) 조절, 면역 세포 활성화 및 종양 세포의 당대사(와버그 효과)를 억제하여 암세포 성장을 방해하는 항암 미세환경 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 체중과 관계없이 수면 목적으로는 하루 <b class="n">1mg~5mg</b>을 한 알 기준으로 복용합니다. (PubMed의 항암 및 고차원항산화 프로토콜 연구에서는 <b class="n">20mg~100mg</b> 이상의 초고용량이 별도로 연구되기도 합니다.)</p><p><span class="lab ">60kg 성인 하루 용량</span> 수면 및 일반적인 생체 리듬 조절 목적 시 하루 <b class="n">1회</b> <b class="n">2mg~5mg</b> (<b class="n">1정</b>)을 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p><span class="lab ">서방형(지속방출형, 예</span> 서카딘 정 등)과 일반 속방형 제품으로 나뉩니다.</p><p><span class="lab ">서방형</span> 잠을 유지하지 못하고 새벽에 자주 깨는 경우에 쓰이며, 몸 안에서 밤새 천천히 방출되어야 하므로 절대 쪼개거나 씹거나 부수면 안 되고 통째로 삼켜야 합니다.</p><p><span class="lab ">속방형(일반 영유아/해외 직구제 등)</span> 잠드는 것 자체가 어려운 입면 장애에 쓰이며, 필요에 따라 쪼개어 먹을 수 있습니다.</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>지용성 성향을 가집니다. 식사 직후나 기름진 음식과 함께 먹으면 혈중 농도가 급격히 상승하거나 오히려 흡수 흐름이 교란될 수 있습니다. 생체 시계 유도 및 안정적인 흡수를 위해 식후 최소 <b class="n">2시간</b> 이상 지난 공복 상태에서, 취침 <b class="n">30분~2시간</b> 전에 복용하는 것이 가장 표준적입니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 임산부 및 수유부에 대한 호르몬 안전성 데이터가 부족하므로 복용을 권장하지 않습니다.</p><p><span class="lab ">유아</span> 소아의 ADHD, 자폐 스펙트럼 등으로 인한 수면 장애에 임상적으로 소량 처방되는 경우가 있으나, 정상 소아에게 영양제 개념으로 임의 복용 시 자체 호르몬 체계나 성장에 영향을 줄 수 있으므로 반드시 의사의 지도가 필요합니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 플루복사민(우울증 약)은 멜라토닌의 대사를 강력히 막아 혈중 농도를 수십 배 올리므로 병용 금기입니다. 수면제, 진정제, 알코올 등 중추신경을 억제하는 물질과 섞이면 다음 날까지 극심한 무기력증과 졸음을 유발합니다. 혈액 응고를 방해할 수 있어 항응고제와 병용 시 주의해야 합니다.</p><p><span class="lab ">음식</span> 카페인은 멜라토닌의 작용을 정반대로 방해하므로 저녁 시간 이후 카페인 섭취는 절대 금물입니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>다음 날 오전까지 두통, 어지러움, 과도한 졸음이 남을 수 있습니다. 이 경우 용량을 낮추거나 복용 시간을 취침 훨씬 전으로 앞당겨야 합니다. 호르몬 수용체의 하향 조절(내성)을 막기 위해 장기 복용 시 전문가와 상의하여 일정한 휴지기 프로토콜을 고려하는 것이 좋습니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article><article class="dc" id="b14" data-part="B" data-q="메트포르민 metformin 메트포르민 제2형 당뇨 보조 약물">
+<header><span class="no">보조 약물 14</span><h3><span class="em">🍬</span>메트포르민 <small>Metformin · 500mg</small></h3><span class="chip">제2형 당뇨</span></header>
+<dl class="qf">
+<div><dt>⚖️ 60kg 하루 용량</dt><dd>하루 500~<b class="n">1,000mg</b> (1~<b class="n">2정</b>)</dd></div>
+<div><dt>🍽️ 언제 먹나</dt><dd>하루 중 가장 무거운 식사(주로 저녁) 직후나 도중</dd></div>
+<div><dt>✂️ 쪼개도 되나</dt><dd>🔀 서방정(XR·GR)은 통째로, 속방정은 쪼갤 수 있음</dd></div>
+<div><dt>🤰 임신·수유</dt><dd>의사의 엄격한 판단 필요</dd></div>
+</dl>
+<details><summary>📖 원문 7개 항목 모두 보기</summary><div class="full"><section><h4><span>🎯</span>원래 용도 · 용도변경 용도</h4><p><span class="lab o">원래 용도</span> 간에서 포도당이 과도하게 만들어지는 것을 막고 인슐린 감수성을 높여 혈당을 낮추는 제2형 당뇨병의 1차 표준 치료제.</p><p><span class="lab r">용도변경 (PubMed 기준)</span> 세포 에너지 센서인 AMPK 효소를 활성화하여 미토콘드리아 효율 증가, 노화 세포 제거 및 수명 연장(Anti-aging) 연구, 다낭성 난소 증후군(PCOS)의 배란 유도, 암세포의 당 흡수를 차단하여 에너지를 고갈시키는 항암 대사 치료 연구.</p></section><section><h4><span>⚖️</span>체중별? 한 알? 60kg 하루 용량</h4><p><span class="lab o">원래 지침</span> 체중과 무관하게 하루 <b class="n">500mg</b>으로 시작하여 위장 부작용 적응도를 보며 하루 최대 <b class="n">2,000mg~2,550mg</b>까지한 알 기준으로 증량합니다.</p><p><span class="lab ">60kg 성인 하루 용량</span> 초기 진입 및 대사 관리 목적 시 하루 <b class="n">500mg~1,000mg</b> (<b class="n">1정~2정</b>)을 복용합니다.</p></section><section><h4><span>💊</span>서방형 여부 · 먹는 법</h4><p>서방형(XR, 정량방출형) 제품이 매우 흔합니다. 제품명 뒤에 &#x27;서방정&#x27; 혹은 &#x27;XR&#x27;, &#x27;GR&#x27; 등이 붙어 있다면 약물이 하루 종일장에서 천천히 녹아 나와야 하므로 절대 쪼개거나 가루 내거나 씹어 먹으면 안 되며 반드시 원형 그대로 삼켜야 합니다. (속방정의 경우 쪼갤 수 있으나 위장 장애가 훨씬 심합니다.)</p></section><section><h4><span>🍽️</span>지용성 · 식사 타이밍</h4><p>수용성 물질이지만 장관 수송체를 통해 흡수됩니다. 공복에 복용하면 메스꺼움, 설사, 복통, 가스 참 등 위장관 부작용이 유발될 확률이 거의 <b class="n">100%</b>에 달합니다. 따라서 약효 유전 및 위장 보호를 위해 반드시 하루 중 가장 무거운 식사(주로 저녁 식사) 직후 또는 식사 도중에 복용해야 합니다.</p></section><section><h4><span>🤰</span>임산부 · 유아 주의</h4><p><span class="lab ">임산부</span> 과거에는 인슐린만 사용했으나 최근 다낭성 난소 증후군 임산부 등에게 필요시 처방되기도 합니다. 다만 태반을 통과하므로 의사의 엄격한 판단이 필요합니다.</p><p><span class="lab ">유아</span> 만 <b class="n">10세</b> 이상의 소아 당뇨 환자에게는 사용이 허가되어 있으나, 그 미만의 영유아에게는 안전성이 확립되지 않았습니다.</p></section><section><h4><span>🚫</span>함께 먹으면 위험한 약 · 음식</h4><p><span class="lab ">약물</span> 신장 배출 통로를 공유하는 돌루테그라비르(항바이러스제)나 시메티딘(위장약)과 함께 먹으면 메트포르민 농도가 올라가 위험할 수 있습니다. CT 촬영 시 사용하는 요오드성 조영제와 만나면 신장 기능이 급격히 망가지면서 메트포르민이몸에 쌓여 치명적인 부작용을 유발하므로, 조영제 검사 전후 <b class="n">48시간</b> 동안은 메트포르민 복용을 반드시 중단해야 합니다.</p><p><span class="lab ">음식</span> 술(알코올)은 아래 설명할 유산산증 위험을 폭발적으로 증가시키므로 복용 중 과음은 절대 금기입니다.</p></section><section><h4><span>🛡️</span>부작용 줄이는 법</h4><p>가장 치명적이지만 드문 부작용은 몸이 극도로 산성화되는 &#x27;유산산증(Lactic Acidosis)&#x27;입니다. 신장 기능이 정상일 때는 안전하므로 정기적인 신장 수치(eGFR) 확인이 필수입니다. 또한, 장기 복용 시 장내 흡수 메커니즘 방해로 인해 비타민B12 결핍증이 발생하여 빈혈이나 신경통이 생기기 쉬우므로, 메트포르민을 장기 복용할 때는 고함량 비타민 B12(메코발라민 등)를 반드시 함께 보충해 주는 것이 부작용을 최소화하는 핵심 방법입니다.</p></section></div></details><p class="src"><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🔗 원문 카페 글에서 보기 ↗</a></p>
+</article></div>
+<p class="empty" id="none">찾는 약이 없어요. 다른 이름으로 찾아보세요.</p>
+</div>
+</section>
+
+<section class="band memo" id="memo">
+<div class="wrap">
+<h2><span class="e">📝</span>원문 메모</h2>
+<p class="lead">옮기면서 원문 그대로 두었지만, 읽을 때 알아 두면 좋은 부분이에요.</p>
+<ol>
+<li><a href="#a4">펜벤다졸</a>: 같은 항목 안에 ‘성인 기준 하루 250mg~500mg’과 ‘비공식 프로토콜 기준 하루 222mg ~ 500mg’이 함께 적혀 있어요.</li>
+<li><a href="#a8">트리클라벤다졸</a>: 원문은 60kg 기준 600mg을 250mg 알약 2.5정으로 적었어요. 250mg × 2.5정은 625mg이에요.</li>
+<li><a href="#benz">벤즈이미다졸 공통 정리</a>: “위 나열한 구충제 중 간흡수가 가장 낮으면서 간 독성이 가장 높은 약물입니다.”라는 문장에 약 이름이 빠져 있어요.</li>
+<li><a href="#b7">피라세탐</a>: “아침/점녁 또는 아침/점심/저녁 나누어 총 3정”으로 적혀 있어요 (‘점녁’은 원문 표기).</li>
+<li>보조 약물 글 맨 앞의 목록 순서(2번 아지트로마이신, 4번 이트라코나졸)와 본문 순서(2번 이트라코나졸, 4번 아지트로마이신)가 달라요. 이 페이지는 본문 순서를 따랐어요.</li>
+<li>원문의 사진과 댓글은 옮기지 않았어요. 사진 설명 문장만 카드에 남겼어요. 원문 글과 설금홍 님 블로그 글은 <a href="#sources">📚 출처</a>에서 열 수 있어요.</li>
+</ol>
+</div>
+</section>
+
+<section class="band alt" id="sources">
+<div class="wrap">
+<h2><span class="e">📚</span>출처: 원문 글 바로가기</h2>
+<p class="lead">사진, 댓글과 함께 원문을 보고 싶으면 아래를 눌러 주세요. 새 탭으로 열려요. 카페 글은 회원만 볼 수 있을 수 있어요.</p>
+<ul class="srcs">
+<li><a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">🪱 구충제 용법 용량 먹는 법 (이버맥틴, 알벤다졸, 펜벤다졸, 니타조사나이드, 프라지콴텔 등) ↗</a><small>하늘의별 님 · 히포크라테스의 친구들 카페 · 2026.07.05. · cafe.naver.com/friendsofhippocrates/20703</small></li>
+<li><a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">🧪 구충제 외 항암, 항균 보조 약물 복용법, 용량, 부작용 정리 (이트라코나졸, 날트렉손, NAC, 멜라토닌 등) ↗</a><small>하늘의별 님 · 히포크라테스의 친구들 카페 · 2026.07.05. · cafe.naver.com/friendsofhippocrates/20704</small></li>
+<li><a href="https://blog.naver.com/grsanga/223911521595" target="_blank" rel="noopener noreferrer">🎗️ 설금홍 님 블로그 글 (니클로사마이드) ↗</a><small>원문 1편의 니클로사마이드 항목에서 추천한 글 · blog.naver.com/grsanga/223911521595</small></li>
+</ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>✍️ 원문 정리: <b>하늘의별</b> 님 · 히포크라테스의 친구들 카페 자유게시판 (2026.07.05.) 두 편<br>① <a href="https://cafe.naver.com/friendsofhippocrates/20703" target="_blank" rel="noopener noreferrer">구충제 용법 용량 먹는 법 (이버맥틴, 알벤다졸, 펜벤다졸, 니타조사나이드, 프라지콴텔 등)</a><br>② <a href="https://cafe.naver.com/friendsofhippocrates/20704" target="_blank" rel="noopener noreferrer">구충제 외 항암, 항균 보조 약물 복용법, 용량, 부작용 정리 (이트라코나졸, 날트렉손, NAC, 멜라토닌 등)</a></p>
+<p>⚠️ 회원 개인의 정리이며 치료 권고가 아니에요. 복용 전 반드시 의사·약사와 상의하세요.</p>
+</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const btns=[...document.querySelectorAll('.tools button')],q=document.getElementById('q'),none=document.getElementById('none');
+let part='';
+function apply(){
+  const t=q.value.trim().toLowerCase();let shown=0;
+  document.querySelectorAll('.dc').forEach(c=>{const ok=(!part||c.dataset.part===part)&&(!t||c.dataset.q.includes(t));c.hidden=!ok;if(ok)shown++;});
+  ['A','B'].forEach(p=>{const any=[...document.querySelectorAll('.dc[data-part="'+p+'"]')].some(c=>!c.hidden);document.querySelectorAll('.ph[data-part="'+p+'"],.essay[data-part="'+p+'"]').forEach(e=>e.hidden=!any);});
+  none.style.display=shown?'none':'block';
+}
+btns.forEach(b=>b.addEventListener('click',()=>{part=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));apply();}));
+q.addEventListener('input',apply);
+function openTarget(){const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.classList.contains('dc')){if(el.hidden){part='';q.value='';btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===''?'true':'false'));apply();}const d=el.querySelector('details');if(d)d.open=true;}}
+addEventListener('hashchange',openTarget);openTarget();
+/* hero 3D */
+const stage=document.getElementById('stage');
+try{
+  if(window.THREE&&stage){
+    const W=()=>stage.clientWidth,H=()=>stage.clientHeight;
+    const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H());stage.appendChild(r.domElement);
+    const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,W()/H(),.1,100);cam.position.set(0,0,14);
+    sc.add(new THREE.HemisphereLight(0xffffff,0x0b3a53,1.05));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,6,8);sc.add(dl);
+    const cols=[0xe8553d,0x1aa3a0,0xf2c14e,0x7a6bd1,0x6aa7d8],white=new THREE.MeshStandardMaterial({color:0xf4fbfc,roughness:.35});
+    function capsule(c){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:c,roughness:.3}),R=.5,L=1;
+      const a=new THREE.Mesh(new THREE.CylinderGeometry(R,R,L,28),m);a.position.y=L/2;g.add(a);
+      const b=new THREE.Mesh(new THREE.CylinderGeometry(R,R,L,28),white);b.position.y=-L/2;g.add(b);
+      const s1=new THREE.Mesh(new THREE.SphereGeometry(R,28,16,0,Math.PI*2,0,Math.PI/2),m);s1.position.y=L;g.add(s1);
+      const s2=new THREE.Mesh(new THREE.SphereGeometry(R,28,16,0,Math.PI*2,Math.PI/2,Math.PI/2),white);s2.position.y=-L;g.add(s2);return g;}
+    function tablet(){const g=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.3,36),white);return g;}
+    const items=[];
+    for(let i=0;i<16;i++){const o=i%4===3?tablet():capsule(cols[i%cols.length]);const s=.7+Math.random()*.7;o.scale.setScalar(s);
+      o.position.set((Math.random()-.5)*10,(Math.random()-.5)*7,(Math.random()-.5)*5);o.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
+      o.userData={vx:(Math.random()-.5)*.006,vy:(Math.random()-.5)*.008,y0:o.position.y,ph:Math.random()*6};sc.add(o);items.push(o);}
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t=0;function frame(){t+=.016;items.forEach(o=>{o.rotation.x+=o.userData.vx;o.rotation.y+=o.userData.vy;o.position.y=o.userData.y0+Math.sin(t*.7+o.userData.ph)*.25;});r.render(sc,cam);if(!still)requestAnimationFrame(frame);}
+    const ro=new ResizeObserver(()=>{r.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();if(still)r.render(sc,cam);});ro.observe(stage);
+    frame();stage.classList.add('live');
+  }
+}catch(e){}
+}
+</script>
+</body>
+</html>
