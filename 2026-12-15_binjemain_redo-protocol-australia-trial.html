@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="호주 ANZCTR에 등록된 ReDO 프로토콜 암 치료 연구(ACTRN12623001164684)를 일반인 눈높이로 정리한 브리핑. 19개 약물·영양물 묶음, 순환종양세포(CTC) 측정, 모집 현황과 연구 설계의 강점·한계까지 등록 원본 전체를 대조해 소개합니다.">
+<meta name="keywords" content="ReDO 프로토콜, 호주 임상시험, ANZCTR, ACTRN12623001164684, 용도 변경 약물, 메벤다졸, 펜벤다졸, 이버멕틴, 순환종양세포, CTC, Willow Vale, 히포크라테스의 친구들">
+<link rel="icon" href="data:,">
+<title>호주 ReDO 프로토콜 임상시험 브리핑 — ACTRN12623001164684</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfcf8; --paper:#ffffff; --ink:#241f31; --muted:#5d5670; --line:#e6e0f0;
+  --purple:#6b4fa1; --purple-d:#4c3577; --purple-soft:#efe9f8;
+  --teal:#0f766e; --teal-soft:#e2f2ef; --amber:#b45309; --amber-soft:#fdf0dd;
+  --rose:#b4234a; --rose-soft:#fdeef2; --green:#3d7a2e;
+  --radius:16px; --shadow:0 2px 14px rgba(76,53,119,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;
+  font-size:16.5px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 72px}
+h1,h2,h3{font-family:"Noto Serif KR","Noto Sans KR",serif;line-height:1.35;color:var(--purple-d)}
+h2{font-size:1.55rem;margin:0 0 6px;padding-top:8px}
+h3{font-size:1.12rem;margin:26px 0 8px}
+p{margin:10px 0}
+a{color:var(--purple);text-underline-offset:3px}
+section{margin-top:52px}
+.sec-lead{color:var(--muted);margin-top:0}
+.small{font-size:.88rem;color:var(--muted)}
+button{min-height:40px;font:inherit;cursor:pointer}
+summary{min-height:40px;cursor:pointer}
+
+/* 배너 */
+.banner{background:var(--amber-soft);border:1px solid #ecd3ac;border-radius:var(--radius);
+  padding:14px 18px;margin:18px 0 0;font-size:.95rem}
+.banner strong{color:var(--amber)}
+
+/* 머리말 */
+.hero{padding:34px 0 6px}
+.hero .kicker{color:var(--purple);font-weight:700;font-size:.92rem;letter-spacing:.02em}
+.hero h1{font-size:clamp(1.7rem,5.4vw,2.5rem);margin:8px 0 10px;font-weight:800}
+.hero .sub{font-size:1.06rem;color:var(--muted);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:.88rem;font-weight:500}
+.chip b{color:var(--purple-d)}
+.chip.live{background:var(--teal-soft);border-color:#bfe0da;color:var(--teal);font-weight:700}
+.byline{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.92rem;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;
+  text-decoration:none;font-weight:700;border-radius:12px;padding:11px 18px;min-height:44px;margin-top:14px}
+.btn:hover{background:var(--purple-d)}
+
+/* 배지: 등록 사실 vs AI 판단 */
+.badge{display:inline-block;font-size:.74rem;font-weight:800;border-radius:6px;padding:2px 8px;vertical-align:2px;letter-spacing:.02em}
+.badge.fact{background:var(--teal-soft);color:var(--teal)}
+.badge.ai{background:var(--amber-soft);color:var(--amber)}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--muted);margin:12px 0 0}
+
+/* 카드 */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 22px;margin:16px 0}
+.card.ai-card{background:#fffaf1;border-color:#ecd3ac}
+.summary-card{background:linear-gradient(180deg,#f4effc,#fff);border:1.5px solid #d9cdf0}
+.summary-card h2{font-size:1.25rem}
+.summary-card ul{margin:8px 0 4px;padding-left:20px}
+.summary-card li{margin:7px 0}
+
+/* 목차 */
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin-top:22px}
+.toc h2{font-size:1.05rem;font-family:"Noto Sans KR",sans-serif;color:var(--purple-d);margin:0 0 8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:34px}
+.toc li{margin:5px 0;break-inside:avoid}
+.toc a{display:inline-block;padding:3px 0;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media(max-width:640px){.toc ol{columns:1}}
+
+/* 통계 타일 */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-align:center;box-shadow:var(--shadow)}
+.tile .num{font-size:1.9rem;font-weight:900;color:var(--purple-d);line-height:1.15}
+.tile .lab{font-size:.86rem;color:var(--muted);margin-top:4px;line-height:1.5}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* 그래프 바 */
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;font-weight:700;margin:18px 0 6px;flex-wrap:wrap}
+.stackbar{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.stackbar>div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.9rem;min-width:0}
+.seg-rx{background:var(--purple)} .seg-nut{background:var(--teal)}
+.progress{height:34px;background:#eee9f6;border-radius:10px;overflow:hidden;border:1px solid var(--line);position:relative}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--teal),#14957f);display:flex;align-items:center;justify-content:flex-end;
+  color:#fff;font-weight:800;font-size:.9rem;padding-right:12px;min-width:64px}
+
+/* 3D */
+.stage{position:relative;background:radial-gradient(120% 130% at 50% 0%,#2c2145 0%,#171126 70%);
+  border-radius:var(--radius);overflow:hidden;min-height:380px;touch-action:none}
+.stage canvas{display:block;width:100%}
+.stage .fallback{padding:18px;color:#e9e2f7;text-align:center}
+.stage .fallback svg{max-width:520px;width:100%;height:auto}
+.stage-hint{position:absolute;left:12px;bottom:10px;color:#cfc3ea;font-size:.82rem;background:rgba(23,17,38,.55);
+  padding:3px 10px;border-radius:999px;pointer-events:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 2px 0;font-size:.93rem}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.dot.rx{background:var(--purple)} .dot.nut{background:#14957f} .dot.hot{background:#e07b1f;box-shadow:0 0 0 3px #f6d9bd}
+
+/* 흐름도 */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin:20px 0 6px;position:relative}
+.step{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;position:relative;box-shadow:var(--shadow)}
+.step .n{position:absolute;top:-14px;left:14px;background:var(--purple);color:#fff;font-weight:900;
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.92rem}
+.step h3{margin:8px 0 4px;font-size:1.02rem;font-family:"Noto Sans KR",sans-serif}
+.step p{margin:0;font-size:.93rem;color:var(--muted);line-height:1.65}
+.step .when{display:inline-block;background:var(--purple-soft);color:var(--purple-d);font-weight:700;
+  font-size:.8rem;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.step::after{content:"➜";position:absolute;right:-26px;top:50%;transform:translateY(-50%);color:var(--purple);font-size:1.05rem}
+.step:nth-child(3n)::after,.step:last-child::after{content:""}
+@media(max-width:760px){
+  .flow{grid-template-columns:1fr;gap:30px}
+  .step::after{content:"⬇";right:auto;left:26px;top:auto;bottom:-27px;transform:none}
+  .step:nth-child(3n)::after{content:"⬇"}
+  .step:last-child::after{content:""}
+}
+
+/* 19개 항목 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{border:1.5px solid var(--purple);background:#fff;color:var(--purple-d);
+  border-radius:999px;padding:7px 16px;font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--purple);color:#fff}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:680px){.items{grid-template-columns:1fr}}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:13px;box-shadow:var(--shadow)}
+.item .no{flex:0 0 40px;height:40px;border-radius:50%;color:#fff;font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-size:1rem}
+.item.rx .no{background:var(--purple)} .item.nut .no{background:var(--teal)}
+.item.hot{border:2px solid #e07b1f;background:#fff8ef}
+.item.hot .no{background:#e07b1f}
+.item h3{margin:0;font-size:1rem;font-family:"Noto Sans KR",sans-serif;color:var(--ink)}
+.item .en{color:var(--muted);font-size:.84rem}
+.item .dose{font-weight:700;color:var(--purple-d)}
+.item .kind{font-size:.78rem;font-weight:800;border-radius:5px;padding:1px 7px}
+.item.rx .kind{background:var(--purple-soft);color:var(--purple-d)}
+.item.nut .kind{background:var(--teal-soft);color:var(--teal)}
+.item p{margin:3px 0 0;font-size:.92rem;color:var(--muted);line-height:1.6}
+
+/* 도입 타임라인 칩 */
+.intro-line{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.intro-chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:.83rem;text-align:center;line-height:1.45}
+.intro-chip b{display:block;font-size:.95rem;color:var(--purple-d)}
+.intro-chip.rx{border-top:4px solid var(--purple)} .intro-chip.nut{border-top:4px solid var(--teal)}
+.intro-chip.hot{border-top:4px solid #e07b1f;background:#fff8ef}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--purple-soft);color:var(--purple-d);width:32%}
+tr:last-child th,tr:last-child td{border-bottom:none}
+@media(max-width:620px){
+  table, tbody, tr, th, td{display:block;width:100%}
+  th{border-bottom:none;padding-bottom:2px}
+  td{padding-top:2px}
+}
+.empty{color:var(--muted);font-style:italic}
+
+/* 목록/콜아웃 */
+ul.tight li{margin:6px 0}
+.callout{border-radius:var(--radius);padding:16px 20px;margin:16px 0;border:1px solid}
+.callout.rose{background:var(--rose-soft);border-color:#f3c3d2}
+.callout.teal{background:var(--teal-soft);border-color:#bfe0da}
+.callout h3{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+.two .card{margin:0}
+.two h3{margin-top:0}
+
+/* 용어/FAQ */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0;box-shadow:var(--shadow)}
+details summary{font-weight:700;padding:9px 0;color:var(--purple-d)}
+details p{margin:4px 0 14px}
+.term-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.term-grid{grid-template-columns:1fr}}
+.term{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow)}
+.term h3{margin:0 0 4px;font-size:1rem;font-family:"Noto Sans KR",sans-serif}
+.term p{margin:0;font-size:.94rem;color:var(--muted)}
+
+footer{margin-top:64px;border-top:2px solid var(--line);padding-top:22px;color:var(--muted);font-size:.93rem}
+.src li{margin:6px 0;word-break:break-all}
+svg text{font-family:"Noto Sans KR",sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="banner" role="note">
+  <strong>먼저 읽어 주세요.</strong> 이 문서는 호주 임상시험 등록부(ANZCTR)에 공개된 등록 내용을 정리한 <b>정보 소개</b>입니다.
+  의료 조언도, 임상시험 참여 권유도 아닙니다. 어떤 치료를 받을지는 표준 치료를 우선으로, 반드시 담당 의사와 상의해 결정하세요.
+  이 시험의 효과는 아직 입증되지 않았습니다.
+</div>
+
+<header class="hero">
+  <div class="kicker">히포크라테스의 친구들 · 해외 임상시험 브리핑</div>
+  <h1>호주에서 진행 중인<br>ReDO 프로토콜 암 치료 연구</h1>
+  <p class="sub">다른 병에 쓰이던 약 12가지와 영양·천연물 7가지, 모두 <b>19개 항목을 한 묶음</b>으로 복용하게 하고
+  혈액 속 순환종양세포(CTC)가 어떻게 변하는지 지켜보는 연구가 호주 퀸즐랜드에서 모집 중입니다.
+  등록 원본의 모든 항목을 하나도 빼지 않고, 일반인 눈높이로 풀어 정리했습니다.</p>
+  <div class="chips">
+    <span class="chip live">● 모집 중 (Recruiting)</span>
+    <span class="chip">등록번호 <b>ACTRN12623001164684</b></span>
+    <span class="chip">장소 <b>Willow Vale, QLD 4209</b> (골드코스트 인근)</span>
+    <span class="chip">목표 <b>50명</b> · 누적 <b>30명</b></span>
+    <span class="chip">윤리 승인 <b>0131N-2023</b></span>
+  </div>
+  <div class="byline">
+    <span>글쓴이 <b>꿈많은사람2</b></span>
+    <span>2026년 12월 15일 확인</span>
+    <span>등록부 최종 업데이트 2025년 12월 13일</span>
+  </div>
+  <a class="btn" href="https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=386728" target="_blank" rel="noopener">ANZCTR 등록 원본 보기 ↗</a>
+  <div class="legend-row">
+    <span><span class="badge fact">등록 사실</span> 등록 원본에 적힌 내용</span>
+    <span><span class="badge ai">AI 판단</span> AI의 해석·평가 (원본에 없는 내용)</span>
+  </div>
+</header>
+
+<div class="card summary-card" id="summary">
+  <h2>⏱ 30초 요약</h2>
+  <ul>
+    <li><b>무엇을:</b> 암 환자 50명을 목표로, 처방약 12종 + 영양·천연물 7종 = <b>19개 항목</b>을 한 묶음(ReDO 프로토콜)으로 복용하게 합니다. <span class="badge fact">등록 사실</span></li>
+    <li><b>어떻게:</b> 3일 간격으로 하나씩 2개월에 걸쳐 추가하고, 이후 전체 묶음을 수개월 복용합니다. 비교군은 없고 <b>본인의 치료 전후를 비교</b>합니다. <span class="badge fact">등록 사실</span></li>
+    <li><b>무엇을 재나:</b> 핵심 지표는 혈액 1ml 속 <b>순환종양세포(CTC) 수</b>의 변화(시작 후 5개월·8개월). 종양표지자, 병기, 삶의 질, 부작용도 함께 봅니다. <span class="badge fact">등록 사실</span></li>
+    <li><b>펜벤다졸은:</b> 19개 중 <b>13번 항목</b>으로, 메벤다졸과 택일 표기(100mg ×2)입니다. 펜벤다졸 단독 시험이 아닙니다. <span class="badge fact">등록 사실</span></li>
+    <li><b>지금 상태:</b> 2025년 2월 첫 참가자 시작, 누적 30/50명 모집 중. <b>결과는 아직 등록부에 게시되지 않았습니다.</b> <span class="badge fact">등록 사실</span></li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#overview">한눈에 보기 — 숫자로</a></li>
+    <li><a href="#map3d">3D 지도 — 19개 항목</a></li>
+    <li><a href="#flow">참가자는 어떻게 진행하나</a></li>
+    <li><a href="#items">19개 항목 전체 목록</a></li>
+    <li><a href="#outcomes">무엇을, 언제 재는가</a></li>
+    <li><a href="#eligibility">누가 참여할 수 있나</a></li>
+    <li><a href="#design">연구 설계와 통계</a></li>
+    <li><a href="#admin">일정·모집·자금·윤리·연락처</a></li>
+    <li><a href="#judgement">AI 판단 — 강점과 한계</a></li>
+    <li><a href="#terms">용어 풀이</a></li>
+    <li><a href="#faq">자주 묻는 질문</a></li>
+    <li><a href="#appendix">부록 — 등록 원본 전체 대조표</a></li>
+  </ol>
+</nav>
+
+<section id="overview">
+  <h2>1. 한눈에 보기 — 숫자로</h2>
+  <p class="sec-lead">이 연구의 뼈대를 숫자 네 개로 먼저 잡아 봅니다. <span class="badge fact">등록 사실</span></p>
+  <div class="tiles">
+    <div class="tile"><div class="num">19</div><div class="lab">한 묶음으로 복용하는<br>약물·영양물 항목 수</div></div>
+    <div class="tile"><div class="num">50명</div><div class="lab">목표 참가자 수<br>(현재 누적 30명)</div></div>
+    <div class="tile"><div class="num">8개월</div><div class="lab">기준선부터 마지막<br>측정까지의 기간</div></div>
+    <div class="tile"><div class="num">1곳</div><div class="lab">실시 장소<br>Willow Vale Clinic (QLD)</div></div>
+  </div>
+
+  <div class="bar-label"><span>19개 항목의 구성</span><span>처방약 12 · 영양·천연물 7</span></div>
+  <div class="stackbar" role="img" aria-label="19개 항목 중 처방약 12개, 영양·천연물 7개">
+    <div class="seg-rx" style="width:63.2%">처방약 12</div>
+    <div class="seg-nut" style="width:36.8%">영양·천연물 7</div>
+  </div>
+
+  <div class="bar-label"><span>모집 진행 (목표 50명)</span><span>누적 30명 · 60%</span></div>
+  <div class="progress" role="img" aria-label="목표 50명 중 30명 누적, 60퍼센트">
+    <div style="width:60%">30 / 50명</div>
+  </div>
+  <p class="small">등록부 최종 업데이트(2025년 12월 13일) 기준 누적 수치입니다. 그 이후 모집 상황은 등록부에 반영되지 않았을 수 있습니다.</p>
+
+  <div class="callout teal">
+    <h3>ReDO가 뭔가요?</h3>
+    <p>ReDO는 <b>Repurposing Drugs in Oncology</b>(종양학에서의 약물 용도 변경)의 줄임말입니다.
+    원래 다른 병 치료용으로 승인돼 오랫동안 쓰여 온, 특허가 만료된 약들 가운데 항암 가능성이 보고된 약들을 골라
+    임상시험으로 이어 가려는 국제 프로젝트의 이름이기도 합니다. <span class="badge fact">등록 사실</span>
+    다만 이 호주 연구의 19개 묶음은 이 클리닉이 구성한 조합으로, 세계 공통의 표준 처방이 아닙니다. <span class="badge ai">AI 판단</span></p>
+  </div>
+</section>
+
+<section id="map3d">
+  <h2>2. 3D 지도 — 참가자를 둘러싼 19개 항목</h2>
+  <p class="sec-lead">가운데 큰 구가 참가자, 주위를 도는 작은 구 19개가 복용 항목입니다. 손가락이나 마우스로 끌면 돌려 볼 수 있습니다.</p>
+  <div class="stage" id="stage">
+    <div class="fallback" id="stageFallback">
+      <svg viewBox="0 0 520 340" role="img" aria-label="참가자를 중심으로 19개 항목이 둘러싼 정적 그림">
+        <circle cx="260" cy="170" r="118" fill="none" stroke="#4c3a75" stroke-dasharray="4 6"/>
+        <circle cx="260" cy="170" r="34" fill="#f4effc"/>
+        <text x="260" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#4c3577">참가자</text>
+        <text x="260" y="186" text-anchor="middle" font-size="11" fill="#6b4fa1">암 환자 1인</text>
+        <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+          <circle cx="378" cy="170" r="16" fill="#6b4fa1"/><text x="378" y="175">1</text>
+          <circle cx="370" cy="209" r="16" fill="#6b4fa1"/><text x="370" y="214">2</text>
+          <circle cx="347" cy="243" r="16" fill="#6b4fa1"/><text x="347" y="248">3</text>
+          <circle cx="312" cy="268" r="16" fill="#6b4fa1"/><text x="312" y="273">4</text>
+          <circle cx="271" cy="282" r="16" fill="#14957f"/><text x="271" y="287">5</text>
+          <circle cx="229" cy="282" r="16" fill="#14957f"/><text x="229" y="287">6</text>
+          <circle cx="190" cy="266" r="16" fill="#6b4fa1"/><text x="190" y="271">7</text>
+          <circle cx="157" cy="240" r="16" fill="#6b4fa1"/><text x="157" y="245">8</text>
+          <circle cx="136" cy="205" r="16" fill="#6b4fa1"/><text x="136" y="210">9</text>
+          <circle cx="129" cy="164" r="16" fill="#6b4fa1"/><text x="129" y="169">10</text>
+          <circle cx="141" cy="124" r="16" fill="#6b4fa1"/><text x="141" y="129">11</text>
+          <circle cx="168" cy="90" r="16" fill="#6b4fa1"/><text x="168" y="95">12</text>
+          <circle cx="205" cy="64" r="20" fill="#e07b1f"/><text x="205" y="69">13</text>
+          <circle cx="248" cy="52" r="16" fill="#14957f"/><text x="248" y="57">14</text>
+          <circle cx="291" cy="55" r="16" fill="#14957f"/><text x="291" y="60">15</text>
+          <circle cx="330" cy="72" r="16" fill="#14957f"/><text x="330" y="77">16</text>
+          <circle cx="358" cy="101" r="16" fill="#6b4fa1"/><text x="358" y="106">17</text>
+          <circle cx="374" cy="136" r="16" fill="#14957f"/><text x="374" y="141">18</text>
+          <circle cx="260" cy="170" r="0" fill="none"/>
+          <circle cx="260" cy="288" r="0" fill="none"/>
+        </g>
+        <circle cx="318" cy="283" r="16" fill="#14957f"/><text x="318" y="288" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">19</text>
+      </svg>
+      <p style="margin:6px 0 0">번호는 아래 19개 항목 목록의 번호와 같습니다.</p>
+    </div>
+    <div class="stage-hint" id="stageHint" hidden>끌어서 돌려 보세요</div>
+  </div>
+  <div class="map-legend">
+    <span><span class="dot rx"></span>처방약 12종</span>
+    <span><span class="dot nut"></span>영양·천연물 7종</span>
+    <span><span class="dot hot"></span>13번 — 메벤다졸 / 펜벤다졸 (강조 표시)</span>
+  </div>
+  <p>커뮤니티에서 가장 궁금해할 <b>펜벤다졸은 13번</b>입니다. 등록 원본에는 “Mebendazole / Fenbendazole 100mg ×2”로 적혀 있어
+  둘 중 하나를 쓰는 것으로 읽히지만, 어떤 기준으로 고르는지는 원본에 없습니다. <span class="badge fact">등록 사실</span>
+  그리고 이 연구는 19개를 <b>전부 함께</b> 복용하는 설계라, 결과가 나와도 펜벤다졸 하나의 효과만 따로 떼어 말할 수는 없습니다. <span class="badge ai">AI 판단</span></p>
+</section>
+
+<section id="flow">
+  <h2>3. 참가자는 어떻게 진행하나</h2>
+  <p class="sec-lead">한 사람이 이 연구에 들어가면 거치는 순서입니다. <span class="badge fact">등록 사실</span></p>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><span class="when">참여 결정</span>
+      <h3>암 진단 + 의사의 권유</h3>
+      <p>암 진단을 받은 20세 이상 성인 중, 연구 의사가 ReDO 프로토콜을 권유한 사람이 대상입니다. 향후 5개월 안에 다른 암 치료를 시작할 계획이 있으면 제외됩니다.</p></div>
+    <div class="step"><span class="n">2</span><span class="when">0개월 · 기준선</span>
+      <h3>시작 전 상태 측정</h3>
+      <p>복용을 시작하기 전에 CTC 수, 종양표지자, 암 병기(종양 크기·전이), 삶의 질, 식이·신체활동을 먼저 재 둡니다. 이 값이 나중 비교의 기준이 됩니다.</p></div>
+    <div class="step"><span class="n">3</span><span class="when">0~2개월 · 도입기</span>
+      <h3>3일 간격으로 하나씩 추가</h3>
+      <p>19개 항목을 한 번에 시작하지 않고 하나씩, 3일 간격으로 2개월에 걸쳐 늘려 갑니다. 이 기간에는 부작용을 매일 기록합니다. 어떤 항목에서 문제가 생기는지 가려내기 위한 순서로 읽힙니다.</p></div>
+    <div class="step"><span class="n">4</span><span class="when">2개월~ · 전체 복용</span>
+      <h3>19개 전체 묶음 복용</h3>
+      <p>전부 도입되면 전체 프로토콜을 이어서 복용합니다(원본에는 전체 용량을 3개월·90일 투여로 기재). 19번 오일을 빼고 모두 경구 정제이며, 온라인 일지 앱으로 복용 여부를 기록합니다.</p></div>
+    <div class="step"><span class="n">5</span><span class="when">5개월 · 1차 측정</span>
+      <h3>CTC 다시 측정</h3>
+      <p>전체 프로토콜 시작 3개월 후, 즉 기준선 후 5개월에 CTC 수와 종양표지자·병기·삶의 질을 다시 재서 시작 전과 비교합니다.</p></div>
+    <div class="step"><span class="n">6</span><span class="when">8개월 · 2차 측정</span>
+      <h3>마지막 비교</h3>
+      <p>전체 프로토콜 시작 6개월 후(기준선 후 8개월)에 같은 항목들을 다시 측정합니다. 부작용은 도입기 이후 3~6개월 동안 매주 기록합니다.</p></div>
+  </div>
+  <p class="small">※ 기간 표기 주의: 등록 원본은 전체 프로토콜을 “3개월(90일) 투여”로 적으면서도, 1차 결과 시점은 “전체 프로토콜 시작 6개월 후”까지 잡고 있습니다.
+  호주 임상시험 안내 사이트의 쉬운 요약은 “3~6개월 계속 복용”으로 설명합니다. 원본 안에 표기가 엇갈리는 부분이니, 실제 복용 기간은 연구팀 확인이 필요합니다. <span class="badge ai">AI 판단</span></p>
+</section>
+
+<section id="items">
+  <h2>4. 19개 항목 전체 목록</h2>
+  <p class="sec-lead">등록 원본에 적힌 순서·용량 그대로입니다. 번호가 곧 도입 순서로 읽힙니다(1번부터 3일 간격이면 19번까지 약 54일).
+  단, 원본이 순서를 명시적으로 확정한 것은 아닙니다. <span class="badge fact">등록 사실</span></p>
+  <div class="callout rose">
+    <h3>⚠ 이 목록은 따라 하라는 처방이 아닙니다</h3>
+    <p style="margin:0">아래 용량은 연구 등록 내용을 소개하기 위해 옮긴 것입니다. 19개를 함께 복용하면 약물 상호작용과 부작용 위험이 커질 수 있고,
+    일부는 처방이 필요한 약입니다. 임의로 복용하지 마시고, 관심 있는 약이 있다면 담당 의사·약사와 먼저 상의하세요.</p>
+  </div>
+  <div class="filters" role="group" aria-label="항목 분류 필터">
+    <button type="button" data-filter="all" aria-pressed="true">전체 19</button>
+    <button type="button" data-filter="rx" aria-pressed="false">처방약 12</button>
+    <button type="button" data-filter="nut" aria-pressed="false">영양·천연물 7</button>
+  </div>
+  <div class="items" id="itemGrid">
+    <article class="item rx" data-kind="rx"><div class="no">1</div><div>
+      <h3>디클로로아세테이트 <span class="kind">처방약</span></h3><div class="en">Dichloroacetate</div>
+      <p><span class="dose">500mg × 2회/일</span></p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">2</div><div>
+      <h3>프로프라놀롤 <span class="kind">처방약</span></h3><div class="en">Propranolol (원본 표기: Propanolol)</div>
+      <p><span class="dose">40mg × 2회/일</span> · 원래는 혈압·심장 등에 쓰는 베타차단제</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">3</div><div>
+      <h3>메트포르민 <span class="kind">처방약</span></h3><div class="en">Metformin</div>
+      <p><span class="dose">500mg × 1회 → 500mg × 2회/일</span> · 원래는 당뇨약</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">4</div><div>
+      <h3>아토르바스타틴 (+코엔자임Q10) <span class="kind">처방약</span></h3><div class="en">Atorvastatin (+ CoQ10)</div>
+      <p><span class="dose">밤 20mg → 20mg × 2회</span> · 원래는 콜레스테롤 약</p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">5</div><div>
+      <h3>제니스테인 <span class="kind">영양·천연물</span></h3><div class="en">Genistein</div>
+      <p><span class="dose">100mg × 3회/일</span> · 콩 이소플라본 성분</p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">6</div><div>
+      <h3>D-만노스 <span class="kind">영양·천연물</span></h3><div class="en">D-Mannose</div>
+      <p><span class="dose">1000mg × 2회/일</span> · 당의 일종</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">7</div><div>
+      <h3>소듐 페닐부티레이트 <span class="kind">처방약</span></h3><div class="en">Sodium Phenylbutyrate</div>
+      <p><span class="dose">밤 1~4g</span></p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">8</div><div>
+      <h3>디피리다몰 <span class="kind">처방약</span></h3><div class="en">Dipyridamole</div>
+      <p><span class="dose">100mg × 2회 → 200mg × 2회/일</span> · 원래는 혈전 예방 등에 쓰는 약</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">9</div><div>
+      <h3>하이드록시클로로퀸 <span class="kind">처방약</span></h3><div class="en">Hydroxychloroquine</div>
+      <p><span class="dose">밤 200mg</span> · 원래는 말라리아·자가면역질환 약</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">10</div><div>
+      <h3>이버멕틴 <span class="kind">처방약</span></h3><div class="en">Ivermectin</div>
+      <p><span class="dose">밤 25mg</span> · 원래는 구충·기생충 약</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">11</div><div>
+      <h3>멜라토닌 <span class="kind">처방약</span></h3><div class="en">Melatonin</div>
+      <p><span class="dose">100mg/일</span> · 수면 호르몬으로 알려진 성분 (원본은 처방약 묶음에 분류)</p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">12</div><div>
+      <h3>독시사이클린 <span class="kind">처방약</span></h3><div class="en">Doxycycline</div>
+      <p><span class="dose">50mg × 2회/일</span> · 항생제</p></div></article>
+    <article class="item rx hot" data-kind="rx"><div class="no">13</div><div>
+      <h3>메벤다졸 / 펜벤다졸 <span class="kind">처방약</span></h3><div class="en">Mebendazole / Fenbendazole</div>
+      <p><span class="dose">100mg × 2회/일</span> · 구충제. 둘 중 택일로 읽히며 선택 기준은 원본에 없음</p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">14</div><div>
+      <h3>비타민 A (레티노산) <span class="kind">영양·천연물</span></h3><div class="en">Vitamin A (Retinoic Acid)</div>
+      <p><span class="dose">35,000 IU, 1주 복용 1주 휴약</span></p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">15</div><div>
+      <h3>베르베린 <span class="kind">영양·천연물</span></h3><div class="en">Berberine</div>
+      <p><span class="dose">500mg × 2회/일</span> · 식물 유래 성분</p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">16</div><div>
+      <h3>EGCG (녹차추출물) <span class="kind">영양·천연물</span></h3><div class="en">Epigallocatechin Gallate</div>
+      <p><span class="dose">400mg × 2회/일</span></p></div></article>
+    <article class="item rx" data-kind="rx"><div class="no">17</div><div>
+      <h3>로라타딘 <span class="kind">처방약</span></h3><div class="en">Loratadine (항히스타민제)</div>
+      <p><span class="dose">20mg × 2회/일</span> · 원래는 알레르기 약</p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">18</div><div>
+      <h3>하이드록시시트레이트 <span class="kind">영양·천연물</span></h3><div class="en">Hydroxy-citrate (Garcinia cambogia)</div>
+      <p><span class="dose">1000mg × 2회/일</span> · 가르시니아 추출 성분</p></div></article>
+    <article class="item nut" data-kind="nut"><div class="no">19</div><div>
+      <h3>블랙시드 오일 <span class="kind">영양·천연물</span></h3><div class="en">Nigella Sativa Black Seed Oil</div>
+      <p><span class="dose">5ml × 2회/일</span> · 19개 중 유일하게 정제가 아닌 오일 형태</p></div></article>
+  </div>
+  <p class="small">원본 표기 주석: 13번과 17번이 원본에서 한 줄에 붙어 적혀 있습니다(“13 Mebendazole / Fenbendazole 100 mg x2” 뒤에 “17 Loratadine…”이 이어짐).
+  2번은 원본에 “Propanolol”로 적혀 있으나 통상 약명은 Propranolol(프로프라놀롤)입니다. 각 항목의 “원래 용도” 설명은 이해를 돕기 위한 일반 정보입니다. <span class="badge ai">AI 판단</span></p>
+
+  <h3>도입 순서 타임라인 — 3일 간격으로 하나씩</h3>
+  <p>번호 순으로 도입한다고 읽으면, 1번을 시작한 날을 0일째로 볼 때 각 항목의 시작 시점은 아래와 같습니다.
+  19번까지 약 54일, 즉 두 달 가까운 도입기가 됩니다. <span class="badge ai">AI 판단</span> (번호 순 도입이라는 해석에 따른 계산)</p>
+  <div class="intro-line" id="introLine" aria-label="도입 순서: 1번 0일째부터 19번 54일째까지 3일 간격"></div>
+</section>
+
+<section id="outcomes">
+  <h2>5. 무엇을, 언제 재는가</h2>
+  <p class="sec-lead">이 연구가 “효과가 있다/없다”를 판단할 근거로 삼겠다고 미리 정해 둔 측정 항목들입니다. <span class="badge fact">등록 사실</span></p>
+
+  <div class="card">
+    <h3 style="margin-top:0">핵심 지표 (1차 결과) — 순환종양세포(CTC) 수</h3>
+    <p>혈액 1ml 속에 떠다니는 종양세포의 개수(CTC/ml)를 재서, <b>전체 프로토콜 시작 3개월 후(기준선 후 5개월)</b>와
+    <b>6개월 후(기준선 후 8개월)</b> 값을 시작 전(기준선)과 비교합니다. 개수뿐 아니라 세포의 형태(모양)도 함께 분석한다고 적혀 있습니다.</p>
+    <p>쉽게 말하면, 종양에서 떨어져 나와 혈류를 타고 도는 암세포가 몇 개인지를 세는 검사입니다.
+    다만 CTC 수는 <b>대리 지표</b>입니다. CTC가 줄었다고 해서 곧바로 “더 오래 산다”거나 “종양이 사라졌다”는 뜻은 아니며,
+    반대로 그대로여도 다른 의미가 있을 수 있습니다. <span class="badge ai">AI 판단</span></p>
+  </div>
+
+  <h3>함께 보는 항목 (2차 결과)</h3>
+  <table>
+    <tbody>
+      <tr><th>종양표지자</th><td>암종에 맞는 표지자(예: 난소암 CA-125, 대장암 CEA). 각 표지자마다 정상 범위가 있고, 높으면 종양 위험 신호로 봅니다. <b>5개월·8개월</b>에 기준선과 비교.</td></tr>
+      <tr><th>암 병기</th><td>종양 크기와 전이 정도로 매기는 병기(1~4기). <b>5개월·8개월</b> 시점.</td></tr>
+      <tr><th>삶의 질</th><td>설문 등으로 평가. <b>5개월·8개월</b>에 기준선과 비교.</td></tr>
+      <tr><th>부작용</th><td>도입기 2개월 동안은 <b>매일</b>, 이후 3~6개월 동안은 <b>매주</b> 기록.</td></tr>
+      <tr><th>식이·신체활동 설문</th><td><b>2개월·5개월·8개월</b>에 기준선과 비교. 먹는 것과 활동량이 결과에 섞여 들어가지 않았는지 살피려는 기록으로 읽힙니다. <span class="badge ai">AI 판단</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>연구 일정 한눈에</h3>
+  <div class="card" style="padding:14px 10px 6px">
+    <svg viewBox="0 0 860 190" width="100%" role="img" aria-label="연구 일정: 0개월 기준선, 0에서 2개월 도입기, 5개월과 8개월 측정">
+      <line x1="60" y1="86" x2="800" y2="86" stroke="#d9cdf0" stroke-width="4" stroke-linecap="round"/>
+      <rect x="60" y="70" width="185" height="32" rx="16" fill="#efe9f8"/>
+      <text x="152" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#4c3577">도입기 0~2개월</text>
+      <rect x="245" y="70" width="555" height="32" rx="16" fill="#e2f2ef"/>
+      <text x="522" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">전체 19개 복용 · 부작용 매주 기록</text>
+      <g text-anchor="middle">
+        <circle cx="60" cy="86" r="11" fill="#6b4fa1" stroke="#fff" stroke-width="3"/>
+        <text x="60" y="48" font-size="16" font-weight="800" fill="#4c3577">0개월</text>
+        <text x="60" y="132" font-size="13.5" fill="#5d5670">기준선 측정</text>
+        <text x="60" y="152" font-size="13.5" fill="#5d5670">CTC·표지자·병기·삶의 질</text>
+        <circle cx="245" cy="86" r="11" fill="#6b4fa1" stroke="#fff" stroke-width="3"/>
+        <text x="245" y="48" font-size="16" font-weight="800" fill="#4c3577">2개월</text>
+        <text x="245" y="132" font-size="13.5" fill="#5d5670">19개 도입 완료</text>
+        <text x="245" y="152" font-size="13.5" fill="#5d5670">식이·활동 설문</text>
+        <circle cx="522" cy="86" r="11" fill="#0f766e" stroke="#fff" stroke-width="3"/>
+        <text x="522" y="48" font-size="16" font-weight="800" fill="#0f766e">5개월</text>
+        <text x="522" y="132" font-size="13.5" fill="#5d5670">1차 CTC 측정</text>
+        <text x="522" y="152" font-size="13.5" fill="#5d5670">표지자·병기·삶의 질</text>
+        <circle cx="800" cy="86" r="11" fill="#0f766e" stroke="#fff" stroke-width="3"/>
+        <text x="800" y="48" font-size="16" font-weight="800" fill="#0f766e">8개월</text>
+        <text x="800" y="132" font-size="13.5" fill="#5d5670">2차 CTC 측정</text>
+        <text x="800" y="152" font-size="13.5" fill="#5d5670">최종 비교</text>
+      </g>
+    </svg>
+  </div>
+  <p class="small">치료 효과 그래프는 만들지 않았습니다. 아직 결과가 없기 때문입니다. 위 그림은 측정 일정만 보여 줍니다.</p>
+</section>
+
+<section id="eligibility">
+  <h2>6. 누가 참여할 수 있나</h2>
+  <p class="sec-lead">대상 질환은 “모든 암(Any cancer)”으로 등록돼 있습니다. <span class="badge fact">등록 사실</span></p>
+  <div class="two">
+    <div class="card">
+      <h3>✅ 참여 조건 (포함 기준)</h3>
+      <ul class="tight">
+        <li>암 진단을 받은 사람</li>
+        <li>연구 의사가 ReDO 프로토콜을 권유한 사람</li>
+        <li>만 20세 이상 (상한 없음)</li>
+        <li>남녀 모두 가능</li>
+        <li>건강한 자원자는 참여 불가</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚫 제외 조건</h3>
+      <ul class="tight">
+        <li>향후 5개월 안에 ReDO 프로토콜 외의 다른 암 치료를 시작할 계획이 있는 사람</li>
+      </ul>
+      <p class="small">등록 원본에 적힌 제외 기준은 이 한 가지뿐입니다. 실제 진료 현장에서는 간·신장 기능, 복용 중인 약과의 상호작용 등
+      추가 판단이 있을 수 있으나, 등록부에는 적혀 있지 않습니다. <span class="badge ai">AI 판단</span></p>
+    </div>
+  </div>
+  <p>“연구 의사가 권유한 사람”이라는 조건과 “다른 치료 계획이 없는 사람”이라는 제외 기준은, 참가자가 이미 이 클리닉의 치료 방향에
+  동의한 환자들로 모일 가능성이 크다는 뜻입니다. 결과를 해석할 때 이 점을 함께 봐야 합니다. <span class="badge ai">AI 판단</span></p>
+</section>
+
+<section id="design">
+  <h2>7. 연구 설계와 통계</h2>
+  <p class="sec-lead">이 연구가 어떤 방식으로 짜였는지, 등록 원본 그대로 정리합니다. <span class="badge fact">등록 사실</span></p>
+  <table>
+    <tbody>
+      <tr><th>연구 유형</th><td>중재 연구(Interventional) — 실제로 약을 복용하게 하고 변화를 관찰</td></tr>
+      <tr><th>목적</th><td>치료(Treatment)</td></tr>
+      <tr><th>형식</th><td>사례 시리즈(case-series), 단일군(single group) — 참가자 전원이 같은 프로토콜을 받음</td></tr>
+      <tr><th>비교군</th><td>별도 비교군 없음. <b>참가자 본인이 본인의 대조</b>가 되어 치료 전후를 비교. 원본의 “Control group” 칸에는 Active로 표기돼 있으나, 실제로 따로 나뉜 비교 집단은 없습니다.</td></tr>
+      <tr><th>무작위 배정</th><td>없음 (비무작위 연구)</td></tr>
+      <tr><th>눈가림</th><td>없음 (공개 연구 — 참가자도 연구자도 무엇을 복용하는지 앎)</td></tr>
+      <tr><th>단계(phase)</th><td>해당 없음 (Not Applicable)</td></tr>
+      <tr><th>평가 유형</th><td>안전성 / 효능 (Safety/efficacy)</td></tr>
+      <tr><th>순응도 확인</th><td>온라인 참가자 일지 앱으로 복용 기록</td></tr>
+      <tr><th>통계 방법</th><td>SPSS 버전 29 사용. 연속 변수는 ANCOVA 반복측정 또는 반복측정 t검정, 범주형 변수는 카이제곱 검정.
+        1차 분석은 5·8개월 CTC 수·형태와 기준선의 비교, 2차 분석은 스캔·종양표지자·삶의 질의 전후 비교.</td></tr>
+    </tbody>
+  </table>
+  <p>쉽게 말하면 “약을 먹기 전 내 상태”와 “먹은 뒤 내 상태”를 비교하는 연구입니다.
+  같은 시기에 약을 먹지 않은 비슷한 환자들과 비교하는 방식이 아니므로, 좋아졌다면 약 때문인지, 시간·다른 요인 때문인지
+  가려내기는 어렵습니다. <span class="badge ai">AI 판단</span></p>
+</section>
+
+<section id="admin">
+  <h2>8. 일정·모집·자금·윤리·연락처</h2>
+  <p class="sec-lead">연구를 둘러싼 행정 정보입니다. <span class="badge fact">등록 사실</span></p>
+
+  <h3>모집과 일정</h3>
+  <table>
+    <tbody>
+      <tr><th>모집 상태</th><td><b>모집 중 (Recruiting)</b></td></tr>
+      <tr><th>첫 참가자</th><td>예정 2024년 10월 14일 → 실제 2025년 2월 5일</td></tr>
+      <tr><th>마지막 참가자 등록</th><td>예정 2026년 10월 30일</td></tr>
+      <tr><th>마지막 데이터 수집</th><td>예정 2027년 6월 30일</td></tr>
+      <tr><th>목표 / 누적</th><td>목표 50명, 누적 30명 (2025년 12월 13일 업데이트 기준)</td></tr>
+      <tr><th>실시 지역</th><td>퀸즐랜드주(QLD), 우편번호 4209 Willow Vale — 골드코스트 인근</td></tr>
+    </tbody>
+  </table>
+  <p class="small">일정 항목의 라벨은 등록 원본의 나열 순서를 기준으로 해석했습니다.</p>
+
+  <h3>자금과 후원</h3>
+  <table>
+    <tbody>
+      <tr><th>자금원</th><td>기타(Other) — <b>Willow Vale Clinic의 환자들</b> (호주)</td></tr>
+      <tr><th>주 후원자</th><td>개인 — Dr Taufiq Binjemain, 423 Ruffles Rd, Willow Vale QLD 4209, Australia</td></tr>
+      <tr><th>부 후원자</th><td>없음</td></tr>
+    </tbody>
+  </table>
+  <p>정부 연구비나 제약회사 후원이 아니라, 클리닉 환자들의 자금으로 운영되는 연구로 등록돼 있습니다.
+  참가 비용이 얼마인지는 등록 원본에 적혀 있지 않습니다. <span class="badge fact">등록 사실</span></p>
+
+  <h3>윤리 승인</h3>
+  <table>
+    <tbody>
+      <tr><th>상태</th><td>승인됨 (Approved)</td></tr>
+      <tr><th>윤리위원회</th><td>National Institute of Integrative Medicine Human Research Ethics Committee (NIIM HREC), 호주</td></tr>
+      <tr><th>신청 제출</th><td>2023년 9월 5일</td></tr>
+      <tr><th>승인일 / 승인번호</th><td>2024년 3월 7일 / 0131N-2023</td></tr>
+      <tr><th>첨부 문서</th><td>윤리 승인서 PDF 파일명이 등록부에 올라 있음 (0131N_2023_7.3.2024_Approval Letter_ReDOcancer Treatment Study_Karin Ried.pdf)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>연락처 (공개 등록 정보)</h3>
+  <table>
+    <tbody>
+      <tr><th>A/Prof Dr Karin Ried</th><td>National Institute of Integrative Medicine, 21 Burwood Rd, Hawthorn VIC 3122, Australia<br>전화 +61 3 9912 9545</td></tr>
+      <tr><th>Taufiq BinJemain</th><td>Willow Vale Clinic, 423 Ruffles Rd, Willow Vale QLD 4209, Australia<br>전화 +61 473 116 849 (주 연락·과학 문의 동일인)</td></tr>
+      <tr><th>이메일</th><td><span class="empty">등록 원본에 비어 있음</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">연락처는 등록부에 공개된 정보를 옮긴 것입니다. 참여를 권하는 안내가 아니며, 문의 전 담당 의사와 먼저 상의하시기 바랍니다.</p>
+
+  <div class="callout rose">
+    <h3>ANZCTR의 고지</h3>
+    <p style="margin:0">등록부 자체가 페이지 맨 위에 이렇게 밝히고 있습니다. “이 연구의 안전성과 과학적 타당성은 연구 후원자와 연구자의 책임입니다.
+    등록부에 실렸다는 것이 ANZCTR의 보증을 뜻하지 않습니다. 참여 전 의료인과 상의하세요.” <span class="badge fact">등록 사실</span></p>
+  </div>
+</section>
+
+<section id="judgement">
+  <h2>9. AI 판단 — 강점과 한계</h2>
+  <p class="sec-lead">아래 내용은 등록 원본에 없는, AI의 해석과 평가입니다. <span class="badge ai">AI 판단</span></p>
+
+  <div class="card ai-card">
+    <h3 style="margin-top:0">가장 먼저 짚을 전제 세 가지</h3>
+    <ul class="tight">
+      <li><b>펜벤다졸 단독 시험이 아닙니다.</b> 19개 묶음 시험이라, 결과가 좋아도 나빠도 어느 약 덕분인지 분리할 수 없습니다.</li>
+      <li><b>13번은 메벤다졸/펜벤다졸 택일 표기입니다.</b> 참가자마다 다른 약을 썼다면 해석은 더 복잡해집니다. 선택 기준은 원본에 없습니다.</li>
+      <li><b>결과는 아직 없습니다.</b> 2025년 12월 13일 업데이트 기준으로 등록부에 결과 게시가 없습니다. 지금 단계에서 “효과가 있다”고 말할 근거는 이 연구에서 나오지 않았습니다.</li>
+    </ul>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>👍 강점으로 볼 수 있는 점</h3>
+      <ul class="tight">
+        <li><b>전향적 등록:</b> 참가자를 받기 전에 연구 계획을 등록부에 공개했습니다(2023년 11월 등록, 첫 참가자 2025년 2월). 결과를 보고 계획을 바꾸는 일을 막는 장치입니다.</li>
+        <li><b>윤리 승인:</b> NIIM 윤리위원회의 승인을 받고 승인번호가 공개돼 있습니다.</li>
+        <li><b>측정 시점 사전 정의:</b> 5개월·8개월이라는 비교 시점이 미리 정해져 있습니다.</li>
+        <li><b>실제 사용 프로토콜 그대로 관찰:</b> 클리닉에서 실제로 쓰는 조합을 그대로 기록하는 설계라, 현실의 사용 양상을 볼 수 있습니다.</li>
+        <li><b>부작용·삶의 질·순응도 기록:</b> 매일/매주 부작용 기록, 삶의 질, 일지 앱까지 챙기는 구성입니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⚠ 한계로 봐야 할 점</h3>
+      <ul class="tight">
+        <li><b>비교군 없음:</b> 단일군·비무작위·눈가림 없음이라, 변화가 약 때문인지 인과를 따지기 어렵습니다.</li>
+        <li><b>CTC는 대리 지표:</b> 생존 기간이나 종양 반응 그 자체가 아닙니다.</li>
+        <li><b>선택 편향 가능성:</b> 의사가 권유하고, 다른 치료 계획이 없으며, 환자 자금으로 운영되는 단일 클리닉 연구라 참가자 구성이 일반 암 환자와 다를 수 있습니다.</li>
+        <li><b>19개 동시 복용의 해석 문제:</b> 상호작용·부작용의 원인을 특정 항목으로 좁히기 어렵습니다(도입기를 둔 것은 그나마 이를 가려내려는 장치로 읽힙니다).</li>
+        <li><b>규모:</b> 목표 50명의 사례 시리즈라, 확정적 결론보다는 가설을 세우는 단계의 연구로 보는 것이 맞습니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p>종합하면, 이 연구는 “커뮤니티에서 회자되는 조합을, 윤리 승인과 사전 등록을 갖춰 체계적으로 기록해 보려는 시도”로 읽을 수 있습니다.
+  다만 설계상 효능을 확정할 수는 없으므로, 결과가 나와도 “추가 연구가 필요한 신호” 정도로 받아들이는 것이 안전합니다. <span class="badge ai">AI 판단</span></p>
+</section>
+
+<section id="terms">
+  <h2>10. 용어 풀이</h2>
+  <p class="sec-lead">어려운 말을 일상 비유로 풀었습니다. <span class="badge ai">AI 판단</span></p>
+  <div class="term-grid">
+    <div class="term"><h3>CTC (순환종양세포)</h3><p>종양에서 떨어져 나와 혈액 속을 떠다니는 암세포. 강물에 떠내려가는 나뭇잎 수를 세어 상류 숲의 상태를 짐작하는 것과 비슷합니다.</p></div>
+    <div class="term"><h3>ReDO 프로토콜</h3><p>Repurposing Drugs in Oncology. 다른 병 약을 암 치료에 재활용해 보려는 시도와, 그 약들을 묶은 복용 조합을 가리킵니다.</p></div>
+    <div class="term"><h3>사례 시리즈</h3><p>같은 치료를 받은 환자 여러 명의 경과를 모아 기록하는 연구 형식. 한 사람의 사례 보고를 여러 명으로 넓힌 것으로 보면 됩니다.</p></div>
+    <div class="term"><h3>단일군</h3><p>참가자 전원이 같은 치료를 받는 설계. “먹은 그룹 vs 안 먹은 그룹” 비교가 없습니다.</p></div>
+    <div class="term"><h3>대리 지표</h3><p>정말 알고 싶은 것(예: 더 오래 사는가) 대신 재는 중간 신호(예: CTC 수). 신호가 좋아져도 최종 결과가 따라온다는 보장은 없습니다.</p></div>
+    <div class="term"><h3>전향적 등록</h3><p>연구를 시작하기 전에 계획서를 공개 장부에 먼저 적어 두는 것. 시험 전에 답안지 양식을 제출해 두는 셈이라, 나중에 말을 바꾸기 어렵습니다.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>11. 자주 묻는 질문</h2>
+  <details>
+    <summary>펜벤다졸 임상시험인가요?</summary>
+    <p>아니요. 처방약 12종과 영양·천연물 7종, 모두 19개를 함께 복용하는 묶음 연구입니다.
+    펜벤다졸은 13번 항목으로 메벤다졸과 택일 표기(100mg ×2)돼 있습니다. <span class="badge fact">등록 사실</span></p>
+  </details>
+  <details>
+    <summary>효과가 증명됐나요?</summary>
+    <p>아니요. 2025년 12월 13일 등록부 업데이트 기준으로 결과는 게시되지 않았습니다.
+    이 연구는 지금 “재는 중”인 단계이며, 설계(단일군·비교군 없음)상 결과가 나와도 효능 확정으로 보기는 어렵습니다. <span class="badge ai">AI 판단</span></p>
+  </details>
+  <details>
+    <summary>호주 정부가 인정한 치료인가요?</summary>
+    <p>아니요. ANZCTR 등록은 연구 계획을 공개 장부에 올린 것이며, 등록부 스스로 “등록이 보증을 뜻하지 않는다”고 밝히고 있습니다.
+    윤리위원회(NIIM HREC) 승인은 받았지만, 이는 연구 수행의 윤리 심사를 통과했다는 뜻이지 치료 효능의 정부 인정이 아닙니다. <span class="badge fact">등록 사실</span></p>
+  </details>
+  <details>
+    <summary>참여하려면 어떻게 하나요?</summary>
+    <p>등록부에는 Willow Vale Clinic(QLD)과 연구팀 연락처가 공개돼 있습니다(위 8번 항목).
+    다만 이 문서는 참여를 권하지 않습니다. 어떤 임상시험이든 참여 전에는 본인의 병기와 현재 치료를 아는 담당 의사와 먼저 상의하세요.</p>
+  </details>
+  <details>
+    <summary>한국에 살아도 참여할 수 있나요?</summary>
+    <p>등록 원본에는 국적 제한이 적혀 있지 않습니다. 다만 실시 장소가 호주 퀸즐랜드 한 곳이고,
+    2개월 도입기와 5·8개월 측정 등 방문이 필요한 일정으로 읽히므로, 사실상 현지에 머물며 다닐 수 있어야 할 것으로 보입니다. <span class="badge ai">AI 판단</span></p>
+  </details>
+  <details>
+    <summary>비용은 얼마인가요?</summary>
+    <p>등록 원본에 참가 비용은 적혀 있지 않습니다. 자금원이 “Willow Vale Clinic의 환자들”로 등록돼 있다는 점만 확인할 수 있습니다. <span class="badge fact">등록 사실</span></p>
+  </details>
+  <details>
+    <summary>결과는 언제 나오나요?</summary>
+    <p>마지막 참가자 등록 예정은 2026년 10월 30일, 마지막 데이터 수집 예정은 2027년 6월 30일입니다.
+    결과 발표 시점은 등록부에 정해져 있지 않습니다. <span class="badge fact">등록 사실</span></p>
+  </details>
+  <details>
+    <summary>표준 치료를 중단하고 이걸 해야 하나요?</summary>
+    <p>절대 그렇지 않습니다. 이 문서는 정보 소개일 뿐이며, 표준 치료를 우선으로 담당 의사와 상의해 결정하시기 바랍니다.
+    등록 원본의 제외 기준(“향후 5개월 내 다른 암 치료 시작 계획이 있는 사람 제외”)은 연구 설계상의 조건일 뿐, 치료 권고가 아닙니다.</p>
+  </details>
+</section>
+
+<section id="appendix">
+  <h2>부록. 등록 원본 전체 대조표</h2>
+  <p class="sec-lead">ANZCTR 등록 페이지의 모든 항목을 빠짐없이 옮겼습니다. 비어 있는 항목도 “비어 있음”으로 표시했습니다.
+  2026년 12월 15일 확인, 등록부 최종 업데이트 2025년 12월 13일. <span class="badge fact">등록 사실</span></p>
+  <table>
+    <tbody>
+      <tr><th>등록번호</th><td>ACTRN12623001164684</td></tr>
+      <tr><th>윤리 신청 상태</th><td>Approved (승인됨)</td></tr>
+      <tr><th>제출일</th><td>2023년 10월 11일</td></tr>
+      <tr><th>등록일</th><td>2023년 11월 9일</td></tr>
+      <tr><th>최종 업데이트</th><td>2025년 12월 13일</td></tr>
+      <tr><th>데이터 공유 진술 최초 제공일</th><td>2023년 11월 9일</td></tr>
+      <tr><th>등록 유형</th><td>전향적 등록 (Prospectively registered)</td></tr>
+      <tr><th>공개 제목</th><td>Assessing treatment effectiveness of the 'Repurposing-Drugs-in-Oncology' (ReDO) protocol for cancer: The ReDO cancer treatment study</td></tr>
+      <tr><th>학술 제목</th><td>Assessing treatment effectiveness of the 'Repurposing-Drugs-in-Oncology' (ReDO) protocol for adult cancer by Circulating Tumour Cell (CTC) analysis: A case-series</td></tr>
+      <tr><th>추가 시험 식별자</th><td>Nil (없음)</td></tr>
+      <tr><th>범용 시험 번호 (UTN)</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>시험 약칭</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>관련 시험 기록</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>대상 질환</th><td>Cancer — Any cancer (모든 암)</td></tr>
+      <tr><th>연구 유형</th><td>Interventional (중재 연구)</td></tr>
+      <tr><th>중재 설명</th><td>ReDO 프로토콜 19개 항목(처방약 a + 영양물 b)을 하나씩 3일 간격으로 2개월에 걸쳐 도입하며 부작용 관찰.
+        전체 프로토콜 용량은 3개월(90일) 투여로 기재. 19번(오일) 외 모두 경구 정제. 온라인 참가자 일지 앱으로 순응도 관찰.
+        항목별 용량은 위 4번 목록 참조.</td></tr>
+      <tr><th>중재 코드</th><td>Treatment: Drugs (치료: 약물)</td></tr>
+      <tr><th>비교군 설명</th><td>참가자 본인이 본인의 대조. 암 상태·CTC 수·삶의 질을 중재 전후로 비교.</td></tr>
+      <tr><th>Control group 칸</th><td>Active (원본 표기 그대로)</td></tr>
+      <tr><th>1차 결과 ①</th><td>CTC 수 (CTC/ml) — 전체 프로토콜 시작 3개월 후(=기준선 후 5개월), 기준선과 비교</td></tr>
+      <tr><th>1차 결과 ②</th><td>CTC 수 (CTC/ml) — 전체 프로토콜 시작 6개월 후(=기준선 후 8개월), 기준선과 비교</td></tr>
+      <tr><th>2차 결과 ①</th><td>암종별 종양표지자 (예: 난소암 CA-125, 대장암 CEA) — 5·8개월, 기준선과 비교</td></tr>
+      <tr><th>2차 결과 ②</th><td>암 병기 (종양 크기·전이, 1~4기) — 기준선 후 5·8개월</td></tr>
+      <tr><th>2차 결과 ③</th><td>삶의 질 — 5·8개월, 기준선과 비교</td></tr>
+      <tr><th>2차 결과 ④</th><td>ReDO 프로토콜 부작용 — 도입기 2개월 매일, 이후 3~6개월 매주</td></tr>
+      <tr><th>2차 결과 ⑤</th><td>식이·신체활동 설문 — 2·5·8개월, 기준선과 비교</td></tr>
+      <tr><th>포함 기준</th><td>암 진단, 연구 의사가 ReDO 프로토콜을 권유, 최소 20세·상한 없음, 남녀 모두, 건강 자원자 불가</td></tr>
+      <tr><th>제외 기준</th><td>향후 5개월 내 ReDO 외 암 치료 시작 계획이 있는 사람</td></tr>
+      <tr><th>연구 목적</th><td>Treatment (치료)</td></tr>
+      <tr><th>배정 방식</th><td>비무작위 (Non-randomised trial)</td></tr>
+      <tr><th>등록·배정 절차 (배정 은폐)</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>무작위 순서 생성 방법</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>눈가림</th><td>Open (눈가림 없음)</td></tr>
+      <tr><th>눈가림 대상</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>중재 배정 / 설계</th><td>단일군 (Single group), 기타 설계 특징 없음으로 표기</td></tr>
+      <tr><th>단계 (phase)</th><td>Not Applicable (해당 없음)</td></tr>
+      <tr><th>평가 유형</th><td>Safety/efficacy (안전성/효능)</td></tr>
+      <tr><th>통계 방법</th><td>SPSS 29. 연속 변수 ANCOVA 반복측정 또는 반복측정 t검정, 범주형 변수 카이제곱 검정.
+        1차: 5·8개월 CTC 수(정량)·형태(정성) vs 기준선. 2차: 스캔·종양표지자·삶의 질 기준선 vs 5·8개월.</td></tr>
+      <tr><th>모집 상태</th><td>Recruiting (모집 중)</td></tr>
+      <tr><th>첫 참가자</th><td>예정 2024년 10월 14일, 실제 2025년 2월 5일</td></tr>
+      <tr><th>마지막 참가자</th><td>예정 2026년 10월 30일 (실제란 비어 있음)</td></tr>
+      <tr><th>마지막 데이터 수집</th><td>예정 2027년 6월 30일 (실제란 비어 있음)</td></tr>
+      <tr><th>표본 크기</th><td>목표 50명, 누적 30명, 최종란 비어 있음</td></tr>
+      <tr><th>모집 지역</th><td>QLD, 우편번호 4209 Willow Vale</td></tr>
+      <tr><th>자금원 분류 / 이름 / 국가</th><td>Other (기타) / Patients at the Willow Vale Clinic / Australia</td></tr>
+      <tr><th>주 후원자</th><td>개인 — Dr Taufiq Binjemain, 423 Ruffles Rd, Willow Vale QLD 4209, Australia</td></tr>
+      <tr><th>부 후원자</th><td>None (없음) — 이름·주소·국가란 비어 있음</td></tr>
+      <tr><th>윤리위원회</th><td>National Institute of Integrative Medicine Human Research Ethics Committee (NIIM HREC), Australia (주소란 비어 있음)</td></tr>
+      <tr><th>윤리 신청 제출 / 승인일 / 번호</th><td>2023년 9월 5일 / 2024년 3월 7일 / 0131N-2023</td></tr>
+      <tr><th>간단 요약 (Brief summary)</th><td><span class="empty">비어 있음</span> (호주 임상시험 안내 사이트에는 쉬운 요약이 따로 실려 있음)</td></tr>
+      <tr><th>시험 웹사이트</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>관련 발표·논문</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>공개 메모</th><td><span class="empty">비어 있음</span></td></tr>
+      <tr><th>연락처 1</th><td>A/Prof Dr Karin Ried — NIIM, 21 Burwood Rd, Hawthorn VIC 3122, Australia, +61 3 9912 9545 (팩스·이메일 비어 있음)</td></tr>
+      <tr><th>연락처 2</th><td>Taufiq BinJemain — Willow Vale Clinic, 423 Ruffles Rd, Willow Vale QLD 4209, Australia, +61 473 116 849 (팩스·이메일 비어 있음)</td></tr>
+      <tr><th>연락처 3</th><td>Taufiq BinJemain — 위와 동일 (주 연락·과학 문의)</td></tr>
+      <tr><th>개인 참가자 데이터 공유</th><td>No (공유하지 않음)</td></tr>
+      <tr><th>지원 문서</th><td>윤리 승인서 PDF: 0131N_2023_7.3.2024_Approval Letter_ReDOcancer Treatment Study_Karin Ried.pdf</td></tr>
+      <tr><th>연구자 업로드 문서</th><td>없음 (“No documents have been uploaded by study researchers.”)</td></tr>
+      <tr><th>자동 연결 문서</th><td>Dimensions AI가 자동 연결한 2024년 논문 “Synergistic Potential of Antibiotics with Cancer Treatments”
+        (DOI 10.3390/cancers17010059) — 후원자가 검증한 문서가 아닐 수 있다고 등록부가 명시</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="sources">
+  <h2>자료</h2>
+  <ul class="src">
+    <li>ANZCTR 등록 원본 (이 문서의 모든 “등록 사실”의 출처):<br>
+      <a href="https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=386728" target="_blank" rel="noopener">https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=386728</a></li>
+    <li>호주 임상시험 안내 사이트의 쉬운 요약 (Australian Clinical Trials, ANZCTR 검색 결과):<br>
+      <a href="https://www.australianclinicaltrials.gov.au/anzctr-search-results?search_text=&amp;condition_category=Cancer&amp;condition_code=all&amp;recruitment_status=Recruiting&amp;ethics_approval=Yes&amp;page=19" target="_blank" rel="noopener">australianclinicaltrials.gov.au — ReDO 연구 요약</a></li>
+    <li>자동 연결 논문 (후원자 미검증, 등록부 명시):<br>
+      <a href="https://doi.org/10.3390/cancers17010059" target="_blank" rel="noopener">https://doi.org/10.3390/cancers17010059</a></li>
+  </ul>
+  <p class="small">이 문서는 2026년 12월 15일에 등록 원본을 확인해 작성했습니다. 등록 내용은 이후 바뀔 수 있으니,
+  최신 상태는 위 원본 링크에서 확인하세요. 해석·평가 부분에는 <span class="badge ai">AI 판단</span> 라벨을 붙였습니다.</p>
+</section>
+
+<footer>
+  <p><b>다시 한 번:</b> 이 문서는 호주 임상시험 등록 내용을 소개하는 정보 자료이며, 의료 조언이나 참여 권유가 아닙니다.
+  표준 치료를 우선으로, 치료 결정은 반드시 담당 의사와 상의하세요. 이 연구의 효과는 아직 입증되지 않았습니다.</p>
+  <p>히포크라테스의 친구들 · 글쓴이 꿈많은사람2 · 2026년 12월 15일 확인</p>
+</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* 분류 필터 */
+  var btns=document.querySelectorAll(".filters button");
+  var items=document.querySelectorAll("#itemGrid .item");
+  btns.forEach(function(b){
+    b.addEventListener("click",function(){
+      btns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      var f=b.getAttribute("data-filter");
+      items.forEach(function(it){
+        it.style.display=(f==="all"||it.getAttribute("data-kind")===f)?"":"none";
+      });
+    });
+  });
+
+  /* 도입 타임라인 칩 (1~19번, 3일 간격) */
+  var kinds={1:"rx",2:"rx",3:"rx",4:"rx",5:"nut",6:"nut",7:"rx",8:"rx",9:"rx",10:"rx",11:"rx",12:"rx",13:"hot",14:"nut",15:"nut",16:"nut",17:"rx",18:"nut",19:"nut"};
+  var line=document.getElementById("introLine");
+  if(line){
+    for(var i=1;i<=19;i++){
+      var d=document.createElement("div");
+      d.className="intro-chip "+kinds[i];
+      d.innerHTML="<b>"+i+"번</b>"+((i-1)*3)+"일째";
+      line.appendChild(d);
+    }
+  }
+
+  /* Three.js 3D 지도 — 실패하면 정적 SVG 폴백 유지 */
+  var stage=document.getElementById("stage");
+  var fallback=document.getElementById("stageFallback");
+  var hint=document.getElementById("stageHint");
+  function keepFallback(){ if(hint) hint.hidden=true; }
+  if(!stage||typeof THREE==="undefined"){ keepFallback(); return; }
+  var renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  }catch(e){ keepFallback(); return; }
+  if(!renderer||!renderer.getContext()){ keepFallback(); return; }
+
+  var W=stage.clientWidth||860, H=420;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(W,H);
+  stage.appendChild(renderer.domElement);
+  if(fallback) fallback.style.display="none";
+  if(hint) hint.hidden=false;
+
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(46,W/H,0.1,100);
+  camera.position.set(0,2.6,11.5);
+  camera.lookAt(0,0,0);
+
+  scene.add(new THREE.AmbientLight(0xffffff,0.75));
+  var key=new THREE.DirectionalLight(0xffffff,0.9); key.position.set(5,8,6); scene.add(key);
+  var fill=new THREE.PointLight(0x9a7fd4,0.7,40); fill.position.set(-7,-3,5); scene.add(fill);
+
+  var group=new THREE.Group(); scene.add(group);
+
+  /* 참가자 중심 구 */
+  var center=new THREE.Mesh(
+    new THREE.SphereGeometry(1.05,48,48),
+    new THREE.MeshStandardMaterial({color:0xf4effc,roughness:0.35,metalness:0.05})
+  );
+  group.add(center);
+  var halo=new THREE.Mesh(
+    new THREE.TorusGeometry(1.45,0.035,12,90),
+    new THREE.MeshBasicMaterial({color:0x9a7fd4,transparent:true,opacity:0.75})
+  );
+  halo.rotation.x=Math.PI/2.4; group.add(halo);
+
+  function labelSprite(text,bg){
+    var c=document.createElement("canvas"); c.width=c.height=160;
+    var x=c.getContext("2d");
+    x.beginPath(); x.arc(80,80,72,0,Math.PI*2); x.fillStyle=bg; x.fill();
+    x.lineWidth=6; x.strokeStyle="rgba(255,255,255,.9)"; x.stroke();
+    x.fillStyle="#fff"; x.font="900 74px 'Noto Sans KR',sans-serif";
+    x.textAlign="center"; x.textBaseline="middle"; x.fillText(text,80,84);
+    var tex=new THREE.CanvasTexture(c);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+    return sp;
+  }
+  var centerLabel=labelSprite("환자","#4c3577");
+  centerLabel.scale.set(1.5,1.5,1); centerLabel.position.set(0,0,1.15); group.add(centerLabel);
+
+  /* 궤도 링 */
+  [3.1,4.15].forEach(function(r,idx){
+    var pts=[];
+    for(var a=0;a<=128;a++){var t=a/128*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(t)*r,0,Math.sin(t)*r));}
+    var ring=new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({color:0x5a4785,transparent:true,opacity:0.55})
+    );
+    ring.rotation.x=idx?0.42:-0.30; ring.rotation.z=idx?-0.18:0.12;
+    group.add(ring);
+  });
+
+  var colors={rx:0x7c5cbf,nut:0x14957f,hot:0xe07b1f};
+  var cssColors={rx:"#6b4fa1",nut:"#0f766e",hot:"#e07b1f"};
+  var spheres=[];
+  for(var n=1;n<=19;n++){
+    var kind=kinds[n];
+    var ringIdx=n%2; /* 두 궤도에 번갈아 배치 */
+    var radius=ringIdx?4.15:3.1;
+    var angle=(n/19)*Math.PI*2;
+    var tiltX=ringIdx?0.42:-0.30, tiltZ=ringIdx?-0.18:0.12;
+    var pos=new THREE.Vector3(Math.cos(angle)*radius,0,Math.sin(angle)*radius);
+    pos.applyEuler(new THREE.Euler(tiltX,0,tiltZ));
+    var r=(n===13)?0.52:0.36;
+    var mesh=new THREE.Mesh(
+      new THREE.SphereGeometry(r,36,36),
+      new THREE.MeshStandardMaterial({color:colors[kind],roughness:0.3,metalness:0.08,
+        emissive:(n===13)?0x5a2c00:0x000000})
+    );
+    mesh.position.copy(pos); group.add(mesh);
+    if(n===13){
+      var ring13=new THREE.Mesh(
+        new THREE.TorusGeometry(0.78,0.045,12,64),
+        new THREE.MeshBasicMaterial({color:0xf2a54a})
+      );
+      ring13.position.copy(pos); ring13.rotation.x=Math.PI/2.6; group.add(ring13);
+      spheres.push({mesh:ring13,base:pos.clone(),phase:n,spin:true});
+    }
+    var lab=labelSprite(String(n),cssColors[kind]);
+    var s=(n===13)?0.95:0.72;
+    lab.scale.set(s,s,1);
+    lab.position.copy(pos).multiplyScalar(1.0);
+    lab.position.y+=0.02;
+    group.add(lab);
+    spheres.push({mesh:mesh,label:lab,base:pos.clone(),phase:n*0.7});
+  }
+
+  /* 배경 별점 */
+  var starGeo=new THREE.BufferGeometry(), starPos=[];
+  for(var i2=0;i2<260;i2++){
+    starPos.push((Math.random()-0.5)*30,(Math.random()-0.5)*18,-6-Math.random()*8);
+  }
+  starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPos,3));
+  scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x8f7cc0,size:0.055,transparent:true,opacity:0.8})));
+
+  /* 드래그 회전 */
+  var dragging=false,lastX=0,lastY=0,velY=0.0035,rotX=0.18,rotY=0.4;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce) velY=0;
+  stage.addEventListener("pointerdown",function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;stage.setPointerCapture&&e.pointerId!==undefined&&stage.setPointerCapture(e.pointerId);});
+  stage.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    rotY+=(e.clientX-lastX)*0.008;
+    rotX+=(e.clientY-lastY)*0.005;
+    rotX=Math.max(-0.9,Math.min(0.9,rotX));
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    stage.addEventListener(ev,function(){dragging=false;});
+  });
+
+  function resize(){
+    var w=stage.clientWidth||W;
+    renderer.setSize(w,H);
+    camera.aspect=w/H; camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize",resize); resize();
+
+  var clock=new THREE.Clock();
+  (function animate(){
+    requestAnimationFrame(animate);
+    var t=clock.getElapsedTime();
+    if(!dragging&&!reduce) rotY+=velY;
+    group.rotation.y=rotY; group.rotation.x=rotX;
+    halo.rotation.z=t*0.25;
+    spheres.forEach(function(o){
+      if(o.spin){o.mesh.rotation.z=t*0.9;return;}
+      var bob=reduce?0:Math.sin(t*1.4+o.phase)*0.07;
+      o.mesh.position.y=o.base.y+bob;
+      if(o.label) o.label.position.y=o.base.y+bob+0.02;
+    });
+    renderer.render(scene,camera);
+  })();
+})();
+</script>
+</body>
+</html>

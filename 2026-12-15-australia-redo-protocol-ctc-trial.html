@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호주 ReDO 임상시험 한눈에 보기</title>
+<meta name="claude:search" content="호주 골드코스트에서 진행 중인 ReDO(용도변경 약물) 암 연구를 일반인용으로 풀어 쓴 한국어 해설 페이지입니다. 3D 혈액 그림, 참여 흐름도, 19가지 약·보충제 단계적 도입 그래프, 연구 일정표, 모집 현황, 한계와 용어 사전을 담았습니다. 임상시험 등록부 내용을 그대로 옮긴 설명서이자 인포그래픽입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#130d10);--ink:light-dark(#1b1416,#f3ecee);--mute:light-dark(#5f5357,#b9aaaf);
+--red:light-dark(#a5122f,#ff5a78);--redf:light-dark(#a5122f,#7a0f25);--teal:light-dark(#0b7472,#3cc7c2);--gold:light-dark(#d77a00,#ffb13d);
+--soft:light-dark(#fbf1f3,#22161a);--line:light-dark(#ead9dd,#3a2a30);--card:light-dark(#ffffff,#1b1216);--tsoft:light-dark(#e7f5f4,#0f2726)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.2vw,50px);font-weight:900;line-height:1.12}
+h2{font-size:clamp(25px,3.6vw,36px);font-weight:900}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.band{background:var(--soft)}
+section.teal{background:var(--tsoft)}
+.lede{font-size:18px;color:var(--mute);max-width:68ch}
+.read{max-width:70ch}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.k{font-size:14px;color:var(--mute);margin:0}
+.v{font-size:19px;font-weight:700;margin:2px 0 0}
+.big{font-family:"Noto Serif KR",serif;font-size:clamp(38px,6vw,64px);font-weight:900;line-height:1;color:var(--red)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;font-weight:700}
+.rx{background:var(--red);color:#fff}
+.sup{background:var(--teal);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:start;vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:12.5px}.stack td:empty{display:none}}
+
+/* hero */
+.hero{background:var(--redf);color:#fff;border:0;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(640px,88vh);padding-top:36px;padding-bottom:36px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}}
+.hero p{color:#ffe3e9}
+.hero .id{font-size:14px;opacity:.85;margin-bottom:14px}
+.hero .sum{font-size:18px;max-width:52ch}
+.stage{position:relative;height:clamp(280px,48vh,520px);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 40% 45%,#5b0a1d,#2a0510 75%)}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend3d{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px;color:#ffe3e9;display:flex;flex-wrap:wrap;gap:6px 16px;pointer-events:none;text-shadow:0 1px 2px #0008}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-inline-end:6px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .btns a{color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.hero .btns a:focus-visible{outline:3px solid var(--gold)}
+
+/* nav */
+nav.toc{border-bottom:1px solid var(--line);background:var(--bg);z-index:20}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+nav.toc .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.toc a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:99px;background:var(--soft)}
+nav.toc a:focus-visible{outline:2px solid var(--red)}
+
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:640px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--red);border-radius:12px;padding:14px 16px}
+.step.t{border-inline-start-color:var(--teal)}.step.g{border-inline-start-color:var(--gold)}
+.step b.when{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.step h3{font-size:18px;margin:2px 0 4px;font-family:"Noto Sans KR",sans-serif}
+.step p{margin:0;font-size:15px}
+.arrow{height:30px;position:relative}
+.arrow::before{content:"";position:absolute;left:28px;top:2px;bottom:8px;border-left:3px solid var(--line)}
+.arrow::after{content:"";position:absolute;left:22px;bottom:2px;border:7.5px solid transparent;border-top:9px solid var(--mute);border-bottom:0}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:14px;padding:6px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);transition:opacity .2s}
+.chip.on.rxc{border-color:var(--red);background:var(--red);color:#fff}
+.chip.on.supc{border-color:var(--teal);background:var(--teal);color:#fff}
+.chip.off{opacity:.45}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.daybox{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:8px 0}
+.daybox strong{font-family:"Noto Serif KR",serif;font-size:30px;color:var(--red)}
+
+/* items */
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:start}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.item h4{margin:0;font-size:16px}
+.item .en{font-size:13px;color:var(--mute)}
+.item p{margin:4px 0 0;font-size:14.5px}
+
+/* warning box */
+.warn{border:2px solid var(--gold);background:light-dark(#fff8ec,#2a1c08);border-radius:14px;padding:18px 20px;margin-top:22px}
+.warn h3{color:light-dark(#8a4a00,#ffb13d)}
+.warn td.dose{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.mx div{padding:9px 8px;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;align-items:center}
+.mx .h{background:var(--soft);font-weight:700;justify-content:center;text-align:center;font-size:13.5px}
+.mx .c{justify-content:center}
+.mx .f{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--red)}
+.mx .f.t{background:var(--teal)}
+.mx .f.g{background:var(--gold);border-radius:4px}
+
+/* gantt */
+.gantt{position:relative;margin-top:16px}
+.gaxis{position:relative;height:26px;border-bottom:2px solid var(--line);margin-inline-start:0}
+.gaxis span{position:absolute;bottom:4px;font-size:13px;color:var(--mute);transform:translateX(-50%)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.grow .lab{font-size:14.5px}
+.grow .lab b{font-weight:700}
+.gtrack{position:relative;height:16px;background:var(--soft);border-radius:8px}
+.gbar{position:absolute;top:0;height:16px;border-radius:8px;background:var(--red)}
+.gbar.t{background:var(--teal)}.gbar.g{background:var(--gold)}
+.gpt{position:absolute;top:-3px;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--bg);transform:translateX(-50%)}
+.gpt.t{background:var(--teal)}.gpt.g{background:var(--gold)}.gpt.hollow{background:var(--bg);border:3px solid var(--red)}
+.today{position:absolute;top:0;bottom:0;border-inline-start:2px dashed var(--gold);pointer-events:none}
+.today span{position:absolute;top:-24px;left:4px;font-size:12.5px;color:light-dark(#8a4a00,#ffb13d);font-weight:700;white-space:nowrap}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:420px}
+.p{aspect-ratio:1;border-radius:50% 50% 40% 40%;background:var(--line)}
+.p.on{background:var(--red)}
+
+/* org */
+.org{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.org .card h4{margin:0 0 4px;font-size:16px}
+.org .card .role{font-size:13px;font-weight:700;color:var(--red)}
+
+/* limits */
+.lim{counter-reset:l;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.lim .card{border-inline-start:6px solid var(--gold)}
+.lim .card h4{margin:0 0 6px;font-size:17px}
+.lim .card p{margin:0;font-size:15px}
+.plus .card{border-inline-start-color:var(--teal)}
+
+dl.gl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:0;margin:0}
+dl.gl dt,dl.gl dd{padding:10px 8px;border-bottom:1px solid var(--line);margin:0}
+dl.gl dt{font-weight:700}
+@media(max-width:600px){dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border-bottom:0;padding-bottom:0}}
+.disc{background:var(--redf);color:#fff}
+.disc p{color:#ffe3e9}
+.disc a{color:#fff}
+footer{padding:30px 0;font-size:13.5px;color:var(--mute)}
+svg text{font-family:"Noto Sans KR",sans-serif}
+.svgbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.svgbox svg{display:block;width:100%;height:auto}
+#build{width:100%;height:320px;display:block}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <p class="id">호주·뉴질랜드 임상시험 등록소(ANZCTR) · ACTRN12623001164684</p>
+   <h1>골드코스트의 한 클리닉이 약과 보충제 19가지를 함께 쓰고, 혈액 속 암세포 수로 효과를 재고 있습니다</h1>
+   <p class="sum">호주 퀸즐랜드주에서 지금 진행 중인 ‘ReDO 프로토콜’ 연구를 등록부에 적힌 내용 그대로, 그림과 그래프로 풀었습니다. 결과는 아직 나오지 않았습니다.</p>
+   <div class="btns">
+    <a href="#glance">한눈에 보기</a>
+    <a href="#journey">참여 과정</a>
+    <a href="#limits">이 연구의 한계</a>
+   </div>
+  </div>
+  <div class="stage" id="stage" role="img" aria-label="혈관 속을 흐르는 적혈구 사이에 섞인 크고 불규칙한 순환 종양세포를 그린 입체 그림">
+   <div class="legend3d"><span><i class="dot" style="background:#e23a55"></i>적혈구</span><span><i class="dot" style="background:#ffb13d"></i>순환 종양세포(CTC): 이 연구가 세는 대상</span><span><i class="dot" style="background:#f3f0e8"></i>백혈구</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="목차"><div class="scroll">
+ <a href="#glance">한눈에</a><a href="#question">연구 질문</a><a href="#redo">ReDO란</a><a href="#who">누가 참여</a><a href="#journey">참여 과정</a><a href="#buildup">19가지 도입</a><a href="#items">19가지 목록</a><a href="#doses">등록부 용량</a><a href="#measure">무엇을 재나</a><a href="#ctc">CTC와 ISET</a><a href="#timeline">전체 일정</a><a href="#enrol">모집 현황</a><a href="#people-org">운영·비용</a><a href="#stats">분석 방법</a><a href="#limits">한계</a><a href="#registry">등록부 전체 항목</a><a href="#glossary">용어 사전</a>
+</div></nav>
+
+<main>
+
+<section id="glance"><div class="wrap">
+ <h2>한눈에 보기</h2>
+ <p class="lede">결론부터: 이 연구는 대조군 없이, 한 클리닉의 암 환자 최대 50명에게 19가지를 함께 쓰고 그 전후를 비교하는 ‘증례 연속 연구’입니다. 약 하나하나의 효과가 아니라 조합 전체를 봅니다.</p>
+ <div class="grid3" id="glanceCards"></div>
+ <p class="small muted" style="margin-top:14px">모든 내용의 출처는 ANZCTR 등록부(마지막 수정 2025년 12월 13일)이며, 2026년 12월 15일에 읽었습니다.</p>
+</div></section>
+
+<section id="question" class="band"><div class="wrap">
+ <h2>이 연구가 답하려는 질문은 하나입니다</h2>
+ <p class="lede read">“19가지 용도변경 약과 보충제를 함께 쓰면, 몇 달 뒤 혈액 속 순환 종양세포(CTC)의 수가 시작할 때보다 줄어드는가?”</p>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><p class="k">누구에게 (대상)</p><p class="v">20세 이상, 암 종류 무관</p><p class="small muted" style="margin:6px 0 0">연구 의사가 ReDO를 권한 사람</p></div>
+  <div class="card"><p class="k">무엇을 (개입)</p><p class="v">처방약 12 + 보충제 7</p><p class="small muted" style="margin:6px 0 0">3일 간격으로 하나씩 추가</p></div>
+  <div class="card"><p class="k">무엇과 비교 (대조)</p><p class="v">다른 집단 없음</p><p class="small muted" style="margin:6px 0 0">각자 ‘시작 시점의 나’와 비교</p></div>
+  <div class="card"><p class="k">무엇을 재나 (결과)</p><p class="v">혈액 1ml당 CTC 수</p><p class="small muted" style="margin:6px 0 0">시작, 5개월, 8개월</p></div>
+ </div>
+</div></section>
+
+<section id="redo"><div class="wrap grid2">
+ <div class="read">
+  <h2>ReDO는 무엇인가요</h2>
+  <p>ReDO는 ‘Repurposing Drugs in Oncology’, 곧 <b>항암 분야의 약물 용도변경</b>을 줄인 말입니다. 당뇨약, 혈압약, 구충제처럼 이미 다른 병에 오래 써 온, 특허가 끝난 값싼 약 가운데 항암 효과가 있을 만한 것을 찾는 국제 프로젝트입니다. (일반적으로 알려진 배경: 2014년 벨기에의 Anticancer Fund와 미국의 GlobalCures가 시작했습니다.)</p>
+  <p>등록부 요약에 따르면 이 연구는 전 세계에서 ReDO 프로토콜을 시험하는 여러 연구 가운데 하나이고, <b>연구마다 쓰는 조합이 다릅니다</b>. 즉 여기 나오는 19가지는 ReDO 프로젝트가 정한 공식 처방이 아니라 이 클리닉 연구팀이 고른 ‘업데이트된 19가지 조합’입니다.</p>
+  <p>등록부는 이 약과 영양소들이 “FDA와 TGA(호주 의약품청)에서 이미 승인되어 수십 년간 개별적으로 쓰여 왔다”고 적고 있습니다. 다만 목록 13번의 <b>펜벤다졸은 동물용 구충제로 사람에게 승인된 약이 아니며</b>, 1번 디클로로아세테이트도 일반적으로 알려진 바로는 승인된 처방약이 아닙니다. 등록부 문장을 그대로 믿기보다 항목별로 보는 것이 정확합니다.</p>
+ </div>
+ <div class="svgbox" aria-label="약물 용도변경 개념도">
+  <svg viewBox="0 0 420 300" role="img" aria-label="원래 다른 병에 쓰던 약이 암 연구로 옮겨 오는 모습">
+   <rect x="10" y="20" width="150" height="260" rx="14" fill="none" stroke="var(--line)" stroke-width="2"/>
+   <text x="85" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">원래 쓰던 곳</text>
+   <g font-size="14" fill="var(--ink)">
+    <rect x="25" y="62" width="120" height="34" rx="8" fill="var(--soft)"/><text x="85" y="84" text-anchor="middle">당뇨 · 메트포르민</text>
+    <rect x="25" y="104" width="120" height="34" rx="8" fill="var(--soft)"/><text x="85" y="126" text-anchor="middle">혈압 · 프로프라놀롤</text>
+    <rect x="25" y="146" width="120" height="34" rx="8" fill="var(--soft)"/><text x="85" y="168" text-anchor="middle">콜레스테롤 · 스타틴</text>
+    <rect x="25" y="188" width="120" height="34" rx="8" fill="var(--soft)"/><text x="85" y="210" text-anchor="middle">기생충 · 구충제</text>
+    <rect x="25" y="230" width="120" height="34" rx="8" fill="var(--soft)"/><text x="85" y="252" text-anchor="middle">감염 · 항생제</text>
+   </g>
+   <path d="M170 150 C 220 150, 230 150, 262 150" stroke="var(--red)" stroke-width="5" fill="none"/>
+   <polygon points="262,140 282,150 262,160" fill="var(--red)"/>
+   <text x="226" y="136" text-anchor="middle" font-size="13" fill="var(--mute)">용도변경</text>
+   <circle cx="345" cy="150" r="66" fill="var(--red)"/>
+   <text x="345" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">암 연구에</text>
+   <text x="345" y="166" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">다시 쓰기</text>
+  </svg>
+ </div>
+</div></section>
+
+<section id="who" class="band"><div class="wrap">
+ <h2>누가 참여할 수 있나요</h2>
+ <p class="lede read">아래 네 질문을 모두 통과해야 참여합니다. 골드코스트의 클리닉에 직접 다닐 수 있어야 합니다.</p>
+ <div class="svgbox" style="max-width:640px">
+  <svg viewBox="0 0 400 560" role="img" aria-label="참여 자격 판단 흐름도">
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+   <g font-size="14" fill="var(--ink)">
+    <rect x="70" y="10" width="200" height="44" rx="22" fill="var(--teal)"/><text x="170" y="38" text-anchor="middle" fill="#fff" font-weight="700">암 진단을 받은 사람</text>
+    <line x1="170" y1="54" x2="170" y2="80" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/>
+    <polygon points="170,84 270,124 170,164 70,124" fill="var(--card)" stroke="var(--red)" stroke-width="2"/><text x="170" y="120" text-anchor="middle">20세 이상인가?</text><text x="170" y="139" text-anchor="middle" font-size="12" fill="var(--mute)">(나이 상한 없음, 남녀 모두)</text>
+    <line x1="170" y1="164" x2="170" y2="190" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/><text x="178" y="182" font-size="12" fill="var(--mute)">예</text>
+    <polygon points="170,194 270,234 170,274 70,234" fill="var(--card)" stroke="var(--red)" stroke-width="2"/><text x="170" y="230" text-anchor="middle">연구 의사가</text><text x="170" y="248" text-anchor="middle">ReDO를 권했나?</text>
+    <line x1="170" y1="274" x2="170" y2="300" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/><text x="178" y="292" font-size="12" fill="var(--mute)">예</text>
+    <polygon points="170,304 280,354 170,404 60,354" fill="var(--card)" stroke="var(--red)" stroke-width="2"/><text x="170" y="342" text-anchor="middle">앞으로 5개월 안에</text><text x="170" y="360" text-anchor="middle">다른 암 치료를</text><text x="170" y="378" text-anchor="middle">시작할 계획이 있나?</text>
+    <line x1="170" y1="404" x2="170" y2="436" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/><text x="178" y="426" font-size="12" fill="var(--mute)">아니오</text>
+    <rect x="70" y="440" width="200" height="50" rx="12" fill="var(--red)"/><text x="170" y="470" text-anchor="middle" fill="#fff" font-weight="700">참여 가능</text>
+    <text x="170" y="520" text-anchor="middle" font-size="12" fill="var(--mute)">건강한 지원자는 받지 않음</text>
+    <line x1="270" y1="124" x2="330" y2="124" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/><text x="292" y="116" font-size="12" fill="var(--mute)">아니오</text>
+    <line x1="270" y1="234" x2="330" y2="234" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/><text x="292" y="226" font-size="12" fill="var(--mute)">아니오</text>
+    <line x1="280" y1="354" x2="330" y2="354" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/><text x="296" y="346" font-size="12" fill="var(--mute)">예</text>
+    <rect x="334" y="104" width="60" height="40" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="364" y="129" text-anchor="middle" font-size="13">제외</text>
+    <rect x="334" y="214" width="60" height="40" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="364" y="239" text-anchor="middle" font-size="13">제외</text>
+    <rect x="334" y="334" width="60" height="40" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="364" y="359" text-anchor="middle" font-size="13">제외</text>
+   </g>
+  </svg>
+ </div>
+ <p class="small muted read" style="margin-top:12px">등록부에는 이미 받고 있는 표준 치료를 계속하는 사람을 받는지는 따로 적혀 있지 않습니다. 제외 기준은 ‘새 치료를 시작할 계획’만 말합니다.</p>
+</div></section>
+
+<section id="journey"><div class="wrap grid2">
+ <div>
+  <h2>참여자 한 명의 여정</h2>
+  <p class="lede">시작부터 마지막 검사까지 약 8개월입니다. 빨간색은 검사, 청록색은 약 복용, 주황색은 설문과 앱 기록입니다.</p>
+  <p class="small muted read">등록부의 두 부분이 기간을 다르게 적었습니다. 중재 설명은 “19가지 전체를 3개월(90일)간 투여”, 요약은 “19가지를 다 쓴 뒤 3~6개월 계속”이라고 합니다. 8개월째 검사가 ‘전체 조합 시작 6개월 뒤’로 정의되어 있어, 이 그림은 요약 쪽(3~6개월) 기준으로 그렸습니다.</p>
+ </div>
+ <div class="flow" id="flow"></div>
+</div></section>
+
+<section id="buildup" class="band"><div class="wrap">
+ <h2>19가지는 한 번에가 아니라 3일에 하나씩 늘어납니다</h2>
+ <p class="lede read">부작용을 하나씩 확인하려고 약 2개월에 걸쳐 쌓아 올립니다. 막대를 움직여 며칠째에 무엇을 먹고 있는지 보세요.</p>
+ <div class="card">
+  <div class="daybox"><span><strong id="dayN">0</strong>일째</span><span><strong id="cntN">1</strong>가지 복용 중</span><span id="newItem" class="muted"></span></div>
+  <label for="day" class="small muted">날짜 고르기 (0일 ~ 60일)</label>
+  <input type="range" id="day" min="0" max="60" value="0" step="1">
+  <svg id="build" role="img" aria-label="날짜에 따라 복용 가짓수가 1에서 19로 계단처럼 늘어나는 그래프"></svg>
+  <div class="chips" id="chips"></div>
+ </div>
+ <p class="small muted read" style="margin-top:12px">등록부는 “한 번에 하나씩, 각 3일 간격”이라고만 적었고 순서를 따로 밝히지 않았습니다. 이 그래프는 등록부 목록 번호(1~19) 순서대로 3일마다 하나씩 더한다고 가정해 그렸습니다. 그러면 마지막 19번째는 54일째, 곧 약 2개월에 들어갑니다.</p>
+</div></section>
+
+<section id="items"><div class="wrap">
+ <h2>19가지 전체 목록</h2>
+ <p class="lede read">처방약 12가지와 천연·허브 보충제 7가지입니다. 니겔라 사티바만 오일이고, 나머지는 모두 먹는 알약입니다. 회색 글씨는 각 약의 원래 쓰임새를 일반 상식 수준에서 적은 것입니다.</p>
+ <div class="card" style="margin-bottom:18px">
+  <p class="k">구성 비율</p>
+  <div style="display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0">
+   <div style="width:63.2%;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:14px">처방약 12</div>
+   <div style="width:36.8%;background:var(--teal);color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:14px">보충제 7</div>
+  </div>
+ </div>
+ <h3><span class="tag rx">처방약</span> 12가지</h3>
+ <div class="items" id="rxList"></div>
+ <h3 style="margin-top:28px"><span class="tag sup">보충제</span> 7가지</h3>
+ <div class="items" id="supList"></div>
+
+ <div class="warn" id="doses">
+  <h3>등록부에 적힌 용량 원문 (참고용, 복용 지침 아님)</h3>
+  <p>아래는 등록부 ‘Dosage per day’ 목록을 영어 원문 그대로 옮긴 것입니다. 이것은 <b>클리닉 의사들이 감독 아래 연구 참여자에게 쓰는 연구 프로토콜</b>이지, 누구에게나 맞는 복용 지침이 아닙니다. 숫자를 바꾸거나 계산하지 않았고, 줄임 표기(x2 등)도 그대로 두었습니다.</p>
+  <p><b>펜벤다졸은 동물용 구충제로 사람에게 승인되지 않은 약입니다.</b> 여러 약을 함께 먹으면 상호작용과 부작용 위험이 커지며, 등록부가 매일 지켜보는 부작용 목록(혈압 저하, 저혈당, 출혈·멍 등)이 바로 그 위험을 보여 줍니다. 스스로 따라 하지 말고 담당 의사와 상의하세요.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>번호</th><th>항목</th><th>구분</th><th>등록부 원문(Dosage per day)</th></tr></thead>
+   <tbody id="doseRows"></tbody>
+  </table></div>
+  <p class="small muted" style="margin:10px 0 0">3번과 8번은 등록부에 용량이 두 가지로 적혀 있으며(세미콜론으로 구분), 단계를 뜻하는지는 등록부에 설명이 없습니다. 2번은 등록부 표기 그대로 ‘Propanolol’입니다.</p>
+ </div>
+</div></section>
+
+<section id="measure" class="band"><div class="wrap">
+ <h2>무엇을, 언제 재나요</h2>
+ <p class="lede read">가장 중요한 지표(1차 결과)는 혈액 속 CTC 수 하나이고, 나머지 다섯 가지는 보조 지표(2차 결과)입니다. 모두 ‘시작 시점’과 비교합니다.</p>
+ <div class="scroll"><div class="mx" id="mx" style="min-width:520px"></div></div>
+ <p class="small muted" style="margin-top:8px"><i class="dot" style="background:var(--red)"></i>혈액·영상 검사 <i class="dot" style="background:var(--teal);margin-inline-start:12px"></i>설문 <i class="dot" style="background:var(--gold);border-radius:3px;margin-inline-start:12px"></i>앱 기록(기간 내내)</p>
+ <div class="grid2" style="margin-top:22px" id="outcomeCards"></div>
+</div></section>
+
+<section id="ctc"><div class="wrap grid2">
+ <div class="read">
+  <h2>CTC와 ISET, 쉽게 말하면</h2>
+  <p><b>순환 종양세포(CTC)</b>는 암 덩어리에서 떨어져 나와 혈관을 떠도는 암세포입니다. 혈액 속 수십억 개 혈구 사이에 아주 드물게 섞여 있어 찾기가 어렵습니다. 이 연구는 혈액 1ml에 CTC가 몇 개 있는지(CTC/ml)를 셉니다.</p>
+  <p><b>ISET</b>(Isolation by SizE of Tumour cells)은 ‘크기로 거르는’ 방법입니다. 등록부 표현으로는 “여과로 혈액에서 CTC를 분리하고 현미경으로 분석”합니다. 아주 작은 구멍(일반적으로 알려진 크기는 약 8마이크로미터)이 뚫린 막에 혈액을 통과시키면, 작고 잘 휘는 적혈구와 대부분의 백혈구는 빠져나가고 그보다 큰 종양세포가 막에 남습니다. 남은 세포를 염색해 병리 전문가가 현미경으로 모양을 보고 암세포인지 판정합니다. 이 연구는 프랑스 회사 Rarecells의 ISET 장비를 씁니다.</p>
+  <p><b>왜 CTC를 보나요?</b> 영상 검사보다 자주, 피 한 번으로 볼 수 있기 때문입니다. 등록부는 분석에서 CTC의 <b>수와 모양</b>을 모두 비교한다고 적었습니다.</p>
+  <p><b>조심할 점:</b> CTC는 ‘대리 표지자’입니다. 일부 암에서는 CTC가 많을수록 경과가 나쁘다는 연구가 있지만, CTC 수가 줄었다고 해서 오래 살거나 덜 아프다는 뜻으로 바로 이어지지는 않습니다. 그래서 영상, 종양표지자, 삶의 질을 함께 봅니다.</p>
+ </div>
+ <div class="svgbox">
+  <svg viewBox="0 0 400 420" role="img" aria-label="필터를 통과하는 작은 혈구와 필터 위에 걸리는 큰 종양세포 그림">
+   <text x="200" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">혈액을 필터에 거르면</text>
+   <rect x="80" y="40" width="240" height="160" rx="16" fill="var(--soft)" stroke="var(--line)"/>
+   <g id="isetTop"></g>
+   <rect x="60" y="210" width="280" height="14" fill="var(--mute)"/>
+   <g fill="var(--bg)" id="pores"></g>
+   <text x="350" y="222" font-size="12" fill="var(--mute)">필터</text>
+   <text x="350" y="238" font-size="12" fill="var(--mute)">(작은 구멍)</text>
+   <rect x="80" y="236" width="240" height="120" rx="16" fill="none" stroke="var(--line)" stroke-dasharray="5 5"/>
+   <g id="isetBottom"></g>
+   <circle cx="110" cy="390" r="8" fill="#e23a55"/><text x="124" y="395" font-size="13" fill="var(--ink)">적혈구: 통과</text>
+   <circle cx="230" cy="390" r="11" fill="var(--gold)"/><text x="248" y="395" font-size="13" fill="var(--ink)">CTC: 걸림</text>
+  </svg>
+ </div>
+</div></section>
+
+<section id="timeline" class="band"><div class="wrap">
+ <h2>연구 전체 일정: 마지막 자료 수집은 2027년 6월 예정</h2>
+ <p class="lede read">등록에서 결과까지 4년 가까이 걸립니다. 주황 점선은 오늘(2026년 12월 15일)입니다.</p>
+ <div class="card"><div class="gantt" id="gantt"></div></div>
+ <p class="small muted read" style="margin-top:12px">눈여겨볼 점: 첫 참여자는 2024년 10월로 예정됐지만 실제로는 2025년 2월에 들어왔습니다. 마지막 등록 예정일(2026년 10월 30일)이 이미 지났는데, 등록부는 2025년 12월 13일 이후 수정되지 않아 여전히 ‘모집 중’, ‘30명’으로 표시됩니다. 지금의 실제 상황은 등록부만으로 알 수 없습니다.</p>
+</div></section>
+
+<section id="enrol"><div class="wrap grid2">
+ <div>
+  <h2>목표 50명 가운데 30명 등록</h2>
+  <p class="lede">2025년 12월 13일 등록부 기준입니다.</p>
+  <p class="big">60%</p>
+  <p class="read">첫 등록(2025년 2월 5일)부터 마지막 수정(2025년 12월 13일)까지 약 10개월 동안 30명, 한 달 평균 약 3명입니다. 같은 속도라면 나머지 20명에 7개월쯤 더 걸리는 셈입니다. (이 속도 계산은 등록부 날짜로 한 단순 추정입니다.)</p>
+ </div>
+ <div class="card">
+  <p class="k">사람 하나 = 참여자 한 명</p>
+  <div class="people" id="people" style="margin-top:12px" role="img" aria-label="50칸 가운데 30칸이 채워진 그림"></div>
+  <p class="small muted" style="margin:12px 0 0"><i class="dot" style="background:var(--red)"></i>등록 30명 <i class="dot" style="background:var(--line);margin-inline-start:12px"></i>남은 자리 20명</p>
+ </div>
+</div></section>
+
+<section id="people-org" class="band"><div class="wrap">
+ <h2>누가 운영하고, 누가 비용을 내나요</h2>
+ <p class="lede read">비용은 제약회사나 정부가 아니라 <b>이 클리닉의 환자들</b>이 냅니다. 연구를 후원하는 사람은 클리닉 의사 개인입니다.</p>
+ <div class="svgbox" style="margin-bottom:18px">
+  <svg viewBox="0 0 760 250" role="img" aria-label="환자, 클리닉, 연구책임자, 윤리위원회의 관계도">
+   <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+   <g font-size="14" fill="var(--ink)">
+    <rect x="10" y="90" width="160" height="70" rx="12" fill="var(--teal)"/><text x="90" y="120" text-anchor="middle" fill="#fff" font-weight="700">클리닉 환자들</text><text x="90" y="142" text-anchor="middle" fill="#fff" font-size="12">자금 출처</text>
+    <line x1="170" y1="125" x2="268" y2="125" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah2)"/><text x="219" y="115" text-anchor="middle" font-size="12" fill="var(--mute)">비용</text>
+    <rect x="272" y="70" width="210" height="110" rx="12" fill="var(--red)"/>
+    <text x="377" y="100" text-anchor="middle" fill="#fff" font-weight="700">윌로우베일 클리닉</text>
+    <text x="377" y="122" text-anchor="middle" fill="#fff" font-size="12">골드코스트, 퀸즐랜드</text>
+    <text x="377" y="146" text-anchor="middle" fill="#fff" font-size="12">후원자·문의처: Dr Taufiq Binjemain</text>
+    <text x="377" y="166" text-anchor="middle" fill="#fff" font-size="12">유일한 연구 장소</text>
+    <rect x="560" y="20" width="190" height="80" rx="12" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+    <text x="655" y="48" text-anchor="middle" font-weight="700">연구책임자</text><text x="655" y="68" text-anchor="middle" font-size="12">A/Prof Karin Ried</text><text x="655" y="86" text-anchor="middle" font-size="12" fill="var(--mute)">국립통합의학연구소(NIIM)</text>
+    <rect x="560" y="150" width="190" height="80" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="2"/>
+    <text x="655" y="178" text-anchor="middle" font-weight="700">윤리위원회</text><text x="655" y="198" text-anchor="middle" font-size="12">NIIM HREC</text><text x="655" y="216" text-anchor="middle" font-size="12" fill="var(--mute)">승인 0131N-2023</text>
+    <line x1="560" y1="60" x2="486" y2="100" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah2)"/>
+    <line x1="560" y1="190" x2="486" y2="150" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah2)"/>
+    <text x="520" y="64" text-anchor="middle" font-size="12" fill="var(--mute)">책임</text>
+    <text x="520" y="196" text-anchor="middle" font-size="12" fill="var(--mute)">승인</text>
+    <line x1="655" y1="100" x2="655" y2="150" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="664" y="130" font-size="12" fill="var(--gold)">같은 주소</text>
+   </g>
+  </svg>
+ </div>
+ <div class="org" id="org"></div>
+</div></section>
+
+<section id="stats"><div class="wrap grid2">
+ <div class="read">
+  <h2>결과는 이렇게 분석할 계획입니다</h2>
+  <p>통계 프로그램 SPSS 29를 씁니다. 숫자로 나오는 값(CTC 수, 표지자 수치, 삶의 질 점수)은 같은 사람을 여러 번 잰 값을 비교하는 방법(반복측정 공분산분석 또는 반복측정 t검정)으로, ‘예/아니오’처럼 나뉘는 값은 카이제곱 검정으로 비교합니다.</p>
+  <p>1차 분석은 <b>5개월과 8개월의 CTC 수와 모양</b>을 시작 시점과 비교하는 것이고, 2차 분석은 영상, 종양표지자, 삶의 질을 시작 시점과 비교하는 것입니다.</p>
+  <p>참여자 개인 자료는 공개하지 않는다고 등록부에 적혀 있습니다. 등록부에 올라온 연구 결과나 발표는 아직 없습니다.</p>
+ </div>
+ <div class="svgbox">
+  <svg viewBox="0 0 400 260" role="img" aria-label="같은 사람의 시작, 5개월, 8개월 값을 선으로 잇는 비교 방식 예시">
+   <text x="200" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">‘전후 비교’는 이런 모양입니다</text>
+   <line x1="50" y1="220" x2="370" y2="220" stroke="var(--line)" stroke-width="2"/>
+   <g font-size="13" fill="var(--mute)" text-anchor="middle"><text x="80" y="242">시작</text><text x="210" y="242">5개월</text><text x="340" y="242">8개월</text></g>
+   <g fill="none" stroke-width="2.5">
+    <polyline points="80,70 210,110 340,120" stroke="var(--red)"/>
+    <polyline points="80,130 210,120 340,150" stroke="var(--teal)"/>
+    <polyline points="80,170 210,180 340,160" stroke="var(--gold)"/>
+   </g>
+   <g><circle cx="80" cy="70" r="5" fill="var(--red)"/><circle cx="210" cy="110" r="5" fill="var(--red)"/><circle cx="340" cy="120" r="5" fill="var(--red)"/>
+   <circle cx="80" cy="130" r="5" fill="var(--teal)"/><circle cx="210" cy="120" r="5" fill="var(--teal)"/><circle cx="340" cy="150" r="5" fill="var(--teal)"/>
+   <circle cx="80" cy="170" r="5" fill="var(--gold)"/><circle cx="210" cy="180" r="5" fill="var(--gold)"/><circle cx="340" cy="160" r="5" fill="var(--gold)"/></g>
+   <text x="200" y="52" text-anchor="middle" font-size="12" fill="var(--mute)">선 하나 = 참여자 한 명 (모양만 보여 주는 가상 예시)</text>
+  </svg>
+ </div>
+</div></section>
+
+<section id="limits" class="band"><div class="wrap">
+ <h2>이 연구로 알 수 있는 것과 알 수 없는 것</h2>
+ <p class="lede read">좋은 점도 있지만, 설계상 “이 조합이 암을 낫게 한다”는 결론까지는 낼 수 없습니다. 결과가 나와도 아래를 같이 읽어야 합니다.</p>
+ <h3>이 연구의 좋은 점</h3>
+ <div class="lim plus" id="plus" style="margin-bottom:28px"></div>
+ <h3>한계와 주의할 점</h3>
+ <div class="lim" id="lim"></div>
+</div></section>
+
+<section id="registry"><div class="wrap">
+ <h2>등록부 전체 항목</h2>
+ <p class="lede read">빠짐없이 확인할 수 있도록 등록부 항목을 한국어로 옮겨 정리했습니다. 빈칸으로 남은 항목도 ‘기재 없음’으로 적었습니다.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>등록부 내용</th></tr></thead><tbody id="regRows"></tbody></table></div>
+ <p style="margin-top:16px">원문: <a href="https://anzctr.org.au/Trial/Registration/TrialReview.aspx?id=386728">ANZCTR 등록부 ACTRN12623001164684</a></p>
+</div></section>
+
+<section id="glossary" class="band"><div class="wrap">
+ <h2>용어 사전</h2>
+ <dl class="gl" id="gl"></dl>
+</div></section>
+
+<section class="disc"><div class="wrap read">
+ <h2>읽는 분께</h2>
+ <p>이 문서는 공개된 임상시험 등록 정보를 이해하기 쉽게 풀어 쓴 교육용 자료입니다. 의학적 조언이 아니며, 특정 약이나 조합을 권하지 않습니다. 등록부에 적힌 용량은 연구 참여자를 위한 의사 감독 아래의 프로토콜일 뿐입니다. 치료에 관한 결정은 반드시 담당 의사와 상의하세요.</p>
+ <p>이 연구의 결과는 아직 발표되지 않았습니다. 등록부 정보는 2025년 12월 13일이 마지막 수정이며, 2026년 12월 15일에 확인했습니다.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">자료: ANZCTR ACTRN12623001164684 등록부. 일반 배경 설명(ReDO 시작 연도, ISET 필터 구멍 크기, 각 약의 원래 쓰임새)은 등록부 밖의 일반 지식이며 본문에 따로 표시했습니다.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data ---------- */
+const items=[
+ [1,'디클로로아세테이트','Dichloroacetate (DCA)','rx','희귀 대사질환 연구에 쓰여 온 물질. 일반 처방약으로 승인된 약은 아님','500 mg x2'],
+ [2,'프로프라놀롤','Propranolol (등록부 표기: Propanolol)','rx','혈압·심장 박동을 낮추는 베타차단제','40mg x 2'],
+ [3,'메트포르민','Metformin','rx','제2형 당뇨병 약','500 mg x 1; 500 mg x 2'],
+ [4,'아토르바스타틴 (+ 코엔자임Q10)','Atorvastatin (+ CoQ10)','rx','콜레스테롤 약(스타틴). CoQ10을 함께 씀','20 mg/ night; 2x 20 mg'],
+ [5,'제니스테인','Genistein','sup','콩에 든 이소플라본 성분','100mg x 3'],
+ [6,'D-만노스','D-Mannose','sup','당의 한 종류. 요로 건강 보충제로 쓰임','2x 1000 mg'],
+ [7,'페닐부티르산나트륨','Sodium Phenylbutyrate','rx','요소회로 이상증(희귀 대사질환) 약','1-4 g/ night'],
+ [8,'디피리다몰','Dipyridamole','rx','피가 엉기는 것을 막는 항혈소판제','2x 100 mg/ day; 2x200 mg'],
+ [9,'하이드록시클로로퀸','Hydroxychloroquine','rx','말라리아, 류마티스 관절염, 루푸스 약','200 mg /night'],
+ [10,'이버멕틴','Ivermectin','rx','사람용 구충제','25 mg/night'],
+ [11,'멜라토닌','Melatonin','rx','수면 호르몬. 등록부는 처방약(a)으로 분류','100mg'],
+ [12,'독시사이클린','Doxycycline','rx','항생제','50 mg x2'],
+ [13,'메벤다졸 / 펜벤다졸','Mebendazole / Fenbendazole','rx','메벤다졸은 사람용 구충제. 펜벤다졸은 동물용 구충제로 사람에게 승인되지 않음','100 mg x2'],
+ [14,'비타민 A (레티노산)','Vitamin A (Retinoic Acid)','sup','비타민 A. 1주 복용, 1주 쉼','35,000 IU - 1 week on 1 week off'],
+ [15,'베르베린','Berberine','sup','황련 등 식물에서 얻는 성분','2x 500mg'],
+ [16,'EGCG (녹차 추출물)','Epigallocatechin Gallate (EGCG)','sup','녹차의 주요 폴리페놀 성분','400 mg x2'],
+ [17,'로라타딘','Loratadine (Anti-histamine)','rx','알레르기 약(항히스타민제)','20 mg x 2'],
+ [18,'하이드록시시트르산 (가르시니아)','Hydroxy-citrate (Garcinia cambogia)','sup','가르시니아 열매 성분. 체중 관리 보충제로 쓰임','1000 mg x 2'],
+ [19,'니겔라 사티바 블랙씨드 오일','Nigella Sativa Black Seed Oil','sup','블랙씨드(흑종초) 씨앗 기름. 유일한 오일 형태','5ml x2']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=t=>t==='rx'?'var(--red)':'var(--teal)';
+
+/* glance */
+const glance=[
+ ['무엇을','처방약 12 + 보충제 7 = 19가지 조합'],
+ ['누가','20세 이상 암 환자, 암 종류 무관'],
+ ['어디서','퀸즐랜드주 골드코스트, 윌로우베일 클리닉 한 곳'],
+ ['몇 명','목표 50명, 30명 등록 (2025년 12월 기준)'],
+ ['설계','비무작위·단일군·공개, 별도 대조군 없음'],
+ ['핵심 측정','혈액 1ml당 순환 종양세포(CTC) 수'],
+ ['측정 시점','시작, 5개월, 8개월'],
+ ['비용','클리닉 환자들이 부담'],
+ ['윤리 승인','NIIM 윤리위원회, 2024년 3월 7일'],
+ ['상태','등록부 표시: 모집 중. 결과 없음']
+];
+$('glanceCards').innerHTML=glance.map(g=>`<div class="card"><p class="k">${g[0]}</p><p class="v">${g[1]}</p></div>`).join('');
+
+/* flow */
+const flow=[
+ ['','0개월 이전','클리닉 상담과 자격 확인','연구 의사가 ReDO를 권하고, 앞으로 5개월 안에 다른 암 치료를 시작할 계획이 없는지 확인합니다.'],
+ ['','0개월 (시작점)','첫 검사: 기준값 만들기','CTC 혈액검사(ISET), 암 종류에 맞는 종양표지자, 영상 검사(PET·MRI 등)로 병기, 삶의 질 설문(QLQ-C30), 식사·활동 설문.'],
+ ['t','0 ~ 약 2개월','19가지를 3일에 하나씩 추가','하나 추가할 때마다 반응을 봅니다. 휴대폰 앱에 부작용을 매일 기록합니다.'],
+ ['g','2개월','식사·신체활동 설문','19가지를 모두 갖춘 시점에 생활습관을 다시 확인합니다.'],
+ ['t','2개월 이후','19가지 전체를 계속 복용','등록부 요약 기준 3~6개월. 부작용은 이제 매주 앱에 기록하고, 복용 여부도 앱 일지로 확인합니다.'],
+ ['','5개월 (전체 조합 3개월째)','두 번째 검사','CTC, 종양표지자, 영상, 삶의 질, 식사·활동 설문을 다시 하고 시작 시점과 비교합니다.'],
+ ['','8개월 (전체 조합 6개월째)','마지막 검사','같은 검사를 한 번 더 합니다. CTC 수와 모양의 변화가 이 연구의 1차 결과입니다.']
+];
+$('flow').innerHTML=flow.map((f,i)=>`<div class="step ${f[0]}"><b class="when">${f[1]}</b><h3>${f[2]}</h3><p>${f[3]}</p></div>${i<flow.length-1?'<div class="arrow" aria-hidden="true"></div>':''}`).join('');
+
+/* item lists */
+const card=it=>`<div class="item"><span class="num" style="background:${col(it[3])}">${it[0]}</span><div><h4>${esc(it[1])}</h4><div class="en">${esc(it[2])}</div><p class="muted">${esc(it[4])}</p></div></div>`;
+$('rxList').innerHTML=items.filter(i=>i[3]==='rx').map(card).join('');
+$('supList').innerHTML=items.filter(i=>i[3]==='sup').map(card).join('');
+$('doseRows').innerHTML=items.map(i=>`<tr><td>${i[0]}</td><td>${esc(i[1])}<br><span class="small muted">${esc(i[2])}</span></td><td>${i[3]==='rx'?'처방약 (a)':'보충제 (b)'}</td><td class="dose">${esc(i[5])}</td></tr>`).join('');
+
+/* chips + build-up chart */
+$('chips').innerHTML=items.map(i=>`<span class="chip ${i[3]==='rx'?'rxc':'supc'}" data-n="${i[0]}">${i[0]}. ${esc(i[1].split(' (')[0])}</span>`).join('');
+const svgNS='http://www.w3.org/2000/svg';
+const build=$('build');
+let curDay=0;
+function drawBuild(){
+ const W=build.clientWidth||600,H=320,L=36,R=14,T=16,B=40;
+ const x=d=>L+(W-L-R)*d/60,y=n=>T+(H-T-B)*(1-n/19);
+ let s='';
+ for(const n of [0,5,10,15,19]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="${L-8}" y="${y(n)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${n}</text>`}
+ for(const d of [0,15,30,45,60]){s+=`<text x="${x(d)}" y="${H-B+20}" text-anchor="middle" font-size="12" fill="var(--mute)">${d}일</text>`}
+ s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">참여 시작 후 날짜</text>`;
+ s+=`<rect x="${x(54)}" y="${T}" width="${x(60)-x(54)}" height="${H-T-B}" fill="var(--soft)"/>`;
+ s+=`<text x="${x(57)}" y="${T+14}" text-anchor="middle" font-size="11" fill="var(--mute)">전체</text>`;
+ let p=`M${x(0)} ${y(0)}`;
+ items.forEach((it,k)=>{const d=k*3;p+=` L${x(d)} ${y(k)} L${x(d)} ${y(k+1)}`});
+ p+=` L${x(60)} ${y(19)}`;
+ s+=`<path d="${p} L${x(60)} ${y(0)} Z" fill="var(--red)" opacity=".12"/><path d="${p}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
+ items.forEach((it,k)=>{s+=`<circle cx="${x(k*3)}" cy="${y(k+1)}" r="${W<480?3.2:4.5}" fill="${col(it[3])}"><title>${k*3}일째: ${esc(it[1])}</title></circle>`});
+ s+=`<line id="cur" x1="${x(curDay)}" x2="${x(curDay)}" y1="${T}" y2="${H-B}" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+ build.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ build.innerHTML=s;
+}
+const roBuild=new ResizeObserver(drawBuild);roBuild.observe(build);
+function setDay(d){
+ curDay=d;
+ const n=Math.min(19,Math.floor(d/3)+1);
+ $('dayN').textContent=d;$('cntN').textContent=n;
+ const newIdx=d%3===0&&d/3<19?d/3:-1;
+ $('newItem').textContent=newIdx>=0?`오늘 추가: ${items[newIdx][1]}`:(n===19?'19가지 모두 복용 중':'');
+ document.querySelectorAll('#chips .chip').forEach(c=>{const on=+c.dataset.n<=n;c.classList.toggle('on',on);c.classList.toggle('off',!on)});
+ drawBuild();
+}
+$('day').addEventListener('input',e=>setDay(+e.target.value));
+setDay(0);
+
+/* measurement matrix */
+const mx=[
+ ['CTC 수 (1차 결과)','f',[1,0,1,1]],
+ ['종양표지자 (예: CA-125, CEA)','f',[1,0,1,1]],
+ ['영상 검사로 본 병기','f',[1,0,1,1]],
+ ['삶의 질 설문 (QLQ-C30)','f t',[1,0,1,1]],
+ ['식사·신체활동 설문','f t',[1,1,1,1]],
+ ['부작용 앱 기록','f g',['매일','매일→매주','매주','매주']]
+];
+let mh='<div class="h" style="justify-content:flex-start">측정 항목</div><div class="h">시작</div><div class="h">2개월</div><div class="h">5개월</div><div class="h">8개월</div>';
+mx.forEach(r=>{mh+=`<div>${r[0]}</div>`+r[2].map(v=>`<div class="c">${v===1?`<i class="${r[1]}"></i>`:typeof v==='string'?`<span class="small muted">${v}</span>`:''}</div>`).join('')});
+$('mx').innerHTML=mh;
+
+const oc=[
+ ['1차 결과: CTC 수','혈액 1ml당 순환 종양세포 개수. ISET(Rarecells) 여과 후 현미경으로 셉니다. 시점: 전체 조합 시작 3개월 뒤(=5개월), 6개월 뒤(=8개월).'],
+ ['2차 결과 ① 종양표지자','암 종류에 맞는 혈액 수치(예: 난소암의 CA-125, 대장암 등의 CEA). 표준 혈액검사로 5·8개월에 시작 시점과 비교.'],
+ ['2차 결과 ② 병기','PET·MRI 같은 표준 영상으로 종양 크기와 퍼진 정도를 봅니다. 5·8개월.'],
+ ['2차 결과 ③ 삶의 질','유럽암연구치료기구(EORTC)의 QLQ-C30 설문 합산 점수. 등록부는 “점수가 낮을수록 삶의 질이 좋다”고 적었습니다. 5·8개월.'],
+ ['2차 결과 ④ 부작용','휴대폰 앱에 5단계 척도로 기록: 메스꺼움, 구토, 혈압 저하, 통증, 불안, 저혈당, 피로, 출혈·멍. 도입 2개월은 매일, 이후 3~6개월은 매주.'],
+ ['2차 결과 ⑤ 식사·활동','식사는 6단계, 신체활동은 4단계 척도 합산 점수. 2·5·8개월에 시작 시점과 비교.']
+];
+$('outcomeCards').innerHTML=oc.map(o=>`<div class="card"><h3 style="font-family:'Noto Sans KR',sans-serif;font-size:17px">${o[0]}</h3><p style="margin:0;font-size:15px">${o[1]}</p></div>`).join('');
+
+/* ISET drawing */
+(function(){
+ let top='',bot='',pores='';
+ const rng=(()=>{let s=7;return()=>(s=(s*9301+49297)%233280)/233280})();
+ for(let i=0;i<26;i++){top+=`<ellipse cx="${100+rng()*200}" cy="${60+rng()*130}" rx="7" ry="5" fill="#e23a55" opacity=".85"/>`}
+ for(let i=0;i<4;i++){top+=`<circle cx="${110+rng()*180}" cy="${70+rng()*110}" r="6.5" fill="#f3f0e8" stroke="var(--mute)" stroke-width=".8"/>`}
+ top+=`<path d="M150 196 q8 -16 22 -10 q14 -10 22 6 q6 10 -6 10 z" fill="var(--gold)"/><path d="M235 196 q4 -18 20 -12 q16 -2 16 12 z" fill="var(--gold)"/>`;
+ for(let i=0;i<14;i++){pores+=`<rect x="${70+i*19.5}" y="210" width="7" height="14"/>`}
+ for(let i=0;i<24;i++){bot+=`<ellipse cx="${100+rng()*200}" cy="${252+rng()*92}" rx="7" ry="5" fill="#e23a55" opacity=".85"/>`}
+ for(let i=0;i<3;i++){bot+=`<circle cx="${110+rng()*180}" cy="${260+rng()*80}" r="6" fill="#f3f0e8" stroke="var(--mute)" stroke-width=".8"/>`}
+ $('isetTop').innerHTML=top;$('isetBottom').innerHTML=bot;$('pores').innerHTML=pores;
+})();
+
+/* gantt */
+const g0=Date.UTC(2023,8,1),g1=Date.UTC(2027,9,1);
+const gx=(y,m,d)=>((Date.UTC(y,m-1,d)-g0)/(g1-g0)*100).toFixed(2);
+const gRows=[
+ ['윤리위원회 신청','2023년 9월 5일',[['pt','g',gx(2023,9,5)]]],
+ ['등록부 신청 → 등록 완료','2023년 10월 11일 → 11월 9일',[['bar','g',gx(2023,10,11),gx(2023,11,9)]]],
+ ['윤리 심사 기간 → 승인','2023년 9월 5일 → 2024년 3월 7일',[['bar','g',gx(2023,9,5),gx(2024,3,7)],['pt','g',gx(2024,3,7)]]],
+ ['첫 참여자: 예정(빈 원) → 실제','2024년 10월 14일 예정 → 2025년 2월 5일 실제',[['pt','hollow',gx(2024,10,14)],['pt','',gx(2025,2,5)]]],
+ ['참여자 모집 기간','2025년 2월 5일 → 2026년 10월 30일(예정)',[['bar','',gx(2025,2,5),gx(2026,10,30)]]],
+ ['등록부 마지막 수정 (30명)','2025년 12월 13일',[['pt','t',gx(2025,12,13)]]],
+ ['마지막 참여자 이후 추적 → 자료 수집 끝','2026년 10월 30일 → 2027년 6월 30일(예정)',[['bar','t',gx(2026,10,30),gx(2027,6,30)],['pt','t',gx(2027,6,30)]]],
+ ['결과 발표','시점 미정, 등록부에 계획 없음',[]]
+];
+let gh='<div class="gaxis">'+[2024,2025,2026,2027].map(yr=>`<span style="left:${gx(yr,1,1)}%">${yr}</span>`).join('')+'</div>';
+gh+=gRows.map(r=>`<div class="grow"><div class="lab"><b>${r[0]}</b> <span class="small muted">${r[1]}</span></div><div class="gtrack">${r[2].map(m=>m[0]==='bar'?`<div class="gbar ${m[1]}" style="left:${m[2]}%;width:${Math.max(.8,m[3]-m[2])}%"></div>`:`<div class="gpt ${m[1]}" style="left:${m[2]}%"></div>`).join('')}</div></div>`).join('');
+gh+=`<div class="today" style="left:${gx(2026,12,15)}%"><span>오늘</span></div>`;
+$('gantt').innerHTML=gh;
+
+/* people */
+$('people').innerHTML=Array.from({length:50},(_,i)=>`<i class="p ${i<30?'on':''}"></i>`).join('');
+
+/* org cards */
+const org=[
+ ['자금 출처','윌로우베일 클리닉의 환자들','등록부 ‘Funding source: Other’. 연구 비용을 환자들이 낸다는 뜻입니다. 약값 등 개인 부담액은 등록부에 없습니다.'],
+ ['주 후원자(개인)','Dr Taufiq Binjemain','윌로우베일 클리닉(423 Ruffles Rd, Willow Vale QLD 4209). 일반 문의와 과학 문의 담당자도 같은 사람입니다. 부 후원자는 없음.'],
+ ['연구책임자','A/Prof Karin Ried','국립통합의학연구소(National Institute of Integrative Medicine, 빅토리아주 호손).'],
+ ['윤리위원회','NIIM HREC','국립통합의학연구소 인간연구윤리위원회. 2023년 9월 5일 신청, 2024년 3월 7일 승인(번호 0131N-2023). 주소가 연구책임자 소속 기관과 같습니다.'],
+ ['연구 장소','윌로우베일 클리닉 한 곳','퀸즐랜드주 골드코스트. 다른 나라 모집은 없습니다.']
+];
+$('org').innerHTML=org.map(o=>`<div class="card"><div class="role">${o[0]}</div><h4>${esc(o[1])}</h4><p class="small" style="margin:0">${esc(o[2])}</p></div>`).join('');
+
+/* limits */
+const plus=[
+ ['미리 등록한 연구','첫 참여자를 받기 전에(2023년 11월) 공개 등록부에 계획을 올렸습니다. 나중에 결과에 맞춰 목표를 바꾸기 어렵게 만드는 장치입니다.'],
+ ['윤리 승인','인간연구윤리위원회 승인을 받았습니다.'],
+ ['부작용을 꼼꼼히 기록','도입 기간에는 매일, 이후에는 매주 앱으로 8가지 부작용을 기록합니다. 19가지 조합의 안전성 자료가 쌓입니다.'],
+ ['여러 지표를 함께 봄','CTC 하나만이 아니라 종양표지자, 영상, 삶의 질도 같은 시점에 잽니다.']
+];
+const lim=[
+ ['대조군이 없습니다','같은 기간 이 조합을 쓰지 않은 비교 집단이 없습니다. 좋아져도 원래 병의 흐름, 다른 치료, 생활 변화 때문인지 가려낼 수 없습니다.'],
+ ['19가지를 한꺼번에 씁니다','결과가 좋아도 어느 약이 효과를 냈는지, 혹은 어떤 약이 오히려 방해했는지 알 수 없습니다.'],
+ ['CTC는 대리 표지자입니다','CTC가 줄어든 것이 생존 연장이나 증상 개선을 뜻한다는 보장은 없습니다.'],
+ ['암 종류가 섞여 있습니다','어떤 암이든 참여할 수 있어서 50명이 서로 다른 병을 가졌을 수 있습니다. 평균값의 의미가 약해집니다.'],
+ ['참여자가 적습니다','목표 50명이며 무작위 배정이 없습니다. 의사가 권한 사람만 들어오므로 참여자가 처음부터 특정 방향으로 치우칠 수 있습니다.'],
+ ['모두가 알고 먹습니다','공개(open label) 연구라 참여자와 의사 모두 무엇을 먹는지 압니다. 삶의 질 설문처럼 주관적인 항목은 기대가 결과에 섞일 수 있습니다.'],
+ ['운영과 이해관계','비용은 클리닉 환자들이 내고, 후원자는 그 클리닉 의사 개인입니다. 윤리위원회는 연구책임자 소속 기관의 위원회이며 주소도 같습니다. 그 자체가 잘못은 아니지만 독립성을 따져 볼 대목입니다.'],
+ ['기간 표기가 엇갈립니다','중재 설명은 ‘전체 조합 3개월(90일)’, 요약은 ‘3~6개월 계속’이라고 적었습니다. 8개월째 검사 때 아직 복용 중인지 분명하지 않습니다.'],
+ ['승인 문구와 실제가 다릅니다','요약은 모두 “FDA·TGA 승인”이라고 하지만, 펜벤다졸은 사람에게 승인되지 않은 동물용 약입니다.'],
+ ['등록부가 오래됐습니다','마지막 수정이 2025년 12월 13일이라, 마지막 등록 예정일(2026년 10월 30일)이 지난 지금 실제 모집 상황을 알 수 없습니다.'],
+ ['결과가 아직 없습니다','등록부에 올라온 결과나 논문은 없습니다. 등록부가 자동으로 연결한 2024년 논문(“Synergistic Potential of Antibiotics with Cancer Treatments”)은 이 연구의 결과가 아니며, 후원자가 확인하지 않았을 수 있다고 표시돼 있습니다.'],
+ ['개인 자료는 공개하지 않습니다','다른 연구자가 원자료로 다시 분석해 볼 수 없습니다.']
+];
+const lc=a=>a.map(l=>`<div class="card"><h4>${l[0]}</h4><p>${l[1]}</p></div>`).join('');
+$('plus').innerHTML=lc(plus);$('lim').innerHTML=lc(lim);
+
+/* full registry rows */
+const reg=[
+ ['등록 번호','ACTRN12623001164684 (전향적 등록)'],
+ ['공개 제목','Assessing treatment effectiveness of the ‘Repurposing-Drugs-in-Oncology’ (ReDO) protocol for cancer: The ReDO cancer treatment study'],
+ ['학술 제목','Assessing treatment effectiveness of the ReDO protocol for adult cancer by Circulating Tumour Cell (CTC) analysis: A case-series (성인 암에서 ReDO 프로토콜의 치료 효과를 CTC 분석으로 평가: 증례 연속 연구)'],
+ ['질환 분류','암 / 모든 암'],
+ ['포함 기준','암 진단을 받은 사람, 연구 의사가 ReDO 프로토콜을 권한 사람'],
+ ['나이·성별','최소 20세, 상한 없음, 남녀 모두'],
+ ['건강한 지원자','받지 않음'],
+ ['제외 기준','앞으로 5개월 안에 ReDO 외 다른 암 치료를 시작할 계획이 있는 사람'],
+ ['연구 유형·목적','중재 연구 / 치료'],
+ ['배정','비무작위'],
+ ['배정 은폐·순서 생성','기재 없음'],
+ ['눈가림','없음(공개). 눈가림 대상 기재 없음'],
+ ['군 구성','단일군'],
+ ['기타 설계 특징','기재 없음'],
+ ['임상 단계','해당 없음'],
+ ['평가 지표 유형','안전성/유효성'],
+ ['중재 내용','처방약(a) 12가지와 영양소(b) 7가지, 총 19가지를 3일 간격으로 하나씩 약 2개월에 걸쳐 도입. 도입 중 부작용 확인. 니겔라 사티바(오일) 외에는 모두 경구 정제. 복용 순응도는 온라인 참여자 일지 앱으로 확인. 전체 조합 투여 기간은 중재 설명에 3개월(90일), 요약에 3~6개월로 기재. 중재 코드: 치료/약물'],
+ ['대조','‘활성(Active)’으로 표기. 환자 자신이 대조: 중재 전후의 암 상태, CTC 수, 삶의 질을 비교'],
+ ['1차 결과','CTC 수(CTC/ml), Rarecells의 ISET-CTC 시스템(여과 후 현미경 분석). 전체 조합 시작 3개월 뒤(=시작 후 5개월), 6개월 뒤(=8개월)를 시작 시점과 비교'],
+ ['2차 결과','종양표지자(5·8개월), 영상 병기(5·8개월), QLQ-C30 삶의 질(5·8개월), 앱 부작용 기록(도입기 매일, 이후 매주), 식사·신체활동 설문(2·5·8개월)'],
+ ['통계 분석','SPSS 29. 연속형: 반복측정 공분산분석 또는 반복측정 t검정. 범주형: 카이제곱 검정. 1차: 5·8개월 CTC 수와 모양을 시작과 비교'],
+ ['모집 상태','모집 중'],
+ ['등록부 신청일 / 등록일','2023년 10월 11일 / 2023년 11월 9일'],
+ ['자료 공유 진술 최초 제출','2023년 11월 9일'],
+ ['마지막 수정','2025년 12월 13일'],
+ ['첫 참여자','예정 2024년 10월 14일, 실제 2025년 2월 5일'],
+ ['마지막 참여자','예정 2026년 10월 30일, 실제 기재 없음'],
+ ['마지막 자료 수집','예정 2027년 6월 30일, 실제 기재 없음'],
+ ['표본 수','목표 50명, 현재 30명, 최종 기재 없음'],
+ ['모집 지역·장소','퀸즐랜드주, 윌로우베일 클리닉(우편번호 4209)'],
+ ['자금 출처','기타: 윌로우베일 클리닉의 환자들'],
+ ['주 후원자','개인: Dr Taufiq Binjemain, 윌로우베일 클리닉'],
+ ['부 후원자·기타 협력자','없음 / 기재 없음'],
+ ['윤리위원회','NIIM HREC(빅토리아주 호손). 신청 2023년 9월 5일, 승인 2024년 3월 7일, 번호 0131N-2023, 상태 승인'],
+ ['연구책임자','A/Prof Dr Karin Ried, 국립통합의학연구소'],
+ ['일반·과학 문의 담당','Taufiq BinJemain, 윌로우베일 클리닉'],
+ ['개인 참여자 자료 공유','하지 않음'],
+ ['첨부 문서','연구팀 제공 문서 없음(윤리 승인서 외)'],
+ ['연구 웹사이트·관련 발표','기재 없음'],
+ ['결과 발표','직접 올린 결과 없음. 자동 연결된 2024년 논문 1편(확인되지 않았을 수 있음)']
+];
+$('regRows').innerHTML=reg.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+/* glossary */
+const gl=[
+ ['임상시험 등록소 (ANZCTR)','호주·뉴질랜드에서 진행하는 임상시험의 계획을 미리 공개하는 공식 등록부. 등록 번호가 ACTRN으로 시작합니다.'],
+ ['약물 용도변경 (Repurposing)','다른 병에 쓰던 기존 약을 새로운 병, 여기서는 암에 쓰려는 시도.'],
+ ['특허 만료 약 (Off-patent)','특허가 끝나 여러 회사가 싸게 만들 수 있는 약.'],
+ ['증례 연속 연구 (Case series)','비교 집단 없이 한 무리의 환자를 따라가며 변화를 기록하는 연구. 가설을 세우는 데 쓰이고 효과를 입증하기엔 약합니다.'],
+ ['비무작위 (Non-randomised)','누가 어떤 치료를 받을지 제비뽑기로 정하지 않음.'],
+ ['단일군 (Single group)','모든 참여자가 같은 치료를 받는 한 집단뿐인 설계.'],
+ ['공개 연구 (Open label)','참여자와 의사가 무슨 약을 쓰는지 모두 아는 연구.'],
+ ['대조군','치료를 받지 않거나 다른 치료를 받는 비교 집단. 이 연구에는 없습니다.'],
+ ['순환 종양세포 (CTC)','암에서 떨어져 나와 혈액을 떠도는 암세포.'],
+ ['ISET','혈액을 작은 구멍의 필터로 걸러 큰 종양세포를 모은 뒤 현미경으로 보는 CTC 검사 방법.'],
+ ['대리 표지자 (Surrogate marker)','실제 관심사(생존, 증상) 대신 재는 중간 지표. 바뀌어도 실제 결과가 같이 바뀐다는 보장은 없습니다.'],
+ ['종양표지자','암이 있을 때 혈액에서 올라가는 물질(예: CA-125, CEA).'],
+ ['병기 (Stage)','암의 크기와 퍼진 정도를 나타내는 단계.'],
+ ['EORTC QLQ-C30','유럽암연구치료기구가 만든 30문항 암 환자 삶의 질 설문.'],
+ ['리커트 척도','‘전혀 아니다’부터 ‘매우 그렇다’까지 단계로 고르는 응답 방식. 이 연구 부작용 기록은 5단계.'],
+ ['순응도 (Compliance)','처방대로 약을 잘 먹었는지의 정도. 이 연구는 앱 일지로 확인.'],
+ ['HREC','인간연구윤리위원회. 연구가 참여자에게 안전하고 윤리적인지 심사.'],
+ ['NIIM','National Institute of Integrative Medicine, 호주 국립통합의학연구소.'],
+ ['TGA / FDA','호주와 미국의 의약품 허가 기관.'],
+ ['반복측정 분석 (ANCOVA, t검정)','같은 사람을 여러 번 잰 값이 달라졌는지 통계로 확인하는 방법.'],
+ ['카이제곱 검정','‘있다/없다’처럼 나뉜 결과의 비율 차이를 확인하는 방법.'],
+ ['IPD','개인 참여자 자료(Individual Participant Data). 이 연구는 공유하지 않음.']
+];
+$('gl').innerHTML=gl.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('');
+
+/* ---------- hero 3D ---------- */
+const stage=$('stage');
+function fallback(){
+ let s='<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+ const r=(()=>{let v=3;return()=>(v=(v*9301+49297)%233280)/233280})();
+ for(let i=0;i<55;i++){const x=r()*600,y=r()*400,w=14+r()*10;s+=`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.62}" fill="#e23a55" opacity="${.45+r()*.5}" transform="rotate(${r()*180} ${x} ${y})"/>`}
+ for(let i=0;i<6;i++){s+=`<circle cx="${r()*600}" cy="${r()*400}" r="${11+r()*4}" fill="#f3f0e8" opacity=".85"/>`}
+ s+='<circle cx="380" cy="170" r="34" fill="#ffb13d"/><circle cx="210" cy="270" r="26" fill="#ffb13d"/></svg>';
+ stage.insertAdjacentHTML('afterbegin',s);
+}
+function hero(){
+ if(!window.THREE)return fallback();
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return fallback()}
+ const T=THREE;
+ renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ const scene=new T.Scene();
+ scene.fog=new T.Fog(0x2a0510,9,30);
+ const cam=new T.PerspectiveCamera(50,1,.1,100);cam.position.set(0,0,12);
+ scene.add(new T.AmbientLight(0xffd0d8,.55));
+ const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(4,6,8);scene.add(dl);
+ const pl=new T.PointLight(0xffb13d,1.2,18);pl.position.set(0,0,5);scene.add(pl);
+ /* red blood cell: lathe profile of a biconcave disc */
+ const pts=[];for(let i=0;i<=24;i++){const t=i/24;pts.push(new T.Vector2(t,Math.sqrt(Math.max(0,1-t*t))*(.2+.55*t*t)))}
+ for(let i=23;i>=0;i--){const p=pts[i];pts.push(new T.Vector2(p.x,-p.y))}
+ const rbcG=new T.LatheGeometry(pts,40);
+ const rbcM=new T.MeshStandardMaterial({color:0xd8243f,roughness:.45,metalness:.05});
+ const wbcG=new T.IcosahedronGeometry(.85,3);
+ const wbcM=new T.MeshStandardMaterial({color:0xf3eee4,roughness:.8});
+ const ctcG=new T.IcosahedronGeometry(1.35,4);
+ const pos=ctcG.attributes.position;
+ for(let i=0;i<pos.count;i++){const v=new T.Vector3().fromBufferAttribute(pos,i);const n=1+.16*Math.sin(v.x*3.1)*Math.cos(v.y*2.7)+.1*Math.sin(v.z*4.3);v.multiplyScalar(n);pos.setXYZ(i,v.x,v.y,v.z)}
+ ctcG.computeVertexNormals();
+ const ctcM=new T.MeshStandardMaterial({color:0xffa22e,emissive:0x8a3a00,roughness:.55});
+ const cells=[];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function add(g,m,n,s){for(let i=0;i<n;i++){const o=new T.Mesh(g,m);o.position.set(rand(-14,14),rand(-6,6),rand(-12,4));o.rotation.set(rand(0,6),rand(0,6),rand(0,6));o.scale.setScalar(s*rand(.85,1.1));o.userData={v:rand(.6,1.4)*(s>1?.6:1),rx:rand(-.6,.6),ry:rand(-.6,.6)};scene.add(o);cells.push(o)}}
+ add(rbcG,rbcM,120,.75);add(wbcG,wbcM,8,1);add(ctcG,ctcM,3,1.05);
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ const roHero=new ResizeObserver(size);roHero.observe(stage);size();
+ let last=performance.now(),vis=true;
+ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(stage);
+ function frame(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(vis){
+   for(const c of cells){c.position.x+=c.userData.v*dt*1.6;c.rotation.x+=c.userData.rx*dt;c.rotation.y+=c.userData.ry*dt;if(c.position.x>15)c.position.x=-15}
+   cam.position.y=Math.sin(t/4000)*.4;cam.lookAt(0,0,0);
+   renderer.render(scene,cam);
+  }
+  if(!RM)requestAnimationFrame(frame);
+ }
+ if(RM)renderer.render(scene,cam);else requestAnimationFrame(frame);
+}
+try{hero()}catch(e){fallback()}
+}
+</script>
+</body>
+</html>
