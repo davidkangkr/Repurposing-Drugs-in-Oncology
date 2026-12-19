@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약동학·약력학으로 다시 읽는 이승훈 교수 「약에 대한 모든 것」 전문가용 해설</title>
+<meta name="claude:search" content="서울대병원 신경과 이승훈 교수의 유튜브 강의 '약에 대한 모든 것'(2026년 12월 7일, 71분)을 약동학과 약력학 용어로 정리한 전문가용 한국어 해설입니다. 챕터별 타임스탬프 색인, 생체이용률 F=Fa·Fg·Fh, 간 1·2상 대사, 사구체 여과와 재흡수, Cmax·AUC·반감기와 축적, 아스피린의 비가역 억제와 와파린의 간접 반응, 에탄올 대사, 내성, 자막과 교과서 값 대조표, 용도변경 약 연구에 주는 시사점과 참고문헌을 담았습니다. 챕터별 확인 문제와 어림 규칙 보정표가 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8fb,#0c0f16);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#566079,#a3adc2);
+--acc:light-dark(#2846b8,#8aa2ff);--acc2:light-dark(#b3361f,#ff8466);--teal:light-dark(#0b7468,#46d3bf);--gold:light-dark(#946200,#f0c050);--vio:light-dark(#6a3ab0,#c3a6ff);
+--soft:light-dark(#edf0f8,#131a28);--line:light-dark(#d9deea,#283149);--card:light-dark(#ffffff,#121826);--code:light-dark(#eef1f7,#0f1522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.22;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.8vw,48px);font-weight:900}
+h2{font-size:clamp(23px,3.2vw,32px);font-weight:900}
+h3{font-size:18.5px}
+p{margin:0 0 1em}
+a{color:var(--acc)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+.eq{font-family:"JetBrains Mono",ui-monospace,monospace;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 1em;overflow-x:auto;white-space:nowrap}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.read{max-width:74ch}
+section{padding:50px 0;border-top:1px solid var(--line)}
+section.soft{background:var(--soft)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;vertical-align:2px;margin-right:5px}
+.tag.lec{background:light-dark(#dfe5fb,#1b2550);color:var(--acc)}
+.tag.add{background:light-dark(#f8e2dc,#3d1b14);color:var(--acc2)}
+.tag.cor{background:light-dark(#fbefd2,#3a2c08);color:var(--gold)}
+.ts{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--acc);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.tag.warn{background:light-dark(#fde2e2,#3d1414);color:light-dark(#a3121b,#ff8a8a)}
+.tag.chk{background:light-dark(#f3ecd2,#2e2708);color:var(--gold)}
+.grid2>.quiz{grid-column:1/-1}
+.note{border-left:4px solid var(--acc2);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:"Noto Sans KR",sans-serif;fill:var(--ink)}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.top a{flex:none;font-size:13.5px;text-decoration:none;color:var(--ink);padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.hero{position:relative;min-height:min(80vh,660px);display:flex;align-items:flex-end;background:radial-gradient(120% 90% at 70% 25%,#1a2556,#070a14 72%);color:#eef1fb;overflow:hidden}
+#stage{position:absolute;inset:0}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(7,10,20,.94) 0%,rgba(7,10,20,.82) 38%,rgba(7,10,20,.35) 68%,rgba(7,10,20,0) 88%)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(7,10,20,.95),0 0 3px rgba(7,10,20,.9)}
+#stage canvas,#stage svg{width:100%;height:100%;display:block}
+.hero .wrap{position:relative;padding:120px 20px 44px}
+.hero .kick{display:inline-block;background:#8aa2ff;color:#0b1030;font-weight:700;border-radius:99px;padding:2px 12px;font-size:13.5px;margin-bottom:12px}
+.hero p{color:#c9d2ee;max-width:64ch;font-size:17px}
+.hero .meta{font-size:13.5px;color:#9fabcf}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13.5px;background:var(--soft)}
+.scroll{overflow-x:auto}
+.slider{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:4px 0;font-size:14px}
+.slider output{font-family:"JetBrains Mono",monospace;text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.kpi div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.kpi b{display:block;font-family:"JetBrains Mono",monospace;font-size:18px;color:var(--acc)}
+.kpi span{font-size:12.5px;color:var(--mute)}
+ol.refs{font-size:14px;padding-left:22px}ol.refs li{margin-bottom:6px}
+footer{padding:36px 0 60px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:700}
+.quiz{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.quiz .qh{font-size:13.5px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.quiz .qq{font-weight:700;margin:0 0 10px}
+.quiz .qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.quiz .qo button{font:inherit;font-size:15px;text-align:left;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+.quiz .qo button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.quiz .qo button.ok{border-color:#1f9d55;background:light-dark(#e3f6ea,#0f2a1a)}
+.quiz .qo button.no{border-color:#c0392b;background:light-dark(#fbe6e3,#2e1210)}
+.quiz .qa{margin:10px 0 0;font-size:15px}
+.quiz .qa[hidden]{display:none}
+.disc{margin-top:16px;border:1px dashed var(--acc2);border-radius:14px;padding:12px 16px;background:var(--card)}
+.disc .dh{font-size:13.5px;font-weight:700;color:var(--acc2);margin:0 0 6px}
+.disc ol{margin:0;padding-left:20px}.disc li{margin-bottom:4px}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.copyrow button{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#071018);padding:6px 16px;border-radius:99px;cursor:pointer}
+textarea.dq{width:100%;min-height:220px;font:14px/1.6 "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.fsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.fsteps .card h3{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="hero" aria-label="표지">
+ <div id="stage" aria-hidden="true"></div>
+ <div class="scrim" aria-hidden="true"></div>
+ <div class="wrap">
+  <span class="kick">강의 해설 · 전문가용</span>
+  <h1>약동학과 약력학으로 다시 읽는<br>「약에 대한 모든 것」</h1>
+  <p>이승훈 교수(서울대병원 신경과)의 71분 대중 강의를 PK/PD 용어로 재구성하고, 자막 표현과 교과서 값을 대조했습니다. 용도변경 약 연구를 읽을 때 쓸 수 있는 질문 목록으로 마무리합니다.</p>
+  <p class="meta">정리 · 꿈많은사람2 · 쉬운 해설: <a href="2026-12-19-drug-story-lecture-community.html" style="color:#8aa2ff">커뮤니티용 파일</a> · <a href="https://claude.ai/artifact/1XxTfszraPYrrFdjeybXnZ" style="color:#8aa2ff">미리보기</a><br>원본: 이승훈의 메디컬 유니버스, 2026-12-07 게시, 1:11:29 · <a href="https://www.youtube.com/watch?v=g9mVOOZDBIo" style="color:#8aa2ff">YouTube</a> · 자막 확인 2026-12-19</p>
+ </div>
+</header>
+<nav class="top" aria-label="목차"><div class="wrap">
+ <a href="#method">방법</a><a href="#index">챕터 색인</a><a href="#origins">천연물 기원</a><a href="#mw">분자량과 투과</a><a href="#gi">소화·흡수</a><a href="#F">생체이용률</a><a href="#etoh">에탄올</a><a href="#hep">간 대사</a><a href="#renal">신장 배설</a><a href="#pk">PK 파라미터</a><a href="#pd">PD 사례</a><a href="#ti">용량·독성</a><a href="#tol">내성</a><a href="#check">대조표</a><a href="#redo">용도변경 약</a><a href="#follow">메트포르민 사례</a><a href="#refs">참고문헌</a>
+</div></nav>
+<main>
+
+<section id="method"><div class="wrap grid2">
+ <div class="read">
+  <h2>자료와 방법</h2>
+  <p>유튜브 영상 페이지에서 설명란의 챕터 8개와 자동 생성 한국어 자막 전체(약 1,050줄)를 읽어 정리했습니다. 영상 재생은 봇 확인 때문에 되지 않아 <b>슬라이드와 화면 속 수식·그림은 확인하지 못했습니다</b>. 따라서 강의 중 "이렇게 생긴", "요거" 같은 지시어가 가리키는 그림은 문맥으로만 추정했고, 추정한 곳은 표시했습니다.</p>
+  <p>표기: <span class="tag lec">강의</span>강의 발화 요약 · <span class="tag add">보충</span>이 문서가 덧붙인 교과서·문헌 지식 · <span class="tag cor">대조</span>자막 표현과 교과서 값이 다른 곳 · <span class="tag chk">확인 필요</span>어림값이거나 자막만으로 확인이 끝나지 않은 수치 · <span class="tag warn">주의</span>개인 복용 판단에 그대로 쓰면 위험한 부분. 시간 표시는 해당 장면으로 연결됩니다.</p>
+ </div>
+ <div class="card">
+  <h3>강의 한 줄 요약</h3>
+  <p><span class="tag lec">강의</span>약은 저분자여야 장벽을 넘고, 경구 투여 시 문맥을 거쳐 간에서 초회 통과 대사를 받으며, 간은 약과 독을 구별하지 않고 프로토콜대로 1·2상 대사로 수용성을 높여 신장·담즙으로 배설한다. 약동학(C<sub>max</sub>, AUC, t<sub>½</sub>)이 노출을, 약력학이 효과의 시간 경과를 결정하며, 둘이 분리되는 대표 예가 아스피린과 와파린이다. 약과 독을 가르는 것은 용량이다.</p>
+  <p class="small muted">자막 기반 재구성. 강의는 시리즈의 기초편이며, 다음 회차에 약의 발전사와 영양제를 다룬다고 예고 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=4273s">1:11:13</a></p>
+ </div>
+</div></section>
+
+<section id="index" class="soft"><div class="wrap">
+ <h2>챕터별 색인</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>시간</th><th>챕터 (설명란 원문)</th><th>다루는 개념</th><th>대응 용어</th></tr></thead>
+  <tbody id="idx"></tbody>
+ </table></div>
+ <svg viewBox="0 0 1100 70" role="img" aria-label="챕터 길이 막대" style="margin-top:14px"><g id="chapbar"></g></svg>
+</div></section>
+
+<section id="origins"><div class="wrap">
+ <h2>천연물 기원: 독성 2차 대사산물에서 약으로</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=194s">3:14</a> 식물 유래 활성 성분은 (1) 식물 자신의 생리 기능 분자(예: 멜라토닌), 또는 (2) 초식 동물에 대한 방어용 독소일 가능성이 높고, 인류는 후자를 경험적으로 약으로 전용해 왔다는 관점입니다. 광물성 약으로는 수은(매독 치료, 진시황의 불로장생 착각)을 "독을 약으로 쓴 잘못된 역사"의 예로 듭니다.</p>
+   <p><span class="tag add">보충</span>이 관점은 약리학 교과서의 2차 대사산물(알칼로이드, 배당체 등) 설명과 같습니다. 아래 표의 작용 기전 열은 보충입니다.</p>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>원료 <span class="tag lec">강의</span></th><th>성분 <span class="tag lec">강의</span></th><th>표적·기전 <span class="tag add">보충</span></th></tr></thead>
+   <tbody>
+    <tr><td>양귀비 → 아편</td><td>모르핀</td><td>μ-오피오이드 수용체 작용제</td></tr>
+    <tr><td>벨라도나</td><td>아트로핀</td><td>무스카린 수용체 경쟁적 길항제</td></tr>
+    <tr><td>디기탈리스</td><td>디곡신</td><td>Na⁺/K⁺-ATPase 억제 → 수축력 증가, 치료역 좁음</td></tr>
+    <tr><td>버드나무 껍질</td><td>살리신 → 아세틸살리실산(바이엘, 상표명 아스피린)</td><td>COX 비가역 아세틸화</td></tr>
+    <tr><td>수은 (광물)</td><td>무기 수은</td><td>독성 금속, 현재 치료 목적 사용 안 함</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</div></section>
+
+<section id="mw" class="soft"><div class="wrap grid2">
+ <div class="read">
+  <h2>분자량과 막 투과</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=538s">8:58</a> 달톤, 몰, 아보가드로 수(6.02214076 × 10²³)를 거쳐 "달톤과 g/mol은 같은 값"이라는 점을 짚고, 고분자(대략 900~1,000 Da 이상)와 저분자(500 또는 900 Da 이하, 흔히 100~200 수준)를 구분합니다 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=771s">12:51</a>. 결론은 <b>경구 약은 저분자로 설계해야 한다</b>는 것 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1890s">31:30</a>.</p>
+  <p><span class="tag cor">대조</span>1 Da는 "탄소 원자 1개의 질량"이 아니라 탄소-12 원자 질량의 1/12(≈1.66054 × 10⁻²⁷ kg)로 정의됩니다. 강의가 말한 수치는 정확하고, 정의 문장만 단순화되었습니다.</p>
+  <p><span class="tag add">보충</span>경구 흡수 가능성의 경험칙으로 Lipinski의 Rule of 5(MW ≤ 500, cLogP ≤ 5, 수소결합 공여 ≤ 5, 수용 ≤ 10)가 널리 쓰입니다. 다만 사이클로스포린 같은 거대고리, 투과 촉진제(SNAC)를 쓴 경구 세마글루타이드처럼 "Rule of 5 바깥(bRo5)"의 경구 약도 존재합니다.</p>
+ </div>
+ <div class="card">
+  <svg viewBox="0 0 520 330" role="img" aria-label="대표 분자의 분자량 로그 눈금 비교"><g id="mwc"></g></svg>
+  <p class="cap">보충 값: 에탄올 46.07, 포도당 180.16, 아스피린 180.16, 이트라코나졸 705.6, 세마글루타이드 약 4,114, 알부민 약 66,500 Da. 강의는 알부민을 "10만 정도"로 어림했습니다.</p>
+ </div>
+</div></section>
+
+<section id="gi"><div class="wrap">
+ <h2>소화와 흡수: 영양소에서 약으로</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=877s">14:37</a> 소장 상피를 "좁은 검문소"에 비유하고, 고분자 영양소는 단량체로 분해되어야만 통과한다고 설명합니다. 위(위산·펩신) → 십이지장(췌장 효소, 담즙) → 약 10 m 소장 흡수 → 대장의 순서.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1979s">32:59</a> 투과 경로: 능동 수송(포도당·아미노산), 수동 경로(세포 사이 또는 인지질 이중층 직접 투과), 운반체 매개 농도 의존 이동. "대부분의 약은 단순 확산을 이용하도록 만든다."</p>
+  </div>
+  <div class="card">
+   <svg viewBox="0 -34 520 334" role="img" aria-label="장 상피 투과 경로 모식도"><g id="epi"></g></svg>
+   <p class="cap">모식도. P-gp 유출은 강의에 없는 보충입니다.</p>
+  </div>
+ </div>
+ <div class="scroll" style="margin-top:18px"><table>
+  <thead><tr><th>영양소</th><th>강의 내용</th><th>보충 (수송체·약물 관련성)</th></tr></thead>
+  <tbody>
+   <tr><td>탄수화물 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1024s">17:04</a></td><td>(C₆H₁₀O₅)ₙ, 단위 분자량 180. 전분(식물)·글리코겐(동물). 침·췌장 아밀레이스 → 이당류(맥아당, 설탕, 유당) → 단당류. 몸은 포도당 기반.</td><td>포도당·갈락토스는 SGLT1(능동), 과당은 GLUT5(촉진 확산). 강의는 과당 흡수 경로를 구분하지 않음.</td></tr>
+   <tr><td>단백질 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1233s">20:33</a></td><td>CHON, 펩타이드 결합. 펩신 → 트립신·키모트립신 → 솔가장자리 펩티데이스 → 아미노산. "알부민을 먹으면 알부민으로 들어간다"는 오해 비판 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1407s">23:27</a>.</td><td>실제로는 다이·트라이펩타이드도 PEPT1로 흡수되며, 발라시클로버·일부 β-락탐 같은 약이 이 수송체를 이용합니다(프로드럭 설계의 근거).</td></tr>
+   <tr><td>지방 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1439s">23:59</a></td><td>담즙 유화 → 췌장 리파아제 → 지방산 + 2-모노글리세라이드 → 장세포 내 TG 재합성 → 킬로미크론 → 림프 → 혈액. rTG 오메가3는 "흡수율"을 높인 형태 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1686s">28:06</a>.</td><td>킬로미크론-림프 경로는 문맥을 거치지 않아 간 초회 통과를 일부 우회합니다. 고지용성 약과 지질 기반 제형(예: 경구 테스토스테론 운데카노에이트)이 이 경로를 활용. 시판 오메가3 농축물은 유리 지방산보다 에틸에스터(EE) 형태가 흔하며, rTG 대 EE 비교는 식사 조건에 따라 차이가 줄어든다는 보고가 있습니다.</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section id="F" class="soft"><div class="wrap">
+ <h2>생체이용률과 초회 통과</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2065s">34:25</a> 정맥 투여의 생체이용률은 정의상 100%이고, 경구 투여로 100%인 약은 없다. 흡수된 약은 문맥을 통해 반드시 간을 먼저 지나며, 이때 제거되는 것이 초회 통과 대사 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2190s">36:30</a>. 경구 세마글루타이드의 F는 약 1% <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2229s">37:09</a>.</p>
+   <p><span class="tag add">보충</span>경구 생체이용률은 세 단계 분율의 곱으로 나눠 볼 수 있습니다.</p>
+   <div class="eq">F = F<sub>a</sub> × F<sub>g</sub> × F<sub>h</sub> &nbsp;&nbsp; F<sub>h</sub> = 1 − E<sub>h</sub> = 1 − CL<sub>h</sub>/Q<sub>h</sub></div>
+   <div class="eq">F = (AUC<sub>po</sub> · Dose<sub>iv</sub>) / (AUC<sub>iv</sub> · Dose<sub>po</sub>)</div>
+   <p>F<sub>a</sub>: 장관 내강에서 상피로 들어간 분율(용해도·투과도, BCS 분류), F<sub>g</sub>: 장세포 대사(CYP3A4)·P-gp 유출을 피한 분율, F<sub>h</sub>: 간 추출을 피한 분율. 경구 세마글루타이드 라벨의 절대 생체이용률은 약 0.4~1%이며, 투과 촉진제 SNAC와 공복 복용 조건이 필요합니다.</p>
+  </div>
+  <div class="card">
+   <h3>F 분해 계산기 <span class="tag add">보충</span></h3>
+   <div class="slider"><label for="fa">F<sub>a</sub> 흡수</label><input type="range" id="fa" min="0.05" max="1" step="0.05" value="0.9"><output id="fao"></output></div>
+   <div class="slider"><label for="fg">F<sub>g</sub> 장벽 통과</label><input type="range" id="fg" min="0.05" max="1" step="0.05" value="0.8"><output id="fgo"></output></div>
+   <div class="slider"><label for="eh">E<sub>h</sub> 간 추출비</label><input type="range" id="eh" min="0" max="0.95" step="0.05" value="0.3"><output id="eho"></output></div>
+   <svg viewBox="0 0 480 200" role="img" aria-label="경구 투여량이 단계별로 줄어드는 폭포 그래프" id="fw"></svg>
+   <p class="cap">가상의 값으로 단계별 손실을 보여 주는 개념 계산기입니다. 특정 약의 값이 아닙니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="etoh"><div class="wrap grid2">
+ <div class="read">
+  <h2>에탄올: 강의의 기준 사례</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2307s">38:27</a> 에탄올(46 Da)은 수동 확산으로 빠르게 흡수되어 수 분 내 중추 작용. 간에서 ADH → 아세트알데하이드 → ALDH → 아세트산 → CO₂ + H₂O. "취함"은 대사되지 않은 에탄올이 순환하는 상태. 숙취 요인 넷: 아세트알데하이드, 이뇨에 의한 탈수, 콘지너(메탄올 등), 염증 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2409s">40:09</a>. 일부는 호흡·소변으로 미변화체 배설 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3180s">53:00</a>.</p>
+  <p><span class="tag lec">강의</span>교훈: 대사 속도를 넘는 투여 속도·용량이 효과를 확실히 한다. 대사가 빠른 개인은 같은 양에 덜 반응한다 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2495s">41:35</a>.</p>
+  <p><span class="tag add">보충</span></p>
+  <ul>
+   <li>ADH는 통상 혈중 농도에서 포화되어 에탄올 제거는 <b>0차(일정 속도)</b>에 가깝습니다. 반감기 개념이 잘 맞지 않는 예외적 약물입니다.</li>
+   <li>CYP2E1(MEOS)은 만성 음주로 <b>유도</b>되어 대사성 내성의 한 기전이 되며, 아세트아미노펜의 독성 대사체 NAPQI 생성도 늘립니다.</li>
+   <li>ALDH2*2 변이(동아시아에 흔함)는 아세트알데하이드 축적과 안면 홍조를 일으킵니다.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <svg viewBox="0 0 480 360" role="img" aria-label="에탄올 대사 경로와 0차 소실 개념 그래프"><g id="etg"></g></svg>
+  <p class="cap">오른쪽 아래 그래프는 0차와 1차 소실의 모양 차이를 보이는 개념 그림입니다. 수치 없음.</p>
+ </div>
+</div></section>
+
+<section id="hep" class="soft"><div class="wrap">
+ <h2>간 대사: 프로토콜로 움직이는 공장</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2525s">42:05</a> 몸은 "뇌 없이 정해진 프로토콜로 돌아가는 공장"이며 간은 약과 독을 구별하지 않는다. 1단계: 사이토크롬 P450에 의한 산화·환원·가수분해(자막상 '수화'도 언급), 극성기 도입. 2단계: 황산, 글루타치온, 아세틸 포합. 목적은 지용성 → 수용성. 결과물은 혈액 → 신장 또는 담즙 → 대변 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2846s">47:26</a>. 대사의 첫째 결과는 약리 활성의 소실이나, 아세트알데하이드처럼 더 독한 물질이 될 수도 있다 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2925s">48:45</a>.</p>
+   <p><span class="tag cor">대조</span>강의는 "알코올은 1단계 없이 바로 2단계"라고 말하지만, 교과서 분류로 ADH·ALDH에 의한 산화는 1상(기능기 도입) 반응에 해당합니다. 비 P450 효소에 의한 1상이라는 점을 강조하려는 단순화로 보입니다.</p>
+   <p><span class="tag add">보충</span>2상 반응 중 가장 큰 비중인 <b>글루쿠론산 포합(UGT)</b>은 강의에서 언급되지 않았습니다. 그 밖에 메틸화(COMT, TPMT) 등이 있습니다. 담즙 배설은 대체로 분자량 약 500 Da 이상, 극성·포합체에서 우세하며, 장내 세균의 탈포합으로 장간 순환이 생길 수 있습니다.</p>
+  </div>
+  <div class="card">
+   <svg viewBox="0 0 570 380" role="img" aria-label="간 1상, 2상 대사와 배설 경로 흐름도"><g id="hepf"></g></svg>
+  </div>
+ </div>
+ <div class="note" style="margin-top:16px"><b>임상적 함의</b> <span class="tag add">보충</span> 같은 효소를 공유하는 약끼리는 억제·유도로 서로의 노출을 바꿉니다. 예: 이트라코나졸은 강한 CYP3A4 억제제로 병용 약의 AUC를 크게 올릴 수 있고, 리팜피신은 강한 유도제입니다. 용도변경 약을 여러 개 함께 쓰는 프로토콜에서 가장 먼저 확인할 지점입니다.</div>
+</div></section>
+
+<section id="renal"><div class="wrap grid2">
+ <div class="read">
+  <h2>신장 배설</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2941s">49:01</a> 사구체를 여과지로 비유, 유효 공극 약 5.5 nm <span class="tag chk">확인 필요</span>. 크기 외에 전하·단백 결합에 따라 여과가 제한된다. 포도당은 거의 100% 여과 후 100% 재흡수, 재흡수 한계를 넘으면 당뇨. Na⁺·K⁺ 재흡수 조절로 전해질·삼투압·심장 전기 성질 유지 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3085s">51:25</a>.</p>
+  <p><span class="tag add">보충</span>5.5 nm의 출처로 통용되는 연구는 Choi HS 등, "Renal clearance of quantum dots", <i>Nat Biotechnol</i> 2007;25:1165–1170 (DOI 10.1038/nbt1340)입니다. 설치류에 정맥 투여한 양자점에서 최종 유체역학적 지름이 5.5 nm 미만이고 쌍성이온성(zwitterionic)·중성 코팅이라 혈장 단백질이 흡착되지 않을 때 신속한 요배설이 관찰되었고, 단백질 흡착으로 지름이 커지면 배설되지 않았습니다. 즉 나노입자의 크기·표면 조건이 붙은 실험값이며 저분자 약물의 일반 문턱으로 옮기면 안 됩니다. 강의가 이 논문을 인용했는지는 자막에서 확인되지 않습니다("많은 연구를 통해서"라고만 나옴, 슬라이드에는 있었을 수 있음).</p>
+  <div class="eq">CL<sub>R</sub> = (f<sub>u</sub> · GFR + CL<sub>secretion</sub>) × (1 − F<sub>reabs</sub>)</div>
+  <ul>
+   <li>여과되는 것은 비결합 분율(f<sub>u</sub>)뿐입니다. 알부민(약 66.5 kDa)은 거의 여과되지 않으므로 알부민에 강하게 결합한 약은 여과 배설이 느립니다.</li>
+   <li>근위 세관의 능동 분비(OAT, OCT, MATE)가 여과보다 큰 기여를 하는 약도 많습니다. 메트포르민은 대사되지 않고 주로 세관 분비를 포함한 신배설로 제거됩니다.</li>
+   <li>포도당 재흡수의 약 90%는 SGLT2, 나머지는 SGLT1이 맡으며, SGLT2 억제제는 이 재흡수를 막아 당을 소변으로 내보내는 약입니다.</li>
+   <li>약산·약염기의 세관 재흡수는 소변 pH에 따라 달라집니다(이온 포획).</li>
+  </ul>
+ </div>
+ <div class="card">
+  <svg viewBox="0 0 480 360" role="img" aria-label="신장 배설의 세 과정: 여과, 분비, 재흡수"><g id="neph"></g></svg>
+ </div>
+</div></section>
+
+<section id="pk" class="soft"><div class="wrap">
+ <h2>PK 파라미터와 반복 투여</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3205s">53:25</a> ADME 정의, 치료 용량과 독성 용량 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3303s">55:03</a>, C<sub>max</sub>·T<sub>max</sub> <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3390s">56:30</a>, 반복 투여 시 최저 농도 상승과 하루 1회 혈압약의 원리 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3446s">57:26</a>, 그리고 "C<sub>max</sub>, AUC, 반감기 세 가지로 투여 간격을 정한다" <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3519s">58:39</a>.</p>
+   <p><span class="tag add">보충</span> 1구획, 1차 흡수·소실 모델(Bateman 식):</p>
+   <div class="eq">C(t) = F·D·k<sub>a</sub> / [V(k<sub>a</sub> − k)] · (e<sup>−kt</sup> − e<sup>−k<sub>a</sub>t</sup>) &nbsp;&nbsp; k = ln2 / t<sub>½</sub> = CL / V</div>
+   <div class="eq">축적비 R = 1 / (1 − e<sup>−kτ</sup>) &nbsp;&nbsp; AUC<sub>0–∞</sub> = F·D / CL</div>
+   <p>정상상태 도달은 투여 간격과 무관하게 반감기에 의해 정해지며, 4~5 반감기에 약 94~97%에 이릅니다. 강의의 "반감기의 5~6배가 지나면 혈중에서 사라진다"는 같은 수학의 소실 쪽 표현입니다(5배 96.9%, 6배 98.4% 소실).</p>
+  </div>
+  <div class="card">
+   <h3>반복 투여 시뮬레이터 <span class="tag add">보충</span></h3>
+   <div class="slider"><label for="th">반감기 t<sub>½</sub> (h)</label><input type="range" id="th" min="1" max="48" step="1" value="8"><output id="tho"></output></div>
+   <div class="slider"><label for="ka">흡수 k<sub>a</sub> (h⁻¹)</label><input type="range" id="ka" min="0.2" max="4" step="0.1" value="1.2"><output id="kao"></output></div>
+   <div class="slider"><label for="tau">간격 τ (h)</label><input type="range" id="tau" min="4" max="48" step="2" value="12"><output id="tauo"></output></div>
+   <div class="slider"><label for="dm">용량 배수</label><input type="range" id="dm" min="0.25" max="3" step="0.05" value="1"><output id="dmo"></output></div>
+   <svg viewBox="0 0 500 292" role="img" aria-label="반복 투여 농도-시간 곡선 시뮬레이션" id="sim"></svg>
+   <div class="kpi" id="kpi"></div>
+   <p class="cap"><b>교육용 가상 모델</b>: 농도는 임의 단위이며 치료역(MEC~MTC)도 임의로 정했습니다. 실제 약의 용법을 정하는 데 쓰면 안 됩니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="pd"><div class="wrap">
+ <h2>약력학: 농도와 효과의 분리</h2>
+ <p class="read"><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3563s">59:23</a> 혈중 농도와 약효는 일치하지 않는다. 약이 세포 내 표적·수용체에 작용하는 과정, 그 시간 경과를 다루는 것이 약력학이며 "대부분의 약은 농도 상승 뒤 효과가 늦게 나타난다".</p>
+ <div class="grid2">
+  <div class="card">
+   <h3>아스피린: 비가역 억제 × 무핵 세포 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3642s">1:00:42</a></h3>
+   <p><span class="tag lec">강의</span>t<sub>½</sub> 15~20분 → 약 2시간이면 혈중 소실. 그러나 혈소판 COX-1을 아세틸화해 TXA₂ 생성을 비가역 차단, 혈소판은 핵이 없어 효소를 재합성하지 못함. 효과 지속은 혈소판 수명에 좌우. 시술 전 5~7일 중단, 과도한 중단은 뇌경색 위험.</p>
+   <p><span class="tag add">보충</span>위 반감기는 아세틸살리실산 자체의 값이며 활성 대사체 살리실산은 더 깁니다. 혈소판 수명은 보통 7~10일, 매일 약 10%가 교체되어 중단 후 기능 회복은 점진적입니다. 이런 "hit-and-run" 약은 PK 반감기로 투여 간격을 정하지 않습니다.</p>
+   <p><span class="tag cor">대조</span>강의는 혈소판 수명을 "7일에서 12일"로 말했습니다.</p><p class="small"><span class="tag warn">주의</span>항혈소판제 중단 여부와 시점은 시술 출혈 위험과 혈전 위험(예: 스텐트)을 함께 따져 의료진이 정합니다.</p>
+  </div>
+  <div class="card">
+   <h3>와파린: 간접 반응 모델 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3826s">1:03:46</a></h3>
+   <p><span class="tag lec">강의</span>비타민 K 에폭사이드 환원효소 억제 → 비타민 K 재활용 차단 → 응고인자 II·VII·IX·X 기능 저하 → 피브린 형성 감소. 효과 발현 3~4일(길면 1주), 중단 후 소실도 1주. 원래 쥐약.</p>
+   <p><span class="tag add">보충</span>표적은 VKORC1. 약은 인자 "합성"만 줄이므로, 이미 순환 중인 인자의 소실 반감기(대략 VII 4~6시간, IX 약 24시간, X 약 40시간, II 약 60시간)가 효과 지연을 결정합니다. 전형적인 간접 반응(indirect response) PK/PD 모델의 예이며, VKORC1·CYP2C9 유전형이 용량 차이를 설명합니다.</p>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:20px">
+  <div class="card">
+   <svg viewBox="0 0 480 330" role="img" aria-label="아스피린과 와파린의 농도-효과 시간 경과 개념도"><g id="pdg"></g></svg>
+   <p class="cap">개념도. 시간축 모양만 강의 설명에 맞췄으며 실측값이 아닙니다.</p>
+  </div>
+  <div class="card">
+   <h3>E<sub>max</sub> 모델 <span class="tag add">보충</span></h3>
+   <div class="eq">E = E<sub>max</sub> · C<sup>n</sup> / (EC<sub>50</sub><sup>n</sup> + C<sup>n</sup>)</div>
+   <div class="slider"><label for="hill">Hill 계수 n</label><input type="range" id="hill" min="0.5" max="4" step="0.1" value="1"><output id="hillo"></output></div>
+   <svg viewBox="0 0 480 220" role="img" aria-label="농도-효과 Emax 곡선" id="emax"></svg>
+   <p class="cap">n이 클수록 효과가 좁은 농도 범위에서 급격히 바뀝니다. 강의가 필로폰류를 "적절한 범위에서 적절한 시간 작동하지 않는 약"의 예로 든 맥락과 연결해 볼 수 있습니다(보충 해석).</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="ti" class="soft"><div class="wrap grid2">
+ <div class="read">
+  <h2>용량과 독성: 파라켈수스에서 치료역까지</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3323s">55:23</a> 파라켈수스는 약과 독이 화학적으로 같고 용량이 이를 결정함을 깨달았다. "영양분이 아닌 모든 것은 용량이 결정한다." 목표는 효과는 최대, 독성은 최소인 타협 구간 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3483s">58:03</a>.</p>
+  <p><span class="tag add">보충</span>원문은 1538년 저작의 "모든 것은 독이며, 독이 아닌 것은 없다. 용량만이 독이 아니게 한다"로 알려져 있으며, 흔히 라틴어 경구 <i>Sola dosis facit venenum</i>으로 인용됩니다.</p>
+  <div class="eq">치료 지수 TI = TD<sub>50</sub> / ED<sub>50</sub> &nbsp; (임상에서는 노출 기준 치료역으로 판단)</div>
+  <p><span class="tag cor">대조</span><span class="tag chk">확인 필요</span>강의의 타이레놀 문장은 자동 자막이 깨져 정확한 표현을 확인할 수 없습니다. 아세트아미노펜에 일일 최대량이 정해진 이유로 언급된 것으로 보입니다.</p>
+  <p><span class="tag add">보충</span>아세트아미노펜 간독성은 강의의 두 소재와 맞닿습니다. CYP2E1 등이 만드는 NAPQI를 <b>글루타치온 포합(2상)</b>이 해독하는데, 과량이나 만성 음주(CYP2E1 유도, 글루타치온 고갈)에서 이 용량이 넘칩니다.</p>
+ </div>
+ <div class="card">
+  <svg viewBox="0 0 480 300" role="img" aria-label="효과와 독성의 용량-반응 곡선과 치료역"><g id="tig"></g></svg>
+  <p class="cap">개념도. 두 곡선 사이 간격이 넓을수록 안전 여유가 큽니다. 디곡신, 와파린처럼 간격이 좁은 약은 농도 감시가 필요합니다(보충).</p>
+ </div>
+</div></section>
+
+<section id="tol"><div class="wrap grid2">
+ <div class="read">
+  <h2>내성과 "좋은 약"의 조건</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=4140s">1:09:00</a> 내성은 대사·배설 쪽(처리가 빨라짐)과 약효 쪽 양쪽에서 생긴다. 예: 반복 음주 시 간 효소량 증가. 대부분의 약이 처음보다 효과가 떨어질 수 있으므로 효과 유지 여부를 계속 평가하지만, 적응에는 한계가 있다.</p>
+  <p><span class="tag add">보충</span>약동학적 내성(효소 유도: CYP2E1, CYP3A4 자가 유도, 예: 카르바마제핀)과 약력학적 내성(수용체 하향 조절, 탈감작: 오피오이드, 질산염)으로 나눕니다.</p>
+ </div>
+ <div class="scroll"><table>
+  <thead><tr><th>강의의 좋은 약 조건 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3983s">1:06:23</a></th><th>개발 단계에서 보는 지표 <span class="tag add">보충</span></th></tr></thead>
+  <tbody>
+   <tr><td>1. 체내로 들어온다 (생체이용률)</td><td>용해도·투과도(BCS), F, 식이 영향, 제형</td></tr>
+   <tr><td>2. 원하는 곳에 간다 (표적 접근성)</td><td>V<sub>d</sub>, 조직/혈장 비, 뇌-혈액 장벽 투과(K<sub>p,uu</sub>), 종양 내 농도</td></tr>
+   <tr><td>3. 적절한 시간 동안 작동한다</td><td>치료역, t<sub>½</sub>와 투여 간격, PK/PD 관계(직접/지연/비가역)</td></tr>
+   <tr><td>4. 몸에서 사라진다</td><td>CL(간·신장), 대사체 활성·독성, 축적, 장기 기능 저하 시 조정</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section id="check" class="soft"><div class="wrap">
+ <h2>자막 표현과 교과서 값 대조표</h2>
+ <p class="read">대중 강의 특성상 단순화가 있고, 자동 자막에는 오인식이 섞입니다. 아래는 강의 취지를 바꾸지 않는 범위의 대조입니다. 강의의 결론에 영향을 주는 항목은 없습니다.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>시간</th><th>자막에서 들리는 표현</th><th>교과서·문헌</th><th>판단</th></tr></thead>
+  <tbody>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=490s">8:10</a></td><td>물 분자는 "수소 하나, 산소 두 개"</td><td>H₂O: 수소 2, 산소 1</td><td>말실수 또는 자막 오류로 보임</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=538s">8:58</a></td><td>탄소 원자 1개 = 1 Da</td><td>¹²C 원자 질량의 1/12 = 1 Da</td><td>정의 단순화, 수치는 정확</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=860s">14:20</a></td><td>알부민 분자량 "10만"</td><td>약 66.5 kDa</td><td>어림값</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1128s">18:48</a></td><td>"말토스 자당"</td><td>말토스 = 맥아당, 자당 = 수크로스(설탕)</td><td>자막 혼동 가능성</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1288s">21:28</a></td><td>"필수 아미노산 20개"</td><td>단백질 구성 표준 아미노산 20종, 그중 성인 필수 9종</td><td>용어 혼동</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2649s">44:09</a></td><td>알코올은 1단계 없이 2단계로</td><td>ADH·ALDH 산화는 1상 반응(비 P450)</td><td>분류 단순화</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3310s">55:10</a></td><td>타이레놀 관련 문장 (자막 깨짐)</td><td>아세트아미노펜 일일 최대량 제한</td><td>원문 확인 불가</td></tr>
+   <tr><td><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3762s">1:02:42</a></td><td>혈소판 수명 7~12일</td><td>통상 7~10일</td><td>범위 차이</td></tr>
+  </tbody>
+ </table></div>
+ <h3 style="margin-top:26px">어림 규칙 보정표: 어디까지 믿을 것인가 <span class="tag add">보충</span></h3>
+ <p class="read small muted">강의는 대중 강의라 어림 규칙을 씁니다. 틀렸다는 뜻이 아니라, 쓸 수 있는 범위와 깨지는 지점을 나란히 적었습니다.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>강의의 어림 규칙</th><th>쓸 수 있는 범위</th><th>깨지는 지점</th></tr></thead>
+  <tbody><tr><td>"작은 분자는 900 Da 미만, 보통 500 이하" (강의 12:51)</td><td>경구 흡수 가능성을 가늠하는 교육용 어림. Lipinski 규칙과도 방향이 같음</td><td>크기만으로 흡수가 정해지지 않음. 용해도, logP, 이온화, 수송체·P-gp 기질 여부가 함께 작용하고, bRo5 경구 약도 존재</td></tr><tr><td>"정맥 주사는 생체이용률 100%" (강의 34:56)</td><td>F의 기준점을 정하는 정의로 정확함</td><td>F가 낮다고 나쁜 약은 아님. 전구약물처럼 대사체가 일하는 약은 원래 분자의 F로 평가하면 안 됨</td></tr><tr><td>"간이 바꿔서 내보낸다" (강의 43:25)</td><td>1상·2상으로 수용성을 높이는 큰 흐름으로 유효</td><td>대사는 해독이 아니라 변환. 아세트알데하이드, NAPQI처럼 더 독한 대사체나 활성 대사체가 생길 수 있음. 2상만 거치거나 순서가 다른 약도 있음</td></tr><tr><td>"혈중 농도로 투여 간격을 정한다" (강의 58:39)</td><td>농도와 효과가 함께 움직이는 많은 약에서 유효</td><td>아스피린(비가역), 와파린(간접 반응), 단백 결합(유리형만 작용), 수용체 포화(E<sub>max</sub>)가 모두 반례. 강의도 바로 뒤에서 약력학으로 이 한계를 짚음</td></tr><tr><td>"사구체 공극 약 5.5 nm" (강의 49:58)</td><td>사구체가 크기에 민감한 거름망이라는 개념 설명</td><td>나노입자 실험 조건이 붙은 값. 전하, 모양, 단백 결합, 세관 분비·재흡수가 실제 신배설을 결정</td></tr></tbody>
+ </table></div>
+</div></section>
+
+<section id="redo"><div class="wrap">
+ <h2>용도변경 약 연구에 주는 시사점 <span class="tag add">보충</span></h2>
+ <p class="read">이 부분은 강의 범위 밖이며, 강의의 틀을 커뮤니티 관심사에 적용한 이 문서의 의견입니다. 특정 약이나 용법을 권하지 않습니다.</p>
+ <div class="grid2">
+  <div class="card">
+   <h3>논문·소식을 읽을 때의 PK/PD 점검표</h3>
+   <ol>
+    <li><b>시험관 농도 vs 달성 가능 농도</b>: 세포 실험의 IC<sub>50</sub>가 사람 C<sub>max</sub>(특히 비결합 농도)보다 높다면, "효과 있음"은 노출 문제로 무너질 수 있습니다.</li>
+    <li><b>F와 제형</b>: 난용성 약(예: 벤즈이미다졸계 구충제는 경구 흡수가 낮은 편으로 보고)은 제형·식이에 따라 노출이 크게 달라집니다. 펜벤다졸은 사람 PK 자료가 매우 적습니다.</li>
+    <li><b>표적 조직 분포</b>: 혈장 농도 ≠ 종양 내 농도. 뇌종양이면 BBB 투과(K<sub>p,uu</sub>)를 따로 봐야 합니다.</li>
+    <li><b>대사 경로 공유</b>: 여러 약을 병용하는 프로토콜은 CYP3A4 등 공유 경로부터 확인합니다(예: 이트라코나졸의 강한 CYP3A4 억제).</li>
+    <li><b>배설 경로와 장기 기능</b>: 메트포르민처럼 신배설 약은 신기능 저하에서 노출이 늘어납니다.</li>
+    <li><b>PK/PD 관계 유형</b>: 비가역·간접 반응 약은 반감기만으로 투여 간격을 판단할 수 없습니다.</li>
+    <li><b>누가 일하나</b>: 원래 분자인가 활성 대사체인가, 전구약물인가. 논문이 잰 것이 어느 물질의 농도인지 확인합니다.</li>
+    <li><b>유리형 농도</b>: 단백 결합률이 높은 약은 총농도와 비결합 농도가 크게 다릅니다. 시험관 배지의 단백 농도도 비교 대상입니다.</li>
+    <li><b>장내 미생물</b>: 세균의 β-글루쿠로니데이스가 포합체를 탈포합해 약을 재활성화할 수 있습니다(예: 이리노테칸의 SN-38 재활성화와 지연성 설사). 강의 지도 밖의 층이므로 없다고 단정하지 말고 "자료 없음"으로 표시합니다.</li>
+    <li><b>선택성</b>: 표적 외(off-target) 작용이 치료 농도에서 얼마나 생기는지. 강의의 네 조건에 더해 볼 다섯째 조건입니다.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>제형 특허를 읽는 관점</h3>
+   <p>강의의 rTG 오메가3 설명("성분이 아니라 흡수율이 좋아진 것")은 제형 연구 전반에 그대로 적용됩니다. 제형 특허가 겨냥하는 것은 대부분 F<sub>a</sub>(용해·투과)나 F<sub>g</sub>·F<sub>h</sub>(초회 통과 회피, 예: 림프 경로)이며, 분포를 바꾸려는 나노 제형도 있습니다.</p>
+   <p>따라서 특허나 전임상 보고의 "노출 ×배 증가"는 다음과 같이 읽으면 좋습니다: 어떤 종에서, 어떤 투여 경로로, AUC인가 C<sub>max</sub>인가, 그 증가가 치료역 안쪽에 머무는가, 그리고 사람 자료가 있는가.</p>
+   <div class="note">환자 개인의 병용·용량 결정은 의사·약사의 영역입니다. 이 점검표는 정보를 평가하는 도구로만 써 주세요.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="follow"><div class="wrap">
+ <h2>사례: 메트포르민을 강의의 틀로 읽기 <span class="tag add">보충</span></h2>
+ <p class="read">강의에 없는 약이므로 이 구역은 전부 보충입니다. 메트포르민은 PK가 비교적 단순하면서도 "단순 확산이 아닌 흡수", "무대사 신배설", "작용 부위 = 간·장"이라는 점에서 강의의 일반 규칙을 비틀어 보기에 좋은 예입니다. 용량은 다루지 않습니다.</p>
+ <svg viewBox="0 0 1040 250" role="img" aria-label="메트포르민 ADME와 수송체 흐름도" id="metSvg"></svg>
+ <div class="scroll" style="margin-top:14px"><table>
+  <thead><tr><th>단계</th><th>메트포르민의 특징</th><th>강의 규칙과의 관계</th></tr></thead>
+  <tbody>
+   <tr><td>흡수</td><td>경구 F 약 50~60%, 주로 소장 상부. 친수성 양이온이라 수동 확산이 낮고 PMAT·OCT3 등 수송체 의존, 포화성 흡수(용량 증가에 비례하지 않음)</td><td>"대부분의 약은 단순 확산"의 반례. 운반체 의존 흡수</td></tr>
+   <tr><td>분포</td><td>혈장 단백 결합 거의 없음(f<sub>u</sub> ≈ 1). 간세포 OCT1로 유입, 장벽과 적혈구에 축적, V<sub>d</sub> 큼</td><td>작용 부위(간)가 문맥 쪽이라 경구 투여가 오히려 유리</td></tr>
+   <tr><td>대사</td><td>사실상 대사되지 않음. CYP 기질 아님</td><td>간 1·2상 공장을 지나지 않는 예. CYP 상호작용이 적음</td></tr>
+   <tr><td>배설</td><td>미변화체로 신배설. 사구체 여과 + 근위 세관 능동 분비(OCT2, MATE1/2-K), 신청소율이 크레아티닌 청소율의 수 배. 혈장 t<sub>½</sub> 약 6시간(적혈구 구획은 더 김)</td><td>신기능 = 노출. 수송체 억제제(시메티딘, 돌루테그라비르 등)가 노출을 올림</td></tr>
+   <tr><td>약력학</td><td>간 포도당 신생 억제가 핵심. 미토콘드리아 복합체 I·AMPK·장(GLP-1, 미생물) 경로가 제안되며 기전은 여전히 논쟁</td><td>농도-효과가 혈장보다 간·장 조직 농도에 좌우</td></tr>
+  </tbody>
+ </table></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card">
+   <h3>시험관 농도 vs 달성 가능 농도</h3>
+   <svg viewBox="0 0 480 230" role="img" aria-label="메트포르민 혈장 농도와 세포 실험 농도 범위 비교" id="metConc"></svg>
+   <p class="small">치료 중 혈장 농도는 대략 수~수십 µM으로 보고되는 반면, 다수의 암세포 실험은 mM 단위를 사용해 왔습니다. 문맥·장 내강 농도는 혈장보다 높다는 점, 종양 내 농도 자료가 부족하다는 점을 함께 고려해야 합니다. 범위는 문헌의 대략값입니다. <span class="tag chk">확인 필요</span></p>
+  </div>
+  <div class="card">
+   <h3>임상 근거의 현재</h3>
+   <p>관찰 연구의 암 위험 감소 신호는 시간 관련 편향(immortal time bias) 지적을 받았고, 고위험 조기 유방암 보조요법 RCT인 MA.32(Goodwin 등, JAMA 2022)에서는 침습성 무병생존 개선이 없었습니다. 따라서 "노출이 표적에 닿는가"와 "어느 집단에서 효과가 있는가"가 남은 질문입니다.</p>
+   <p class="small"><span class="tag warn">주의</span>중증 신기능 저하, 요오드 조영제 검사 전후, 저관류·탈수 상태에서는 젖산증 위험 때문에 사용을 따로 판단합니다(허가 정보).</p>
+  </div>
+ </div>
+ <p class="small muted" style="margin-top:10px">출처: 미국 FDA Glucophage 허가 정보; Graham GG et al., <i>Clin Pharmacokinet</i> 2011;50:81–98; Goodwin PJ et al., <i>JAMA</i> 2022;327:1963–1973.</p>
+</div></section>
+
+<section id="refs" class="soft"><div class="wrap">
+ <h2>참고문헌</h2>
+ <ol class="refs">
+  <li>이승훈. 「서울대병원 신경과 교수가 알려주는 약에 대한 모든 것 (f. 이승훈 교수)」. 유튜브 채널 이승훈의 메디컬 유니버스, 2026-12-07. https://www.youtube.com/watch?v=g9mVOOZDBIo (자동 생성 자막, 2026-12-19 열람)</li>
+  <li>Brunton LL, Knollmann BC (eds). <i>Goodman &amp; Gilman's The Pharmacological Basis of Therapeutics</i>. McGraw-Hill. 약동학·약물대사·항혈전제 장.</li>
+  <li>Rowland M, Tozer TN. <i>Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications</i>. Wolters Kluwer. 생체이용률 분해, 축적, 간접 반응 모델.</li>
+  <li>Katzung BG, Vanderah TW (eds). <i>Basic &amp; Clinical Pharmacology</i>. McGraw-Hill. 1·2상 대사, 신배설, 치료 지수.</li>
+  <li>Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. <i>Adv Drug Deliv Rev</i>. 1997;23:3–25.</li>
+  <li>미국 FDA 허가 라벨, RYBELSUS (semaglutide tablets): 절대 생체이용률 약 0.4~1%, SNAC 함유.</li>
+  <li>Choi HS, Liu W, Misra P, et al. Renal clearance of quantum dots. <i>Nat Biotechnol</i>. 2007;25(10):1165–1170. doi:10.1038/nbt1340</li>
+  <li>Graham GG, Punt J, Arora M, et al. Clinical pharmacokinetics of metformin. <i>Clin Pharmacokinet</i>. 2011;50(2):81–98.</li>
+  <li>Goodwin PJ, Chen BE, Gelmon KA, et al. Effect of metformin vs placebo on invasive disease-free survival in patients with breast cancer: the MA.32 randomized clinical trial. <i>JAMA</i>. 2022;327(20):1963–1973.</li>
+  <li>Paracelsus. <i>Septem Defensiones</i> (1538). 용량과 독성에 관한 원문 인용의 출처로 통용.</li>
+ </ol>
+ <p class="small muted">교과서 판(edition)과 쪽수는 명시하지 않았습니다. 보충 설명의 수치(인자 반감기, 혈소판 수명, SGLT 분담 비율 등)는 위 교과서들에 공통으로 실린 표준 범위입니다.</p>
+</div></section>
+
+<section><div class="wrap read">
+ <h2>고지</h2>
+ <p>정리 · 꿈많은사람2. 이 문서는 공개 강의를 교육 목적으로 재구성한 해설이며 의학적 조언이 아닙니다. 강의 부분은 자동 자막에 근거하므로 원 발화와 다를 수 있습니다. 시뮬레이터와 개념도는 원리를 보이기 위한 가상 모델이며 어떤 약의 용법·용량도 제시하지 않습니다. 같은 강의의 커뮤니티용 쉬운 해설이 별도로 있습니다: <a href="2026-12-19-drug-story-lecture-community.html">커뮤니티용 파일 열기</a> (같은 폴더에 함께 올렸을 때) · <a href="https://claude.ai/artifact/1XxTfszraPYrrFdjeybXnZ">커뮤니티용 미리보기</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">정리 · 꿈많은사람2. 원본 강의: 이승훈의 메디컬 유니버스(2026-12-07). <span class="tag add">보충</span>·<span class="tag cor">대조</span> 표시는 이 문서의 추가 내용입니다. 2026-12-19 작성.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const YT='https://www.youtube.com/watch?v=g9mVOOZDBIo&t=';
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const mk=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
+
+/* chapter index */
+const CH=[[0,'약과 영양제, 이제 제대로 알아봅니다','시리즈 소개. 술 = 인류 최초의 약. 약리학·약동학·약력학','scope'],
+[120,'약은 어디서 시작됐을까? 독이 약이 된 역사','식물·광물 기원, 방어 독소의 전용, 원자·분자, Da·mol, 고분자/저분자','natural products, MW'],
+[956,'음식은 왜 소화해야 흡수될까?','탄수화물·단백질·지방의 분해와 흡수, 킬로미크론, rTG 오메가3, 저분자 설계 원칙, 막 투과','digestion, transport'],
+[2023,'술로 이해하는 약의 흡수와 작용','단순 확산, 능동 수송, 운반체','passive diffusion'],
+[2164,'먹는 약과 주사의 차이, 생체이용률이란?','IV 100%, 문맥, 초회 통과, 경구 세마글루타이드 1%, 에탄올 대사·숙취, 간 1·2상, 신배설','F, first-pass, phase I/II, CLR'],
+[3314,'흡수·분포·대사·배설, 약의 운명을 결정하는 ADME','파라켈수스, Cmax·Tmax, 반복 투여, Cmax·AUC·t½','PK, therapeutic window'],
+[3682,'약이 몸에 들어왔다고 바로 효과가 나는 건 아닙니다','약력학, 아스피린(비가역), 와파린(간접 반응), 좋은 약 4조건','PD, hysteresis'],
+[4128,'좋은 약의 조건과 ‘약과 독’을 가르는 기준','투여 경로 선택, 내성(대사·약효), 다음 회 예고','tolerance']];
+const END=4289;
+$('idx').innerHTML=CH.map(c=>`<tr><td><a class="ts" href="${YT}${c[0]}s">${fmt(c[0])}</a></td><td>${c[1]}</td><td>${c[2]}</td><td class="mono small">${c[3]}</td></tr>`).join('');
+{let s='';CH.forEach((c,i)=>{const b=i<CH.length-1?CH[i+1][0]:END;const x=10+c[0]/END*1080,w=(b-c[0])/END*1080;s+=`<a href="${YT}${c[0]}s"><rect x="${x}" y="10" width="${Math.max(w-2,3)}" height="30" rx="5" fill="${i%2?'var(--acc)':'var(--teal)'}" opacity=".85"><title>${c[1]}</title></rect><text x="${x+w/2}" y="60" text-anchor="middle" font-size="12" style="fill:var(--mute)">${i+1}</text></a>`});$('chapbar').innerHTML=s;}
+
+/* MW chart */
+{const D=[['에탄올',46.07,'var(--acc2)'],['포도당',180.16,'var(--teal)'],['아스피린',180.16,'var(--teal)'],['이트라코나졸',705.6,'var(--gold)'],['세마글루타이드',4114,'var(--vio)'],['알부민',66500,'var(--vio)']];
+ const x0=120,W=380,lo=1,hi=5.3,X=v=>x0+(Math.log10(v)-lo)/(hi-lo)*W;let s='';
+ for(let e=1;e<=5;e++){const x=X(10**e);s+=`<line x1="${x}" y1="20" x2="${x}" y2="250" stroke="var(--line)"/><text x="${x}" y="268" font-size="11" text-anchor="middle" style="fill:var(--mute)">10^${e}</text>`}
+ [[500,'Ro5 500','var(--acc2)'],[950,'강의 경계 ~900–1000','var(--acc)']].forEach((r,i)=>{const x=X(r[0]);s+=`<line x1="${x}" y1="14" x2="${x}" y2="250" stroke="${r[2]}" stroke-dasharray="5 4" stroke-width="2"/><text x="${x+(i?4:-4)}" y="${292+i*18}" font-size="12" text-anchor="${i?'start':'end'}" style="fill:${r[2]}">${r[1]}</text>`});
+ D.forEach((d,i)=>{const y=26+i*36;s+=`<text x="${x0-8}" y="${y+13}" text-anchor="end" font-size="13">${d[0]}</text><text x="${x0-8}" y="${y+27}" text-anchor="end" font-size="11" style="fill:var(--mute)">${d[1].toLocaleString()} Da</text><rect x="${x0}" y="${y+3}" width="${X(d[1])-x0}" height="20" rx="4" fill="${d[2]}" opacity=".88"/>`});
+ $('mwc').innerHTML=s;}
+
+/* epithelium */
+{let s=mk('ae','var(--mute)');s+='<text x="8" y="-18" font-size="12.5" style="fill:var(--mute)">장관 내강 ↓</text><text x="10" y="292" font-size="12.5" style="fill:var(--mute)">기저측 → 문맥 혈류 (지질은 림프)</text>';
+ for(let i=0;i<5;i++){const x=20+i*100;s+=`<rect x="${x}" y="70" width="88" height="160" rx="10" fill="var(--card)" stroke="var(--teal)" stroke-width="2"/>`;for(let k=0;k<6;k++)s+=`<rect x="${x+6+k*14}" y="56" width="6" height="16" rx="3" fill="var(--teal)" opacity=".6"/>`}
+ const lab=[['① 수동 경세포','var(--acc2)',64],['② 세포 사이','var(--gold)',158],['③ 능동 수송','var(--teal)',264],['④ 촉진 확산','var(--vio)',364],['⑤ P-gp 유출','var(--acc)',464]];
+ lab.forEach((l,i)=>{const x=l[2];if(i==1){s+=`<path d="M${x-48} 40 V250" stroke="${l[1]}" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ae)"/>`;s+=`<text x="${x-46}" y="32" font-size="12" text-anchor="middle" style="fill:${l[1]}">${l[0]}</text>`;return}
+  if(i==4){s+=`<path d="M${x} 200 V46" stroke="${l[1]}" stroke-width="2.5" marker-end="url(#ae)"/><circle cx="${x}" cy="76" r="9" fill="${l[1]}"/>`}else{s+=`<path d="M${x} 40 V250" stroke="${l[1]}" stroke-width="2.5" marker-end="url(#ae)"/>`;if(i>1)s+=`<rect x="${x-9}" y="64" width="18" height="16" rx="4" fill="${l[1]}"/>`}
+  s+=`<text x="${Math.min(x,470)}" y="${i%2?270:8}" font-size="12" text-anchor="middle" style="fill:${l[1]}">${l[0]}</text>`});
+ $('epi').innerHTML=s;}
+
+/* F waterfall */
+{const out=(id,v)=>$(id+'o').textContent=v;
+ function draw(){const fa=+$('fa').value,fg=+$('fg').value,eh=+$('eh').value,fh=1-eh;out('fa',fa.toFixed(2));out('fg',fg.toFixed(2));out('eh',eh.toFixed(2));
+  const st=[['투여량',1],['F_a 후',fa],['F_g 후',fa*fg],['F_h 후 = F',fa*fg*fh]];const x0=30,bw=90,gap=24,H=140,y0=170;let s='';
+  st.forEach((d,i)=>{const x=x0+i*(bw+gap),h=d[1]*H;s+=`<rect x="${x}" y="${y0-h}" width="${bw}" height="${Math.max(h,1)}" rx="6" fill="${i==3?'var(--acc)':'var(--teal)'}" opacity="${i==3?1:.7}"/><text x="${x+bw/2}" y="${y0+18}" text-anchor="middle" font-size="12.5">${d[0]}</text><text x="${x+bw/2}" y="${y0-h-6}" text-anchor="middle" font-size="13" font-weight="700">${Math.round(d[1]*100)}%</text>`;
+   if(i>0){const prev=st[i-1][1]*H;s+=`<rect x="${x}" y="${y0-prev}" width="${bw}" height="${prev-h}" fill="var(--acc2)" opacity=".18"/>`}});
+  $('fw').innerHTML=s}
+ ['fa','fg','eh'].forEach(k=>$(k).addEventListener('input',draw));draw();}
+
+/* ethanol diagram */
+{let s=mk('ax','var(--acc2)');const N=[['에탄올',40],['아세트알데하이드',110],['아세트산',180],['CO₂ + H₂O',250]];const E=['ADH (CYP2E1 일부)','ALDH2','TCA 등'];
+ N.forEach((n,i)=>{s+=`<rect x="14" y="${n[1]-20}" width="170" height="38" rx="19" fill="${i==1?'var(--acc2)':'var(--card)'}" stroke="var(--acc2)" stroke-width="2"/><text x="99" y="${n[1]+4}" text-anchor="middle" font-size="14" font-weight="700" style="fill:${i==1?'var(--bg)':'var(--ink)'}">${n[0]}</text>`;if(i<3){s+=`<path d="M99 ${n[1]+19} V${N[i+1][1]-22}" stroke="var(--acc2)" stroke-width="2.2" marker-end="url(#ax)"/><text x="108" y="${n[1]+40}" font-size="11.5" class="mono" style="fill:var(--acc2)">${E[i]}</text>`}});
+ const gx=250,gy=40,gw=210,gh=170;s+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="none" stroke="var(--line)"/><text x="${gx}" y="${gy-8}" font-size="12.5" font-weight="700">소실 양상 (보충)</text>`;
+ let z='',f='';for(let i=0;i<=60;i++){const t=i/60;const cz=Math.max(0,1-t*1.3),cf=Math.exp(-t*3.2);z+=(i?'L':'M')+(gx+t*gw).toFixed(1)+' '+(gy+gh-cz*gh*.9).toFixed(1);f+=(i?'L':'M')+(gx+t*gw).toFixed(1)+' '+(gy+gh-cf*gh*.9).toFixed(1)}
+ s+=`<path d="${z}" fill="none" stroke="var(--acc2)" stroke-width="2.4"/><path d="${f}" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-dasharray="6 4"/><text x="${gx+10}" y="${gy+gh+20}" font-size="12" style="fill:var(--acc2)">0차: 일정량씩 (에탄올)</text><text x="${gx+10}" y="${gy+gh+38}" font-size="12" style="fill:var(--acc)">1차: 일정 비율씩 (대부분의 약)</text>`;
+ s+='<text x="14" y="300" font-size="12" style="fill:var(--mute)">일부 미변화체: 호흡·소변 배설 (강의)</text><text x="14" y="318" font-size="12" style="fill:var(--mute)">숙취 4요인: 아세트알데하이드 · 탈수 · 콘지너 · 염증 (강의)</text>';
+ $('etg').innerHTML=s;}
+
+/* hepatic flow */
+{let s=mk('ah','var(--mute)');const bx=(x,y,w,h,t,sub,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--card)" stroke="${c}" stroke-width="2.2"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-size="13.5" font-weight="700">${t}</text>`+sub.map((u,i)=>`<text x="${x+w/2}" y="${y+40+i*16}" text-anchor="middle" font-size="11.5" style="fill:var(--mute)">${u}</text>`).join('');
+ const ar=(d)=>`<path d="${d}" fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)"/>`;
+ s+=bx(170,10,180,50,'지용성 약물 (문맥 유입)',['혹은 전신 순환'],'var(--gold)');
+ s+=bx(20,100,220,90,'1상: 기능기 도입',['CYP450: 산화·환원·가수분해','비 P450: ADH, ALDH, FMO 등','강의: 극성기 도입'],'var(--acc)');
+ s+=bx(280,100,220,90,'2상: 포합',['UGT(글루쿠론산) ← 보충','SULT · GST · NAT · 메틸화','강의: 황 · 글루타치온 · 아세틸'],'var(--vio)');
+ s+=bx(150,230,220,50,'수용성 대사체',['대개 약리 활성 감소 (예외: 독성 대사체)'],'var(--teal)');
+ s+=bx(20,310,200,56,'혈액 → 신장 → 소변',['저분자·극성'],'var(--teal)');s+=bx(300,310,200,56,'담즙 → 장 → 대변',['대략 > 500 Da, 포합체 (보충)'],'var(--teal)');
+ s+=ar('M220 62 L140 98')+ar('M300 62 L380 98')+ar('M242 145 L278 145')+ar('M130 192 L220 228')+ar('M390 192 L300 228')+ar('M220 282 L130 308')+ar('M300 282 L390 308');
+ s+=`<path d="M352 36 C 560 40, 560 240, 372 256" fill="none" stroke="var(--mute)" stroke-dasharray="3 5" stroke-width="1.8" marker-end="url(#ah)"/><text x="556" y="150" font-size="11" text-anchor="middle" style="fill:var(--mute)" transform="rotate(90 556 150)">이미 수용성 → 통과</text>`;
+ $('hepf').innerHTML=s;}
+
+/* nephron */
+{let s=mk('an','var(--teal)')+mk('an2','var(--acc2)')+mk('an3','var(--vio)');
+ s+='<text x="8" y="20" font-size="12.5" font-weight="700">사구체</text><text x="8" y="38" font-size="11.5" style="fill:var(--mute)">여과: 비결합 분율 × GFR · 공극 ~5.5 nm(강의)</text><circle cx="90" cy="110" r="52" fill="none" stroke="var(--acc2)" stroke-width="2.4"/><path d="M60 108 q30 -30 60 0 q-30 30 -60 0" fill="var(--acc2)" opacity=".25"/>';
+ s+='<path d="M148 100 H260 C300 100 300 160 260 160 H200 C160 160 160 220 200 220 H440" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" opacity=".35"/><path d="M148 100 H260 C300 100 300 160 260 160 H200 C160 160 160 220 200 220 H436" fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#an)"/>';
+ s+='<path d="M300 52 V92" stroke="var(--acc2)" stroke-width="2.2" marker-end="url(#an2)"/><text x="470" y="46" text-anchor="end" font-size="12.5" style="fill:var(--acc2)">분비 (OAT·OCT·MATE, 보충)</text>';
+ s+='<path d="M330 214 V262" stroke="var(--vio)" stroke-width="2.2" marker-end="url(#an3)"/><text x="470" y="282" text-anchor="end" font-size="12.5" style="fill:var(--vio)">재흡수: 포도당 ~100% (SGLT2 약 90%)</text><text x="470" y="300" text-anchor="end" font-size="12" style="fill:var(--mute)">나트륨·칼륨 조절 · 약산/약염기는 pH 의존</text>';
+ s+='<text x="440" y="246" text-anchor="end" font-size="12.5" font-weight="700">소변</text><text x="20" y="340" font-size="12" style="fill:var(--mute)">알부민(66.5 kDa)과 결합한 약물 분율은 여과되지 않음 (보충)</text>';
+ $('neph').innerHTML=s;}
+
+/* PK simulator */
+{const o=(id,v)=>$(id+'o').textContent=v;const svg=$('sim'),kpi=$('kpi');
+ function draw(){const th=+$('th').value,ka=+$('ka').value,tau=+$('tau').value,dm=+$('dm').value;o('th',th+' h');o('ka',ka.toFixed(1));o('tau',tau+' h');o('dm','×'+dm.toFixed(2));
+  const k=Math.log(2)/th,kaE=Math.abs(ka-k)<1e-3?ka+1e-3:ka,H=Math.max(6*th,8*tau,48),D=dm*10;
+  const c1=t=>D*kaE/(kaE-k)*(Math.exp(-k*t)-Math.exp(-kaE*t));
+  const C=t=>{let s=0;for(let n=0;n*tau<=t;n++)s+=c1(t-n*tau);return s};
+  const R=1/(1-Math.exp(-k*tau));
+  // steady-state Cmax/Cmin via sampling one late interval
+  const N=Math.ceil(10*th/tau)+2;let cmax=0,cmin=1e9;for(let t=N*tau;t<=(N+1)*tau;t+=tau/200){const c=C(t);cmax=Math.max(cmax,c);cmin=Math.min(cmin,c)}
+  const MEC=6,MTC=18,ymax=Math.max(24,cmax*1.1);const x0=44,y0=236,W=440,Hh=216;const X=t=>x0+t/H*W,Y=c=>y0-c/ymax*Hh;
+  let s=`<rect x="${x0}" y="${Y(ymax)}" width="${W}" height="${Y(MTC)-Y(ymax)}" fill="var(--acc2)" opacity=".1"/><rect x="${x0}" y="${Y(MTC)}" width="${W}" height="${Y(MEC)-Y(MTC)}" fill="var(--teal)" opacity=".14"/>`;
+  s+=`<rect x="${x0}" y="278" width="12" height="10" fill="var(--teal)" opacity=".4"/><text x="${x0+16}" y="287" font-size="11.5" style="fill:var(--teal)">치료역 MEC~MTC (임의)</text><rect x="${x0+190}" y="278" width="12" height="10" fill="var(--acc2)" opacity=".3"/><text x="${x0+206}" y="287" font-size="11.5" style="fill:var(--acc2)">MTC 초과 (임의)</text>`;
+  let d='',inW=0,n=0;for(let i=0;i<=600;i++){const t=i/600*H,c=C(t);d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(c).toFixed(1);if(t>H/2){n++;if(c>=MEC&&c<=MTC)inW++}}
+  s+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+  for(let t=0;t<=H;t+=tau)s+=`<path d="M${X(t)} ${y0+3} v7" stroke="var(--gold)" stroke-width="2.5"/>`;
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="var(--mute)"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${Y(ymax)}" stroke="var(--mute)"/>`;
+  [0,.25,.5,.75,1].forEach(f=>s+=`<text x="${X(f*H)}" y="${y0+24}" font-size="11" text-anchor="middle" class="mono" style="fill:var(--mute)">${Math.round(f*H)}h</text>`);
+  s+=`<text x="${x0-6}" y="${Y(ymax)+10}" font-size="11" text-anchor="end" style="fill:var(--mute)">C</text>`;
+  svg.innerHTML=s;
+  const t90=Math.log(10)/k;
+  kpi.innerHTML=`<div><b>${R.toFixed(2)}</b><span>축적비 R</span></div><div><b>${cmax.toFixed(1)}</b><span>정상상태 Cmax (임의)</span></div><div><b>${cmin.toFixed(1)}</b><span>정상상태 Cmin (임의)</span></div><div><b>${(cmax/Math.max(cmin,1e-6)).toFixed(1)}</b><span>Peak/Trough 비</span></div><div><b>${t90.toFixed(0)} h</b><span>정상상태 90% 도달 (3.3 t½)</span></div><div><b>${Math.round(inW/n*100)}%</b><span>후반부 치료역 체류</span></div>`}
+ ['th','ka','tau','dm'].forEach(x=>$(x).addEventListener('input',draw));draw();}
+
+/* PD schematic */
+{let s='';const x0=40,W=410;const panel=(y,title,cf,ef,tk)=>{const Hh=100;let a='',b='';for(let i=0;i<=120;i++){const t=i/120;a+=(i?'L':'M')+(x0+t*W).toFixed(1)+' '+(y+Hh-cf(t)*Hh).toFixed(1);b+=(i?'L':'M')+(x0+t*W).toFixed(1)+' '+(y+Hh-ef(t)*Hh).toFixed(1)}
+  let r=`<text x="${x0}" y="${y-8}" font-size="14" font-weight="700">${title}</text><line x1="${x0}" y1="${y+Hh}" x2="${x0+W}" y2="${y+Hh}" stroke="var(--mute)"/><path d="${a}" fill="none" stroke="var(--acc2)" stroke-width="2.4"/><path d="${b}" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-dasharray="7 4"/>`;
+  tk.forEach(q=>r+=`<text x="${x0+q[0]*W}" y="${y+Hh+15}" font-size="11" text-anchor="middle" style="fill:var(--mute)">${q[1]}</text>`);return r};
+ s+=panel(26,'아스피린 1회: 혈장 ASA vs 혈소판 억제',t=>{const h=t*240;return h<.3?h/.3:Math.exp(-(h-.3)*2.6)},t=>{const d=t*10;return d<.03?d/.03:Math.max(0,1-.1*Math.max(0,d-.03))},[[0,'0'],[.1,'1일'],[.3,'3일'],[.5,'5일'],[.7,'7일'],[1,'10일']]);
+ s+=panel(190,'와파린 지속 → 중단: 혈장 농도 vs 응고 지표',t=>t<.5?.85*(1-Math.exp(-t*30)):.85*Math.exp(-(t-.5)*18),t=>t<.5?1-Math.exp(-t*8):(1-Math.exp(-4))*Math.exp(-(t-.5)*7),[[0,'시작'],[.5,'중단'],[1,'']]);
+ s+=`<g transform="translate(40,318)"><line x1="0" y1="-4" x2="24" y2="-4" stroke="var(--acc2)" stroke-width="2.4"/><text x="30" y="0" font-size="12">농도</text><line x1="90" y1="-4" x2="114" y2="-4" stroke="var(--acc)" stroke-width="2.4" stroke-dasharray="7 4"/><text x="120" y="0" font-size="12">효과</text></g>`;
+ $('pdg').innerHTML=s;}
+
+/* Emax */
+{function draw(){const n=+$('hill').value;$('hillo').textContent=n.toFixed(1);const x0=44,y0=190,W=420,Hh=170,lo=-2,hi=2;const X=l=>x0+(l-lo)/(hi-lo)*W,Y=e=>y0-e*Hh;let d='';
+  for(let i=0;i<=200;i++){const l=lo+(hi-lo)*i/200,c=10**l,e=c**n/(1+c**n);d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(e).toFixed(1)}
+  let s=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="var(--mute)"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0-Hh}" stroke="var(--mute)"/><line x1="${X(0)}" y1="${y0}" x2="${X(0)}" y2="${Y(.5)}" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="${x0}" y1="${Y(.5)}" x2="${X(0)}" y2="${Y(.5)}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+  s+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.6"/><text x="${X(0)}" y="${y0+16}" text-anchor="middle" font-size="11.5" class="mono" style="fill:var(--mute)">EC50</text><text x="${x0+W}" y="${y0+16}" text-anchor="end" font-size="11.5" style="fill:var(--mute)">log 농도 →</text><text x="${x0-6}" y="${Y(1)+4}" text-anchor="end" font-size="11" class="mono" style="fill:var(--mute)">Emax</text>`;
+  $('emax').innerHTML=s}
+ $('hill').addEventListener('input',draw);draw();}
+
+/* TI chart */
+{let s='';const x0=44,y0=240,W=420,Hh=200,lo=-1,hi=3;const X=l=>x0+(l-lo)/(hi-lo)*W,Y=e=>y0-e*Hh;const cur=(m,n)=>{let d='';for(let i=0;i<=200;i++){const l=lo+(hi-lo)*i/200,c=10**(l-m),e=c**n/(1+c**n);d+=(i?'L':'M')+X(l).toFixed(1)+' '+Y(e).toFixed(1)}return d};
+ s+=`<rect x="${X(.45)}" y="${Y(1)}" width="${X(1.25)-X(.45)}" height="${Hh}" fill="var(--teal)" opacity=".12"/><text x="${(X(.45)+X(1.25))/2}" y="${Y(.32)}" text-anchor="middle" font-size="12" style="fill:var(--teal)">치료역</text>`;
+ s+=`<path d="${cur(0,2)}" fill="none" stroke="var(--teal)" stroke-width="2.6"/><path d="${cur(1.8,2)}" fill="none" stroke="var(--acc2)" stroke-width="2.6"/>`;
+ s+=`<line x1="${X(0)}" y1="${Y(.5)}" x2="${X(1.8)}" y2="${Y(.5)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(.9)}" y="${Y(.5)-6}" text-anchor="middle" font-size="12" class="mono">TD50 / ED50</text>`;
+ s+=`<text x="${X(-.3)}" y="${Y(.85)}" font-size="12.5" style="fill:var(--teal)">효과</text><text x="${X(2.35)}" y="${Y(.85)}" font-size="12.5" style="fill:var(--acc2)">독성</text>`;
+ s+=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="var(--mute)"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0-Hh}" stroke="var(--mute)"/><text x="${x0+W}" y="${y0+18}" text-anchor="end" font-size="11.5" style="fill:var(--mute)">log 용량(노출) →</text><text x="${x0-6}" y="${Y(1)+4}" text-anchor="end" font-size="11" style="fill:var(--mute)">반응률</text>`;
+ $('tig').innerHTML=s;}
+
+
+/* chapter quizzes */
+{const Q=[["index", "1장", "강의가 말한 약동학(PK)이 다루는 것은?", ["약이 수용체에 결합해 효과를 내는 과정", "몸이 약을 흡수·분포·대사·배설하는 과정", "약의 화학 합성", "임상시험 설계"], 1, "강의는 약리학, 약동학, 약력학을 구분하고, ADME를 분석하는 학문을 약동학이라고 정의합니다.", 3290], ["mw", "2장", "강의가 제시한 고분자와 저분자의 대략적 경계는?", ["약 50 Da", "약 900~1,000 Da", "약 10만 Da", "약 5.5 nm"], 1, "900~1,000 Da 이상을 고분자로 부르며, 숫자를 외울 필요는 없다고 덧붙입니다. Lipinski의 500 Da는 보충 기준입니다.", 781], ["gi", "3장", "장세포에서 다시 합쳐진 중성지방은 무엇에 실려 어디로 가나요?", ["알부민에 실려 문맥으로", "킬로미크론에 실려 림프관으로", "미셀에 실려 담관으로", "그대로 문맥으로"], 1, "킬로미크론이라는 \"택배 상자\"에 담겨 림프를 거쳐 혈액으로 갑니다. 이 경로는 간 초회 통과를 일부 우회합니다(보충).", 1651], ["gi", "4장", "강의가 말한 대부분 약의 흡수 기전은?", ["능동 수송", "단순 확산", "세포 내 이입", "림프 흡수"], 1, "포도당·아미노산은 능동 수송이지만, 대부분의 약은 단순 확산으로 통과하도록 만든다고 설명합니다.", 2041], ["F", "5장", "강의가 꼽은 경구 세마글루타이드 생체이용률이 약 1%인 이유는?", ["간 추출비가 99%라서", "단백질(펩타이드) 약이라 소화관에서 분해되어서", "신장으로 바로 배설되어서", "지방에 결합해서"], 1, "\"단백질 약이라서\"라고 설명합니다. 투과 촉진제 SNAC과 공복 복용 조건은 보충입니다.", 2255], ["pk", "6장", "강의가 투여 간격을 정하는 핵심 세 가지로 꼽은 것은?", ["Vd, CL, F", "Cmax, AUC, 반감기", "Tmax, ka, fu", "EC50, Emax, Hill 계수"], 1, "최고 농도, 노출량(적분), 반으로 떨어지는 시간 세 가지를 얻어 투여 간격을 정한다고 설명합니다.", 3519], ["pd", "7장", "와파린 효과가 며칠 늦게 나타나는 이유로 가장 적절한 것은?", ["흡수가 느려서", "이미 만들어진 응고인자가 각자의 반감기대로 사라져야 해서", "반감기가 일주일이라서", "간 초회 통과가 커서"], 1, "강의는 비타민 K 관련 응고인자가 비활성화되는 데 걸리는 시간이라고 설명합니다. 인자별 반감기 수치는 보충입니다.", 3943], ["tol", "8장", "강의가 말한 내성이 생기는 두 쪽은?", ["흡수와 분포", "대사·배설 쪽과 약효가 작용하는 쪽", "1상과 2상", "신장과 담즙"], 1, "내성은 대사와 배설에서 생기기도 하고, 약효가 작용하는 상황에서 생기기도 한다고 말합니다.", 4140]];const grp={};Q.forEach(q=>(grp[q[0]]=grp[q[0]]||[]).push(q));
+ Object.entries(grp).forEach(([id,qs])=>{const sec=$(id);if(!sec)return;const w=sec.querySelector?sec.querySelector('.wrap'):null;if(!w)return;
+  const box=document.createElement('div');box.className='quiz';
+  box.innerHTML=qs.map((q,k)=>`<p class="qh">${q[1]} 확인 문제${qs.length>1?' '+(k+1):''}</p><p class="qq">${q[2]}</p><div class="qo" data-a="${q[4]}">${q[3].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="qa" hidden>${q[5]} <a class="ts" href="${YT}${q[6]}s">강의 장면</a></p>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+  w.appendChild(box);
+  box.querySelectorAll('.qo').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+g.dataset.a;g.querySelectorAll('button').forEach(x=>{x.classList.remove('ok','no');if(+x.dataset.i===a)x.classList.add('ok')});if(+b.dataset.i!==a)b.classList.add('no');const ans=g.nextElementSibling;ans.hidden=false;ans.firstChild.textContent=(+b.dataset.i===a?'정답이에요. ':'정답은 초록색 보기예요. ')+ans.firstChild.textContent.replace(/^(정답이에요\. |정답은 초록색 보기예요\. )/,'')}))});}
+
+/* chapter discussion questions */
+{const D=[["F", "5장", ["용도변경 약의 경구 F 자료가 없을 때, 제형 특허나 동물 PK 자료만으로 사람 노출을 추정하면 어떤 오차가 생길까요?"]], ["hep", "5장", ["환자 주도 다약제 프로토콜에서 CYP3A4 등 공유 경로의 상호작용을 커뮤니티가 체계적으로 기록하려면 어떤 형식이 좋을까요?"]], ["pk", "6장", ["시험관 IC50와 사람 비결합 Cmax를 나란히 놓는 표를 우리 커뮤니티의 약 목록에 적용한다면, 어떤 약이 먼저 걸러질까요?"]], ["pd", "7장", ["비가역·간접 반응 약처럼 PK와 PD가 분리되는 용도변경 약이 있다면, 효과 평가 시점과 지표를 어떻게 잡아야 할까요?"]], ["tol", "8장", ["장기 복용 시 효소 유도로 노출이 줄어드는 약을 환자 기록에서 어떻게 알아챌 수 있을까요?"]]];const all=[];
+ D.forEach(([id,ch,qs])=>{const sec=$(id);if(!sec)return;const w=sec.querySelector?sec.querySelector('.wrap'):null;qs.forEach(q=>all.push(ch+' · '+q));if(!w)return;
+  const box=document.createElement('div');box.className='disc';
+  box.innerHTML=`<p class="dh">${ch} 카페 토론 질문</p><ol>${qs.map(q=>`<li>${q}</li>`).join('')}</ol>`;w.appendChild(box)});
+ const ta=$('dqAll');if(ta){ta.value='[이승훈 교수 약 강의 함께 공부하기: 토론 질문]\n'+all.map((q,i)=>(i+1)+'. '+q).join('\n')+'\n\n※ 복용을 권하는 글이 아닙니다. 약을 바꾸거나 끊는 일은 담당 의료진과 상의해 주세요.';
+  const b=$('dqCopy'),m=$('dqMsg');b.addEventListener('click',()=>{const done=()=>{m.textContent='복사했어요. 카페 글쓰기 창에 붙여 넣으세요.'};
+   try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.focus();ta.select();m.textContent='복사가 막혀 글을 선택해 두었어요. Ctrl+C(또는 길게 눌러 복사)로 복사하세요.'})}catch(e){ta.focus();ta.select();m.textContent='글을 선택해 두었어요. Ctrl+C로 복사하세요.'}})}}
+
+/* metformin diagrams */
+{const g=$('metSvg');if(g){const ex=true;let s='<defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>';
+ const B=ex?[['소장 상부','F 약 50~60%','PMAT·OCT3 (포화성)','var(--gold)'],['문맥 → 간','OCT1로 간세포 유입','작용 부위 · 대사 없음','var(--vio)'],['전신 순환','fu ≈ 1, Vd 큼','적혈구·장벽 축적','var(--acc2)'],['신장','여과 + OCT2/MATE 분비','미변화체 소변 배설','var(--teal)']]
+  :[['소장','절반 정도 흡수','운반 단백질을 타고','var(--gold)'],['간','간세포로 들어가 일함','모양은 거의 안 바뀜','var(--vio)'],['온몸','단백질에 안 붙음','장벽·적혈구에 모임','var(--acc2)'],['콩팥','그대로 소변으로','콩팥 기능이 중요','var(--acc)']];
+ const L=['A 흡수','M 대사 없음','D 분포','E 배설'];
+ B.forEach((b,i)=>{const x=20+i*258;s+=`<text x="${x+115}" y="30" text-anchor="middle" font-size="14" font-weight="700" style="fill:${b[3]}">${L[i]}</text><rect x="${x}" y="44" width="230" height="120" rx="14" fill="var(--card)" stroke="${b[3]}" stroke-width="2.5"/><text x="${x+115}" y="84" text-anchor="middle" font-size="18" font-weight="700">${b[0]}</text><text x="${x+115}" y="114" text-anchor="middle" font-size="13.5">${b[1]}</text><text x="${x+115}" y="138" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${b[2]}</text>`;if(i<3)s+=`<path d="M${x+232} 104 H${x+252}" stroke="var(--mute)" stroke-width="2.4" marker-end="url(#am)"/>`});
+ s+=`<text x="520" y="200" text-anchor="middle" font-size="13" style="fill:var(--mute)">${ex?'강의 규칙과 다른 점: 단순 확산이 아닌 운반체 흡수 · 간 대사를 거치지 않음 · 신기능이 곧 노출':'강의와 다른 점: 막을 그냥 통과하지 못하고, 간에서 바뀌지 않으며, 콩팥이 노출을 좌우'}</text>`;
+ s+=`<text x="520" y="226" text-anchor="middle" font-size="12" style="fill:var(--mute)">개념 흐름도 · 메트포르민은 강의에 나오지 않은 보충 사례</text>`;g.innerHTML=s}
+ const c=$('metConc');if(c){const x0=24,W=430,lo=0,hi=5,X=l=>x0+(l-lo)/(hi-lo)*W;let s='';
+  for(let e=0;e<=5;e++){const x=X(e);s+=`<line x1="${x}" y1="20" x2="${x}" y2="170" stroke="var(--line)"/><text x="${x}" y="190" text-anchor="middle" font-size="11.5" style="fill:var(--mute)">${['1 µM','10 µM','100 µM','1 mM','10 mM','100 mM'][e]}</text>`}
+  const R=[['치료 중 혈장 (대략)',Math.log10(2),Math.log10(40),'var(--teal)',40],['문맥·장 (더 높음, 대략)',Math.log10(30),Math.log10(400),'var(--gold)',80],['흔한 세포 실험 농도',Math.log10(1000),Math.log10(20000),'var(--acc2)',120]];
+  R.forEach(r=>{s+=`<rect x="${X(r[1])}" y="${r[4]}" width="${X(r[2])-X(r[1])}" height="22" rx="5" fill="${r[3]}" opacity=".85"/><text x="${r[1]<2?X(r[2])+6:X(r[1])-6}" y="${r[4]+16}" font-size="12.5" text-anchor="${r[1]<2?'start':'end'}">${r[0]}</text>`});
+  s+=`<text x="${x0}" y="216" font-size="11.5" style="fill:var(--mute)">가로축은 10배씩 커지는 눈금 · 대략 범위로 그린 개념 그림</text>`;c.innerHTML=s}}
+/* ---------- hero 3D: lipid bilayer, small molecules cross, a long chain is turned back ---------- */
+const stage=$('stage');
+function fallback(){let s='<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+ for(let i=0;i<34;i++){const x=10+i*24;s+=`<circle cx="${x}" cy="220" r="9" fill="#8aa2ff" opacity=".85"/><circle cx="${x}" cy="290" r="9" fill="#8aa2ff" opacity=".85"/><path d="M${x} 229 V281" stroke="#f0c050" stroke-width="3" opacity=".6"/>`}
+ [[520,120],[560,180],[600,330],[640,400]].forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#ff8466"/>`);
+ for(let i=0;i<8;i++)s+=`<circle cx="${180+i*16}" cy="${140+Math.sin(i)*10}" r="8" fill="#46d3bf"/>`;
+ stage.insertAdjacentHTML('afterbegin',s+'</svg>')}
+function hero(){
+ if(!window.THREE)return fallback();
+ let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return fallback()}
+ const T=THREE;renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));stage.insertBefore(renderer.domElement,stage.firstChild);
+ const scene=new T.Scene();scene.fog=new T.Fog(0x070a14,12,34);
+ const cam=new T.PerspectiveCamera(46,1,.1,100);cam.position.set(0,5,15);
+ scene.add(new T.AmbientLight(0xdfe6ff,.5));const dl=new T.DirectionalLight(0xffffff,.85);dl.position.set(6,10,8);scene.add(dl);
+ const pl=new T.PointLight(0xff8466,1.2,18);pl.position.set(0,4,3);scene.add(pl);
+ /* bilayer as instanced heads + tails */
+ const NX=26,NZ=12,sp=.62,cnt=NX*NZ*2;
+ const head=new T.InstancedMesh(new T.SphereGeometry(.26,14,10),new T.MeshStandardMaterial({color:0x8aa2ff,roughness:.4}),cnt);
+ const tail=new T.InstancedMesh(new T.CylinderGeometry(.05,.05,1.05,6),new T.MeshStandardMaterial({color:0xf0c050,roughness:.6,transparent:true,opacity:.75}),cnt*2);
+ const M=new T.Matrix4(),Q=new T.Quaternion(),S=new T.Vector3(1,1,1);let hi=0,ti=0;const base=[];
+ for(let x=0;x<NX;x++)for(let z=0;z<NZ;z++)for(const side of [1,-1]){const px=(x-NX/2)*sp,pz=(z-NZ/2)*sp;base.push([px,pz,side]);M.compose(new T.Vector3(px,side*1.25,pz),Q,S);head.setMatrixAt(hi++,M);
+  for(const dx of [-.08,.08]){M.compose(new T.Vector3(px+dx,side*.62,pz),Q,S);tail.setMatrixAt(ti++,M)}}
+ scene.add(head,tail);
+ /* channel protein */
+ const chan=new T.Mesh(new T.CylinderGeometry(.55,.55,3.4,24,1,true),new T.MeshStandardMaterial({color:0x46d3bf,roughness:.3,side:T.DoubleSide,transparent:true,opacity:.85}));chan.position.set(3.1,0,0);scene.add(chan);
+ /* small lipophilic molecules crossing */
+ const sm=[];const smG=new T.SphereGeometry(.17,14,10),smM=new T.MeshStandardMaterial({color:0xff8466,emissive:0x5a1a0a});
+ for(let i=0;i<18;i++){const m=new T.Mesh(smG,smM);m.userData={x:(Math.random()-.5)*12,z:(Math.random()-.5)*6,ph:Math.random(),sp:.08+Math.random()*.08};scene.add(m);sm.push(m)}
+ /* glucose-like through channel */
+ const gl=[];const gM=new T.MeshStandardMaterial({color:0x46d3bf,emissive:0x0a3a33});for(let i=0;i<4;i++){const m=new T.Mesh(new T.OctahedronGeometry(.22),gM);m.userData={ph:i/4};scene.add(m);gl.push(m)}
+ /* large chain bouncing on top */
+ const chain=[];const cG=new T.SphereGeometry(.24,14,10),cM=new T.MeshStandardMaterial({color:0xc3a6ff,roughness:.4});for(let i=0;i<14;i++){const m=new T.Mesh(cG,cM);scene.add(m);chain.push(m)}
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(stage);size();let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(stage);
+ function frame(now){const t=now/1000;
+  if(vis){
+   let i=0;for(const b of base){const w=Math.sin(b[0]*.9+t*1.3)*.08+Math.cos(b[1]*1.1+t)*.06;M.compose(new T.Vector3(b[0],b[2]*1.25+w,b[1]),Q,S);head.setMatrixAt(i++,M)}head.instanceMatrix.needsUpdate=true;
+   sm.forEach(m=>{const u=m.userData;const p=((t*u.sp+u.ph)%1);m.position.set(u.x+Math.sin(t+u.ph*6)*.3,4-p*8,u.z)});
+   gl.forEach(m=>{const p=((t*.12+m.userData.ph)%1);m.position.set(3.1,4-p*8,0);m.rotation.y=t*2});
+   const cy=2.6+Math.abs(Math.sin(t*.9))*1.4;chain.forEach((m,k)=>m.position.set(-5+k*.42,cy+Math.sin(k*.8+t*2)*.35,-1+Math.cos(k*.6+t)*.4));
+   cam.position.x=Math.sin(t/8)*3;cam.lookAt(0,-3.4,0);renderer.render(scene,cam)}
+  if(!RM)requestAnimationFrame(frame)}
+ if(RM)frame(4000);else requestAnimationFrame(frame);
+}
+try{hero()}catch(e){console.warn(e);fallback()}
+}
+</script>
+</body>
+</html>

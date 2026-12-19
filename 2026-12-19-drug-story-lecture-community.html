@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약은 몸속에서 어떻게 움직일까: 이승훈 교수 약 이야기 강의 쉽게 보기</title>
+<meta name="claude:search" content="서울대병원 신경과 이승훈 교수의 유튜브 강의 '약에 대한 모든 것'(2026년 12월 7일, 71분)을 환자와 보호자용으로 풀어 쓴 한국어 해설입니다. 독이 약이 된 역사, 소화와 흡수, 생체이용률, 술로 이해하는 간 대사, 신장 배설, ADME, 용량과 독성, 아스피린과 와파린 사례, 좋은 약의 조건을 그림과 흐름도로 정리했습니다. 강의 내용과 보충 설명을 구분해 표시했고, 몸속 여행 애니메이션, 쉬운 비유 상자, 3분 요약과 점검 퀴즈가 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0f1214);--ink:light-dark(#18201f,#eef2f0);--mute:light-dark(#56615e,#a9b5b1);
+--acc:light-dark(#0f6b63,#4fd1c0);--acc2:light-dark(#b4441c,#ff8a5c);--gold:light-dark(#9a6a00,#f2c14e);--vio:light-dark(#5a3fa0,#b9a3ff);
+--soft:light-dark(#eef5f3,#152020);--warm:light-dark(#fbf0e9,#24160f);--line:light-dark(#dbe3e0,#2b3633);--card:light-dark(#ffffff,#161c1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.22;margin:0 0 .5em}
+h1{font-size:clamp(30px,5.4vw,52px);font-weight:900}
+h2{font-size:clamp(24px,3.6vw,34px);font-weight:900}
+h3{font-size:19px}
+p{margin:0 0 1em}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.read{max-width:70ch}
+section{padding:54px 0;border-top:1px solid var(--line)}
+section.soft{background:var(--soft)}
+section.warm{background:var(--warm)}
+.lede{font-size:18px;color:var(--mute)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:99px;vertical-align:2px;margin-right:6px}
+.tag.lec{background:light-dark(#d9efec,#123a36);color:var(--acc)}
+.tag.add{background:light-dark(#f7e3d8,#3a2116);color:var(--acc2)}
+.ts{font-size:13px;font-weight:700;text-decoration:none;border:1px solid var(--acc);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.quote{border-left:4px solid var(--acc);padding:4px 0 4px 16px;margin:0 0 1em;font-size:17.5px}
+.tag.warn{background:light-dark(#fde2e2,#3d1414);color:light-dark(#a3121b,#ff8a8a)}
+.tag.chk{background:light-dark(#f3ecd2,#2e2708);color:var(--gold)}
+.easy{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:15.5px}
+.easy b.h{display:block;color:var(--gold);font-size:13.5px;margin-bottom:2px}
+.trip{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:760px){.trip{grid-template-columns:1fr}}
+.tripbtn{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tripbtn button{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer}
+.tripbtn button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#062521)}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:8px}
+details.q summary{cursor:pointer;font-weight:700;min-height:28px}
+.sum li{margin-bottom:6px}
+.note{border:1px dashed var(--acc2);border-radius:12px;padding:12px 16px;background:var(--warm);font-size:15px}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:"Noto Sans KR",sans-serif;fill:var(--ink)}
+.cap{font-size:13.5px;color:var(--mute);margin-top:8px}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+nav.top a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+nav.top a:hover{border-color:var(--acc)}
+/* hero */
+.hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;background:radial-gradient(120% 90% at 70% 20%,#123c39,#081211 70%);color:#eef6f4;overflow:hidden}
+#stage{position:absolute;inset:0}
+.hero .scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(8,18,17,.94) 0%,rgba(8,18,17,.82) 38%,rgba(8,18,17,.35) 68%,rgba(8,18,17,0) 88%)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(8,18,17,.95),0 0 3px rgba(8,18,17,.9)}
+#stage canvas,#stage svg{width:100%;height:100%;display:block}
+.hero .wrap{position:relative;padding-bottom:48px;padding-top:120px}
+.hero .kick{display:inline-block;background:#f2c14e;color:#1b1400;font-weight:700;border-radius:99px;padding:2px 12px;font-size:14px;margin-bottom:14px}
+.hero p{color:#cfe3de;max-width:60ch;font-size:18px}
+.hero .meta{font-size:14px;color:#a8c4bd}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow .st{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.flow .st b{display:block;color:var(--acc)}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#062521)}
+.panel[hidden]{display:none}
+/* adme */
+.adme{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:640px){.adme{grid-template-columns:repeat(2,1fr)}}
+.adme button{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer}
+.adme button .L{font-family:"Noto Serif KR",serif;font-size:32px;font-weight:900;color:var(--acc);line-height:1}
+.adme button[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.slider{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}
+dl.gl{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:6px 16px;margin:0}
+dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mute)}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr}dl.gl dd{margin-bottom:8px}}
+footer{padding:36px 0 60px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.big{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(34px,6vw,58px);line-height:1;color:var(--acc)}
+.pill4{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.pill4 .card::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:light-dark(#fff,#062521);font-weight:700;margin-bottom:6px}
+.grid2>.quiz{grid-column:1/-1}
+.quiz{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.quiz .qh{font-size:13.5px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.quiz .qq{font-weight:700;margin:0 0 10px}
+.quiz .qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.quiz .qo button{font:inherit;font-size:15px;text-align:left;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+.quiz .qo button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.quiz .qo button.ok{border-color:#1f9d55;background:light-dark(#e3f6ea,#0f2a1a)}
+.quiz .qo button.no{border-color:#c0392b;background:light-dark(#fbe6e3,#2e1210)}
+.quiz .qa{margin:10px 0 0;font-size:15px}
+.quiz .qa[hidden]{display:none}
+.disc{margin-top:16px;border:1px dashed var(--acc2);border-radius:14px;padding:12px 16px;background:var(--card)}
+.disc .dh{font-size:13.5px;font-weight:700;color:var(--acc2);margin:0 0 6px}
+.disc ol{margin:0;padding-left:20px}.disc li{margin-bottom:4px}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.copyrow button{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#071018);padding:6px 16px;border-radius:99px;cursor:pointer}
+textarea.dq{width:100%;min-height:220px;font:14px/1.6 "Noto Sans KR",sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.fsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.fsteps .card h3{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<header class="hero" aria-label="표지">
+ <div id="stage" aria-hidden="true"></div>
+ <div class="scrim" aria-hidden="true"></div>
+ <div class="wrap">
+  <span class="kick">유튜브 강의 쉽게 보기 · 커뮤니티용</span>
+  <h1>약은 몸속에서<br>어떻게 움직일까</h1>
+  <p>서울대병원 신경과 이승훈 교수의 71분 강의 「약에 대한 모든 것」을 환자와 보호자가 읽기 쉽게 정리했습니다. 술 한 잔으로 시작해서 간과 콩팥을 거쳐 "좋은 약의 조건"까지 갑니다.</p>
+  <p class="meta">정리 · 꿈많은사람2 · 환자 주도 커뮤니티 교육 자료<br>영상: 이승훈의 메디컬 유니버스 · 2026년 12월 7일 게시 · 1시간 11분 29초 · <a href="https://www.youtube.com/watch?v=g9mVOOZDBIo" style="color:#f2c14e">영상 보기</a></p>
+ </div>
+</header>
+
+<nav class="top" aria-label="목차"><div class="wrap">
+ <a href="#how">읽는 법</a><a href="#trip">몸속 여행</a><a href="#history">독이 약이 된 역사</a><a href="#size">큰 분자 작은 분자</a><a href="#digest">소화</a><a href="#cross">세포막 넘기</a><a href="#ba">생체이용률</a><a href="#alcohol">술로 보는 약</a><a href="#liver">간</a><a href="#kidney">콩팥</a><a href="#adme">ADME</a><a href="#dose">용량</a><a href="#pd">약효의 시간</a><a href="#good">좋은 약</a><a href="#us">우리에게</a><a href="#discuss">토론 질문</a><a href="#follow">약 따라가기</a><a href="#recap">3분 요약</a><a href="#words">용어</a>
+</div></nav>
+
+<main>
+
+<section id="how"><div class="wrap grid2">
+ <div class="read">
+  <h2>이 페이지 읽는 법</h2>
+  <p>강의에서 나온 내용과 이 페이지가 덧붙인 설명을 색으로 나눴습니다.</p>
+  <p><span class="tag lec">강의</span>이승훈 교수가 영상에서 한 말을 정리한 부분입니다. 시간 표시 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=0s">0:00</a>를 누르면 그 장면으로 갑니다.</p>
+  <p><span class="tag add">보충</span>이해를 돕기 위해 이 페이지가 덧붙인 일반 지식입니다. 교수님 말씀이 아닙니다.</p>
+  <p><span class="tag warn">주의</span>개인이 약을 끊거나 바꾸는 판단에 그대로 쓰면 위험한 부분입니다.</p>
+  <p><span class="tag chk">확인 필요</span>강의의 어림값이거나 자막만으로는 확인이 끝나지 않은 수치입니다.</p>
+  <p>노란 줄의 <b>쉽게 풀어 쓴 설명</b> 상자는 어려운 개념을 일상 비유로 바꾼 것으로, 이 페이지가 만든 비유입니다.</p>
+ </div>
+ <div class="note">
+  <b>확인 방법</b><br>
+  유튜브가 자동으로 만든 한국어 자막 전체와 영상 설명의 챕터 목록을 읽고 정리했습니다. 영상 화면(슬라이드)은 볼 수 없었기 때문에 화면에만 나온 그림이나 숫자는 담지 못했습니다. 자동 자막에는 잘못 들린 단어가 있어, 뜻이 분명한 부분만 옮겼습니다.<br><br>
+  이 페이지는 교육용 정리이며 의학적 조언이 아닙니다. 약을 바꾸거나 끊는 일은 반드시 담당 의사나 약사와 상의하세요.
+ </div>
+</div></section>
+
+<section id="trip" class="soft"><div class="wrap">
+ <h2>약 한 알의 몸속 여행</h2>
+ <p class="read muted">먹은 약이 어디를 지나가는지 먼저 그림으로 봅니다. 단추를 누르면 그 단계만 보여 주고, 일시정지로 멈출 수 있어요. 강의 5~6장의 내용을 한 장에 모은 그림입니다.</p>
+ <div class="tripbtn" id="tripBtns" role="group" aria-label="여행 단계 선택">
+  <button aria-pressed="true" data-s="all">전체 흐름</button><button aria-pressed="false" data-s="0">① 흡수</button><button aria-pressed="false" data-s="1">② 대사</button><button aria-pressed="false" data-s="2">③ 작용</button><button aria-pressed="false" data-s="3">④ 배설</button><button aria-pressed="false" id="tripPause">일시정지</button>
+ </div>
+ <div class="trip">
+  <svg viewBox="0 0 420 520" role="img" aria-label="입, 위, 소장, 문맥, 간, 심장, 표적 조직, 신장으로 이어지는 약의 이동 경로 그림" id="tripSvg"></svg>
+  <div class="card" id="tripOut" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>강의의 큰 줄기 한눈에</h2>
+ <p class="muted">영상 설명란의 챕터 8개입니다.</p>
+ <div class="scroll">
+ <svg viewBox="0 0 1080 200" role="img" aria-label="강의 챕터 8개를 시간 순서로 보여 주는 막대">
+  <g id="chap"></g>
+ </svg>
+ </div>
+ <p class="cap">막대 길이는 각 챕터가 차지하는 시간입니다. 4장(술)은 2분 남짓으로 짧지만, 술 이야기는 5~6장 곳곳에 이어집니다.</p>
+</div></section>
+
+<section id="intro"><div class="wrap grid2">
+ <div class="read">
+  <h2>약이란 무엇인가: 인류 최초의 약은 술</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=0s">0:00</a> 교수님은 "인류가 거의 최초로 사용했을 거라고 예상되는 약이 술"이라고 시작합니다. 마시면 기분이 좋아지고 "알딸딸"해지는, 원하는 효과를 내니까 약이라는 겁니다. 이렇게 목적한 효과를 내는 것을 약이라고 부릅니다.</p>
+  <p><span class="tag lec">강의</span>그런데 우리 간은 술을 반가운 약으로 대하지 않고, 들어오자마자 처리해야 할 대상으로 다룹니다. 이 대비가 강의 전체를 꿰는 실입니다.</p>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=66s">1:06</a> 이 강의는 앞으로 이어질 "약과 영양제" 시리즈의 기초편입니다. 다루는 학문은 세 가지입니다: 약리학, 약동학(약이 몸에서 어떻게 움직이나), 약력학(약이 어떻게 효과를 내나).</p>
+ </div>
+ <div class="card">
+  <h3>왜 이 강의를 만들었나</h3>
+  <p class="quote">"약과 영양제의 기초를 모른 채 원하는 지식만 전달하다 보니 굉장히 많은 오해가 생기는 것 같습니다."</p>
+  <p class="small muted">자동 자막을 다듬어 옮김 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=51s">0:51</a></p>
+ </div>
+</div></section>
+
+<section id="history" class="warm"><div class="wrap">
+ <h2>독이 약이 된 역사</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=120s">2:00</a> 옛사람들은 경험으로 약을 찾았습니다. 우연히 먹었더니 낫더라는 이야기가 전해지고, 그걸 더 공부한 사람이 마을의 의사·약사가 되었습니다. 재료는 크게 식물과 광물이었습니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=204s">3:24</a> 교수님의 질문: 식물이 사람을 위해 약을 품고 있을 이유가 있을까요? 없습니다. 식물이 특별한 성분을 가진 이유는 둘 중 하나입니다.</p>
+   <ol>
+    <li><b>자기 생존에 필요한 성분</b>이라서. 예: 멜라토닌은 식물에도 있지만 식물은 잠이 아닌 다른 용도로 씁니다.</li>
+    <li><b>"나를 먹으면 가만두지 않겠다"는 독</b>이라서. 동물을 해치는 성분을 사람이 우연히 약으로 쓰게 된 경우가 많습니다.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>잘못 쓴 예: 수은</h3>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=363s">6:03</a> 광물성 약은 금속, 때로는 중금속이었습니다. 수은은 상온에서 액체인 유일한 금속이라 신비롭게 여겨졌고, 매독 치료에 쓰였으며 진시황은 불로불사의 성분으로 착각했습니다. "독인데 약으로 쓴 잘못된 역사"입니다. 지금은 절대 쓰지 않습니다.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:20px">독초에서 나온 약 네 가지 <span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=280s">4:40</a></h3>
+ <div class="scroll"><svg viewBox="0 0 1040 250" role="img" aria-label="식물에서 약으로: 양귀비에서 모르핀, 벨라도나에서 아트로핀, 디기탈리스에서 디곡신, 버드나무 껍질에서 아스피린">
+  <g id="plants"></g>
+ </svg></div>
+ <p class="cap">강의에 나온 네 가지 예입니다. 버드나무 껍질의 살리신을 바탕으로 바이엘이 아세틸살리실산을 합성해 "아스피린"이라는 상표를 붙였다고 설명합니다.</p>
+</div></section>
+
+<section id="size"><div class="wrap">
+ <h2>약을 이해하는 열쇠: 분자의 크기</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=416s">6:56</a> "약에 대해 진짜로 알아야 하는 부분은 화학입니다." 모든 물질은 원자로 되어 있고, 원자가 모여 하나의 성질을 갖는 최소 단위가 분자입니다. 약을 생각할 때 기본 단위는 분자입니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=538s">8:58</a> 분자는 너무 작아 무게를 잴 수 없어서 "달톤"이라는 단위를 정했고, 아보가드로 수를 이용하면 달톤을 우리가 재는 그램(g/mol)으로 바꿀 수 있습니다. 교수님은 이 부분을 "양념"으로 알아 두라고 합니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=671s">11:11</a> 핵심은 <b>고분자</b>와 <b>저분자</b>의 차이입니다. 플라스틱처럼 작은 단위를 끝없이 이어 붙인 것이 고분자입니다. 밥, 빵, 면, 감자, 고기도 사실 "천연 플라스틱" 같은 고분자입니다. 대략 분자량 900~1000을 넘으면 고분자, 그보다 훨씬 작은 것(보통 수백 이하)을 저분자라고 부릅니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 구슬 목걸이</b>고분자는 구슬을 수천 개 꿴 긴 목걸이, 저분자는 구슬 한 알입니다. 목걸이는 좁은 문을 지나가지 못하지만, 실을 끊어 한 알씩 만들면 지나갈 수 있습니다. 소화가 바로 실을 끊는 일입니다.</div>
+  </div>
+  <div class="card">
+   <h3>크기 비교 <span class="tag add">보충</span></h3>
+   <svg viewBox="0 0 520 300" role="img" aria-label="분자량 비교 막대 그래프, 로그 눈금">
+    <g id="mw"></g>
+   </svg>
+   <p class="cap">가로축은 10배씩 커지는 눈금입니다. 에탄올·포도당·아스피린 값은 교과서 값, 알부민은 약 6만 6천(강의에서는 "10만 정도"라고 어림), 전분은 길이에 따라 정해지지 않아 범위로 표시했습니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="digest" class="soft"><div class="wrap">
+ <h2>소화: 좁은 검문소를 통과하기</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=877s">14:37</a> 우리가 먹는 음식은 대부분 고분자입니다. 그런데 장벽의 "검문소"는 아주 좁습니다. 문을 넓게 열어 두면 온갖 나쁜 것이 들어올 테니까요. 그래서 몸은 하나하나의 작은 단위로만 받겠다고 정해 두었습니다. 고분자를 그 작은 단위로 쪼개는 과정이 <b>소화</b>입니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=935s">15:35</a> 위는 위아래를 막고 위산과 펩신으로 "집단 폭행"을 합니다. 대충 부서지면 십이지장으로 보내고, 여기서 췌장과 간(쓸개즙)의 소화액이 잘게 부숩니다. 약 10m의 소장을 지나며 흡수되고, 쓸 수 없는 것은 대장을 거쳐 나갑니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 공항 보안 검색</b>큰 짐은 그대로 들고 탈 수 없어서 작게 나눠 담아야 검색대를 통과합니다. 장벽도 마찬가지로 아주 작은 단위만 통과시킵니다. 그래서 "단백질을 먹으면 그 단백질이 그대로 몸에 간다"는 말은 맞지 않습니다.</div>
+  </div>
+  <div>
+   <div class="flow" aria-label="소화 경로 흐름도">
+    <div class="st"><b>입</b>침의 아밀레이스가 녹말을 대충 자름</div>
+    <div class="st"><b>위</b>위산 + 펩신. 단백질을 대충 자름</div>
+    <div class="st"><b>십이지장</b>췌장 효소 + 쓸개즙이 본격적으로 분해</div>
+    <div class="st"><b>소장 (약 10m)</b>작은 단위만 장벽을 통과해 흡수</div>
+    <div class="st"><b>대장</b>못 쓰는 것은 버림</div>
+   </div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:26px">3대 영양소는 각각 어떻게 들어올까</h3>
+ <div class="tabs" role="tablist" aria-label="영양소 선택">
+  <button role="tab" aria-selected="true" aria-controls="tp1" id="tb1">탄수화물</button>
+  <button role="tab" aria-selected="false" aria-controls="tp2" id="tb2">단백질</button>
+  <button role="tab" aria-selected="false" aria-controls="tp3" id="tb3">지방</button>
+ </div>
+ <div class="panel card" id="tp1" role="tabpanel" aria-labelledby="tb1">
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1009s">16:49</a> 포도당(분자량 180) 하나가 끝없이 붙어 있는 것이 녹말입니다. 그래서 쌀이나 빵의 분자량은 "수십만, 수백만, 정해져 있지 않다"고 합니다. 식물의 저장 형태는 녹말(전분), 동물의 저장 형태는 글리코겐입니다.</p>
+  <p>침과 췌장의 아밀레이스가 잘라 두 개짜리 당(맥아당, 설탕, 유당)을 만들고, 이것이 다시 하나짜리 당으로 쪼개집니다. 설탕은 포도당+과당, 유당은 포도당+갈락토스, 맥아당은 포도당 두 개입니다. 곡식은 대부분 포도당이 되고, 과일에는 설탕이 많아 과당도 나옵니다. 우리 몸은 기본적으로 포도당을 쓰는 동물입니다.</p>
+  <p class="small muted">자동 자막에는 맥아당이 "자당"으로 들리는 곳이 있습니다. 자당은 설탕을 뜻합니다. <span class="tag add">보충</span></p>
+ </div>
+ <div class="panel card" id="tp2" role="tabpanel" aria-labelledby="tb2" hidden>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1233s">20:33</a> 단백질은 탄수화물(탄소·수소·산소)에 질소가 더해진 것입니다. 단위는 아미노산이고, 약 20종의 아미노산이 펩타이드 결합으로 길게 이어집니다. 펩타이드와 단백질은 크기 차이일 뿐 딱 떨어지는 기준은 없습니다.</p>
+  <p>위에서 펩신이 대충 자르고, 십이지장에서 트립신·키모트립신이 작은 펩타이드로, 소장 벽의 효소가 아미노산으로 쪼갠 뒤에야 흡수됩니다.</p>
+  <p class="quote"><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1407s">23:27</a> "알부민이라는 단백질을 먹으면 몸에 알부민으로 들어간다고요? 그럼 당신은 소화 기관이 없는 사람입니다."</p>
+  <p class="small muted">교수님은 먹는 알부민 제품이 나왔을 때 "어이가 없었다"고 말합니다. 먹은 알부민은 아미노산으로 분해되기 때문입니다.</p>
+ </div>
+ <div class="panel card" id="tp3" role="tabpanel" aria-labelledby="tb3" hidden>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1439s">23:59</a> 지방은 "진짜 독특한 놈"입니다. 몸 안은 물 기반이라 기름 덩어리를 그대로 다룰 수 없습니다. 그래서 쓸개즙이 기름을 잘게 나눠 감싸는 <b>유화</b>를 합니다(쓸개를 떼어 낸 사람은 지방 흡수가 힘들 수 있음). 췌장의 리파아제가 중성지방을 지방산과 모노글리세라이드로 쪼개면 소장 벽을 통과합니다.</p>
+  <p>재미있는 점: 소장 벽을 통과하자마자 다시 중성지방으로 합쳐, "킬로미크론"이라는 택배 상자에 담아 림프관을 거쳐 혈액으로 보냅니다.</p>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1686s">28:06</a> rTG 오메가3는 지방산 형태의 오메가3를 공업적으로 다시 중성지방(TG) 형태로 합친 것입니다. 교수님 설명으로는 "성분이 좋은 게 아니고 흡수율이 좋아지는 오메가3"입니다.</p>
+  <p class="small muted">이 페이지는 특정 제품을 권하지 않습니다.</p>
+ </div>
+
+ <div class="note" style="margin-top:20px"><b>그래서 약은?</b> <span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1782s">29:42</a> 몸은 아는 영양분만 열심히 받아들입니다. 약이 빨리 들어가려면 처음부터 작은 분자(저분자)로 만들어야 합니다. 이미 분해된 단순당이 혀에 닿자마자 달게 느껴지고 바로 흡수되는 것처럼요. 그 대표 예가 술(에탄올)입니다.</div>
+</div></section>
+
+<section id="cross"><div class="wrap grid2">
+ <div class="read">
+  <h2>약이 세포막을 넘는 법</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=1959s">32:39</a> 작은 분자가 장벽이나 세포를 통과하는 길은 크게 두 가지입니다.</p>
+  <ul>
+   <li><b>능동 수송</b>: 세포가 힘을 써서 특별한 통로로 모셔 들이는 방법. 포도당, 아미노산이 이렇게 들어갑니다.</li>
+   <li><b>수동 통과</b>: 그냥 들어가지는 방법. 세포 사이 틈으로, 또는 세포막을 그대로 뚫고 지나갑니다. 세포막은 기름층(인지질)이라 기름에 잘 녹는 작은 분자는 쑥 넘어갑니다. 술이 대표적입니다. 운반 단백질을 타고 농도 차이로 넘어가는 경우도 있습니다.</li>
+  </ul>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2041s">34:01</a> 대부분의 약은 "단순 확산", 즉 그냥 통과하는 방식으로 만들어집니다.</p>
+ </div>
+ <div class="card">
+  <svg viewBox="0 0 460 300" role="img" aria-label="세포막 통과 그림: 작은 지용성 분자는 막을 통과, 큰 분자는 막힘, 포도당은 통로로 능동 수송">
+   <g id="membrane"></g>
+  </svg>
+  <p class="cap">개념 그림입니다. 위가 장 안쪽, 아래가 몸 안쪽입니다.</p>
+ </div>
+</div></section>
+
+<section id="ba" class="soft"><div class="wrap">
+ <h2>먹는 약과 주사의 차이: 생체이용률</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2065s">34:25</a> 생체이용률은 들어간 약 가운데 실제로 혈액에 도달해 쓸 수 있는 비율입니다. 정맥 주사는 바로 혈액으로 들어가니 100%입니다. 교수님은 수면 내시경 때 주사를 맞자마자 순식간에 잠든 경험을 예로 듭니다.</p>
+   <p><span class="tag lec">강의</span>먹은 약은 위와 소장이라는 험한 길을 지나고, 장에서 흡수된 것은 <b>문맥</b>이라는 큰 정맥을 타고 <b>반드시 간부터</b> 갑니다. 간에서 바로 붙잡혀 일도 못 하고 끝나는 것을 <b>초회 통과 대사</b>라고 합니다. 이걸 피해 전신 혈액까지 간 몫이 50%라면 생체이용률 50%인 약입니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2229s">37:09</a> 그래서 먹어서 100% 들어가는 약은 없습니다. 먹는 위고비(세마글루타이드)는 생체이용률이 약 1%로, 99%는 분해된다고 설명합니다. 단백질(펩타이드) 약이기 때문입니다. 그 1%로 효과를 내게 만든 화학 구조가 "기가 막혔던 것"이라고 덧붙입니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 물 양동이 나르기</b>정맥 주사는 양동이를 들고 곧장 집 안으로 들어가는 것이고, 먹는 약은 구멍 난 양동이를 들고 위, 장, 간이라는 세 개의 문을 지나는 것입니다. 집 안에 도착한 물의 비율이 생체이용률입니다.</div>
+  </div>
+  <div class="card">
+   <svg viewBox="0 0 480 360" role="img" aria-label="먹는 약의 경로와 정맥 주사의 경로를 비교한 흐름도">
+    <g id="baflow"></g>
+   </svg>
+   <p class="cap">흐름도와 막대는 개념 그림입니다. 50%는 강의에 나온 설명용 숫자이고, 1%는 강의에서 먹는 세마글루타이드에 대해 말한 값입니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="alcohol" class="warm"><div class="wrap">
+ <h2>술로 보는 약의 일생</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2307s">38:27</a> 에탄올은 아주 작고 단순한 분자라 세포막을 그냥 통과해 혈액으로 들어가고, 몇 분 만에 뇌에 닿습니다. "알딸딸하다"는 건 이미 뇌에서 작용하고 있다는 뜻입니다.</p>
+   <p><span class="tag lec">강의</span>간은 붙잡히는 대로 에탄올을 바꿉니다. 하지만 시간이 걸립니다. 그동안 아직 처리되지 않은 에탄올이 돌아다니며 효과를 내는 상태가 바로 "취했다"입니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2490s">41:30</a> 인류는 술을 보며 약 만드는 법을 배웠을 것이라고 교수님은 말합니다. 대사되기 전에 충분한 양이 들어가야 효과가 확실해진다는 것, 대사가 빠른 사람은 같은 양으로 덜 취한다는 것입니다.</p>
+  </div>
+  <div class="card">
+   <svg viewBox="0 0 480 334" role="img" aria-label="에탄올 대사 경로: 에탄올에서 아세트알데하이드, 아세트산, 이산화탄소와 물">
+    <g id="etoh"></g>
+   </svg>
+  </div>
+ </div>
+ <h3 style="margin-top:22px">숙취를 만드는 네 가지 <span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2409s">40:09</a></h3>
+ <div class="grid3">
+  <div class="card"><b>아세트알데하이드</b><br>간이 일단 바꿔 놓은 물질이 "몸 컨디션을 아주 나쁘게 하는 독"이 됩니다.</div>
+  <div class="card"><b>탈수</b><br>알코올 때문에 소변을 많이 보면서 몸의 물이 빠져나갑니다.</div>
+  <div class="card"><b>콘지너(부산물)</b><br>술은 순수 에탄올이 아니라 메탄올 같은 미량의 부산물이 섞여 있습니다.</div>
+  <div class="card"><b>염증</b><br>몸이 알코올을 침입자처럼 여겨 염증 반응이 생깁니다.</div>
+ </div>
+</div></section>
+
+<section id="liver"><div class="wrap">
+ <h2>간: 약과 독을 구별하지 않는 공장</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2525s">42:05</a> 우리는 간이 "알아서 해독한다"고 의인화하지만, 몸은 뇌 없이 <b>정해진 절차대로 돌아가는 공장</b>입니다. 약이 오든 독이 오든 똑같이 처리합니다. 그래서 약임에도 간 때문에 효과를 내기 어려울 수 있습니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2605s">43:25</a> 간의 처리는 두 단계입니다. 1단계는 <b>사이토크롬 P450</b>이라는 효소 무리가 분자를 바꾸어 물과 반응할 자리를 만듭니다. 2단계는 황, 글루타치온, 아세틸 같은 것을 하나 더 붙입니다. 어떤 약은 1단계 없이 2단계로 가고, 처음부터 물에 잘 녹는 약은 그냥 지나가기도 합니다.</p>
+   <p><span class="tag lec">강의</span>간 세포는 레고 블록을 아무 생각 없이 붙이는 일꾼과 같습니다. "아귀가 맞으면" 붙이고, 안 맞으면 넘어갑니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 분리수거장</b>간은 들어온 물건이 귀한 선물인지 쓰레기인지 따지지 않는 분리수거장입니다. 정해진 순서대로 손질하고(1단계) "물에 녹음" 꼬리표를 붙여(2단계) 하수구(소변)나 쓰레기 통로(담즙)로 보냅니다. 약이 꼭 필요한 손님이어도 똑같이 처리됩니다.</div>
+  </div>
+  <div class="card">
+   <h3>목적은 하나: 기름을 물로</h3>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2686s">44:46</a> 욕조에 기름을 채우고 헤어드라이어를 떨어뜨리면 아무 일도 없지만, 물이면 감전됩니다. 물이 "전기적으로 더 활발"하다는 비유입니다. 간은 기름에 녹는 물질을 물에 녹는 형태로 바꿔 혈액에 실어 내보냅니다.</p>
+   <div class="flow" style="margin-top:10px">
+    <div class="st"><b>물에 잘 녹게 됨</b>혈액 → 콩팥 → 소변으로</div>
+    <div class="st"><b>잘 안 맞음</b>간세포의 "쓰레기 통로"(담즙) → 장 → 대변으로</div>
+   </div>
+   <p class="small muted" style="margin-top:10px">교수님은 담즙 통로를 옛날 아파트의 쓰레기 투입구에 비유합니다 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2846s">47:26</a></p>
+  </div>
+ </div>
+ <svg viewBox="0 -24 1040 234" role="img" aria-label="간 대사 1단계와 2단계 흐름도" style="margin-top:18px"><g id="phase"></g></svg>
+</div></section>
+
+<section id="kidney" class="soft"><div class="wrap grid2">
+ <div class="read">
+  <h2>콩팥(신장): 아주 촘촘한 거름종이</h2>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=2941s">49:01</a> 신장의 기본 단위인 <b>사구체</b>는 구멍이 숭숭 난 거름종이입니다. 혈액 세포는 남고 혈액의 물 부분이 걸러집니다. 구멍 크기는 약 5.5nm로, 이보다 큰 것은 통과하지 못합니다. 작더라도 전하나 단백질과 붙어 있는지에 따라 못 나가기도 합니다. <span class="tag chk">확인 필요</span></p>
+  <p class="small"><span class="tag add">보충</span>5.5nm라는 숫자는 2007년 학술지 Nature Biotechnology에 실린 Choi 등의 실험에서 나온 것으로 알려져 있습니다. 쥐에 아주 작은 인공 입자(양자점)를 주사했더니, 입자 지름이 5.5nm보다 작고 표면에 혈액 단백질이 붙지 않을 때 소변으로 잘 빠져나갔습니다. 단백질이 붙어 입자가 커지면 빠져나가지 못했습니다. 그래서 모든 물질에 똑같이 적용되는 문턱이라기보다, 크기와 표면 성질을 함께 본 실험값입니다. 교수님이 이 논문을 말했는지는 자막에서 확인하지 못했습니다(자막에는 "많은 연구를 통해서"라고만 나옴).</p>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3030s">50:30</a> 포도당은 일단 거의 100% 걸러졌다가 다시 100% 거둬들입니다. 혈당이 너무 높아 다 거둬들이지 못하고 넘치면 소변에 당이 나오는데, 그래서 "당뇨"라는 이름이 붙었습니다. 나트륨, 칼륨도 이렇게 내보낼지 거둘지 정해 전해질 농도를 맞춥니다.</p>
+  <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3156s">52:36</a> 약과 독은 간이 처리해 배설할 수 있는 모양으로 바꾸면, 신장이 통과시켜 소변으로 내보냅니다. 처음부터 물에 잘 녹는 약은 간을 거치지 않고 바로 나가기도 합니다.</p>
+  <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 주방 거름망</b>콩팥은 혈액을 거르는 아주 촘촘한 거름망입니다. 물과 작은 알갱이는 빠져나가 소변이 되고, 큰 단백질과 혈액 세포는 망에 남습니다. 포도당처럼 귀한 것은 일단 빠져나갔다가 다시 주워 담습니다.</div>
+  <p class="small"><span class="tag warn">주의</span>콩팥이나 간 기능이 떨어진 분은 같은 양을 먹어도 약이 몸에 더 오래, 더 많이 남을 수 있습니다. 검사 결과를 담당 의사와 약사에게 꼭 알려 주세요.</p>
+ </div>
+ <div class="card">
+  <svg viewBox="0 0 440 340" role="img" aria-label="사구체 거름종이 개념 그림">
+   <g id="glom"></g>
+  </svg>
+  <p class="cap">개념 그림입니다. 크기는 실제 비율이 아닙니다.</p>
+ </div>
+</div></section>
+
+<section id="adme"><div class="wrap">
+ <h2>ADME: 약의 운명을 정하는 네 글자</h2>
+ <p class="read"><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3205s">53:25</a> 지금까지의 이야기를 약동학은 네 글자로 정리합니다. 글자를 눌러 보세요.</p>
+ <div class="adme" id="admeBtns">
+  <button aria-pressed="true" data-k="0"><span class="L">A</span><br>흡수</button>
+  <button aria-pressed="false" data-k="1"><span class="L">D</span><br>분포</button>
+  <button aria-pressed="false" data-k="2"><span class="L">M</span><br>대사</button>
+  <button aria-pressed="false" data-k="3"><span class="L">E</span><br>배설</button>
+ </div>
+ <div class="card" id="admeOut" aria-live="polite" style="margin-top:12px"></div>
+</div></section>
+
+<section id="dose" class="warm"><div class="wrap">
+ <h2>용량이 약과 독을 가른다</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3303s">55:03</a> 약동학에서 정말 중요한 것은 치료 용량과 독성 용량입니다. 진통해열제(타이레놀)처럼 흔한 약에도 먹을 수 있는 양의 한계가 정해져 있는 이유입니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3323s">55:23</a> 연금술사 파라켈수스는 이미 깨달았습니다. 약과 독은 화학적으로 같은 물질이고, <b>용량이 결정한다</b>. 술도 너무 많이 마시면 그날 죽을 수 있고, 아주 적으면 아무 느낌이 없고, 적당하면 즐겁습니다.</p>
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3384s">56:24</a> 약을 먹으면 혈중 농도가 올라가 꼭대기(최고 농도)를 찍고, 간과 신장이 처리하면서 내려갑니다. 모든 약이 같은 운명입니다. 효과는 있고 부작용은 크지 않은 "타협 구간"에 농도가 머물도록 하는 것이 목표입니다. 다 떨어지기 전에 다시 먹으면 바닥이 올라가, 하루 한 번 혈압약으로 효과를 유지할 수 있습니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 목욕물 온도</b>물이 너무 차가우면 씻은 것 같지 않고, 너무 뜨거우면 데입니다. 그 사이의 알맞은 온도가 "타협 구간"입니다. 약마다 이 구간의 넓이가 달라서, 좁은 약은 조금만 많아도 위험합니다.</div>
+  </div>
+  <div class="card">
+   <h3>직접 움직여 보기 <span class="tag add">보충</span></h3>
+   <div class="slider"><label for="sInt">먹는 간격</label><input id="sInt" type="range" min="4" max="24" step="1" value="12"></div>
+   <div class="slider"><label for="sDose">한 번의 양</label><input id="sDose" type="range" min="0.4" max="2" step="0.1" value="1"></div>
+   <svg viewBox="0 0 480 300" role="img" aria-label="반복해서 먹을 때 혈중 농도 변화 개념 그래프" id="pkc"></svg>
+   <p class="cap" id="pkMsg"></p>
+   <p class="cap"><b>개념 그림입니다.</b> 실제 어떤 약도 아니며 숫자와 단위가 없습니다. 약을 언제, 얼마나 먹을지는 처방과 약사 안내를 따르세요.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="pd"><div class="wrap">
+ <h2>혈중 농도와 약효는 따로 움직인다</h2>
+ <div class="grid2">
+  <div class="read">
+   <p><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3563s">59:23</a> 약동학만 알면 끝일까요? 아닙니다. 약이 세포 안에 들어가 수용체 등과 만나야 효과가 납니다. 그래서 농도는 높은데 효과가 늦게 나는 약, 약은 사라졌는데 효과가 한참 가는 약이 있습니다. 이것을 다루는 학문이 <b>약력학</b>입니다.</p>
+   <h3><span class="tag lec">강의</span>아스피린: 약은 2시간, 효과는 일주일 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3642s">1:00:42</a></h3>
+   <p>아스피린은 반감기가 15~20분이라 두 시간쯤 지나면 혈액에서 거의 사라집니다. 그런데 내시경이나 치과 치료 전에는 며칠 끊고 오라고 하죠. 아스피린이 혈소판 속 효소(COX-1)를 되돌릴 수 없게 고장 내기 때문입니다. 혈소판에는 핵이 없어 효소를 새로 만들지 못하니, 그 혈소판이 수명을 다할 때까지 기능이 떨어져 있습니다. 새 혈소판이 매일 생기므로 보통 5~7일 정도 지나면 안전해진다고 봅니다. 너무 오래 끊으면 뇌경색 위험이 생길 수 있어 중단 기간을 조정합니다. <span class="tag warn">주의</span></p>
+   <p class="small"><span class="tag chk">확인 필요</span>강의에서 말한 혈소판 수명 "7~12일"은 교과서에서는 보통 7~10일로 적습니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 부러진 스위치</b>아스피린은 혈소판 안의 스위치를 부러뜨리는 약입니다. 아스피린이 몸에서 사라져도 부러진 스위치는 고쳐지지 않고, 새 혈소판이 태어나 자리를 바꿀 때까지 효과가 남습니다.</div>
+   <h3><span class="tag lec">강의</span>와파린: 효과가 오는 데도, 가는 데도 일주일 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3826s">1:03:46</a></h3>
+   <p>와파린은 비타민 K를 재활용하지 못하게 해서 피를 굳히는 인자(2, 7, 9, 10번)의 기능을 떨어뜨립니다. 이미 만들어진 인자가 줄어들 때까지 시간이 걸려 효과가 서서히 나고, 끊어도 서서히 사라집니다. 원래 쥐약이었던 독을 용량을 조절해 약으로 만든 예입니다.</p>
+   <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 물탱크와 수도꼭지</b>와파린은 응고 인자를 만드는 수도꼭지를 잠그는 약입니다. 꼭지를 잠가도 물탱크에 남은 물이 다 빠질 때까지는 계속 나오고, 다시 열어도 탱크가 찰 때까지 시간이 걸립니다. 그래서 효과가 늦게 오고 늦게 갑니다.</div>
+  </div>
+  <div class="card">
+   <svg viewBox="0 0 480 400" role="img" aria-label="아스피린과 와파린의 혈중 농도와 효과의 시간 차이를 보여 주는 개념 그래프">
+    <g id="pdc"></g>
+   </svg>
+   <p class="cap"><b>개념 그림입니다.</b> 강의에서 설명한 시간 순서(아스피린: 농도는 몇 시간, 효과는 며칠 / 와파린: 효과가 며칠에 걸쳐 오르고 내려감)를 모양으로만 표현했습니다. 실제 측정값이 아닙니다.</p>
+   <div class="note" style="margin-top:10px">항혈전제를 끊거나 다시 먹는 시점은 시술 종류와 개인 위험에 따라 의료진이 정합니다. 스스로 판단해 끊지 마세요.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="good" class="soft"><div class="wrap">
+ <h2>좋은 약의 네 가지 조건</h2>
+ <p class="read"><span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=3977s">1:06:17</a> 지금까지 배운 것을 합치면 좋은 약은 이래야 합니다.</p>
+ <div class="pill4">
+  <div class="card"><b>몸에 들어온다</b><br>흡수가 되어야 합니다. 생체이용률.</div>
+  <div class="card"><b>원하는 곳에 간다</b><br>뇌에 쓰는 약이 간에만 머물면 안 됩니다. 표적 접근성.</div>
+  <div class="card"><b>적절한 시간 동안 작동한다</b><br>조금만 많아도 독성이 크고 조금만 적어도 효과가 없는 약은 쓰기 어렵습니다. 교수님은 필로폰 같은 약물을 예로 듭니다.</div>
+  <div class="card"><b>몸에서 사라진다</b><br>간과 신장을 통해 반드시 나가야 합니다.</div>
+ </div>
+ <div class="easy"><b class="h">쉽게 풀어 쓴 설명 · 좋은 택배 기사</b>집을 제대로 찾아 들어오고(흡수), 정확한 방에 물건을 두고(표적), 필요한 만큼만 머물다(작용 시간), 깔끔하게 떠나는(배설) 기사가 좋은 기사입니다. 하나라도 어긋나면 배달은 실패입니다.</div>
+ <p class="small muted"><span class="tag add">보충</span>약학에서는 여기에 "선택성"을 더해 보기도 합니다. 원하는 표적에만 작용하고 다른 곳은 건드리지 않는 정도로, 부작용의 상당 부분이 여기서 갈립니다. 강의의 네 조건에는 없는 내용입니다.</p>
+ <div class="grid2" style="margin-top:22px">
+  <div class="card">
+   <h3>내성: 몸이 적응한다 <span class="tag lec">강의</span><a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=4140s">1:09:00</a></h3>
+   <p>술을 자주 마시면 간의 처리 효소가 늘어 점점 더 많이 마셔야 취합니다. 모든 약에 이런 내성이 생길 수 있어, 처음과 같은 효과가 유지되는지 계속 봐야 합니다. 그래도 한계가 있어서, 아무리 적응해도 술을 마시면 취합니다.</p>
+  </div>
+  <div class="card">
+   <h3>강의의 마지막 말</h3>
+   <p class="quote">"간은 똑똑하게 이건 약, 이건 독을 구별하는 게 아닙니다. 모든 약은 독이 될 수도, 약이 될 수도 있어요. 용량이 그것을 결정합니다."</p>
+   <p class="small muted">자동 자막을 다듬어 옮김 <a class="ts" href="https://www.youtube.com/watch?v=g9mVOOZDBIo&t=4049s">1:07:29</a>. 다음 시간에는 약의 발전사와 영양제가 약과 어떻게 다른지를 다룬다고 예고합니다.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="us" class="warm"><div class="wrap">
+ <h2>용도변경 약을 공부하는 우리에게 <span class="tag add">보충</span></h2>
+ <p class="read">이 부분은 강의 내용이 아니라, 강의에서 배운 틀을 우리 커뮤니티의 관심사에 적용해 본 것입니다. 어떤 약이나 복용법도 권하지 않습니다.</p>
+ <div class="grid2">
+  <div class="card">
+   <h3>새 약 이야기를 들으면 던질 질문 다섯</h3>
+   <ol>
+    <li><b>들어가나?</b> 먹었을 때 혈액까지 얼마나 가는지 사람 자료가 있나요? 실험실 세포 결과는 이 단계를 건너뜁니다.</li>
+    <li><b>필요한 곳에 가나?</b> 혈액에 있다고 종양 안에 충분히 있다는 뜻은 아닙니다.</li>
+    <li><b>간에서 어떻게 처리되나?</b> 같은 효소를 쓰는 약끼리는 서로의 농도를 바꿀 수 있습니다(약물 상호작용).</li>
+    <li><b>효과 구간과 독성 구간이 얼마나 떨어져 있나?</b> 강의의 "타협 구간"입니다.</li>
+    <li><b>어떻게 나가나?</b> 간이나 콩팥 기능이 떨어진 분은 같은 양에도 몸에 더 오래 남을 수 있습니다.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>왜 "제형"이 중요할까</h3>
+   <p>물에 잘 녹지 않는 약은 먹어도 흡수가 적습니다. 그래서 같은 성분이라도 흡수를 높이려는 제형(약의 모양과 만드는 방법) 연구와 특허가 나옵니다. 강의의 rTG 오메가3 이야기와 같은 원리입니다. 성분이 바뀐 게 아니라 들어가는 양을 바꾸는 것입니다.</p>
+   <p>그래서 "제형을 바꿨더니 흡수가 몇 배"라는 소식을 볼 때도, 그것이 동물 자료인지 사람 자료인지, 독성 구간에는 얼마나 가까워지는지를 함께 봐야 합니다.</p>
+   <div class="note"><span class="tag warn">주의</span>복용 중인 약과 보충제는 모두 담당 의사와 약사에게 알리세요. 간에서 같은 길을 쓰는 약끼리 부딪힐 수 있습니다.</div>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><h3>누가 진짜 일하나</h3><p>어떤 약은 원래 모양 그대로 일하고, 어떤 약은 간에서 바뀐 <b>대사체</b>가 진짜 일꾼입니다. 처음부터 간에서 바뀌어야 일하도록 만든 약을 <b>전구약물</b>이라고 합니다. 논문에서 "혈중 농도"를 볼 때는 원래 약을 쟀는지 대사체를 쟀는지부터 확인하세요.</p></div>
+  <div class="card"><h3>붙지 않은 약만 일한다</h3><p>혈액 속 약의 상당 부분은 알부민 같은 단백질에 붙어 있습니다. 조직으로 나가 표적에 닿는 것은 <b>붙지 않은 몫</b>뿐입니다. "혈중 농도가 높다"는 말이 전체 양인지 붙지 않은 양인지에 따라 뜻이 크게 달라집니다.</p></div>
+  <div class="card"><h3>장내 미생물이라는 한 층</h3><p>강의는 장벽과 간을 중심으로 설명했지만, 장 속 미생물도 약을 바꿀 수 있습니다. 간이 꼬리표를 붙여 담즙으로 내보낸 약을 장내 세균이 다시 떼어 내 약이 되살아나기도 합니다. 우리 커뮤니티가 미생물과 암을 함께 공부하는 이유와 닿아 있는 강의 밖의 이야기입니다.</p></div>
+ </div>
+</div></section>
+
+<section id="discuss" class="soft"><div class="wrap">
+ <h2>카페 토론 질문 모음</h2>
+ <p class="read">각 챕터 끝의 토론 질문을 한곳에 모았습니다. 복사해서 카페 글에 붙여 넣고 함께 이야기해 보세요. 질문은 강의 내용을 용도변경 약 공부와 이어 보도록 이 페이지가 만든 것이고, 복용을 권하지 않습니다.</p>
+ <div class="copyrow"><button type="button" id="dqCopy">질문 모음 복사</button><span id="dqMsg" class="small muted" aria-live="polite"></span></div>
+ <textarea class="dq" id="dqAll" readonly aria-label="토론 질문 모음"></textarea>
+</div></section>
+
+<section id="follow"><div class="wrap">
+ <h2>약 하나 따라가기: 메트포르민 <span class="tag add">보충</span></h2>
+ <p class="read">강의의 틀(ADME와 좋은 약의 네 조건)로 약 하나를 끝까지 따라가 봅니다. 메트포르민은 강의에 나오지 않은 약이라 이 구역 전체가 보충 설명이에요. 오래 쓰여 자료가 많고, 우리 커뮤니티가 공부하는 용도변경 약 목록에도 있어서 골랐습니다. <b>복용법이나 양은 다루지 않습니다.</b></p>
+ <svg viewBox="0 0 1040 250" role="img" aria-label="메트포르민의 흡수, 분포, 대사, 배설 흐름도" id="metSvg"></svg>
+ <div class="fsteps" style="margin-top:16px">
+  <div class="card"><h3>A · 흡수</h3><p>먹은 양의 대략 절반 정도가 혈액에 도달하는 것으로 알려져 있습니다(생체이용률 약 50~60%). 물에 잘 녹지만 세포막을 그냥 뚫고 지나가지는 못해서, 장벽의 운반 단백질을 타고 들어갑니다. 강의의 "단순 확산" 약과는 다른 길이에요.</p></div>
+  <div class="card"><h3>D · 분포</h3><p>혈액 속 단백질에 거의 붙지 않습니다. 간세포는 OCT1이라는 운반 단백질로 메트포르민을 받아들이는데, 간이 바로 주된 작용 장소입니다. 장벽에도 많이 모입니다.</p></div>
+  <div class="card"><h3>M · 대사</h3><p>간에서 거의 바뀌지 않습니다. 강의의 1·2단계 공장을 지나가지 않는 약이라, 간 효소(CYP)를 두고 다른 약과 부딪히는 일이 적습니다.</p></div>
+  <div class="card"><h3>E · 배설</h3><p>모양이 바뀌지 않은 채 콩팥으로 나갑니다. 사구체에서 걸러질 뿐 아니라 세관이 적극적으로 내보내기도 합니다. 그래서 <b>콩팥 기능</b>이 메트포르민에는 특히 중요합니다.</p></div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card">
+   <h3>좋은 약의 네 조건으로 보면</h3>
+   <table><thead><tr><th>조건</th><th>메트포르민</th></tr></thead><tbody>
+    <tr><td>들어온다</td><td>절반 정도. 운반 단백질에 기대어 흡수</td></tr>
+    <tr><td>원하는 곳에 간다</td><td>당뇨에서는 간과 장. 암에서 종양 안 농도는 아직 논쟁</td></tr>
+    <tr><td>알맞은 시간 작동</td><td>당뇨 약으로는 오랜 사용 경험. 암 목적의 효과 구간은 정해지지 않음</td></tr>
+    <tr><td>사라진다</td><td>바뀌지 않고 소변으로. 콩팥 기능이 떨어지면 몸에 쌓임</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card">
+   <h3>세포 실험 농도와 몸속 농도</h3>
+   <svg viewBox="0 0 480 230" role="img" aria-label="메트포르민의 사람 혈중 농도와 세포 실험에서 흔히 쓰인 농도 범위 비교, 로그 눈금" id="metConc"></svg>
+   <p class="small">암 세포 실험에서는 사람 혈중 농도보다 수십~수백 배 높은 농도를 쓴 연구가 많다는 지적이 있습니다. 강의의 "들어오고, 가야 할 곳에 가야 한다"는 조건을 확인하는 좋은 예입니다. 범위는 문헌에서 흔히 인용되는 대략값으로, 연구마다 다릅니다. <span class="tag chk">확인 필요</span></p>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:16px">
+  <div class="card"><h3>함께 먹는 약</h3><p>콩팥에서 메트포르민을 내보내는 운반 단백질을 막는 약(예: 시메티딘, 일부 HIV 약)은 메트포르민 농도를 올릴 수 있습니다. 시메티딘도 우리 커뮤니티가 공부하는 용도변경 약이에요. <span class="tag warn">주의</span></p></div>
+  <div class="card"><h3>장내 미생물</h3><p>메트포르민은 장에 많이 머물며 장내 미생물 구성을 바꾸고, 이것이 효과와 위장 부작용 일부를 설명한다는 연구가 있습니다. 앞에서 본 "장내 미생물이라는 한 층"의 실제 예입니다.</p></div>
+  <div class="card"><h3>암 연구의 현재</h3><p>관찰 연구에서는 기대가 컸지만, 유방암 수술 후 환자를 대상으로 한 대규모 무작위 임상시험(MA.32, 2022년 발표)에서는 재발을 줄이는 효과가 확인되지 않았습니다. 다른 암과 조합 연구는 계속되고 있습니다.</p></div>
+ </div>
+ <div class="note" style="margin-top:14px"><span class="tag warn">주의</span>콩팥 기능이 많이 떨어졌거나, 조영제를 쓰는 검사를 앞두었거나, 심한 탈수·감염이 있을 때는 메트포르민 사용을 의료진이 따로 판단합니다. 이 구역은 공부용이며, 복용 여부와 양은 담당 의료진이 정합니다.</div>
+ <p class="small muted" style="margin-top:10px">출처: 미국 FDA 메트포르민(Glucophage) 허가 정보; Graham GG et al., Clinical pharmacokinetics of metformin, <i>Clin Pharmacokinet</i> 2011;50:81–98; Goodwin PJ et al., Effect of metformin vs placebo on invasive disease-free survival in high-risk breast cancer (MA.32), <i>JAMA</i> 2022;327:1963–1973.</p>
+</div></section>
+
+<section id="recap" class="soft"><div class="wrap grid2">
+ <div>
+  <h2>3분 요약</h2>
+  <ol class="sum">
+   <li>인류 최초의 약은 아마 술이고, 많은 약이 식물의 독에서 왔습니다.</li>
+   <li>먹은 음식과 약은 작은 단위(저분자)여야 장벽을 넘습니다. 큰 분자는 먼저 소화됩니다.</li>
+   <li>먹은 약은 문맥을 타고 간부터 들러서 일부가 사라집니다. 그래서 생체이용률은 100%보다 낮습니다.</li>
+   <li>간은 약과 독을 구별하지 않고, 정해진 순서로 물에 녹게 바꿉니다.</li>
+   <li>콩팥은 거름망처럼 걸러 소변으로 내보내고, 필요한 것은 다시 거둬들입니다.</li>
+   <li>약과 독을 가르는 것은 용량입니다. 효과 구간 안에 머물도록 양과 간격을 정합니다.</li>
+   <li>혈중 농도와 효과는 따로 움직일 수 있습니다. 아스피린과 와파린이 대표 예입니다.</li>
+  </ol>
+ </div>
+ <div>
+  <h2>스스로 점검</h2>
+  <details class="q"><summary>점검 1. 알부민을 먹으면 혈액 속 알부민이 늘어나나요?</summary><p style="margin:8px 0 0">아닙니다. 먹은 알부민은 위와 장에서 아미노산으로 잘게 분해되어 흡수됩니다. 교수님은 "그럼 당신은 소화 기관이 없는 사람"이라고 표현했습니다(23:36).</p></details><details class="q"><summary>점검 2. 먹는 약과 주사는 같은 양이면 효과도 같나요?</summary><p style="margin:8px 0 0">아닙니다. 먹는 약은 위·장·간을 지나며 줄어들어 생체이용률이 100%보다 낮습니다. 강의 예로 먹는 위고비는 약 1%만 혈액에 도달합니다(37:09).</p></details><details class="q"><summary>점검 3. 아스피린은 두 시간이면 혈액에서 사라지는데 왜 시술 전에 며칠씩 끊나요?</summary><p style="margin:8px 0 0">아스피린이 혈소판의 효소를 되돌릴 수 없게 망가뜨리고, 혈소판은 핵이 없어 고치지 못하기 때문입니다. 새 혈소판으로 바뀔 때까지 효과가 남습니다(1:01:29). 중단 여부와 기간은 반드시 의료진이 정합니다.</p></details><details class="q"><summary>점검 4. "천연이라 안전하다"는 말은 왜 조심해야 하나요?</summary><p style="margin:8px 0 0">모르핀, 아트로핀, 디곡신, 아스피린이 모두 식물의 독에서 왔습니다. 약과 독을 가르는 것은 천연이냐 합성이냐가 아니라 용량입니다(55:23).</p></details>
+  <p class="small muted">질문을 누르면 답이 열립니다. 괄호 안 시간은 강의에서 해당 내용이 나오는 곳입니다.</p>
+ </div>
+</div></section>
+
+<section id="words"><div class="wrap">
+ <h2>용어 사전</h2>
+ <dl class="gl">
+  <dt>약리학</dt><dd>약이 몸에 어떤 작용을 하는지 다루는 학문.</dd>
+  <dt>약동학 (PK)</dt><dd>약이 몸에 들어와 퍼지고 바뀌고 나가는 과정. "몸이 약에게 하는 일".</dd>
+  <dt>약력학 (PD)</dt><dd>약이 효과를 내는 방식과 시간. "약이 몸에게 하는 일".</dd>
+  <dt>저분자 / 고분자</dt><dd>분자량이 작은 물질과, 작은 단위를 길게 이어 붙인 큰 물질.</dd>
+  <dt>생체이용률</dt><dd>투여한 약 가운데 전신 혈액에 도달하는 비율. 정맥 주사는 100%.</dd>
+  <dt>문맥</dt><dd>장에서 흡수된 것을 간으로 먼저 보내는 큰 정맥.</dd>
+  <dt>초회 통과 대사</dt><dd>먹은 약이 전신에 가기 전에 간에서 먼저 처리되어 줄어드는 것.</dd>
+  <dt>사이토크롬 P450</dt><dd>간에서 약의 1단계 처리를 맡는 효소 무리.</dd>
+  <dt>사구체</dt><dd>신장에서 혈액을 거르는 거름종이 같은 단위.</dd>
+  <dt>ADME</dt><dd>흡수(Absorption), 분포(Distribution), 대사(Metabolism), 배설(Excretion).</dd>
+  <dt>최고 농도 (Cmax)</dt><dd>약을 먹은 뒤 혈중 농도가 가장 높은 값. 거기까지 걸린 시간이 Tmax.</dd>
+  <dt>반감기</dt><dd>혈중 농도가 절반으로 줄어드는 데 걸리는 시간. 강의에서는 반감기의 5~6배가 지나면 혈액에서 거의 사라진다고 설명.</dd>
+  <dt>AUC</dt><dd>농도 곡선 아래 넓이. 몸이 약에 얼마나 노출되었는지를 나타냄.</dd>
+  <dt>내성</dt><dd>같은 양에 대한 반응이 점점 줄어드는 것.</dd>
+ </dl>
+</div></section>
+
+<section><div class="wrap read">
+ <h2>읽는 분께</h2>
+ <p>이 페이지는 공개된 유튜브 강의를 쉽게 풀어 쓴 교육 자료이며 의학적 조언이 아닙니다. 영상 설명란에도 "개인의 진단·치료를 대신하지 않는다"고 적혀 있습니다. 강의 내용은 유튜브 자동 자막(2026년 12월 19일 확인)을 바탕으로 정리했고, 자막이 잘못 들린 부분은 뜻이 분명한 경우만 옮겼습니다. 영상 화면의 슬라이드는 보지 못했습니다.</p>
+ <p>더 자세한 용어와 근거는 같은 강의의 전문가용 해설에 있습니다: <a href="2026-12-19-drug-story-lecture-expert.html">전문가용 파일 열기</a> (같은 폴더에 함께 올렸을 때) · <a href="https://claude.ai/artifact/H6m3wttjyx6yhzDZyv9q7b">전문가용 미리보기</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">정리 · 꿈많은사람2 · 환자 주도 커뮤니티를 위한 교육 자료. 자료: 「서울대병원 신경과 교수가 알려주는 약에 대한 모든 것 (f. 이승훈 교수)」, 유튜브 채널 이승훈의 메디컬 유니버스, 2026년 12월 7일, https://www.youtube.com/watch?v=g9mVOOZDBIo. <span class="tag add">보충</span> 표시 부분과 그래프는 이 페이지가 덧붙인 일반 지식과 개념 그림입니다.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const YT='https://www.youtube.com/watch?v=g9mVOOZDBIo&t=';
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* chapters bar */
+const ch=[[0,'약과 영양제, 이제 제대로'],[120,'독이 약이 된 역사'],[956,'음식은 왜 소화해야 흡수될까'],[2023,'술로 이해하는 흡수'],[2164,'먹는 약과 주사, 생체이용률'],[3314,'ADME'],[3682,'효과가 바로 나지 않는 약'],[4128,'좋은 약과 독의 기준']];
+const END=4289;
+{let s='';const W=1040,x0=20;ch.forEach((c,i)=>{const a=c[0],b=i<ch.length-1?ch[i+1][0]:END;const x=x0+a/END*W,w=(b-a)/END*W;const col=i%2?'var(--acc)':'var(--gold)';const mm=Math.floor(a/60),ss=a%60;const lab=(mm>=60?Math.floor(mm/60)+':'+String(mm%60).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0');
+ s+=`<a href="${YT}${a}s"><rect x="${x}" y="70" width="${Math.max(w-2,3)}" height="34" rx="5" fill="${col}" opacity=".85"><title>${c[1]} ${lab}</title></rect></a>`;
+ const ty=i%2?140:50;s+=`<line x1="${x+2}" y1="${i%2?104:70}" x2="${x+2}" y2="${i%2?124:58}" stroke="var(--mute)" stroke-width="1"/><text x="${x>800?x+w-4:x+4}" y="${ty}" font-size="13" text-anchor="${x>800?'end':'start'}">${i+1}. ${c[1]}</text><text x="${x>800?x+w-4:x+4}" y="${ty+16}" font-size="11.5" text-anchor="${x>800?'end':'start'}" style="fill:var(--mute)">${lab}</text>`});
+ $('chap').innerHTML=s;}
+
+/* plants */
+{const P=[['양귀비','아편','모르핀','통증 치료에 지금도 널리 씀'],['벨라도나 (독초)','','아트로핀','심장과 관련된 중요한 약'],['디기탈리스 (독초)','','디곡신','심장을 더 확실히 뛰게 하는 강심제'],['버드나무 껍질','살리신','아스피린','바이엘이 합성해 상표를 붙임']];
+ let s='';P.forEach((p,i)=>{const x=20+i*258;s+=`<rect x="${x}" y="20" width="230" height="56" rx="12" fill="var(--card)" stroke="var(--line)"/><text x="${x+115}" y="54" text-anchor="middle" font-size="17" font-weight="700">${p[0]}</text>`;
+  s+=`<path d="M${x+115} 78 V128" stroke="var(--acc2)" stroke-width="2.5" marker-end="url(#ar)"/>`;if(p[1])s+=`<text x="${x+125}" y="108" font-size="13" style="fill:var(--mute)">${p[1]}</text>`;
+  s+=`<rect x="${x}" y="134" width="230" height="56" rx="28" fill="var(--acc)"/><text x="${x+115}" y="168" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--bg)">${p[2]}</text><text x="${x+115}" y="218" text-anchor="middle" font-size="13" style="fill:var(--mute)">${p[3]}</text>`});
+ $('plants').innerHTML='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs>'+s;}
+
+/* molecular weight log bars */
+{const D=[['에탄올',46,'var(--acc2)'],['포도당',180,'var(--acc)'],['아스피린',180,'var(--acc)'],['인슐린 (보충)',5800,'var(--vio)'],['알부민',66500,'var(--vio)'],['녹말 (범위)',[1e5,1e7],'var(--gold)']];
+ const x0=110,W=380,lo=1,hi=8,X=v=>x0+(Math.log10(v)-lo)/(hi-lo)*W;let s='';
+ for(let e=1;e<=8;e++){const x=X(10**e);s+=`<line x1="${x}" y1="20" x2="${x}" y2="250" stroke="var(--line)"/><text x="${x}" y="270" font-size="11" text-anchor="middle" style="fill:var(--mute)">10${['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸'][e]}</text>`}
+ const xc=X(950);s+=`<line x1="${xc}" y1="14" x2="${xc}" y2="250" stroke="var(--acc2)" stroke-dasharray="5 4" stroke-width="2"/><text x="${xc+4}" y="290" font-size="12" style="fill:var(--acc2)">약 900~1000: 저분자 / 고분자 경계 (강의)</text>`;
+ D.forEach((d,i)=>{const y=30+i*36;const a=Array.isArray(d[1])?X(d[1][0]):x0,b=Array.isArray(d[1])?X(d[1][1]):X(d[1]);s+=`<text x="${x0-8}" y="${y+17}" text-anchor="end" font-size="13">${d[0]}</text><rect x="${a}" y="${y+4}" width="${b-a}" height="20" rx="4" fill="${d[2]}" opacity=".85"/>`;if(!Array.isArray(d[1]))s+=`<text x="${b+6}" y="${y+19}" font-size="12" style="fill:var(--mute)">${d[1].toLocaleString()}</text>`});
+ $('mw').innerHTML=s;}
+
+/* tabs */
+{const tabs=[...document.querySelectorAll('[role=tab]')];tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(u=>{const on=u===t;u.setAttribute('aria-selected',on);$(u.getAttribute('aria-controls')).hidden=!on})}));}
+
+/* membrane */
+{let s='<rect x="0" y="0" width="460" height="300" fill="none"/>';
+ s+='<text x="10" y="20" font-size="13" style="fill:var(--mute)">장 안쪽</text><text x="10" y="292" font-size="13" style="fill:var(--mute)">몸 안쪽 (혈액)</text>';
+ for(let i=0;i<23;i++){const x=12+i*20;if(i>=16&&i<=17)continue;s+=`<circle cx="${x}" cy="118" r="8" fill="var(--acc)" opacity=".8"/><circle cx="${x}" cy="182" r="8" fill="var(--acc)" opacity=".8"/><path d="M${x-3} 126 V150 M${x+3} 126 V150 M${x-3} 174 V150 M${x+3} 174 V150" stroke="var(--gold)" stroke-width="2"/>`}
+ s+='<rect x="324" y="108" width="34" height="84" rx="8" fill="var(--vio)" opacity=".85"/><text x="341" y="214" font-size="12" text-anchor="middle" style="fill:var(--vio)">통로</text>';
+ s+='<circle cx="80" cy="60" r="7" fill="var(--acc2)"/><path d="M80 70 V245" stroke="var(--acc2)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar2)"/><circle cx="80" cy="258" r="7" fill="var(--acc2)"/><text x="94" y="50" font-size="13">작고 기름에 녹는 분자(에탄올 등): 그냥 통과</text>';
+ s+='<circle cx="341" cy="60" r="8" fill="var(--gold)"/><path d="M341 70 V245" stroke="var(--gold)" stroke-width="2" marker-end="url(#ar2)"/><text x="455" y="30" font-size="13" text-anchor="end">포도당·아미노산: 능동 수송</text>';
+ s+='<g opacity=".9">'+[0,1,2,3,4,5].map(k=>`<circle cx="${180+k*16}" cy="${78+Math.sin(k)*6}" r="8" fill="var(--mute)"/>`).join('')+'</g><path d="M220 92 L220 104" stroke="var(--mute)" stroke-width="2"/><text x="164" y="252" font-size="13" style="fill:var(--mute)">긴 고분자: 막혀서 못 들어감</text><text x="208" y="108" font-size="18" style="fill:var(--acc2)">✕</text>';
+ $('membrane').innerHTML='<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>'+s;}
+
+/* bioavailability flow */
+{const box=(x,y,w,t,c,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="44" rx="10" fill="var(--card)" stroke="${c}" stroke-width="2"/><text x="${x+w/2}" y="${y+(sub?18:27)}" text-anchor="middle" font-size="14" font-weight="700">${t}</text>`+(sub?`<text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-size="11.5" style="fill:var(--mute)">${sub}</text>`:'');
+ const ar=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="2.4" marker-end="url(#ar3)"/>`;
+ let s='<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>';
+ s+='<text x="20" y="22" font-size="13" font-weight="700" style="fill:var(--acc2)">먹는 약</text><text x="330" y="22" font-size="13" font-weight="700" style="fill:var(--acc)">정맥 주사</text>';
+ s+=box(20,34,180,'위·소장','var(--acc2)','분해·흡수 실패로 일부 손실')+ar(110,80,110,104,'var(--mute)')+box(20,108,180,'문맥 → 간','var(--acc2)','초회 통과 대사')+ar(110,154,110,178,'var(--mute)')+box(20,182,180,'전신 혈액','var(--acc2)','도착한 몫 = 생체이용률');
+ s+=box(300,34,160,'정맥','var(--acc)','')+ar(380,80,380,176,'var(--mute)')+box(300,182,160,'전신 혈액','var(--acc)','100%');
+ const bars=[['정맥 주사',100,'var(--acc)'],['설명용 예시 약',50,'var(--gold)'],['먹는 세마글루타이드',1,'var(--acc2)']];
+ bars.forEach((b,i)=>{const y=250+i*34;s+=`<text x="20" y="${y+16}" font-size="13">${b[0]}</text><rect x="170" y="${y+2}" width="${Math.max(b[1]*2.6,3)}" height="20" rx="4" fill="${b[2]}"/><text x="${176+Math.max(b[1]*2.6,3)}" y="${y+17}" font-size="13" font-weight="700">${b[1]}%</text>`});
+ $('baflow').innerHTML=s;}
+
+/* ethanol */
+{const N=[['에탄올','취하게 함',40],['아세트알데하이드','숙취의 주범, 독',130],['아세트산','',220],['이산화탄소 + 물','',300]];
+ let s='<defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs>';
+ N.forEach((n,i)=>{s+=`<rect x="20" y="${n[2]-26}" width="200" height="44" rx="22" fill="${i==1?'var(--acc2)':'var(--card)'}" stroke="var(--acc2)" stroke-width="2"/><text x="120" y="${n[2]+2}" text-anchor="middle" font-size="15" font-weight="700" style="fill:${i==1?'var(--bg)':'var(--ink)'}">${n[0]}</text>`;if(n[1])s+=`<text x="232" y="${n[2]+2}" font-size="13" style="fill:var(--mute)">${n[1]}</text>`;
+  if(i<3)s+=`<path d="M120 ${n[2]+20} V${N[i+1][2]-30}" stroke="var(--acc2)" stroke-width="2.4" marker-end="url(#ar4)"/>`});
+ s+='<text x="132" y="92" font-size="12" style="fill:var(--acc2)">알코올 탈수소효소</text><text x="132" y="182" font-size="12" style="fill:var(--acc2)">알데하이드 탈수소효소</text><text x="300" y="250" font-size="12" style="fill:var(--mute)">일부는 숨과 소변으로</text><text x="300" y="266" font-size="12" style="fill:var(--mute)">그대로 나가기도 함 (강의)</text>';
+ $('etoh').innerHTML=s;}
+
+/* phase flow */
+{const B=[['기름에 잘 녹는 약·독',20,'var(--gold)'],['1단계 · 사이토크롬 P450','물과 반응할 자리를 만듦',270,'var(--acc)'],['2단계 · 하나 더 붙이기','황 · 글루타치온 · 아세틸',530,'var(--vio)'],['물에 잘 녹는 형태',790,'var(--acc2)']];
+ let s='<defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>';
+ const xs=[20,270,530,790];const lab=[['기름에 잘 녹는 약·독',''],['1단계 · 사이토크롬 P450','물과 반응할 자리를 만듦'],['2단계 · 하나 더 붙이기','황 · 글루타치온 · 아세틸'],['물에 잘 녹는 형태','소변 또는 담즙으로']];const cs=['var(--gold)','var(--acc)','var(--vio)','var(--acc2)'];
+ xs.forEach((x,i)=>{s+=`<rect x="${x}" y="40" width="230" height="64" rx="12" fill="var(--card)" stroke="${cs[i]}" stroke-width="2.5"/><text x="${x+115}" y="68" text-anchor="middle" font-size="15" font-weight="700">${lab[i][0]}</text><text x="${x+115}" y="90" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${lab[i][1]}</text>`;if(i<3)s+=`<path d="M${x+232} 72 H${xs[i+1]-6}" stroke="var(--mute)" stroke-width="2.4" marker-end="url(#ar5)"/>`});
+ s+='<path d="M135 106 C135 170, 645 170, 645 108" fill="none" stroke="var(--mute)" stroke-dasharray="5 5" stroke-width="2" marker-end="url(#ar5)"/><text x="390" y="176" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">1단계 없이 바로 2단계로 가는 약도 있음</text>';
+ s+='<path d="M135 38 C135 0, 905 0, 905 36" fill="none" stroke="var(--mute)" stroke-dasharray="2 5" stroke-width="2" marker-end="url(#ar5)"/><text x="520" y="-6" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">처음부터 물에 잘 녹는 약은 그냥 통과</text>';
+ $('phase').innerHTML=s;}
+
+/* glomerulus */
+{let s='<defs><marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs>';
+ s+='<rect x="20" y="40" width="400" height="90" rx="14" style="fill:light-dark(#fde5e5,#3a1515)" stroke="var(--acc2)"/><text x="30" y="32" font-size="13" style="fill:var(--mute)">혈액</text>';
+ [[60,84,16,'#d8243f'],[110,70,16,'#d8243f'],[150,96,18,'#f3eee4'],[200,80,9,'var(--vio)'],[240,74,4,'var(--acc)'],[270,98,4,'var(--acc)'],[300,80,3,'var(--gold)'],[340,96,4,'var(--acc)'],[380,70,3,'var(--gold)']].forEach(c=>s+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${c[3]}"/>`);
+ s+='<rect x="20" y="140" width="400" height="10" fill="var(--mute)" opacity=".5"/>';for(let i=0;i<20;i++)s+=`<rect x="${28+i*20}" y="140" width="5" height="10" fill="var(--bg)"/>`;
+ s+='<text x="20" y="172" font-size="13" font-weight="700">거름종이 (구멍 약 5.5nm, 강의)</text>';
+ s+='<path d="M240 152 V220 M300 152 V220" stroke="var(--acc2)" stroke-width="2" marker-end="url(#ar6)"/><rect x="20" y="226" width="400" height="56" rx="12" style="fill:light-dark(#fff6d6,#2c2508)" stroke="var(--gold)"/><text x="30" y="250" font-size="13">걸러진 물 + 작은 분자 (포도당, 염분, 약)</text><text x="30" y="270" font-size="12" style="fill:var(--mute)">포도당은 다시 거둬들임 · 남은 것은 소변으로</text>';
+ s+='<text x="20" y="312" font-size="12" style="fill:var(--mute)">빨강·흰색 = 혈액 세포, 보라 = 알부민 같은 큰 단백질: 거의 남음</text><text x="20" y="330" font-size="12" style="fill:var(--mute)">작은 점 = 포도당·염분·약 분자: 통과</text>';
+ $('glom').innerHTML=s;}
+
+/* ADME */
+{const A=[['흡수 (Absorption)','먹은 것 가운데 얼마나 몸에 들어오나. 핵심은 생체이용률. 위·소장을 지나 문맥으로 간에 먼저 들르면서 줄어듭니다.','34:25',2065],['분포 (Distribution)','들어온 약이 뇌, 근육, 지방, 피부 중 어디로 가나. "뇌에 쓰려고 만든 약인데 5%만 간다"면 문제입니다.','54:10',3250],['대사 (Metabolism)','간에서 어떤 식으로 바뀌어 처리되나. 1단계(P450)와 2단계(하나 더 붙이기).','43:25',2605],['배설 (Excretion)','신장(소변)이나 담즙(대변)으로 얼마나 나가나.','48:13',2893]];
+ const out=$('admeOut'),bs=[...document.querySelectorAll('#admeBtns button')];
+ function show(k){bs.forEach((b,i)=>b.setAttribute('aria-pressed',i==k));const a=A[k];out.innerHTML=`<h3 style="margin:0 0 6px">${a[0]}</h3><p style="margin:0">${a[1]} <a class="ts" href="${YT}${a[3]}s">${a[2]}</a></p>`}
+ bs.forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k)));show(0);
+ out.insertAdjacentHTML('afterend','<p class="cap">강의: "ADME를 각 약별로 해석하고 분석하는 학문이 약동학입니다." <a class="ts" href="'+YT+'3290s">54:50</a></p>');}
+
+/* PK simulator (illustrative, unitless one-compartment oral) */
+{const svg=$('pkc');const ka=1.2,ke=Math.log(2)/8;const H=96;
+ function conc(t,tau,D){let c=0;for(let n=0;n*tau<=t;n++){const s=t-n*tau;c+=D*ka/(ka-ke)*(Math.exp(-ke*s)-Math.exp(-ka*s))}return c}
+ function draw(){const tau=+$('sInt').value,D=+$('sDose').value;const x0=40,y0=240,W=420,Hh=210,ymax=3.2;const X=t=>x0+t/H*W,Y=c=>y0-Math.min(c,ymax)/ymax*Hh;
+  let s=`<rect x="${x0}" y="${Y(ymax)}" width="${W}" height="${Y(2.2)-Y(ymax)}" fill="var(--acc2)" opacity=".13"/><rect x="${x0}" y="${Y(2.2)}" width="${W}" height="${Y(0.9)-Y(2.2)}" fill="var(--acc)" opacity=".14"/>`;
+  s+=`<rect x="${x0}" y="286" width="12" height="10" fill="var(--acc2)" opacity=".35"/><text x="${x0+16}" y="295" font-size="12" style="fill:var(--acc2)">부작용이 커지는 구간</text><rect x="${x0+150}" y="286" width="12" height="10" fill="var(--acc)" opacity=".4"/><text x="${x0+166}" y="295" font-size="12" style="fill:var(--acc)">효과 구간 (타협 구간)</text><text x="${x0+W}" y="295" font-size="12" text-anchor="end" style="fill:var(--mute)">흰 바탕 = 효과 없음</text>`;
+  let d='',mx=0,inW=0,N=0;for(let t=0;t<=H;t+=.4){const c=conc(t,tau,D);mx=Math.max(mx,c);if(t>H/2){N++;if(c>=0.9&&c<=2.2)inW++}d+=(t?'L':'M')+X(t).toFixed(1)+' '+Y(c).toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`;
+  for(let n=0;n*tau<=H;n++)s+=`<path d="M${X(n*tau)} ${y0+4} v8" stroke="var(--gold)" stroke-width="3"/>`;
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="var(--mute)"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${Y(ymax)}" stroke="var(--mute)"/><text x="${x0+W}" y="${y0+30}" text-anchor="end" font-size="12" style="fill:var(--mute)">시간 →  (노란 눈금 = 먹은 때)</text><text x="12" y="${Y(ymax)-6}" font-size="12" style="fill:var(--mute)">혈중 농도</text>`;
+  svg.innerHTML=s;const pct=Math.round(inW/N*100);
+  $('pkMsg').textContent=mx>ymax*0.69?`꼭대기가 부작용 구간에 닿습니다. 뒤쪽 시간 중 효과 구간에 머문 비율은 약 ${pct}%입니다.`:`뒤쪽 시간 중 효과 구간에 머문 비율은 약 ${pct}%입니다. 간격과 양을 바꿔 바닥과 꼭대기가 어떻게 움직이는지 보세요.`}
+ $('sInt').addEventListener('input',draw);$('sDose').addEventListener('input',draw);draw();}
+
+/* PD chart */
+{const g=$('pdc');let s='';const panel=(y,title,conc,eff,ticks)=>{const x0=40,W=410,Hh=120;let a='',b='';for(let i=0;i<=100;i++){const t=i/100;a+=(i?'L':'M')+(x0+t*W).toFixed(1)+' '+(y+Hh-conc(t)*Hh).toFixed(1);b+=(i?'L':'M')+(x0+t*W).toFixed(1)+' '+(y+Hh-eff(t)*Hh).toFixed(1)}
+  let r=`<text x="${x0}" y="${y-10}" font-size="15" font-weight="700">${title}</text><line x1="${x0}" y1="${y+Hh}" x2="${x0+W}" y2="${y+Hh}" stroke="var(--mute)"/>`;
+  ticks.forEach(k=>r+=`<text x="${x0+k[0]*W}" y="${y+Hh+16}" font-size="11.5" text-anchor="middle" style="fill:var(--mute)">${k[1]}</text>`);
+  r+=`<path d="${a}" fill="none" stroke="var(--acc2)" stroke-width="2.6"/><path d="${b}" fill="none" stroke="var(--acc)" stroke-width="2.6" stroke-dasharray="7 4"/>`;return r};
+ s+=panel(34,'아스피린 한 번',t=>{const h=t*10;return h<.05?h*20:Math.exp(-(h-.05)*1.9)},t=>{const d=t*10;return d<.05?d*20:Math.max(0,1-Math.max(0,d-.3)/8)},[[0,'먹음'],[.2,'2일'],[.5,'5일'],[.7,'7일'],[1,'10일']]);
+ s+=panel(230,'와파린 매일 → 중단',t=>t<.5?(1-Math.exp(-t*40))*.8:.8*Math.exp(-(t-.5)*14),t=>t<.5?1-Math.exp(-t*7):(1-Math.exp(-.5*7))*Math.exp(-(t-.5)*6.5),[[0,'시작'],[.25,'며칠'],[.5,'중단'],[.75,'며칠'],[1,'']]);
+ s+=`<g transform="translate(40,388)"><line x1="0" y1="-4" x2="24" y2="-4" stroke="var(--acc2)" stroke-width="2.6"/><text x="30" y="0" font-size="12">혈중 농도</text><line x1="110" y1="-4" x2="134" y2="-4" stroke="var(--acc)" stroke-width="2.6" stroke-dasharray="7 4"/><text x="140" y="0" font-size="12">약효</text></g>`;
+ g.innerHTML=s;}
+
+/* body trip */
+{const svg=$('tripSvg'),out=$('tripOut');
+ const N=[['입',210,40],['위',220,150],['소장',200,258],['문맥',290,215],['간',310,148],['심장',140,105],['표적 조직',95,225],['신장',300,345],['소변',300,452]];
+ const ST=[{n:'① 흡수',seg:[0,1,2],t:'삼킨 약은 식도와 위를 지나 소장에서 흡수됩니다. 큰 분자는 먼저 소화되어야 하고, 작은 분자는 장벽을 통과합니다. 일부는 녹지 않거나 분해되어 여기서 사라집니다.',ts:956},
+  {n:'② 대사',seg:[2,3,4],t:'흡수된 약은 문맥이라는 큰 정맥을 타고 반드시 간부터 갑니다. 간은 약과 독을 구별하지 않고 일부를 바로 처리합니다(초회 통과). 살아남은 몫만 온몸으로 갑니다.',ts:2164},
+  {n:'③ 작용',seg:[4,5,6],t:'간을 지난 약은 심장을 거쳐 혈액을 타고 온몸으로 퍼지고(분포), 표적 조직에 닿아 일합니다. 혈액에 있다고 바로 효과가 나는 것은 아닙니다.',ts:3563},
+  {n:'④ 배설',seg:[6,7,8],t:'간에서 물에 녹게 바뀐 약은 콩팥에서 걸러져 소변으로 나갑니다. 일부는 담즙을 타고 대변으로 나가기도 합니다.',ts:2893}];
+ let s='<path d="M210 18 C150 18 120 60 130 110 C70 130 60 220 80 300 C90 400 120 500 210 505 C300 500 330 400 340 300 C360 220 350 130 290 110 C300 60 270 18 210 18Z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>';
+ const path=[0,1,2,3,4,5,6,7,8];s+='<polyline points="'+path.map(i=>N[i][1]+','+N[i][2]).join(' ')+'" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>';
+ const col=['var(--gold)','var(--gold)','var(--acc)','var(--vio)','var(--vio)','var(--acc2)','var(--acc2)','var(--acc)','var(--acc)'];
+ N.forEach((n,i)=>{s+=`<circle cx="${n[1]}" cy="${n[2]}" r="16" fill="${col[i]}" opacity=".9" id="tn${i}"/><text x="${n[1]+(n[1]>250?22:-22)}" y="${n[2]+5}" font-size="14" font-weight="700" text-anchor="${n[1]>250?'start':'end'}">${n[0]}</text>`});
+ s+='<g id="pill"><rect x="-13" y="-7" width="26" height="14" rx="7" fill="var(--acc2)" stroke="var(--bg)" stroke-width="2"/><rect x="0" y="-7" width="13" height="14" rx="0" fill="#f3f0e8" opacity=".9"/></g>';
+ svg.innerHTML=s;const pill=svg.querySelector?svg.querySelector('#pill'):null;
+ let mode='all',paused=RM,u=0,last=0;
+ const segs=()=>mode==='all'?path:ST[+mode].seg;
+ function place(){const sg=segs();const L=sg.length-1;const f=Math.min(u,0.9999)*L,k=Math.floor(f),r=f-k;const a=N[sg[k]],b=N[sg[k+1]];const x=a[1]+(b[1]-a[1])*r,y=a[2]+(b[2]-a[2])*r;if(pill)pill.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)}
+ function text(){const btn='<p class="small muted" style="margin:0">';out.innerHTML=mode==='all'?'<h3 style="margin:0 0 6px">전체 흐름</h3><p>입 → 위 → 소장(흡수) → 문맥 → 간(대사) → 심장·혈액 → 표적 조직(작용) → 신장 → 소변(배설). 이 네 단계를 약동학에서는 ADME라고 부릅니다.</p>'+btn+'단추를 눌러 단계별로 볼 수 있어요.</p>':`<h3 style="margin:0 0 6px">${ST[+mode].n}</h3><p>${ST[+mode].t}</p>${btn}<span class="tag lec">강의</span><a class="ts" href="${YT}${ST[+mode].ts}s">관련 장면</a></p>`}
+ const bs=document.querySelectorAll('#tripBtns button[data-s]');const pb=$('tripPause');
+ bs.forEach&&bs.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.s;u=0;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));text();place()}));
+ pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'다시 재생':'일시정지';pb.setAttribute('aria-pressed',paused)});
+ if(RM){pb.textContent='다시 재생';pb.setAttribute('aria-pressed',true)}
+ let vis=true;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(svg)}catch(e){}
+ function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!paused&&vis){u+=dt/(mode==='all'?9:4);if(u>=1)u=0;place()}requestAnimationFrame(tick)}
+ text();place();if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(tick);}
+
+
+/* chapter quizzes */
+{const Q=[["intro", "1장", "교수님이 인류가 거의 최초로 사용했을 것이라고 예상한 약은 무엇일까요?", ["버드나무 껍질", "술", "수은", "아편"], 1, "술은 마시면 기분이 좋아지는, 원하는 효과를 내니 약이라고 설명합니다.", 0], ["history", "2장", "버드나무 껍질의 성분을 바탕으로 만들어진 약은?", ["디곡신", "모르핀", "아스피린", "아트로핀"], 2, "버드나무 껍질의 살리신을 바탕으로 바이엘이 아세틸살리실산을 합성해 아스피린이라는 이름을 붙였습니다.", 324], ["size", "2장", "밥, 빵, 면, 고기는 고분자일까요, 저분자일까요?", ["고분자", "저분자", "둘 다 아님", "먹는 사람에 따라 다름"], 0, "작은 단위를 끝없이 이어 붙인 \"천연 플라스틱\" 같은 고분자라서, 그대로는 장벽을 넘지 못하고 소화가 필요합니다.", 749], ["digest", "3장", "알부민을 먹으면 몸에는 어떤 형태로 들어갈까요?", ["알부민 그대로", "아미노산으로 잘게 분해되어", "포도당으로 바뀌어", "지방산으로 바뀌어"], 1, "단백질은 위와 장에서 아미노산까지 분해된 뒤에야 흡수됩니다. 그래서 먹는 알부민 제품이 \"어이가 없었다\"고 말합니다.", 1421], ["digest", "3장", "교수님 설명으로 rTG 오메가3는 어떤 점이 다른가요?", ["성분 자체가 더 좋다", "흡수율이 좋아진 형태다", "양이 두 배다", "지방이 들어 있지 않다"], 1, "지방산 형태를 다시 중성지방 형태로 합쳐, 소장에서 더 잘 흡수되게 만든 것이라고 설명합니다.", 1761], ["cross", "4장", "술(에탄올)이 세포막을 빠르게 통과하는 이유는?", ["특별한 통로가 힘을 써서 모셔 들여서", "작고 기름에 잘 녹아 막을 그냥 통과해서", "먼저 소화되어 작아져서", "간을 거쳐야만 들어가서"], 1, "세포막은 기름층이라, 작고 기름에 잘 녹는 분자는 쑥 넘어갑니다. 대부분의 약도 이 단순 확산을 이용합니다.", 2008], ["ba", "5장", "먹은 약이 온몸의 혈액으로 가기 전에 반드시 먼저 들르는 장기는?", ["콩팥", "심장", "간", "뇌"], 2, "장에서 흡수된 것은 문맥을 타고 간부터 갑니다. 여기서 일부가 처리되는 것이 초회 통과 대사입니다.", 2171], ["alcohol", "5장", "간이 에탄올을 처음 바꿔 만드는, 숙취의 주범 물질은?", ["아세트산", "아세트알데하이드", "포도당", "메탄올"], 1, "알코올 탈수소효소가 에탄올을 아세트알데하이드로 바꾸고, 이것이 \"몸 컨디션을 아주 나쁘게 하는 독\"이 됩니다.", 2350], ["liver", "5장", "간이 약과 독을 처리하는 목적은 무엇일까요?", ["약효를 더 세게 만들려고", "기름에 녹는 물질을 물에 녹게 바꿔 내보내려고", "약만 골라 저장하려고", "약과 독을 구별해 독만 없애려고"], 1, "간은 약과 독을 구별하지 않고, 물에 녹는 형태로 바꿔 소변이나 담즙으로 내보냅니다.", 2732], ["kidney", "5장", "소변에 포도당이 나오는 이유는?", ["포도당이 너무 커서 걸러지지 않아서", "혈당이 너무 높아 다 거둬들이지 못하고 넘쳐서", "간이 포도당을 소변으로 보내서", "콩팥이 포도당을 처음부터 거르지 않아서"], 1, "포도당은 일단 다 걸러진 뒤 다시 거둬들이는데, 너무 많으면 넘쳐서 소변으로 나옵니다. 그래서 \"당뇨\"라는 이름이 붙었습니다.", 3064], ["adme", "5장", "ADME의 D는 무엇을 뜻할까요?", ["소화", "분포", "용량", "배설"], 1, "Distribution, 즉 들어온 약이 뇌·근육·지방·피부 중 어디로 얼마나 가는지를 뜻합니다.", 3230], ["dose", "6장", "파라켈수스가 깨달은, 약과 독을 가르는 것은?", ["천연인지 합성인지", "용량", "가격", "맛"], 1, "약과 독은 화학적으로 같은 물질이고, 용량이 결정한다고 설명합니다.", 3331], ["pd", "7장", "아스피린이 혈액에서 금방 사라져도 효과가 며칠 가는 이유는?", ["아스피린이 간에 저장되어서", "혈소판 효소를 되돌릴 수 없게 망가뜨리고, 혈소판은 핵이 없어 고치지 못해서", "콩팥으로 나가지 않아서", "반감기가 일주일이라서"], 1, "새 혈소판으로 바뀔 때까지 효과가 남습니다. 그래서 시술 전 며칠 끊고 오라고 합니다(중단은 의료진이 정함).", 3739], ["pd", "7장", "와파린은 원래 무엇으로 쓰였을까요?", ["진통제", "쥐약", "수면제", "비타민제"], 1, "쥐약이었던 독을 용량을 조절해 약으로 만든 예라고 설명합니다.", 3920], ["good", "8장", "술을 자주 마시면 점점 더 많이 마셔야 취하는 이유는?", ["위가 커져서", "간의 처리 효소가 늘어나서", "술이 약해져서", "뇌세포가 늘어서"], 1, "간에서 알데하이드로 바꾸는 효소가 많아져 더 빨리 처리하기 때문이라고 설명합니다. 이것이 내성입니다.", 4175]];const grp={};Q.forEach(q=>(grp[q[0]]=grp[q[0]]||[]).push(q));
+ Object.entries(grp).forEach(([id,qs])=>{const sec=$(id);if(!sec)return;const w=sec.querySelector?sec.querySelector('.wrap'):null;if(!w)return;
+  const box=document.createElement('div');box.className='quiz';
+  box.innerHTML=qs.map((q,k)=>`<p class="qh">${q[1]} 확인 문제${qs.length>1?' '+(k+1):''}</p><p class="qq">${q[2]}</p><div class="qo" data-a="${q[4]}">${q[3].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><p class="qa" hidden>${q[5]} <a class="ts" href="${YT}${q[6]}s">강의 장면</a></p>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+  w.appendChild(box);
+  box.querySelectorAll('.qo').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+g.dataset.a;g.querySelectorAll('button').forEach(x=>{x.classList.remove('ok','no');if(+x.dataset.i===a)x.classList.add('ok')});if(+b.dataset.i!==a)b.classList.add('no');const ans=g.nextElementSibling;ans.hidden=false;ans.firstChild.textContent=(+b.dataset.i===a?'정답이에요. ':'정답은 초록색 보기예요. ')+ans.firstChild.textContent.replace(/^(정답이에요\. |정답은 초록색 보기예요\. )/,'')}))});}
+
+/* chapter discussion questions */
+{const D=[["intro", "1장", ["교수님은 원하는 효과를 내면 약이라고 했습니다. 용도변경 약에서 \"원하는 효과\"는 무엇으로, 누가 확인해야 할까요?"]], ["history", "2장", ["독초가 약이 된 것처럼 구충제 같은 다른 용도의 약이 항암 후보로 거론됩니다. 후보가 \"약\"이 되려면 어떤 단계를 더 거쳐야 할까요?"]], ["size", "2장", ["우리가 공부하는 용도변경 약 가운데 물에 잘 녹지 않는 약은 무엇이 있을까요? 그 성질이 먹었을 때 흡수에 어떤 영향을 줄까요?"]], ["digest", "3장", ["\"먹으면 그대로 몸에 들어간다\"는 식의 광고(예: 먹는 알부민)를 본 적이 있나요? 강의 내용으로 어떻게 설명할 수 있을까요?"]], ["ba", "5장", ["같은 성분이라도 \"흡수율을 높였다\"는 제품이나 제형 특허를 볼 때, 어떤 자료(동물인지 사람인지, 무엇을 쟀는지)를 확인해야 할까요?"]], ["liver", "5장", ["여러 약과 보충제를 함께 먹을 때, 간에서 같은 길을 쓰는지 의사나 약사에게 어떻게 물어보면 좋을까요? 각자 써 본 질문을 나눠 봅시다."]], ["kidney", "5장", ["콩팥이나 간 기능 검사 수치가 약 선택과 양에 왜 중요할까요? 내 검사 결과를 의료진과 어떻게 함께 볼 수 있을까요?"]], ["dose", "6장", ["세포 실험에서 효과를 낸 농도가 사람 몸에서도 가능한 수준인지 확인하려면 어떤 자료가 필요할까요?", "\"천연이니 많이 먹어도 괜찮다\"는 말에 파라켈수스의 생각으로 어떻게 답할 수 있을까요?"]], ["pd", "7장", ["효과가 늦게 나타나거나 약을 끊어도 오래 남는 약이라면, 효과가 있는지 없는지를 언제, 무엇으로 판단해야 할까요?"]], ["good", "8장", ["관심 있는 용도변경 약 하나를 골라, 좋은 약의 네 조건 가운데 확인된 것과 아직 비어 있는 것을 표로 정리해 봅시다."]]];const all=[];
+ D.forEach(([id,ch,qs])=>{const sec=$(id);if(!sec)return;const w=sec.querySelector?sec.querySelector('.wrap'):null;qs.forEach(q=>all.push(ch+' · '+q));if(!w)return;
+  const box=document.createElement('div');box.className='disc';
+  box.innerHTML=`<p class="dh">${ch} 카페 토론 질문</p><ol>${qs.map(q=>`<li>${q}</li>`).join('')}</ol>`;w.appendChild(box)});
+ const ta=$('dqAll');if(ta){ta.value='[이승훈 교수 약 강의 함께 공부하기: 토론 질문]\n'+all.map((q,i)=>(i+1)+'. '+q).join('\n')+'\n\n※ 복용을 권하는 글이 아닙니다. 약을 바꾸거나 끊는 일은 담당 의료진과 상의해 주세요.';
+  const b=$('dqCopy'),m=$('dqMsg');b.addEventListener('click',()=>{const done=()=>{m.textContent='복사했어요. 카페 글쓰기 창에 붙여 넣으세요.'};
+   try{navigator.clipboard.writeText(ta.value).then(done,()=>{ta.focus();ta.select();m.textContent='복사가 막혀 글을 선택해 두었어요. Ctrl+C(또는 길게 눌러 복사)로 복사하세요.'})}catch(e){ta.focus();ta.select();m.textContent='글을 선택해 두었어요. Ctrl+C로 복사하세요.'}})}}
+
+/* metformin diagrams */
+{const g=$('metSvg');if(g){const ex=false;let s='<defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>';
+ const B=ex?[['소장 상부','F 약 50~60%','PMAT·OCT3 (포화성)','var(--gold)'],['문맥 → 간','OCT1로 간세포 유입','작용 부위 · 대사 없음','var(--vio)'],['전신 순환','fu ≈ 1, Vd 큼','적혈구·장벽 축적','var(--acc2)'],['신장','여과 + OCT2/MATE 분비','미변화체 소변 배설','var(--teal)']]
+  :[['소장','절반 정도 흡수','운반 단백질을 타고','var(--gold)'],['간','간세포로 들어가 일함','모양은 거의 안 바뀜','var(--vio)'],['온몸','단백질에 안 붙음','장벽·적혈구에 모임','var(--acc2)'],['콩팥','그대로 소변으로','콩팥 기능이 중요','var(--acc)']];
+ const L=['A 흡수','M 대사 없음','D 분포','E 배설'];
+ B.forEach((b,i)=>{const x=20+i*258;s+=`<text x="${x+115}" y="30" text-anchor="middle" font-size="14" font-weight="700" style="fill:${b[3]}">${L[i]}</text><rect x="${x}" y="44" width="230" height="120" rx="14" fill="var(--card)" stroke="${b[3]}" stroke-width="2.5"/><text x="${x+115}" y="84" text-anchor="middle" font-size="18" font-weight="700">${b[0]}</text><text x="${x+115}" y="114" text-anchor="middle" font-size="13.5">${b[1]}</text><text x="${x+115}" y="138" text-anchor="middle" font-size="12.5" style="fill:var(--mute)">${b[2]}</text>`;if(i<3)s+=`<path d="M${x+232} 104 H${x+252}" stroke="var(--mute)" stroke-width="2.4" marker-end="url(#am)"/>`});
+ s+=`<text x="520" y="200" text-anchor="middle" font-size="13" style="fill:var(--mute)">${ex?'강의 규칙과 다른 점: 단순 확산이 아닌 운반체 흡수 · 간 대사를 거치지 않음 · 신기능이 곧 노출':'강의와 다른 점: 막을 그냥 통과하지 못하고, 간에서 바뀌지 않으며, 콩팥이 노출을 좌우'}</text>`;
+ s+=`<text x="520" y="226" text-anchor="middle" font-size="12" style="fill:var(--mute)">개념 흐름도 · 메트포르민은 강의에 나오지 않은 보충 사례</text>`;g.innerHTML=s}
+ const c=$('metConc');if(c){const x0=24,W=430,lo=0,hi=5,X=l=>x0+(l-lo)/(hi-lo)*W;let s='';
+  for(let e=0;e<=5;e++){const x=X(e);s+=`<line x1="${x}" y1="20" x2="${x}" y2="170" stroke="var(--line)"/><text x="${x}" y="190" text-anchor="middle" font-size="11.5" style="fill:var(--mute)">${['1 µM','10 µM','100 µM','1 mM','10 mM','100 mM'][e]}</text>`}
+  const R=[['치료 중 혈장 (대략)',Math.log10(2),Math.log10(40),'var(--acc)',40],['문맥·장 (더 높음, 대략)',Math.log10(30),Math.log10(400),'var(--gold)',80],['흔한 세포 실험 농도',Math.log10(1000),Math.log10(20000),'var(--acc2)',120]];
+  R.forEach(r=>{s+=`<rect x="${X(r[1])}" y="${r[4]}" width="${X(r[2])-X(r[1])}" height="22" rx="5" fill="${r[3]}" opacity=".85"/><text x="${r[1]<2?X(r[2])+6:X(r[1])-6}" y="${r[4]+16}" font-size="12.5" text-anchor="${r[1]<2?'start':'end'}">${r[0]}</text>`});
+  s+=`<text x="${x0}" y="216" font-size="11.5" style="fill:var(--mute)">가로축은 10배씩 커지는 눈금 · 대략 범위로 그린 개념 그림</text>`;c.innerHTML=s}}
+/* ---------- hero 3D: a long chain breaks into small units that pass a gate ---------- */
+const stage=$('stage');
+function fallback(){let s='<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+ for(let i=0;i<22;i++){const x=80+i*22,y=200+Math.sin(i*.6)*40;s+=`<circle cx="${x}" cy="${y}" r="10" fill="#4fd1c0" opacity=".85"/>`}
+ for(let i=0;i<7;i++){s+=`<circle cx="${600+i*12}" cy="${160+i*24}" r="9" fill="#f2c14e"/>`}
+ s+='<ellipse cx="640" cy="240" rx="26" ry="110" fill="none" stroke="#ff8a5c" stroke-width="6" opacity=".8"/><rect x="560" y="70" width="90" height="34" rx="17" fill="#ff8a5c" opacity=".8" transform="rotate(-24 605 87)"/></svg>';
+ stage.insertAdjacentHTML('afterbegin',s)}
+function hero(){
+ if(!window.THREE)return fallback();
+ let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return fallback()}
+ const T=THREE;renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));stage.insertBefore(renderer.domElement,stage.firstChild);
+ const scene=new T.Scene();scene.fog=new T.Fog(0x081211,10,28);
+ const cam=new T.PerspectiveCamera(48,1,.1,100);cam.position.set(0,1,13);
+ scene.add(new T.AmbientLight(0xd8fff6,.55));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(5,6,8);scene.add(dl);
+ const pl=new T.PointLight(0xf2c14e,1.3,16);pl.position.set(3,0,4);scene.add(pl);
+ const N=26,beadG=new T.SphereGeometry(.32,20,14);
+ const mA=new T.MeshStandardMaterial({color:0x4fd1c0,roughness:.35}),mB=new T.MeshStandardMaterial({color:0xf2c14e,roughness:.35,emissive:0x3a2a00});
+ const beads=[];for(let i=0;i<N;i++){const m=new T.Mesh(beadG,i%5==0?mB:mA);scene.add(m);beads.push({m,off:new T.Vector3((Math.random()-.5)*3,(Math.random()-.5)*3,(Math.random()-.5)*2),lane:(Math.random()-.5)*2.2})}
+ const bondG=new T.CylinderGeometry(.07,.07,1,8),bondM=new T.MeshStandardMaterial({color:0xa9d9d1,transparent:true,opacity:.8});
+ const bonds=[];for(let i=0;i<N-1;i++){const b=new T.Mesh(bondG,bondM);scene.add(b);bonds.push(b)}
+ const gate=new T.Mesh(new T.TorusGeometry(2.3,.12,16,64),new T.MeshStandardMaterial({color:0xff8a5c,emissive:0x5a1e08,roughness:.4}));gate.position.set(5.2,0,0);gate.rotation.y=Math.PI/2;scene.add(gate);
+ const cap=new T.Group();const cm1=new T.MeshStandardMaterial({color:0xff8a5c,roughness:.3}),cm2=new T.MeshStandardMaterial({color:0xf3f0e8,roughness:.3});
+ const cyl=new T.CylinderGeometry(.42,.42,.9,24),sph=new T.SphereGeometry(.42,24,16);
+ const c1=new T.Mesh(cyl,cm1);c1.position.y=.45;const c2=new T.Mesh(cyl,cm2);c2.position.y=-.45;const s1=new T.Mesh(sph,cm1);s1.position.y=.9;const s2=new T.Mesh(sph,cm2);s2.position.y=-.9;cap.add(c1,c2,s1,s2);cap.position.set(-6,2.6,-2);cap.rotation.z=.6;scene.add(cap);
+ const dots=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(Array.from({length:600},()=>(Math.random()-.5)*30),3)),new T.PointsMaterial({color:0x4fd1c0,size:.05,transparent:true,opacity:.5}));scene.add(dots);
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(stage);size();
+ let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(stage);
+ const tmp=new T.Vector3(),up=new T.Vector3(0,1,0);
+ function frame(now){const t=now/1000,cyc=(t%10)/10;
+  if(vis){
+   beads.forEach((b,i)=>{const u=i/(N-1);const chain=new T.Vector3(-6+u*8,Math.sin(u*9+t*.8)*1.1,Math.cos(u*7+t*.6)*.9);
+    let p;if(cyc<.35)p=chain;else if(cyc<.55){const k=(cyc-.35)/.2;p=chain.clone().add(b.off.clone().multiplyScalar(k))}
+    else{const k=Math.min(1,(cyc-.55)/.4);const st=chain.clone().add(b.off);const delay=Math.min(1,Math.max(0,k*1.6-u*.6));const end=new T.Vector3(9,b.lane,0);p=st.lerp(end,delay*delay*(3-2*delay));if(Math.abs(p.x-5.2)<1)p.y*=.6}
+    b.m.position.copy(p);b.m.scale.setScalar(1)});
+   const showB=cyc<.38?1:Math.max(0,1-(cyc-.38)/.12);bondM.opacity=.8*showB;
+   bonds.forEach((bd,i)=>{const a=beads[i].m.position,b=beads[i+1].m.position;bd.position.copy(a).add(b).multiplyScalar(.5);tmp.subVectors(b,a);const L=tmp.length();bd.scale.set(1,L,1);bd.quaternion.setFromUnitVectors(up,tmp.normalize());bd.visible=showB>0});
+   cap.rotation.y=t*.6;cap.position.y=2.6+Math.sin(t)*.25;gate.rotation.z=t*.2;dots.rotation.y=t*.02;
+   cam.position.x=Math.sin(t/7)*.8;cam.lookAt(1,-2.2,0);renderer.render(scene,cam)}
+  if(!RM)requestAnimationFrame(frame)}
+ if(RM){frame(3000)}else requestAnimationFrame(frame);
+}
+try{hero()}catch(e){console.warn(e);fallback()}
+}
+</script>
+</body>
+</html>
