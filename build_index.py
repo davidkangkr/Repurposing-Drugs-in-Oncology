@@ -62,6 +62,8 @@ KIND_BADGE = {
 }
 
 CURATED = [
+    {'date': '2026-12-29', 'file': '2026-12-29_vagus-lens3_community.html', 'title': '미주신경은 신호만이 아니라 물질도 옮길까? — 세 번째 렌즈 이야기', 'desc': '치매 연구의 타우 전파에서 출발해, 용도변경 약의 작용을 미주신경이라는 세 번째 렌즈로도 묻자는 꿈많은사람2의 질문과 그 근거 사건들을 정리한 커뮤니티용 문서. 물질 수송은 아직 검증 대기 가설입니다.', 'kind': 'community', 'drugs': [], 'cancer': '암종 무관', 'tags': ['미주신경', '렌즈 3', '가설', '장-뇌 축'], 'topics': ['evidence'], 'pair': 'vagus-lens3', 'pair_label': '연작 — 미주신경 렌즈 3 커뮤니티용·전문가용 · 2026-12-29'},
+    {'date': '2026-12-29', 'file': '2026-12-29_vagus-lens3_expert.html', 'title': '미주신경 렌즈 3 — 신호(3a)와 물질 수송(3b)의 증거 지도', 'desc': '미주신경 신호와 물질 수송을 나눠 장축 45행, 암종별 절단 결과 18행, 참고문헌 90건으로 정리한 전문가용 문서. 약·미생물 산물의 미주신경 화물 수송 직접 증거는 0건입니다.', 'kind': 'expert', 'drugs': [], 'cancer': '암종 무관', 'tags': ['미주신경', '렌즈 3', '증거 등급', '장축'], 'topics': ['evidence'], 'pair': 'vagus-lens3'},
     {'date': '2026-12-14', 'file': '2026-12-14-fenbendazole-cordos2026-lifespan-critical-reading.html', 'title': '펜벤다졸 먹인 늙은 쥐가 더 오래 살았다? — Cordoș 2026, 7단계 비판적 읽기',
      'desc': "펜벤다졸 사료를 평생 먹인 늙은 쥐 26마리의 수명 실험(Antioxidants 2026)을 '논문 비판적 읽기 7단계(실험논문용 v5)'로 읽은 브리핑. 암 연구가 아니며, 대조군 조기 사망·한 군에 우리 3개·특허 이해충돌 신고 누락 — 🟥 전임상 예비 신호.", 'kind': 'single', 'badge_label': '7단계 비판적 읽기', 'drugs': ['펜벤다졸'], 'cancer': '암종 무관',
      'tags': ['펜벤다졸', '노화·수명', '쥐 실험', '비판적 읽기'], 'topics': ['fenben', 'evidence'], 'pair': None},
